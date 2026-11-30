@@ -33,7 +33,13 @@ Les vues propres à Capella (fonctions, échanges, chaînes, scénarios, analyse
 ## 24.3 🧩 SysML v2
 
 - **🏗 Architecture › 🧩 SysML v2** : **🧩 Éléments** (puces par famille Structure / Comportement / Exigences & cas / Organisation, métaclasses, recherche), **🔗 Liaisons** (par relation : source, cible, via), **🩺 Diagnostics** (erreurs et avertissements du lecteur : fichier, ligne, règle, message, élément), **📄 Fichiers** (texte de chaque fichier, numéros de ligne) ; ⬇ CSV sur chaque onglet.
+
+![🧩 SysML v2 › 🧩 Éléments sur VehiculeDemo.sysml](img/24-sysml-elements.png)
+
 - **🔲 Diagrammes** : SysML v2 n'a pas de fichier de diagrammes ; le lecteur **calcule des vues** depuis le texte et les dispose automatiquement — **GV** vue générale, **IV** interconnexion, **STV** états, **AFV** flux d'actions. Elles s'ouvrent dans la vue 🔲 commune ([§ 10.5](10-diagrammes.md#105-modèles-sysml-v2-et-uml--sysml-v1)) : explorateur par genre ou 🌳 arborescence, recherche, thème, ⧩ filtres, zoom, ▣ carte, 📝 notes de revue, **≡ Texte** coloré, exports (SVG, PNG, PNG ×2, Imprimer / PDF, texte), planches, ⇄ Avant / après.
+
+![Vue calculée d'interconnexion (IV) dans 🔲 Diagrammes : explorateur par genre, ☷ plan, ▣ carte](img/24-sysml-vue-calculee.png)
+
 - **Icônes** : dessinées dans Arcature, une par métaclasse de la norme (part, port, action, état, exigence, paquet…) — définition pleine aux angles vifs, usage clair arrondi, usage de référence en tirets ; direction, rôle, port conjugué ou import récursif marqués dans un coin. Chaque genre de vue a son icône, dans sa couleur, l'étiquette du cadre marquée **« S »**.
 
 ## 24.4 🧬 UML / SysML v1
@@ -44,6 +50,9 @@ Les vues propres à Capella (fonctions, échanges, chaînes, scénarios, analyse
   - un clic sur une règle déplie sa **fiche** : ce que dit la règle, cause probable, est-ce grave, correction, éléments concernés (fiche aussi accessible depuis les diagnostics du panneau de détail d'un élément) ;
   - une **case ☑** par règle pour ne plus la compter : elle disparaît alors de 🏠 Accueil, de 💚 Santé et du tableau de bord (choix gardé dans le 🩺 profil). La règle d'Arcature **ARC_UML_02** (éléments sans nom, surtout des connecteurs et extrémités d'associations) est désactivée par défaut.
   Les contrôles 🩺, la case **Validation** de 🏠 Accueil (« 3 incohérence(s) · 2 à vérifier · 10 écart(s) de forme ») et sa tâche (« Regarder N incohérence(s) ») suivent ce classement.
+
+![🧬 Modèle › 🩺 Diagnostics : Σ Répartition par règle (impact réel, fiche, case à cocher), puis les diagnostics par impact — Satellite-sysml1.xmi](img/24-uml-modele.png)
+
 - **Type** des éléments : le stéréotype SysML (Block, Requirement, PartProperty…), sinon la métaclasse UML ; les propriétés des stéréotypes (texte et identifiant d'une exigence…) sont des colonnes du ▤ Tableau. Le panneau de détail montre type, métaclasse, stéréotypes, déclaration, attributs écrits, liaisons, diagnostics et un extrait XMI.
 - **🔲 Diagrammes** : les **diagrammes et tableaux enregistrés dans le fichier** — Cameo et Enterprise Architect (bdd, ibd, act, stm, sd, uc, req, par, pkg), Papyrus avec son `.notation` —, dessinés tels qu'ils ont été mis en page dans l'outil, et les **tableaux, matrices et Relation Map de Cameo** recalculés d'après leur définition ([§ 10.5](10-diagrammes.md#105-modèles-sysml-v2-et-uml--sysml-v1)). Pas de vues calculées pour ces formats. Chaque diagramme est dessiné à son ouverture (les plus chargés peuvent demander quelques secondes) ; **⇄ Avant / après** compare un diagramme à sa version d'avant. Les diagrammes de Rhapsody ne sont pas encore lus.
 - **Famille 🏗 Architecture › 🧬 UML / SysML v1** (huit vues, barre de famille sous la barre principale) et vues de **✅ Vérifier**, chacune avec ses présentations et ses 🩺 contrôles (repris par 💚 Santé) :
@@ -64,6 +73,19 @@ Les vues propres à Capella (fonctions, échanges, chaînes, scénarios, analyse
 | 🧾 Exigences SysML | ✅ | 📋 Liste · 🌳 Arbre · 📊 Couverture (satisfy, verify, directe ou indirecte) · ▦ Matrice · 🩺 Contrôles |
 
   Dans le panneau de détail d'un bloc, d'une machine, d'une interaction ou d'un cas, des boutons (◧, 🧾, 🚦, 🎬, 🎯, 🔲) ouvrent la vue correspondante sur l'élément. Dans 🧱 et ƒ, les filtres **Type / Connecteurs** et **Genre / Flux** sont des menus déroulants (« Type : tous ▾ » ou « 6 / 7 », recherche, Tout / Aucun, « seul » au survol) ; ⬇ CSV, ⬇ HTML (vues en blocs).
+
+Quelques vues sur le modèle d'essai `Satellite-sysml1.xmi` :
+
+![🧱 Blocs & ports › ◧ Vue Blocs : ports en notation SysML, connecteurs et objets transportés, allocations](img/24-uml-blocs.png)
+
+<table>
+<tr><td width="50%"><b>🚦 Machines à états › 🖼 Diagramme calculé</b><br><img src="img/24-uml-etats.png" alt="Machine à états calculée"></td>
+<td width="50%"><b>🎬 Interactions › 🖼 Diagramme calculé</b><br><img src="img/24-uml-interactions.png" alt="Diagramme de séquence calculé"></td></tr>
+<tr><td><b>✅ › 🧾 Exigences SysML › 📋 Liste</b> : identifiant, texte, satisfaite par, vérifiée par, dérivations<br><img src="img/24-uml-exigences.png" alt="Exigences SysML"></td>
+<td><b>✅ › ⇶ Traçabilité par niveaux › ⇶ Graphe</b> : exigences → cas d'utilisation → fonctionnel → logique → physique<br><img src="img/24-uml-tracabilite.png" alt="Traçabilité par niveaux"></td></tr>
+<tr><td colspan="2"><b>✅ › ⚖ Budgets › 🌳 Cumul</b> : grandeur cumulée sur l'arbre des parts, multiplicités comprises<br><img src="img/24-uml-budgets.png" alt="Budgets"></td></tr>
+</table>
+
 - **Icônes** : le jeu d'Arcature, dessiné d'après la notation graphique des normes UML et SysML, pour chaque élément. Pour les diagrammes, **une couleur par genre**, la même pour un genre d'UML et son semblable de SysML (classes et bdd, activité, états…) ; l'étiquette du cadre est **pleine, marquée « S »**, pour un diagramme SysML (d'après l'outil qui l'a produit), **creuse** pour un diagramme UML.
 
 ## 24.5 📑 ReqIF

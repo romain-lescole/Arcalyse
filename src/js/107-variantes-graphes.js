@@ -33,7 +33,9 @@ function capVarGrCouleurs() {
     fn: c ? '#d8f5d4' : '#173a1c', fnTrait: c ? '#3f8f3a' : '#4fae4a', fnTexte: c ? '#14532d' : '#cfeecb',
     hach1: c ? '#f2f2f2' : '#20252c', hach2: c ? '#c4c7cc' : '#3b424c', lien: c ? '#4b5563' : '#9aa4b0',
     variable: c ? '#d97706' : '#e3a33a', alerte: c ? '#e34948' : '#f47067', alerteTexte: c ? '#9b1c1c' : '#ffb1aa',
-    alerteFond: c ? '#fde2e1' : '#3d1d1d', pal: CAP_VAR_PAL[c ? 'l' : 'd'] };
+    alerteFond: c ? '#fde2e1' : '#3d1d1d', pal: CAP_VAR_PAL[c ? 'l' : 'd'],
+    // Opérateurs des variantes composées : union, intersection, exclusion
+    op: { u: c ? '#0f766e' : '#2dd4bf', i: c ? '#6d28d9' : '#b197fc', x: c ? '#c2410c' : '#fb923c' } };
 }
 
 /**
@@ -240,11 +242,17 @@ function capVarArchiSvg(R, L, v, o) {
 function capVarCriteresSvg(R) {
   const C = capVarGrCouleurs(), esc = capEsc, kc = c => [c.nom, c.alias, c.id].filter(Boolean).map(x => String(x).toLowerCase());
   const crits = R.crit.slice(0, CAP_VAR_CRIT_MAX), V = R.vars;
-  const nMarq = c => { const k = new Set(kc(c)); let n = 0; R.own.forEach((m, i) => { if (m && R.elig[i] && m.r.some(x => x.c != null ? k.has(String(x.c).toLowerCase()) : x.e.ids.some(y => k.has(String(y).toLowerCase())))) n++; }); return n; };
+  // Éléments marqués par un critère : ceux qu'il fait entrer (liste, ou cité positivement dans une restriction) et ceux où il est nié
+  const nNies = new Map(), nPtsDe = c => (R.src === 'mbple' ? capMbCritPoints(c) : 0);
+  const nMarq = c => { const k = new Set(kc(c)); let n = 0, nie = 0;
+    R.own.forEach((m, i) => { if (!m || !R.elig[i]) return; let pos = false, neg = false;
+      m.r.forEach(x => { if (x.c != null) { if (k.has(String(x.c).toLowerCase())) pos = true; } else if (x.e) (x.e.pol || new Map()).forEach((s, y) => { if (k.has(y)) { if (s !== 'neg') pos = true; if (s !== 'pos') neg = true; } }); });
+      if (pos) n++; else if (neg) nie++; });
+    nNies.set(c, nie); return n; };
   const retient = (v, c) => !!v.S && kc(c).some(x => v.S.has(x));
   const groupes = new Map(); crits.forEach(c => { const g = c.pkg || ''; if (!groupes.has(g)) groupes.set(g, []); groupes.get(g).push(c); });
   const avecGroupes = [...groupes.keys()].some(Boolean);
-  const XR = 24, WR = 170, XG = 250, WG = 180, XC = avecGroupes ? 490 : 260, WC = 190, HC = 46, PC = 60, XV = XC + WC + 300, WV = 240, HV = 64;
+  const XR = 24, WR = 170, XG = 250, WG = 180, XC = avecGroupes ? 490 : 260, WC = 190, HC = 46, PC = 60, XV = XC + WC + 300, WV = 260, HV = 80;
   let s = '', y = 30; const pc = new Map(), pg = new Map(); let anomalies = 0;
   [...groupes.entries()].sort((a, b) => (a[0] ? 0 : 1) - (b[0] ? 0 : 1) || a[0].localeCompare(b[0])).forEach(([g, l]) => {
     const y0 = y; l.forEach(c => { pc.set(c, y); y += PC; });
@@ -261,22 +269,31 @@ function capVarCriteresSvg(R) {
   pg.forEach((gy, g) => { s += `<path d="${courbe(XR + WR, yR + HC / 2, XG, gy + HC / 2)}" fill="none" stroke="${C.lien}" stroke-width="1.4"/>` + bloc(XG, gy, WG, HC, g, _L('groupe de critères'), C.texte, C.cadre); });
   // Variantes (positions) et liens critère → variante
   const pv = new Map(); V.forEach((v, k) => pv.set(v.id, 30 + k * (HV + 30)));
+  const beaucoup = V.length > CAP_VAR_COLS_MAX;
   let liens = '';
   crits.forEach(c => { const cy = pc.get(c), col = capVarGrCouleurCrit(R, c.nom, C);
-    V.forEach(v => { if (!v.comp && retient(v, c)) liens += `<path d="${courbe(XC + WC, cy + HC / 2, XV, pv.get(v.id) + HV / 2)}" fill="none" stroke="${col}" stroke-width="2.4" opacity=".9" marker-end="url(#vgr-flg)"/>`; }); });
+    // Beaucoup de variantes : liens atténués (le survol d'une variante ou d'un critère met les siens en évidence : capVarGraphesWire)
+    V.forEach(v => { if (!v.comp && retient(v, c)) liens += `<path data-lv="${esc(v.id)}" data-lc="${esc(c.nom)}" d="${courbe(XC + WC, cy + HC / 2, XV, pv.get(v.id) + HV / 2)}" fill="none" stroke="${col}" stroke-width="${beaucoup ? 1.4 : 2.4}" opacity="${beaucoup ? 0.28 : 0.9}" marker-end="url(#vgr-flg)"/>`; }); });
   // Variantes composées : liens depuis leurs membres (à droite)
-  V.forEach(v => { if (!v.comp) return; const yv = pv.get(v.id) + HV / 2;
-    [['u', '∪'], ['i', '∩'], ['x', '∖']].forEach(([k, sym]) => v.comp[k].forEach((id, n) => { const ym = pv.get(id); if (ym == null) return;
-      const xd = XV + WV, bx = xd + 70 + 40 * Math.abs(pv.get(id) - pv.get(v.id)) / (HV + 30) / 2;
-      liens += `<path d="M${xd},${ym + HV / 2} C${bx},${ym + HV / 2} ${bx},${yv} ${xd},${yv}" fill="none" stroke="${C.dim}" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#vgr-flg)"/>` +
-        (n === 0 ? `<text x="${xd + 14}" y="${yv - 10}" font-size="13" font-weight="700" fill="${C.dim}">${sym}</text>` : ''); })); });
-  s += liens;
+  const OPS = [['u', '∪', _L('union')], ['i', '∩', _L('intersection')], ['x', '∖', _L('sauf')]];
+  let etiquettes = '';
+  V.forEach(v => { if (!v.comp) return; const vy = pv.get(v.id), xd = XV + WV;
+    OPS.filter(([k]) => v.comp[k].length).forEach(([k, sym, mot], r) => { const col = C.op[k], ya = vy + 16 + r * 24;
+      v.comp[k].forEach(id => { const ym = pv.get(id); if (ym == null) return;
+        const bx = xd + 90 + 45 * Math.abs(ym - vy) / (HV + 30) / 2;
+        liens += `<path data-lv="${esc(v.id)}" data-lm="${esc(id)}" d="M${xd},${ym + HV / 2} C${bx},${ym + HV / 2} ${bx},${ya} ${xd},${ya}" fill="none" stroke="${col}" stroke-width="2"${k === 'x' ? ' stroke-dasharray="6 3"' : ''} marker-end="url(#vgr-op-${k})"/>`; });
+      const lib = `${sym} ${mot}`, w = Math.round(lib.length * 6.6 + 14);
+      etiquettes += `<g><title>${esc(k === 'u' ? _L('Union : présent si l\'un de ces membres le retient') : k === 'i' ? _L('Intersection : présent si tous ces membres le retiennent') : _L('Exclusion : retiré si ce membre le retient'))}</title>` +
+        `<rect x="${xd + 8}" y="${ya - 9}" width="${w}" height="18" rx="9" fill="${C.fond}" stroke="${col}" stroke-width="1.4"/><text x="${xd + 15}" y="${ya + 4}" font-size="11" font-weight="700" fill="${col}">${esc(lib)}</text></g>`; }); });
+  s += liens + etiquettes;
   // Critères
   crits.forEach(c => { const cy = pc.get(c), g = c.pkg || '', n = nMarq(c), col = capVarGrCouleurCrit(R, c.nom, C), utilise = V.some(v => retient(v, c));
     s += `<path d="${courbe(g ? XG + WG : XR + WR, g ? pg.get(g) + HC / 2 : yR + HC / 2, XC, cy + HC / 2)}" fill="none" stroke="${C.lien}" stroke-width="1.2"/>`;
-    s += `<g data-vcrit-go="${esc(c.nom)}" style="cursor:pointer"><title>${esc(_L(`${c.nom} : ${n} élément(s) marqué(s) — clic : ces éléments dans ▦ Éléments × variantes`))}</title><rect x="${XC}" y="${cy}" width="${WC}" height="${HC}" rx="6" fill="${C.fond}" stroke="${col}" stroke-width="1.8"/><rect x="${XC}" y="${cy}" width="7" height="${HC}" rx="3" fill="${col}"/>` +
-      `<text x="${XC + WC / 2 + 3}" y="${cy + 19}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.texte}">${esc(capVsnCoupe(c.nom, 22))}</text><text x="${XC + WC / 2 + 3}" y="${cy + 36}" text-anchor="middle" font-size="11" fill="${C.dim}">${esc(_L(`${n} élément(s) marqué(s)`))}</text></g>`;
-    const pb = !n ? _L('ne marque aucun élément') : !utilise && !V.some(v => v.impl) ? _L('retenu par aucune variante') : '';
+    s += `<g data-vcrit-go="${esc(c.nom)}" style="cursor:pointer"><title>${esc(_L(`${c.nom} : ${n} élément(s) marqué(s) — clic : ses éléments dans ▦ Éléments × critères`))}</title><rect x="${XC}" y="${cy}" width="${WC}" height="${HC}" rx="6" fill="${C.fond}" stroke="${col}" stroke-width="1.8"/><rect x="${XC}" y="${cy}" width="7" height="${HC}" rx="3" fill="${col}"/>` +
+      `<text x="${XC + WC / 2 + 3}" y="${cy + 19}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.texte}">${esc(capVsnCoupe(c.nom, 22))}</text><text x="${XC + WC / 2 + 3}" y="${cy + 36}" text-anchor="middle" font-size="11" fill="${C.dim}">${esc(_L(`${n} élément(s) marqué(s)`) + (nNies.get(c) ? ' · ' + _L(`${nNies.get(c)} nié(s)`) : '') + (R.src === 'mbple' && !n && nPtsDe(c) ? ' · ' + _L(`${nPtsDe(c)} point(s) de variation`) : ''))}</text></g>`;
+    // MBPLE : une caractéristique qui n'impacte que des points de variation de valeur ne marque aucun élément, sans anomalie
+    const nPts = R.src === 'mbple' ? capMbCritPoints(c) : 0;
+    const pb = !n && !nNies.get(c) && !nPts ? _L('ne marque aucun élément') : !utilise && !V.some(v => v.impl) ? _L('retenu par aucune variante') : '';
     if (pb) { anomalies++; const w = Math.round(6.3 * pb.length + 30);
       s += `<rect x="${XC + WC + 10}" y="${cy + 13}" width="${w}" height="20" rx="10" fill="${C.alerteFond}" stroke="${C.alerte}"/><text x="${XC + WC + 20}" y="${cy + 27}" font-size="11" fill="${C.alerteTexte}">⚠ ${esc(pb)}</text>`; } });
   // Variantes
@@ -285,11 +302,13 @@ function capVarCriteresSvg(R) {
       `<rect x="${XV}" y="${vy}" width="${WV}" height="${HV}" rx="6" fill="${v.comp ? C.cadre : C.fond}" stroke="${vide ? C.alerte : C.pal[0]}" stroke-width="1.8"${v.comp ? ' stroke-dasharray="6 3"' : ''}/>` +
       `<text x="${XV + WV / 2}" y="${vy + 22}" text-anchor="middle" font-size="13" font-weight="600" fill="${C.texte}">${esc(capVsnCoupe(v.nom, 28))}${v.perso ? ' ✚' : ''}</text>` +
       `<rect x="${XV + 20}" y="${vy + 34}" width="200" height="9" rx="4.5" fill="${C.hach1}"/><rect x="${XV + 20}" y="${vy + 34}" width="${w}" height="9" rx="4.5" fill="${C.pal[0]}"/>` +
-      `<text x="${XV + 20}" y="${vy + 57}" font-size="10.5" fill="${C.dim}">${esc(capVsnCoupe(`${v.n} / ${R.tout.n} · ${v.comp ? _L('variante composée') : v.def || ''}`, 40))}</text></g>`;
+      `<text x="${XV + 20}" y="${vy + 56}" font-size="10.5" fill="${C.dim}">${esc(_L(`${v.n} / ${R.tout.n} éléments`) + (v.comp ? ' · ' + _L('variante composée') : ''))}</text>` +
+      `<text x="${XV + 20}" y="${vy + 71}" font-size="11" font-weight="600" fill="${v.comp ? C.texte : C.dim}">${esc(capVsnCoupe('= ' + (v.def || ''), 40))}</text></g>`;
     if (vide) { anomalies++; s += `<text x="${XV}" y="${vy + HV + 16}" font-size="11" fill="${C.alerteTexte}">⚠ ${esc(_L('aucun critère : le socle commun seul'))}</text>`; } });
   if (R.crit.length > crits.length) s += `<text x="${XC}" y="${H - 14}" font-size="11" fill="${C.dim}">${esc(_L(`${R.crit.length - crits.length} autre(s) critère(s) non dessiné(s)`))}</text>`;
-  const W = XV + WV + 190;
-  const defs = `<defs><marker id="vgr-flg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${C.dim}"/></marker></defs>`;
+  const W = XV + WV + 260;
+  const defs = `<defs><marker id="vgr-flg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${C.dim}"/></marker>` +
+    OPS.map(([k]) => `<marker id="vgr-op-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${C.op[k]}"/></marker>`).join('') + `</defs>`;
   return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Segoe UI, system-ui, sans-serif">${defs}<rect width="${W}" height="${H}" fill="${C.fond}"/>${s}</svg>`, w: W, h: H, anomalies };
 }
 
@@ -328,13 +347,17 @@ function capVarGraphesHtml(R, st) {
       `<p class="ana-help">${_L(`${D.nb.comps} composant(s), ${D.nb.fns} fonction(s) allouée(s), ${D.nb.liens} échange(s) dessiné(s). Clic sur un bloc : son détail ; survol : critères et présence dans les variantes.`)}` +
       (D.nb.perdues ? ` <b style="color:var(--c-err,#f85149)">${_L(`⚠ ${D.nb.perdues} fonction(s) sans composant`)}</b>` : '') +
       (D.nb.liensMax ? ` ${_L(`(${D.nb.liensMax} échanges : les ${CAP_VAR_LIENS_MAX} premiers seulement)`)}` : '') + `</p>` +
-      `<div class="var-gr-dessin">${D.svg.replace(/ width="[\d.]+" height="[\d.]+"/, ` width="${Math.round(D.w * (st.vz || 1))}" height="${Math.round(D.h * (st.vz || 1))}"`)}</div>`;
+      `<div class="var-gr-dessin" data-fill="8" style="background:${capVarGrCouleurs().fond}">${D.svg.replace(/ width="[\d.]+" height="[\d.]+"/, ` width="${Math.round(D.w * (st.vz || 1))}" height="${Math.round(D.h * (st.vz || 1))}"`)}</div>`;
   }
   const D = capVarCriteresSvg(R);
   return `<div class="var-gr-cmd"><span class="ana-dim">${_L(`${R.crit.length} critère(s), ${R.vars.length} variante(s)`)}${D.anomalies ? ` · <b style="color:var(--c-err,#f85149)">${_L(`⚠ ${D.anomalies} anomalie(s)`)}</b>` : ''}</span>` + capVarGrZoom(st.vz) + `</div>` +
-    `<div class="var-g-legende var-gr-leg"><span>${_L('Lien coloré : la variante retient ce critère')}</span><span>${_L('Tirets : variante composée (∪ union, ∩ intersection, ∖ exclusion)')}</span>` +
+    `<div class="var-g-legende var-gr-leg"><span>${R.src === 'pv' || R.src === 'mbple' ? _L('Lien coloré : la sélection de la variante contient cette caractéristique') : capVarAvecExpr(R) ? _L('Lien coloré : la variante choisit ce critère') : _L('Lien coloré : la variante simple retient ce critère (un seul suffit : OU)')}</span>` +
+    // Opérateurs : seulement s'il y a des variantes composées (add-on Filtering)
+    (R.vars.some(v => v.comp) ? `<span><b style="color:${C.op.u}">∪ ${_L('union')}</b> ${_L('(OU) : retenu par l\'un des membres')}</span><span><b style="color:${C.op.i}">∩ ${_L('intersection')}</b> ${_L('(ET) : retenu par tous')}</span>` +
+      `<span><b style="color:${C.op.x}">∖ ${_L('sauf')}</b> ${_L('(exclusion) : retiré si ce membre le retient')}</span><span>${_L('Cadre en tirets : variante composée ; « = … » : sa formule (📐 Définitions des variantes : en clair)')}</span>` : '') +
+    (capVarAvecExpr(R) ? `<span>${_L('Restrictions en expressions (ET, OU, NON) : critères positifs ou niés dans ▦ Éléments × critères')}</span>` : '') +
     `<span>${_L('Clic sur un critère : ses éléments ; sur une variante : ses blocs')}</span></div>` +
-    `<div class="var-gr-dessin">${D.svg.replace(/ width="[\d.]+" height="[\d.]+"/, ` width="${Math.round(D.w * (st.vz || 1))}" height="${Math.round(D.h * (st.vz || 1))}"`)}</div>`;
+    `<div class="var-gr-dessin" data-fill="8" style="background:${capVarGrCouleurs().fond}">${D.svg.replace(/ width="[\d.]+" height="[\d.]+"/, ` width="${Math.round(D.w * (st.vz || 1))}" height="${Math.round(D.h * (st.vz || 1))}"`)}</div>`;
 }
 
 /**
@@ -348,11 +371,23 @@ function capVarGraphesWire(box, R, st, rendre) {
   box.querySelectorAll('[data-varl]').forEach(b => b.onclick = () => { st.archL = b.dataset.varl; rendre(); });
   box.querySelector('[data-varv]')?.addEventListener('change', e => { st.v = e.target.value; rendre(); });
   box.querySelector('[data-varex]')?.addEventListener('change', e => { st.archEx = e.target.checked; rendre(); });
-  box.querySelectorAll('[data-vcrit-go]').forEach(g => g.addEventListener('click', () => { Object.assign(st, { view: 'mx', q: g.dataset.vcritGo, tout: true, type: '' }); rendre(); }));
+  box.querySelectorAll('[data-vcrit-go]').forEach(g => g.addEventListener('click', () => { Object.assign(st, { view: 'crit', cv: 'elems', q: '', cpres: 'marques', cx: false, ck: null, cf: Object.fromEntries(R.crit.filter(c => c.nom === g.dataset.vcritGo).slice(0, 1).map(c => [c.id, 1])) }); rendre(); }));
   box.querySelectorAll('[data-vvar]').forEach(g => g.addEventListener('click', () => { Object.assign(st, { view: 'archi', v: g.dataset.vvar }); rendre(); }));
+  // 🔀 Survol d'une variante ou d'un critère : ses liens en évidence, les autres estompés
+  const svg = box.querySelector('.var-gr-dessin svg');
+  if (svg && st.view === 'crit') {
+    const ls = [...svg.querySelectorAll('[data-lv]')], avant = new Map(ls.map(l => [l, [l.getAttribute('opacity'), l.getAttribute('stroke-width')]]));
+    const marquer = f => ls.forEach(l => { const on = f(l); l.setAttribute('opacity', on ? '1' : '0.06'); if (on) l.setAttribute('stroke-width', '3'); });
+    const rendreTout = () => ls.forEach(l => { const [o, w] = avant.get(l); if (o != null) l.setAttribute('opacity', o); else l.removeAttribute('opacity'); l.setAttribute('stroke-width', w); });
+    svg.querySelectorAll('[data-vvar]').forEach(g => { const id = g.dataset.vvar;
+      g.addEventListener('mouseenter', () => marquer(l => l.dataset.lv === id || l.dataset.lm === id)); g.addEventListener('mouseleave', rendreTout); });
+    svg.querySelectorAll('[data-vcrit-go]').forEach(g => { const n = g.dataset.vcritGo;
+      g.addEventListener('mouseenter', () => marquer(l => l.dataset.lc === n)); g.addEventListener('mouseleave', rendreTout); });
+  }
   box.querySelector('[data-vfit]')?.addEventListener('click', () => {
     const d = box.querySelector('.var-gr-dessin'), m = d && d.querySelector('svg')?.getAttribute('viewBox').split(' ');
-    if (!m) return; st.vz = Math.max(0.2, Math.min(1, (box.clientWidth - 30) / +m[2])); rendre(); });
+    // Le dessin entier dans le cadre (largeur et hauteur), sans l'agrandir au-delà de 100 %
+    if (!m) return; st.vz = Math.max(0.2, Math.min(1, (d.clientWidth - 4) / +m[2], (d.clientHeight - 4) / +m[3])); rendre(); });
   const svgAutonome = () => st.view === 'archi' ? capVarArchiSvg(R, st.archL, capVarGet(R, st.v) || R.tout, { echanges: st.archEx !== false }).svg : capVarCriteresSvg(R).svg;
   const nom = st.view === 'archi' ? _L(`variantes-blocs-${st.archL}`) : _L('variantes-criteres');
   const z = { get vz() { return st.vz; }, set vz(x) { st.vz = x; } };

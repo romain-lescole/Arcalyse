@@ -593,99 +593,119 @@
   "umlLogiciel": {}
  },
  "tableauDeBord": {
-  "cap.chk": null,
-  "cap.fn": null,
-  "cap.layer": null,
-  "cap.n": 0,
-  "cap.type": null,
-  "cb.chk.LA": null,
-  "cb.chk.PB": null,
-  "cb.chk.PN": null,
-  "cb.chk.SA": null,
-  "cb.n.LA": 0,
-  "cb.n.PB": 0,
-  "cb.n.PN": 0,
-  "cb.n.SA": 0,
-  "cb.ports.LA": null,
-  "cb.ports.PB": null,
-  "cb.ports.PN": null,
-  "cb.ports.SA": null,
-  "ce.comp": null,
-  "ce.dir": null,
-  "ce.fe": null,
-  "ce.kind": null,
-  "ce.layer": null,
-  "ce.n": 0,
-  "ce.orph": 0,
-  "ce.papl": 0,
-  "ch.avg": null,
-  "ch.empty": null,
-  "ch.full": null,
-  "ch.kind": null,
-  "ch.layer": null,
-  "ch.n": 0,
-  "ch.top": null,
-  "ch.type": null,
-  "chk.ce": null,
-  "chk.ch": null,
-  "chk.dep": null,
-  "chk.ec": null,
-  "chk.fn": null,
-  "chk.lib": null,
-  "chk.pl": null,
-  "chk.pt": null,
-  "chk.rec": null,
-  "chk.st": {
-   "Statut référencé introuvable": 0
-  },
-  "chk.sum": null,
   "chk.var": null,
-  "ct.chk": null,
-  "ct.layer": null,
-  "ct.n": 0,
-  "dep.beh": null,
-  "dep.ci": 0,
-  "dep.cikind": null,
-  "dep.cipct": null,
-  "dep.nodes": 0,
-  "dep.per": null,
-  "dg.cmp": null,
-  "dg.layer": null,
-  "dg.n": null,
-  "dg.orph": null,
-  "dm.chk": null,
-  "dm.fe": null,
-  "dm.n": 0,
-  "dm.used": null,
-  "ec.layer": null,
-  "ec.n": 0,
-  "ec.pct": null,
-  "ec.top": null,
-  "fex.chk": null,
-  "fex.items": null,
-  "fex.layer": null,
-  "fex.n": 0,
-  "fn.L.alloc": null,
-  "fn.L.cap": null,
-  "fn.L.chain": null,
-  "fn.L.depth": null,
-  "fn.L.desc": null,
-  "fn.L.fe": null,
-  "fn.L.leaf": null,
-  "fn.L.n": null,
-  "fn.L.nq": null,
-  "fn.L.trace": null,
-  "fn.ak": null,
-  "fn.nq": null,
-  "fn.top": null,
-  "lib.by": null,
-  "lib.n": 0,
-  "lib.refs": 0,
-  "mdl.layer": {
-   "Transverse": 22
+  "cl.doc": null,
+  "cl.pct": null,
+  "diff.cat": null,
+  "diff.fam": null,
+  "diff.layer": null,
+  "diff.n": null,
+  "mdl.desc": {
+   "Structure": 0,
+   "Comportement": 0,
+   "Organisation": 0
+  },
+  "mdl.descpct": {
+   "pct": 0,
+   "num": 0,
+   "den": 16
+  },
+  "mdl.diag": {
+   "Structure": 0,
+   "Comportement": 0,
+   "Organisation": 0
+  },
+  "mdl.horsdiag": {
+   "cols": [
+    "Catégorie",
+    "Type",
+    "Élément"
+   ],
+   "lignes": 16,
+   "rows": [
+    [
+     "Structure",
+     "Part Property",
+     "moteur"
+    ],
+    [
+     "Structure",
+     "Block",
+     "Moteur"
+    ],
+    [
+     "Structure",
+     "Part Property",
+     "piston"
+    ],
+    [
+     "Structure",
+     "Block",
+     "Piston"
+    ],
+    [
+     "Structure",
+     "Part Property",
+     "roue"
+    ],
+    [
+     "Structure",
+     "Block",
+     "Roue"
+    ],
+    [
+     "Structure",
+     "Block",
+     "Vehicule"
+    ],
+    [
+     "Structure",
+     "Block",
+     "VehiculeSport"
+    ],
+    [
+     "Comportement",
+     "Call Behavior Action",
+     "allumer"
+    ],
+    [
+     "Comportement",
+     "Activity",
+     "Allumer"
+    ],
+    [
+     "Comportement",
+     "Call Behavior Action",
+     "avancer"
+    ],
+    [
+     "Comportement",
+     "Activity",
+     "Avancer"
+    ],
+    [
+     "Comportement",
+     "Call Behavior Action",
+     "demarrer"
+    ],
+    [
+     "Comportement",
+     "Activity",
+     "Demarrer"
+    ],
+    [
+     "Comportement",
+     "Activity",
+     "Rouler"
+    ],
+    [
+     "Organisation",
+     "Package",
+     "Systeme"
+    ]
+   ]
   },
   "mdl.n": 22,
-  "mdl.rels": null,
   "mdl.types": {
    "Block": 5,
    "Activity": 4,
@@ -699,32 +719,14 @@
    "Generalization": 1,
    "Control Flow": 1
   },
-  "pl.ce": null,
-  "pl.comp": null,
-  "pl.layer": null,
-  "pl.n": 0,
-  "pl.nocp": 0,
-  "pl.orph": 0,
-  "pt.cp": null,
-  "pt.fp": null,
-  "pt.pp": null,
-  "pv.chk": null,
-  "pv.grp": null,
-  "pv.n": 0,
-  "pv.set": null,
-  "rec.by": null,
-  "rec.els": 0,
-  "rec.n": 0,
-  "rec.ok": null,
-  "rec.rpl": 0,
-  "rq.chk": null,
-  "rq.cov": null,
-  "rq.diag": null,
-  "rq.kind": null,
-  "rq.layer": null,
-  "rq.n": 0,
-  "rq.rel": null,
-  "rq.spec": null,
+  "rev.cat": null,
+  "rev.chk": null,
+  "rev.clos": null,
+  "rev.crit": null,
+  "rev.late": null,
+  "rev.n": null,
+  "rev.st": null,
+  "rev.who": null,
   "sante.err": 0,
   "sante.layer": null,
   "sante.pts": 0,
@@ -734,32 +736,6 @@
    "den": 100
   },
   "sante.vue": null,
-  "sc.chk": null,
-  "sc.kind": null,
-  "sc.layer": null,
-  "sc.n": 0,
-  "sm.chk": null,
-  "sm.n": 0,
-  "sm.owner": null,
-  "st.by": null,
-  "st.cls": null,
-  "st.ko": 0,
-  "st.layer": null,
-  "st.n": 0,
-  "st.pct": {
-   "pct": 0,
-   "num": 0,
-   "den": 21
-  },
-  "st.rev": 0,
-  "sy.diag": null,
-  "sy.fam": null,
-  "sy.n": 0,
-  "sy.rel": null,
-  "sy.type": null,
-  "sy.vues": null,
-  "tr.n": 0,
-  "tr.tab": null,
   "uml.act.chk": {
    "Actions sans aucun flux": 1
   },
@@ -823,11 +799,8 @@
   "uml.vues": {
    "Relation Map": 5
   },
-  "var.alloc": null,
   "var.els": null,
-  "var.fe": null,
   "var.marq": null,
-  "var.n": null,
-  "var.real": null
+  "var.n": null
  }
 }

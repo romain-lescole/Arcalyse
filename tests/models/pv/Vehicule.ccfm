@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Correspondances d'essai pour Arcalyse : éléments de Vehicule-150.capella (identifiants Capella) et leurs restrictions -->
+<cm:consulmodel xmlns:cm="http://www.pure-systems.com/consul/model" id="vehicule-ccfm" name="Correspondances">
+  <cm:elements>
+    <cm:element id="c-moteur" name="Moteur thermique" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>7dc3bbcd-c860-5d4b-9d61-bdc1779aeb93</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>Diesel OR Essence</cm:restriction></cm:restrictions>
+    </cm:element>
+    <cm:element id="c-injecter" name="Injecter le carburant" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>1d071fa9-48fe-564c-ae2a-66d1d92484bf</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>Diesel OR Essence</cm:restriction></cm:restrictions>
+    </cm:element>
+    <cm:element id="c-recycler" name="Recycler les vapeurs d'essence" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>7a4c0460-8509-5857-8a7c-8ea1d030bba6</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>Essence AND NOT Electrique</cm:restriction></cm:restrictions>
+    </cm:element>
+    <cm:element id="c-batterie" name="Batterie" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>e6427693-9803-58cf-b57f-cea70843178b</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>Electrique</cm:restriction></cm:restrictions>
+    </cm:element>
+    <cm:element id="c-gerer" name="Gérer la batterie" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>6b1f2f35-2568-5dd8-bcce-08f4c21e6a1a</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>hasFeature('Electrique')</cm:restriction></cm:restrictions>
+    </cm:element>
+    <cm:element id="c-nav" name="Calculateur de navigation" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>e9568335-ef36-5c38-ad5f-fa4de4bbe35e</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>GPS</cm:restriction></cm:restrictions>
+    </cm:element>
+    <cm:element id="c-itineraire" name="Calculer l'itinéraire" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>0d94aa9e-3482-51a6-953b-ed996112bbbc</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>GPS AND NOT (Attelage AND Electrique)</cm:restriction></cm:restrictions>
+    </cm:element>
+    <cm:element id="c-boite" name="Boîte de vitesses" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>31513cf6-91a1-5731-a8fe-65ecfe329efe</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>Attelage -> Diesel</cm:restriction></cm:restrictions>
+    </cm:element>
+    <cm:element id="c-vitesse" name="Mesurer la vitesse" type="ps:capellaelement">
+      <cm:properties><cm:property name="capellaId"><cm:constant>f4edbfae-19eb-5101-9712-07a49209de30</cm:constant></cm:property></cm:properties>
+      <cm:restrictions><cm:restriction>Essence XOR Electrique</cm:restriction></cm:restrictions>
+    </cm:element>
+  </cm:elements>
+</cm:consulmodel>

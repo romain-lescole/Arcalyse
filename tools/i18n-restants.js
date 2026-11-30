@@ -15,7 +15,7 @@ const { translatePattern, parse, walk, patternOf } = require('./i18n.js');
 const JS = path.join(__dirname, '..', 'src', 'js');
 const files = process.argv.slice(2).filter(a => a.endsWith('.js'));
 const wrap = process.argv.includes('--envelopper');
-const DATA_DECL = /^(CAP_HUMAN_NAMES|CAP_EN_VERBS|CAP_FR_VERBS|CAP_FR_ER_NOUNS|CAP_VAGUE_VERBS|THEMES|CAP_DASH_PAL|CAP_D3_LICENSE)$/;
+const DATA_DECL = /^(CAP_HUMAN_NAMES|CAP_EN_VERBS|CAP_FR_VERBS|CAP_FR_ER_NOUNS|CAP_VAGUE_VERBS|THEMES|CAP_DASH_PAL|CAP_D3_LICENSE|CAP_DASH_MOTS|CAP_NAV_MOTS)$/;
 // Signe de français dans un texte affiché
 const FR = /[àâçéèêëîïôûùüœÀÂÇÉÈÊÎÔÛ«»]|\b(le|la|les|des|du|de|et|ou|sur|dans|pour|par|avec|sans|aucune?|sous|vers|est|sont|une?|aux?|ne|pas|fonctions?|composants?|liens?|lignes?|chaînes?|onglets?|colonnes?|pages?|cellules?|nœuds?|acteurs?|couches?|valeurs?|ports? \w+s|activités?|propriétés?|exigences?|contraintes?)\b/;
 // Polices, CSS et scripts embarqués : jamais des libellés

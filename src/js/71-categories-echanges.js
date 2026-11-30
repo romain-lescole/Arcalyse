@@ -142,5 +142,5 @@ function capEcDashCatalog(add, LC){
   add(G,'ec.pct',_L('Catégories d\'échanges — taux de Functional Exchanges catégorisés'),'pct',()=>{ const l=E().exs.FE; return l.length&&E().cats.some(c=>c.kind==='FE')?capDashPct(l,e=>capEcOf(e.id).length):null; });
   add(G,'ec.layer',_L('Catégories d\'échanges — Functional Exchanges catégorisés par couche'),'series',()=>{ const l=E().exs.FE; return {cats:CAP_ANA_LAYERS.filter(k=>l.some(e=>e.layer===k)).map(k=>({l:k, v:l.filter(e=>e.layer===k&&capEcOf(e.id).length).length, c:LC(k)})), order:'natural'}; });
   add(G,'ec.top',_L('Catégories d\'échanges — échanges par catégorie'),'series',()=>({cats:E().cats.map(c=>({l:c.name+(c.layer!=='?'?' ('+c.layer+')':''), v:c.ids.length})).filter(c=>c.v)}));
-  add(_L('Contrôles'),'chk.ec',_L('Contrôles des catégories d\'échanges'),'series',()=>({cats:capChkFilter(capEcChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length})).filter(x=>x.v)}));
+  add(_L('Contrôles'),'chk.ec',_L('Contrôles des catégories d\'échanges'),'series',()=>({cats:capChkFilter(capEcChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length, ids:capDashIdsItems(x.items)})).filter(x=>x.v)}));
 }

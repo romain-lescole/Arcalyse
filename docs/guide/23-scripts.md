@@ -13,6 +13,8 @@
 - Le script porte sur le modèle **tel qu'il est affiché**, quel que soit son format (Capella, SysML v2, UML / SysML v1). `model.selection` contient l'élément ouvert dans le panneau de détail ; `model.diagrams` et `élément.diagrams` les diagrammes du `.aird` s'il est chargé, ou les diagrammes et vues d'un modèle SysML / UML.
 - Une erreur indique la **ligne** du script (clic sur le message : l'éditeur s'y place). Un type, une relation ou un critère mal orthographiés lèvent une erreur explicite.
 
+![Exemple « Statistiques par type et par couche » : sortie en tableau avec ⬇ CSV](img/99-scripts-tableau.png)
+
 ## 23.2 L'API en bref
 
 | Objet | Rôle |
@@ -21,7 +23,7 @@
 | élément | `id`, `type`, `fullType`, `layer`, `name`, `summary`, `description`, `review`, `label`, `owner`, `path`, `isSkeleton`, `isTechnical` ; `children()`, `descendants()`, `findByPath()`, `attribute(nom)`, `attributes()`, `isA('Component')`, `references()`, `referencedBy()`, `links('allocation', 'in')`, `diagrams` |
 | diagramme | `id`, `name`, `type`, `code` (LAB, SDFB…), `layer`, `kind` (`diagram`, `sequence`, `table`), `target` |
 | `metamodel` | types de Capella et héritage : `isA`, `supertypes`, `has`, `types`, `version` |
-| `analysis` (avec `await`) | `functions()`, `chains()`, `traceability()`, `capabilities()`, `states()`, `health()`, `requirements()`, `properties()`, `data()`, `constraints()`, `status()`, `categories()`, `rec()`, `libraries()`, `scenarios()`, `ports()`, `functionalExchanges()`, `componentExchanges()`, `physicalLinks()`, `deployment()`, `sysml()` (modèle SysML v2 ou UML / SysML v1 : lecture, diagnostics, liaisons, vues ; null pour Capella), `matrix()` (▦ Matrice : un onglet par son nom, ou une définition lignes / colonnes / relations), `checks(vue)`, `nameQuality(nom)`, `diagramsOf(élément)`, `names()` |
+| `analysis` (avec `await`) | `functions()`, `chains()`, `traceability()`, `capabilities()`, `states()`, `health()`, `requirements()`, `properties()`, `data()`, `constraints()`, `status()`, `categories()`, `rec()`, `libraries()`, `scenarios()`, `ports()`, `functionalExchanges()`, `componentExchanges()`, `physicalLinks()`, `deployment()`, `sysml()` (modèle SysML v2 ou UML / SysML v1 : lecture, diagnostics, liaisons, vues ; null pour Capella), `matrix()` (▦ Matrice : un onglet par son nom, ou une définition lignes / colonnes / relations), `dashboard()` (📐 indicateurs : tout le catalogue, `{search:'150%'}`, la valeur détaillée d'un indicateur par sa clé, ou une page par son nom), `checks(vue)`, `nameQuality(nom)`, `diagramsOf(élément)`, `names()` |
 | `out` | `print`, `warn`, `error`, `table`, `csv`, `file`, `progress`, `clear` |
 | `ui` (avec `await`) | `ask`, `confirm`, `choose`, `readFile`, `readCsv`, `parseCsv` |
 

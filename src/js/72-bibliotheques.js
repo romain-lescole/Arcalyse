@@ -164,5 +164,5 @@ function capLibDashCatalog(add){
   add(G,'lib.n',_L('Bibliothèques — bibliothèques référencées'),'n',()=>({n:capLibScan().libs.length}));
   add(G,'lib.refs',_L('Bibliothèques — références externes'),'n',()=>({n:capLibScan().refs.length}));
   add(G,'lib.by',_L('Bibliothèques — références par bibliothèque'),'series',()=>({cats:capLibScan().libs.map(l=>({l:l.name, v:l.n})).filter(c=>c.v)}));
-  add(_L('Contrôles'),'chk.lib',_L('Contrôles des bibliothèques'),'series',()=>({cats:capChkFilter(capLibChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length})).filter(x=>x.v)}));
+  add(_L('Contrôles'),'chk.lib',_L('Contrôles des bibliothèques'),'series',()=>({cats:capChkFilter(capLibChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length, ids:capDashIdsItems(x.items)})).filter(x=>x.v)}));
 }

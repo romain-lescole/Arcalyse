@@ -39,7 +39,7 @@ function verifier(nom, ok, detail) { if (ok) console.log('✔ ' + nom); else { k
   verifier('initialize', init.result && init.result.serverInfo.name === 'arcalyse' && init.result.capabilities.tools);
   srv.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
   const outils = (await req('tools/list', {})).result.tools.map(t => t.name);
-  verifier('tools/list', ['open_model', 'model_summary', 'search_elements', 'get_element', 'diagrams', 'traceability', 'checks', 'run_script', 'script_api_reference'].every(x => outils.includes(x)), outils.join(', '));
+  verifier('tools/list', ['open_model', 'model_summary', 'search_elements', 'get_element', 'diagrams', 'traceability', 'checks', 'metrics', 'run_script', 'script_api_reference'].every(x => outils.includes(x)), outils.join(', '));
   verifier('méthode inconnue → erreur', !!(await req('nimporte/quoi', {})).error);
   verifier('outil sans modèle → erreur', (await outil('model_summary')).erreur);
 
@@ -69,6 +69,14 @@ function verifier(nom, ok, detail) { if (ok) console.log('✔ ' + nom); else { k
   verifier('checks : synthèse', synthese.failing > 0, r.texte);
   r = await outil('checks', { view: synthese.checks[0].view, limit: 2 });
   verifier('checks : détail d\'une vue', JSON.parse(r.texte).sections[0].items.length <= 2, r.texte);
+  r = await outil('metrics', { query: 'fonctions taux de description' });
+  const met = JSON.parse(r.texte);
+  verifier('metrics : recherche (indicateurs avec données)', met.total > 0 && met.items.every(x => x.key && x.summary), r.texte);
+  r = await outil('metrics', { key: 'mdl.desc' });
+  verifier('metrics : valeur détaillée d\'un indicateur', JSON.parse(r.texte).rows.some(x => x.category === 'Fonctions' && x.percent), r.texte);
+  verifier('metrics : clé inconnue → erreur', (await outil('metrics', { key: 'xx.yy' })).erreur);
+  r = await outil('run_script', { code: "const d=await analysis.dashboard({search:'150%'}); out.print(d.indicators.length+' '+(await analysis.dashboard('mdl.n')).summary);" });
+  verifier('run_script : analysis.dashboard', JSON.parse(r.texte).ok && /^\d+ \S/.test(JSON.parse(r.texte).output), r.texte);
   r = await outil('run_script', { code: "out.print(model.count({type:'LogicalFunction'}));\nconst c=await analysis.chains(); out.table(c.slice(0,2).map(x=>({name:x.name})));" });
   const s = JSON.parse(r.texte);
   verifier('run_script', s.ok && /^\d+\n/.test(s.output) && s.output.includes('name'), r.texte);

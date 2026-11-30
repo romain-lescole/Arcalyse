@@ -149,5 +149,5 @@ function capDepDashCatalog(add){
   add(G,'dep.ci',_L('EPBS — Configuration Items'),'n',()=>({n:D().cis.length}));
   add(G,'dep.cikind',_L('EPBS — Configuration Items par nature'),'series',()=>({cats:Object.entries(D().cis.reduce((m,c)=>(m[c.kind]=(m[c.kind]||0)+1,m),{})).map(([k,v])=>({l:CAP_CI_KINDS[k]||k||'—', v}))}));
   add(G,'dep.cipct',_L('EPBS — taux de nœuds réalisés par un Configuration Item'),'pct',()=>{ const n=D().nodes.filter(x=>!x.actor); return n.length&&D().cis.length?capDashPct(n,x=>D().ciByEl[x.id]):null; });
-  add(_L('Contrôles'),'chk.dep',_L('Contrôles du déploiement et de l\'EPBS'),'series',()=>({cats:capChkFilter(capDepChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length})).filter(x=>x.v)}));
+  add(_L('Contrôles'),'chk.dep',_L('Contrôles du déploiement et de l\'EPBS'),'series',()=>({cats:capChkFilter(capDepChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length, ids:capDashIdsItems(x.items)})).filter(x=>x.v)}));
 }

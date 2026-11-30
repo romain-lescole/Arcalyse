@@ -147,7 +147,7 @@
 - `rmViewsCfgGet` (l. 237) — État des vues pour la 💾 Page HTML et le fichier ⚙ Interface et vues.
 - `rmViewsCfgSet` (l. 241) — Remplace les vues par celles d'une configuration (page enregistrée ou fichier ⚙).
 
-## 100-rapports-sysml.js — 677 lignes
+## 100-rapports-sysml.js — 678 lignes
 
 - `capRapFormat` (l. 17) — @returns {'capella'|'sysml2'|'uml'} format du modèle ouvert (UML : aussi SysML v1)
 - `capRapSig` (l. 20) — Type, métaclasse et stéréotypes d'un élément, réunis pour les familles. @param {object} e @returns {{t:string, mc:string, st:string}}
@@ -180,20 +180,20 @@
 - `capRapColLib` (l. 308) — Libellé d'une colonne. @param {object} col @returns {string}
 - `capRapLignes` (l. 320) — Lignes des tableaux propres aux modèles génériques, lues sur le modèle chargé (appelée par capDosListeLignes, 61).
 - `capRapListeLib` (l. 337) — Description courte d'un tableau propre aux modèles génériques (éditeur du dossier). @param {object} b @returns {string} vide pour les autres
-- `capRapTypesOpts` (l. 349) — Options du type d'un sélecteur générique : familles présentes, types, stéréotypes.
-- `capRapRelsOpts` (l. 363) — Options d'une relation (catalogue de la ▦ Matrice), avec « toutes » et la valeur choisie si elle est absente.
-- `capRapGenHtml` (l. 375) — Réglages d'un sélecteur générique (boucle « pour chaque » ou tableau automatique).
-- `capRapColsHtml` (l. 396) — Colonnes d'un tableau automatique générique.
-- `capRapColInput` (l. 415) — Saisie d'une colonne (data-bc="<indice>.<champ>").
-- `capRapSujetHtml` (l. 421) — En-tête d'un 🧩 modèle : 🎯 sujet du rapport. @param {object} d - Modèle @returns {string} HTML
-- `capRapAct` (l. 441) — Actions propres aux modèles génériques (délégation depuis capDosClick, 61).
-- `capRapCheminDialog` (l. 463) — Éditeur d'un ✨ chemin pour un modèle de rapport : type de départ (exemple de l'aperçu), étapes du moteur de la colonne par chemin,
-- `capRapAutoGen` (l. 507) — Contenu automatique générique pour l'élément englobant (appelée par capRapEval, 63).
-- `capRapSujetCtx` (l. 528) — Élément englobant d'un rapport généré : 🎯 sujet du modèle, s'il existe dans le modèle chargé.
-- `capRapSysteme` (l. 540) — Système le plus probable d'un modèle SysML : sujet des cas d'utilisation ou des exigences, sinon part de premier niveau
-- `capRapModeleSs` (l. 561) — Crée un 🧩 modèle SSS ou SSDD (MIL-STD-498) pensé pour SysML, à adapter : numérotation du DID, boucles et contenus génériques,
-- `capRapNouveauSysml` (l. 655) — ✚ Nouveau modèle sur un modèle SysML / UML : exemple de boucles génériques (blocs, ports, fonctions allouées, exigences). @returns {object} 
-- `capRapPlansHtml` (l. 670) — Boutons des plans SSS / SSDD à adapter, dans 📘 Plans types, sur un modèle SysML / UML (vide pour Capella). @returns {string} HTML
+- `capRapTypesOpts` (l. 350) — Options du type d'un sélecteur générique : familles présentes, types, stéréotypes.
+- `capRapRelsOpts` (l. 364) — Options d'une relation (catalogue de la ▦ Matrice), avec « toutes » et la valeur choisie si elle est absente.
+- `capRapGenHtml` (l. 376) — Réglages d'un sélecteur générique (boucle « pour chaque » ou tableau automatique).
+- `capRapColsHtml` (l. 397) — Colonnes d'un tableau automatique générique.
+- `capRapColInput` (l. 416) — Saisie d'une colonne (data-bc="<indice>.<champ>").
+- `capRapSujetHtml` (l. 422) — En-tête d'un 🧩 modèle : 🎯 sujet du rapport. @param {object} d - Modèle @returns {string} HTML
+- `capRapAct` (l. 442) — Actions propres aux modèles génériques (délégation depuis capDosClick, 61).
+- `capRapCheminDialog` (l. 464) — Éditeur d'un ✨ chemin pour un modèle de rapport : type de départ (exemple de l'aperçu), étapes du moteur de la colonne par chemin,
+- `capRapAutoGen` (l. 508) — Contenu automatique générique pour l'élément englobant (appelée par capRapEval, 63).
+- `capRapSujetCtx` (l. 529) — Élément englobant d'un rapport généré : 🎯 sujet du modèle, s'il existe dans le modèle chargé.
+- `capRapSysteme` (l. 541) — Système le plus probable d'un modèle SysML : sujet des cas d'utilisation ou des exigences, sinon part de premier niveau
+- `capRapModeleSs` (l. 562) — Crée un 🧩 modèle SSS ou SSDD (MIL-STD-498) pensé pour SysML, à adapter : numérotation du DID, boucles et contenus génériques,
+- `capRapNouveauSysml` (l. 656) — ✚ Nouveau modèle sur un modèle SysML / UML : exemple de boucles génériques (blocs, ports, fonctions allouées, exigences). @returns {object} 
+- `capRapPlansHtml` (l. 671) — Boutons des plans SSS / SSDD à adapter, dans 📘 Plans types, sur un modèle SysML / UML (vide pour Capella). @returns {string} HTML
 
 ## 101-reqif.js — 513 lignes
 
@@ -264,54 +264,77 @@
 - `capDosEoPresence` (l. 378) — Contenu automatique « présence des éléments sur les diagrammes » : tableau croisé élément × diagramme.
 - `capDosPresenceLignes` (l. 392) — Lignes du tableau de présence (lu sur le modèle et le .aird chargés) : une colonne par diagramme (jusqu'à 8), sinon la liste
 
-## 103-variantes.js — 756 lignes
+## 103-variantes.js — 1108 lignes
 
 - `CAP_VAR_SRC` (l. 19) — Sources de variabilité reconnues : clé → pictogramme, libellé.
-- `CAP_VAR_PV_RE` (l. 24) — Noms (propriété, groupe ou domaine PVMT) qui désignent un marquage de variantes.
-- `CAP_VAR_TOUS` (l. 26) — Valeurs qui signifient « toutes les variantes » (élément commun).
-- `CAP_VAR_TECH` (l. 28) — Types jamais comptés comme éléments du modèle : ceux de l'add-on Filtering, les parts (doublons de leur type) et les ports.
-- `CAP_VAR_DEPS` (l. 30) — Attributs de référence qui rendent un élément dépendant de ses extrémités (échange, lien, allocation, réalisation, part → type).
-- `CAP_VAR_NEXT` (l. 32) — Couche suivante de chaque couche ARCADIA (réalisations attendues).
-- `CAP_VAR_MESURES` (l. 34) — Mesures d'avancement : clé, libellé, explication.
-- `capVarCfg` (l. 49) — Réglages des variantes, enregistrés avec le projet de travail (bloc `cap-home`, 56) : source choisie, propriétés PVMT
-- `capVarReset` (l. 58) — Oublie les calculs des variantes (après un changement de réglage ou de fichiers pure::variants).
-- `capVarCfgSave` (l. 60) — Enregistre les réglages dans la page, recalcule et réaffiche la vue.
-- `capVarRerender` (l. 62) — Réaffiche la sous-vue si elle est ouverte.
-- `capVarExpr` (l. 72) — Analyse une restriction : expression booléenne à la façon de pvSCL (AND, OR, NOT, XOR, IMPLIES, &&, ||, !, ->,
-- `capVarExprCache` (l. 118) — Restriction analysée, gardée en mémoire par texte. @param {string} t - Expression @returns {object} Voir capVarExpr
-- `capVarEstExpr` (l. 120) — Vrai si une expression de texte ressemble à une restriction (opérateur, parenthèse, hasFeature). @param {string} v @returns {boolean}
-- `capVarOk` (l. 127) — Les propres marques d'un élément sont-elles satisfaites par une sélection de critères ?
-- `capVarFiltering` (l. 134) — Lit l'add-on Filtering de Capella : critères (paquets compris), résultats simples et composés, critères des éléments.
-- `capVarPvmtProps` (l. 165) — Propriétés PVMT qui peuvent marquer des variantes (hors nombres) : une par « groupe / propriété ».
-- `capVarPvmtOn` (l. 179) — Clés des propriétés PVMT retenues (choix enregistré, sinon détection automatique). @returns {Set<string>}
-- `capVarPvmt` (l. 185) — Lit les marques PVMT : énumération (littéral = critère), texte (« A ; B » ou restriction), booléen nommé comme un critère
-- `capVarPvLire` (l. 212) — Lit un fichier de pure::variants (XML « consulmodel »), de façon tolérante : caractéristiques (éléments dont la classe ou le
-- `capVarPureV` (l. 258) — Source pure::variants : fichiers lus et restrictions écrites sur les éléments du modèle.
-- `capVarCompute` (l. 277) — Calcule les variantes du modèle (en cache dans `_capAnaCache.variants`) : source retenue, critères, variantes,
-- `capVarExiste` (l. 347) — Vrai si le modèle porte des variantes (add-on Filtering, propriétés PVMT détectées ou choisies, fichiers pure::variants) — sans tout calcule
-- `capVarGet` (l. 356) — Variante par identifiant ('*' = 150 %). @param {object} R - capVarCompute() @param {string} id @returns {object|null}
-- `capVarI` (l. 358) — Index d'un élément dans le calcul. @param {object} R @param {string} id @returns {number} -1 s'il est inconnu
-- `capVarEl` (l. 360) — Élément décrit pour l'affichage. @param {object} R @param {number} i @returns {{id,name,type,typeName,layer}}
-- `capVarMarqueDe` (l. 366) — Marque qui s'applique à un élément : la sienne, sinon celle du conteneur marqué le plus proche.
-- `capVarPourquoi` (l. 372) — Raison de l'absence d'un élément dans une variante.
-- `capVarBase` (l. 385) — Données partagées des mesures : fonctions, réalisations, allocations d'échanges, fonctions par composant (en cache).
-- `capVarMesure` (l. 401) — Mesure d'avancement d'une variante (en cache) : éléments concernés, faits ou non, avec ce qui manque.
-- `capVarMesures` (l. 431) — Mesures utiles pour ce modèle (le statut de revue seulement s'il est employé). @returns {object[]}
-- `capVarBarre` (l. 434) — Barre d'avancement colorée selon le taux. @param {number} ok @param {number} n @param {string} [tip] @returns {string} HTML
-- `capVarGraph` (l. 448) — Composition de chaque variante dans le modèle 150 % : éléments nommés communs à toutes les variantes, partagés avec
-- `capVarGraphHtml` (l. 468) — Onglet 📈 Vue d'ensemble : chiffres clés, une barre empilée par variante (commun · partagé · exclusif, à la même échelle
-- `capVarChecks` (l. 504) — Contrôles du modèle 150 % : éléments retenus par aucune variante, allocations et réalisations perdues dans une variante,
-- `capVarVideHtml` (l. 559) — Message et commandes quand le modèle ne porte pas encore de variantes. @returns {string} HTML
-- `capVarPropsHtml` (l. 571) — Cases des propriétés PVMT qui marquent les variantes. @param {object[]} P - capVarPvmtProps() @returns {string} HTML
-- `capRenderVariants` (l. 582) — Rend la sous-vue 🎚 Variantes : 📊 Avancement, ✅ Reste à faire, ▦ Éléments × variantes, 🏷 Critères & variantes, 🩺 Contrôles.
-- `capVarDefHtml` (l. 651) — Onglet 🏷 Critères & variantes : sources, critères, variantes (et ajout de variantes), propriétés PVMT, fichiers pure::variants.
-- `capVarBind` (l. 675) — Branche les commandes propres à la vue (source, aller au reste à faire, propriétés PVMT, variantes ajoutées, fichiers pure::variants).
-- `capVarPvFichiers` (l. 699) — Lit des fichiers pure::variants et les garde avec le projet (un fichier de même nom est remplacé).
-- `capVarPvQueue` (l. 711) — Note les fichiers pure::variants du 📁 dossier du projet, lus après le chargement du modèle. @param {object[]} fichiers - {nom, lire}
-- `capVarOnModelLoad` (l. 713) — Après le chargement d'un modèle : lit les fichiers pure::variants du dossier du projet (ils remplacent les précédents).
-- `capVarOpen` (l. 722) — Ouvre la sous-vue 🎚 Variantes, sur un onglet et une recherche.
-- `capVarDetail` (l. 729) — Section « Variantes » du panneau de détail : marque de l'élément (ou de son conteneur) et présence dans chaque variante.
-- `capVarDashCatalog` (l. 745) — Indicateurs du tableau de bord : variantes du modèle 150 %.
+- `CAP_VAR_PV_RE` (l. 25) — Noms (propriété, groupe ou domaine PVMT) qui désignent un marquage de variantes.
+- `CAP_VAR_TOUS` (l. 27) — Valeurs qui signifient « toutes les variantes » (élément commun).
+- `CAP_VAR_TECH` (l. 29) — Types jamais comptés comme éléments du modèle : ceux de l'add-on Filtering, les parts (doublons de leur type) et les ports.
+- `CAP_VAR_DEPS` (l. 31) — Attributs de référence qui rendent un élément dépendant de ses extrémités (échange, lien, allocation, réalisation, part → type).
+- `CAP_VAR_NEXT` (l. 33) — Couche suivante de chaque couche ARCADIA (réalisations attendues).
+- `CAP_VAR_MESURES` (l. 35) — Mesures d'avancement : clé, libellé, explication.
+- `capVarCfg` (l. 50) — Réglages des variantes, enregistrés avec le projet de travail (bloc `cap-home`, 56) : source choisie, propriétés PVMT
+- `capVarReset` (l. 59) — Oublie les calculs des variantes (après un changement de réglage ou de fichiers pure::variants).
+- `capVarCfgSave` (l. 61) — Enregistre les réglages dans la page, recalcule et réaffiche la vue.
+- `capVarRerender` (l. 63) — Réaffiche la sous-vue si elle est ouverte.
+- `capVarExpr` (l. 75) — Analyse une restriction : expression booléenne à la façon de pvSCL (AND, OR, NOT, XOR, IMPLIES, &&, ||, !, ->,
+- `capVarExprCache` (l. 126) — Restriction analysée, gardée en mémoire par texte. @param {string} t - Expression @returns {object} Voir capVarExpr
+- `capVarEstExpr` (l. 128) — Vrai si une expression de texte ressemble à une restriction (opérateur, parenthèse, hasFeature). @param {string} v @returns {boolean}
+- `capVarOk` (l. 135) — Les propres marques d'un élément sont-elles satisfaites par une sélection de critères ?
+- `capVarFiltering` (l. 142) — Lit l'add-on Filtering de Capella : critères (paquets compris), résultats simples et composés, critères des éléments.
+- `capVarPvmtProps` (l. 173) — Propriétés PVMT qui peuvent marquer des variantes (hors nombres) : une par « groupe / propriété ».
+- `capVarPvmtOn` (l. 187) — Clés des propriétés PVMT retenues (choix enregistré, sinon détection automatique). @returns {Set<string>}
+- `capVarPvmt` (l. 193) — Lit les marques PVMT : énumération (littéral = critère), texte (« A ; B » ou restriction), booléen nommé comme un critère
+- `capVarPvLire` (l. 220) — Lit un fichier de pure::variants (XML « consulmodel »), de façon tolérante : caractéristiques (éléments dont la classe ou le
+- `capVarPureV` (l. 266) — Source pure::variants : fichiers lus et restrictions écrites sur les éléments du modèle.
+- `capVarCompute` (l. 285) — Calcule les variantes du modèle (en cache dans `_capAnaCache.variants`) : source retenue, critères, variantes,
+- `capVarExiste` (l. 357) — Vrai si le modèle porte des variantes (add-on Filtering, propriétés PVMT détectées ou choisies, fichiers pure::variants) — sans tout calcule
+- `capVarLecture` (l. 367) — Vrai si le modèle affiché est lu par un lecteur d'Arcature (SysML, UML / SysML v1, ReqIF) et non un .capella. @returns {boolean}
+- `capVarGet` (l. 370) — Variante par identifiant ('*' = 150 %). @param {object} R - capVarCompute() @param {string} id @returns {object|null}
+- `capVarI` (l. 372) — Index d'un élément dans le calcul. @param {object} R @param {string} id @returns {number} -1 s'il est inconnu
+- `capVarEl` (l. 374) — Élément décrit pour l'affichage. @param {object} R @param {number} i @returns {{id,name,type,typeName,layer}}
+- `capVarMarqueDe` (l. 380) — Marque qui s'applique à un élément : la sienne, sinon celle du conteneur marqué le plus proche.
+- `capVarPourquoi` (l. 386) — Raison de l'absence d'un élément dans une variante.
+- `capVarBase` (l. 399) — Données partagées des mesures : fonctions, réalisations, allocations d'échanges, fonctions par composant (en cache).
+- `capVarMesure` (l. 415) — Mesure d'avancement d'une variante (en cache) : éléments concernés, faits ou non, avec ce qui manque.
+- `capVarMesures` (l. 445) — Mesures utiles pour ce modèle (le statut de revue seulement s'il est employé). @returns {object[]}
+- `capVarBarre` (l. 448) — Barre d'avancement colorée selon le taux. @param {number} ok @param {number} n @param {string} [tip] @returns {string} HTML
+- `capVarGraph` (l. 462) — Composition de chaque variante dans le modèle 150 % : éléments nommés communs à toutes les variantes, partagés avec
+- `capVarGraphHtml` (l. 482) — Onglet 📈 Vue d'ensemble : chiffres clés, une barre empilée par variante (commun · partagé · exclusif, à la même échelle
+- `CAP_VAR_PRES` (l. 517) — Filtres de présence de ▦ Éléments × variantes : [clé, libellé].
+- `capVarNb` (l. 521) — Nombre de variantes qui retiennent un élément. @param {object} R - capVarCompute() @param {number} i - Élément @returns {number}
+- `capVarFiltreOk` (l. 529) — Vrai si un élément passe les filtres de présence : genre de présence (`pres`) et variantes exigées présentes (1) ou absentes (-1) (`vf`).
+- `capVarFiltreTexte` (l. 543) — Phrase qui décrit les filtres de présence en cours (« Partagés … — présents dans A et B, absents de C »).
+- `CAP_VAR_PASTILLES_MAX` (l. 551) — Au-delà de ce nombre de variantes ou de critères, les pastilles à trois états laissent place à une recherche (conditions ajoutées une à une)
+- `CAP_VAR_COLS_MAX` (l. 553) — Au-delà de ce nombre, une colonne par variante ou par critère seulement pour ceux d'une condition (sinon, une colonne « Présent dans » / « C
+- `capVarCondHtml` (l. 566) — Conditions sur des variantes ou des critères : pastilles à trois états (○ indifférent → ✔ exigé → ✖ exclu) quand ils sont peu nombreux ;
+- `capVarCondWire` (l. 589) — Branche les conditions de capVarCondHtml : pastilles (cycle), conditions retirées, recherche et ✔ / ✖.
+- `capVarPastillesHtml` (l. 603) — Conditions sur les variantes de ▦ Éléments × variantes, et phrase qui résume le filtre.
+- `capVarFormule` (l. 616) — Formule d'une variante composée : (A ∪ B) ∩ C ∩ D ∖ (E ∪ F) ; « Tout » si seule l'exclusion est donnée.
+- `capVarCombis` (l. 630) — Combinaisons de variantes : éléments nommés regroupés selon l'ensemble exact des variantes qui les retiennent.
+- `capVarCombisHtml` (l. 642) — Bloc « 🧩 Combinaisons de variantes » de 📈 Vue d'ensemble : une ligne par ensemble de variantes (● retenu, · non), sa nature
+- `CAP_VAR_CPRES` (l. 663) — Genres de marquage du volet ▦ Éléments × critères : [clé, libellé].
+- `capVarCritIndex` (l. 669) — Index des critères par clé (nom, alias, identifiant, en minuscules), gardé avec le résultat de capVarCompute.
+- `capVarCritsDe` (l. 681) — Critères qui s'appliquent à un élément : ceux de sa marque, sinon de celle du conteneur marqué le plus proche (↳), avec leur
+- `capVarAvecExpr` (l. 693) — Vrai si une marque du modèle est une restriction en expression (pure::variants, propriété PVMT en expression).
+- `capVarCritOk` (l. 699) — Vrai si un élément passe les filtres du volet ▦ Éléments × critères : genre de marquage (`cpres`), critères exigés (1) ou
+- `capVarCritPastille` (l. 713) — Pastille d'un critère, à sa couleur (cliquable : ses éléments dans ▦ Éléments × critères).
+- `capVarCritPastilles` (l. 720) — Pastilles des critères d'un élément (capVarCritsDe), dans l'ordre de R.crit. @param {object} R @param {object} cd @returns {string} HTML
+- `capVarDefsHtml` (l. 725) — Volet 📐 Définitions des variantes : pour chaque variante, sa nature, sa formule (critères, ou membres avec ∪ ∩ ∖) et sa lecture en clair.
+- `capVarCritTexte` (l. 763) — Phrase qui résume les filtres du volet ▦ Éléments × critères. @param {object} R @param {object} st @returns {string} HTML
+- `capVarCritVue` (l. 775) — Volets ▦ Éléments × critères et 🧩 Combinaisons de critères de 🔀 Critères → variantes.
+- `capVarChecks` (l. 821) — Contrôles du modèle 150 % : éléments retenus par aucune variante, allocations et réalisations perdues dans une variante,
+- `capVarVideHtml` (l. 877) — Message et commandes quand le modèle ne porte pas encore de variantes. @returns {string} HTML
+- `capVarPropsHtml` (l. 889) — Cases des propriétés PVMT qui marquent les variantes. @param {object[]} P - capVarPvmtProps() @returns {string} HTML
+- `capRenderVariants` (l. 900) — Rend la sous-vue 🎚 Variantes : 📊 Avancement, ✅ Reste à faire, ▦ Éléments × variantes, 🏷 Critères & variantes, 🩺 Contrôles.
+- `capVarDefHtml` (l. 987) — Onglet 🏷 Critères & variantes : sources, critères, variantes (et ajout de variantes), propriétés PVMT, fichiers pure::variants.
+- `capVarBind` (l. 1011) — Branche les commandes propres à la vue (source, aller au reste à faire, propriétés PVMT, variantes ajoutées, fichiers pure::variants).
+- `capVarPvFichiers` (l. 1051) — Lit des fichiers pure::variants et les garde avec le projet (un fichier de même nom est remplacé).
+- `capVarPvQueue` (l. 1063) — Note les fichiers pure::variants du 📁 dossier du projet, lus après le chargement du modèle. @param {object[]} fichiers - {nom, lire}
+- `capVarOnModelLoad` (l. 1065) — Après le chargement d'un modèle : lit les fichiers pure::variants du dossier du projet (ils remplacent les précédents).
+- `capVarOpen` (l. 1074) — Ouvre la sous-vue 🎚 Variantes, sur un onglet et une recherche.
+- `capVarDetail` (l. 1081) — Section « Variantes » du panneau de détail : marque de l'élément (ou de son conteneur) et présence dans chaque variante.
+- `capVarDashCatalog` (l. 1097) — Indicateurs du tableau de bord : variantes du modèle 150 %.
 
 ## 104-avant-apres.js — 588 lignes
 
@@ -391,23 +414,64 @@
 - `capPlanRattacher` (l. 447) — ⧈ Ramène le plan dans la page (bouton du plan ou du rappel, fenêtre fermée) : le volet reprend sa place dans la colonne de gauche.
 - `capPlanInit` (l. 462) — Branche le volet (une fois, à la création de la vue 🔲 : capDiagEnsure, 54) : clics, filtre, regroupement, séparateur, repère de l'élément c
 
-## 107-variantes-graphes.js — 361 lignes
+## 107-variantes-graphes.js — 396 lignes
 
 - `CAP_VAR_PAL` (l. 14) — Couleurs catégorielles des critères, dans un ordre fixe (clair, sombre) ; au-delà de huit critères : gris.
 - `CAP_VAR_FN_MAX` (l. 19) — Nombre de fonctions montrées par bloc au plus (au-delà : « + n fonctions »).
 - `CAP_VAR_LIENS_MAX` (l. 21) — Nombre d'échanges dessinés au plus (au-delà : non dessinés, nombre signalé).
 - `CAP_VAR_CRIT_MAX` (l. 23) — Nombre de critères dessinés au plus dans 🔀 Critères → variantes.
 - `capVarGrCouleurs` (l. 29) — Couleurs du dessin selon le thème : texte, fonds des composants et des fonctions, palette des critères.
-- `capVarGrCouleurCrit` (l. 46) — Couleur d'un critère : sa place dans la liste des critères (ordre fixe), gris au-delà de la palette.
-- `capVarGrCrits` (l. 56) — Critères cités par la propre marque d'un élément (restrictions simples, puis critères cités par les expressions).
-- `capVarGrPastilles` (l. 73) — Pastilles de critères (texte blanc sur la couleur du critère).
-- `capVarGrPresence` (l. 91) — Présence d'un élément dans les variantes : nombre de variantes qui le retiennent, commun, retenu par aucune.
-- `capVarGrCouches` (l. 101) — Couches qui ont des composants nommés (ordre ARCADIA).
-- `capVarArchiSvg` (l. 115) — Dessin 🧱 Blocs 150 % d'une couche : composants imbriqués, fonctions allouées, échanges ; variante choisie mise en avant.
-- `capVarCriteresSvg` (l. 240) — Dessin 🔀 Critères → variantes : arbre des critères (groupés par paquet), liens vers les variantes qui les retiennent,
-- `capVarGrZoom` (l. 301) — Barre de zoom et d'export des graphes (boutons lus par capVoisinageWire, 105).
-- `capVarGraphesHtml` (l. 313) — Corps des onglets 🧱 Blocs 150 % et 🔀 Critères → variantes de capRenderVariants (103) : commandes, légende, dessin.
-- `capVarGraphesWire` (l. 347) — Branche les onglets 🧱 / 🔀 : couche, variante, échanges, clics sur les critères et les variantes, zoom et export.
+- `capVarGrCouleurCrit` (l. 48) — Couleur d'un critère : sa place dans la liste des critères (ordre fixe), gris au-delà de la palette.
+- `capVarGrCrits` (l. 58) — Critères cités par la propre marque d'un élément (restrictions simples, puis critères cités par les expressions).
+- `capVarGrPastilles` (l. 75) — Pastilles de critères (texte blanc sur la couleur du critère).
+- `capVarGrPresence` (l. 93) — Présence d'un élément dans les variantes : nombre de variantes qui le retiennent, commun, retenu par aucune.
+- `capVarGrCouches` (l. 103) — Couches qui ont des composants nommés (ordre ARCADIA).
+- `capVarArchiSvg` (l. 117) — Dessin 🧱 Blocs 150 % d'une couche : composants imbriqués, fonctions allouées, échanges ; variante choisie mise en avant.
+- `capVarCriteresSvg` (l. 242) — Dessin 🔀 Critères → variantes : arbre des critères (groupés par paquet), liens vers les variantes qui les retiennent,
+- `capVarGrZoom` (l. 320) — Barre de zoom et d'export des graphes (boutons lus par capVoisinageWire, 105).
+- `capVarGraphesHtml` (l. 332) — Corps des onglets 🧱 Blocs 150 % et 🔀 Critères → variantes de capRenderVariants (103) : commandes, légende, dessin.
+- `capVarGraphesWire` (l. 370) — Branche les onglets 🧱 / 🔀 : couche, variante, échanges, clics sur les critères et les variantes, zoom et export.
+
+## 108-variantes-mbple.js — 407 lignes
+
+- `CAP_MB_TECH` (l. 12) — Stéréotypes du profil MBPLE propres au modèle de variabilité (leurs éléments ne comptent pas parmi les éléments du 150 %).
+- `CAP_MB_GENRES` (l. 14) — Genres de points de variation : clé = stéréotype, libellé affiché.
+- `capMbLec` (l. 19) — Lecture UML / SysML v1 affichée, si elle existe. @returns {object|null} lecture du lecteur d'Arcature
+- `capMbDispo` (l. 22) — Vrai si la lecture affichée porte une ligne de produits MBPLE (modèle de caractéristiques ou points de variation). @returns {boolean}
+- `capMbDecode` (l. 30) — Décode les entités XML d'un texte (valeurs d'attributs lues brutes). @param {string} s @returns {string}
+- `capMbApps` (l. 39) — Applications des stéréotypes du profil MBPLE, par élément stéréotypé : propriétés écrites (attributs ou éléments enfants
+- `capMbExpression` (l. 57) — Corps d'une expression structurée de Cameo (« callExpressionSpecification » JavaScript, « lookupExpressionSpecification » de
+- `capMbCorps` (l. 70) — Corps d'une OpaqueExpression (spécification d'une contrainte) : sa valeur, sinon le texte de ses éléments <body> lus dans le nœud.
+- `capMbModele` (l. 79) — Modèle de caractéristiques, configurations et points de variation d'une lecture MBPLE (gardé dans _capAnaCache.mb).
+- `capMbCondition` (l. 156) — Traduit une condition JavaScript de Cameo en restriction lisible par capVarExpr : « X ? "True" : "False" » → X,
+- `capMbLisible` (l. 169) — Condition lisible : noms des critères (« Engine = Diesel ») à la place de leurs noms d'expression, ∧ ∨ ¬ pour ET, OU, NON.
+- `capMbPresence` (l. 180) — Condition de présence d'un point de variation «ExistenceVariationPoint» : son expression, la recherche d'Effectivity
+- `capVarMbple` (l. 198) — Source MBPLE pour capVarCompute (103) : critères (caractéristiques booléennes, littéraux des énumérations), variantes
+- `capMbChoix` (l. 221) — Ensemble des critères choisis par une configuration (minuscules, comme capVarCompute). @param {object} M @param {object} c - Configuration @
+- `capMbValeur` (l. 230) — Évalue une expression de valeur de Cameo pour une configuration : chaîne « C1 ? "v1" : C2 ? "v2" : "" », « if (C) "a" else "b" »,
+- `capMbVpValeur` (l. 254) — Valeur qu'un point de variation donne dans une configuration : présence (✔ / ✖), élément choisi par la table de valeurs,
+- `capMbLien` (l. 268) — Lien vers un élément de la lecture (panneau de détail). @param {string} id @param {string} [nom] @returns {string} HTML
+- `capMbCellule` (l. 271) — Valeur d'une caractéristique dans une configuration, mise en forme (✔ / · pour un booléen, littéral, nombre). @returns {string} HTML
+- `capMbFmHtml` (l. 282) — Onglet 🌳 Modèle de caractéristiques : arbre des groupes et caractéristiques (genre, alternatives) × configurations, puis
+- `capMbOcl` (l. 307) — Évalue une contrainte OCL simple du modèle de caractéristiques sur une configuration : chemins « self.a.b », nombres, littéraux,
+- `capMbVpHtml` (l. 336) — Onglet ◇ Points de variation : chaque point (genre, éléments, propriété, condition, caractéristiques qui l'impactent) et la
+- `capMbChecks` (l. 354) — Contrôles propres à une ligne de produits MBPLE (ajoutés à ceux de 🎚 Variantes) : conditions illisibles ou non déduites,
+- `capMbCritPoints` (l. 374) — Nombre de points de variation qu'impacte la caractéristique d'un critère (booléenne, ou énumération d'un littéral).
+- `capMbModifies` (l. 377) — Éléments modifiés par un point de variation de valeur (surlignés en jaune dans 🔲 Diagrammes). @returns {Set<string>}
+- `capVarSurlignageHtml` (l. 384) — Choix de la variante à surligner dans la barre de 🔲 Diagrammes (modèle lu par un lecteur, variantes disponibles).
+- `capVarSurligner` (l. 397) — Applique le surlignage d'une variante au dessin d'une vue : classes var-hl-abs (absent), var-hl-pres (présent, variable),
+
+## 109-indicateurs-transverses.js — 132 lignes
+
+- `CAP_IND_FAMS` (l. 9) — Familles de CAP_DR_FAMS (45) retenues pour les taux de complétude d'un modèle Capella.
+- `CAP_IND_HORS` (l. 11) — Types écartés des taux de complétude : paquetages, éléments techniques ou portés par un autre (régions, transitions, parts…).
+- `CAP_IND_HORS_LECT` (l. 13) — Types écartés pour les autres formats (lecteurs d'Arcature) : racines, relations, extrémités, occurrences, types ReqIF…
+- `capIndCategories` (l. 22) — Éléments retenus pour les taux de complétude, rangés par catégorie : familles de types (Capella, hors fonctions
+- `capIndDecrit` (l. 46) — Vrai si un élément porte une description non vide (texte, balises HTML retirées).
+- `capIndSurDiagramme` (l. 52) — Éléments représentés sur au moins un diagramme (null si aucun diagramme n'est disponible : .aird non chargé…).
+- `capIndCommentaires` (l. 58) — Commentaires de 💬 Revue du projet ouvert (ceux d'un autre projet sont écartés).
+- `capIndComparaison` (l. 65) — Éléments du rapport de ⚖ Comparaison de versions (null sans version comparée) ; les différences sont calculées
+- `capIndDashCatalog` (l. 82) — Ajoute au catalogue du 📐 tableau de bord les indicateurs transverses (revue, check-lists, comparaison, complétude).
 
 ## 11-sauvegarde-toolbar-init.js — 207 lignes
 
@@ -753,29 +817,77 @@
 - `capRenderFunctionsView` (l. 723) — Vue « ƒ Fonctions » (menu 🏗 Architecture ; famille ƒ Fonctions & échanges) : hiérarchie, tableau,
 - `capRenderAnalyses` (l. 733) — Point d'entrée de la vue 🔬 Analyses : routage vers la sous-vue `capAnaSub` (choisie dans les menus ☰ ; ↻ Recalculer posé par `capAnaRecalcP
 
-## 35-tableau-de-bord.js — 660 lignes
+## 35-tableau-de-bord.js — 1297 lignes
 
 - `CAP_DASH_PAL` (l. 3) — Palette catégorielle à ordre fixe (contrôlée pour le daltonisme), déclinée pour thèmes clairs et sombres.
 - `CAP_DASH_AK` (l. 6) — Couleurs des natures d'allocation (identiques au filtre « Allocation » de ƒ Fonctions).
 - `CAP_DASH_VIZ` (l. 8) — Représentations proposées selon la forme de l'indicateur : [clé, libellé, largeur, hauteur par défaut].
 - `CAP_DASH_KIND` (l. 18) — Libellés courts des formes d'indicateurs (badges du catalogue).
 - `capDashColor` (l. 24) — Couleur de la i-ème série dans la palette du thème courant (au-delà de 8 : gris « Autres »).
-- `capDashPct` (l. 30) — Taux arrondi d'éléments vérifiant un prédicat.
-- `capDashCount` (l. 36) — Compte les éléments par clé (une ou plusieurs clés par élément) et trie par effectif décroissant.
-- `capDashCatalog` (l. 46) — Catalogue de tous les indicateurs disponibles pour le modèle ouvert (fonctions, chaînes, interfaces,
-- `capDashValue` (l. 205) — Valeur (mise en cache) d'un indicateur du catalogue ; null si le modèle ne contient pas la donnée.
-- `capDashCut` (l. 218) — Échappe un texte et le tronque pour une étiquette de graphique.
-- `capDashLevel` (l. 223) — Niveau d'un pourcentage : bon (≥ 90), à surveiller (≥ 50), faible.
-- `capDashCats` (l. 229) — Prépare les catégories d'une répartition : tri, limite d'affichage et regroupement en « Autres ».
-- `capDashDraw` (l. 243) — Dessine le contenu d'un élément du tableau de bord.
-- `capDashSave` (l. 326) — Enregistre les tableaux de bord dans la page (bloc JSON repris par la 💾 Page HTML).
-- `capDashUid` (l. 332) — Identifiant court et unique pour un tableau de bord ou un élément.
-- `capDashExample` (l. 336) — Tableau de bord d'exemple adapté au modèle ouvert (synthèse de quelques indicateurs clés).
-- `capRenderDashboard` (l. 354) — Vue « 📐 Tableau de bord » : tableaux de bord personnalisés (indicateurs, graphiques, tableaux, textes),
-- `capDashPrint` (l. 491) — Imprime un tableau de bord au format A4 : les éléments sont redessinés à la taille de la page
-- `capDashTitre` (l. 526) — Titre affiché d'un élément du tableau de bord.
-- `capDashImgDraw` (l. 536) — Dessine un élément « image » : diagramme Capella (image enregistrée avec l'élément) ou 🔗 liens entre couches (redessinés sur le modèle char
-- `capDashSide` (l. 562) — Panneau de gauche du tableau de bord (mode ✏ Modifier) : ajout ou configuration d'un élément, affiché en direct
+- `CAP_DASH_MOTS` (l. 29) — Mots-clés cachés des indicateurs (🔍 recherche du catalogue), par préfixe de clé : partie avant le premier point,
+- `capDashNorm` (l. 70) — Normalise un texte de recherche du catalogue : sans accents ni casse, « 150 % » = « 150% », espaces réduites.
+- `capDashMots` (l. 76) — Mots-clés cachés d'un indicateur : ceux de son préfixe, ceux des contrôles pour « chk.<x> », ceux de sa clé complète, puis
+- `capDashTrouve` (l. 84) — Vrai si un indicateur répond à la recherche : chaque mot tapé, dans n'importe quel ordre, se trouve dans son libellé,
+- `CAP_DASH_CAPELLA` (l. 88) — Préfixes de clés des indicateurs calculés par les moteurs de Capella (couches ARCADIA, fonctions, échanges…), retirés
+- `CAP_DASH_CAPELLA_CLES` (l. 90) — Indicateurs génériques de préfixe Capella-seul… ou l'inverse : clés traitées à part.
+- `capDashPourFormat` (l. 99) — Vrai si un indicateur a un sens pour le format du modèle ouvert : option `fmt` de `add` s'il la porte, sinon d'après
+- `CAP_DASH_SANS_VALEUR` (l. 108) — Formes du catalogue sans valeur calculée (texte libre, diagramme, vue) : jamais grisées ni résumées.
+- `capDashConnue` (l. 114) — Valeur d'un indicateur déjà calculée, sans la calculer.
+- `capDashResume` (l. 122) — Résumé court de la valeur d'un indicateur pour le catalogue et Ctrl+K : nombre, taux, plage de taux, total — pour une
+- `capDashCalculerFond` (l. 141) — Calcule en arrière-plan, par tranches courtes (la page reste réactive), les valeurs d'indicateurs du catalogue.
+- `CAP_DASH_HIST_MAX` (l. 152) — Versions gardées au plus dans l'historique des indicateurs.
+- `capDashHisto` (l. 154) — @returns {object[]} Historique des indicateurs [{date, nom, cle, v:{clé: valeur}}], du plus ancien au plus récent
+- `capDashCleVersion` (l. 158) — Clé de la version du modèle affichée (gardée le temps du cache des analyses) : celle de 💚 Santé (fichier, éléments,
+- `capDashHistoScalaire` (l. 169) — Valeur d'un indicateur gardée dans l'historique : nombre ou taux, sinon null.
+- `capDashHistoNoter` (l. 175) — Note le relevé de la version affichée (même version : relevé remplacé ; au plus CAP_DASH_HIST_MAX versions).
+- `capDashHistoPlanifier` (l. 187) — Calcule en arrière-plan les indicateurs chiffrés et note le relevé de la version affichée (une fois par chargement).
+- `capDashPrecedent` (l. 197) — Relevé de la version précédente qui porte un indicateur (la plus récente des autres versions).
+- `capDashDelta` (l. 205) — Écart avec la version précédente, sous la valeur d'un nombre ou d'un taux (couleur selon l'objectif s'il y en a un).
+- `capDashTrendDraw` (l. 220) — 📈 Évolution d'un nombre ou d'un taux d'une version à l'autre (représentation « trend ») : courbe et valeurs.
+- `CAP_DASH_PAL_MAX` (l. 234) — Indicateurs affichés au plus dans la recherche Ctrl+K du menu ☰.
+- `capDashPalHtml` (l. 243) — Section « 📐 Indicateurs » de la recherche Ctrl+K du menu ☰ (41, 67) : indicateurs du catalogue trouvés par
+- `capDashOuvrirIndicateur` (l. 264) — Ouvre le 📐 Tableau de bord en modification, l'indicateur choisi (Ctrl+K) placé en fin de page et réglé dans le
+- `CAP_DASH_SIDE_W` (l. 266) — Largeur par défaut et bornes (px) du panneau de gauche du tableau de bord (catalogue et réglages d'un élément).
+- `capDashSideW` (l. 269) — Largeur du panneau de gauche : celle réglée par l'utilisateur (`_capNav.dashSideW`, 💾 page et ⚙ Interface et vues), sinon par défaut.
+- `capDashSideSplit` (l. 275) — Poignée entre le panneau de gauche et la grille : glisser pour régler la largeur (au plus 60 % de la vue), double-clic
+- `capDashPct` (l. 291) — Taux arrondi d'éléments vérifiant un prédicat.
+- `capDashIdDe` (l. 299) — Identifiant d'élément d'un objet compté par un indicateur (élément, fonction, échange, port… ou identifiant).
+- `capDashIdsItems` (l. 305) — Éléments des lignes d'un contrôle 🩺 (HTML de capDiagHtml : premier élément cliquable de chaque ligne).
+- `capDashCount` (l. 311) — Compte les éléments par clé (une ou plusieurs clés par élément) et trie par effectif décroissant.
+- `capDashCatalog` (l. 322) — Catalogue de tous les indicateurs disponibles pour le modèle ouvert (fonctions, chaînes, interfaces,
+- `capDashValue` (l. 485) — Valeur (mise en cache) d'un indicateur du catalogue ; null si le modèle ne contient pas la donnée.
+- `capDashCut` (l. 498) — Échappe un texte et le tronque pour une étiquette de graphique.
+- `capDashLevel` (l. 506) — Niveau d'un pourcentage : bon (≥ 90), à surveiller (≥ 50), faible.
+- `capDashObjHtml` (l. 518) — Réglage de l'objectif d'un élément dans le panneau de gauche : seuils d'un taux (plus haut ou plus bas = mieux), ou
+- `capDashCible` (l. 534) — Objectif d'un nombre (`w.obj` : {cible, sens:'max'|'min'}) : atteint ou non.
+- `capDashCats` (l. 544) — Prépare les catégories d'une répartition : tri, limite d'affichage et regroupement en « Autres ».
+- `capDashDetailOuvrir` (l. 559) — 🔎 Éléments derrière une valeur du tableau de bord (clic sur une barre, une part, une ligne ou un chiffre) : fenêtre
+- `capDashVersTableau` (l. 592) — Ouvre une liste d'éléments dans un nouvel onglet de ▤ Tableau (lignes données, types présents).
+- `capDashPorteeSet` (l. 614) — Éléments de la portée d'une page : ceux de la couche (Capella : celle de l'élément, sinon de son premier ancêtre rangé
+- `capDashPorteeLib` (l. 630) — Libellé de la portée d'une page. @param {object} dash - Page @returns {string} Libellé ('' : tout le modèle)
+- `capDashRestreindre` (l. 639) — Valeur d'un indicateur restreinte à une portée : nombres, taux et répartitions recomptés sur leurs éléments ; une
+- `capDashValeurPage` (l. 657) — Valeur d'un indicateur pour une page (portée appliquée).
+- `capDashPorteeSelect` (l. 664) — Liste « 🎯 Portée » de la barre du tableau de bord : tout le modèle, chaque couche (ou famille), l'élément choisi,
+- `capDashClic` (l. 680) — Attributs d'une marque cliquable (catégorie qui porte des éléments).
+- `capDashDraw` (l. 688) — Dessine le contenu d'un élément du tableau de bord.
+- `capDashSave` (l. 778) — Enregistre les tableaux de bord dans la page (bloc JSON repris par la 💾 Page HTML).
+- `capDashUid` (l. 784) — Identifiant court et unique pour un tableau de bord ou un élément.
+- `capDashTypes` (l. 792) — ✨ Tableaux de bord types, proposés selon le format du modèle ouvert (`fmts`, vide : tous). Chaque élément :
+- `capDashModele` (l. 827) — Page de tableau de bord d'un type (✨ Modèle de page), adaptée au modèle ouvert.
+- `capDashTypesSelect` (l. 841) — Liste « ✨ Modèle de page… » de la barre (mode modification) : types du format du modèle ouvert ; ceux dont aucun
+- `capDashValeurLignes` (l. 854) — Lignes détaillées de la valeur d'un indicateur (exports Excel / CSV, bloc 📊 des dossiers) : une par catégorie d'une
+- `capDashObjTexte` (l. 869) — Texte de l'objectif d'un élément du tableau de bord (exports).
+- `capDashExportLignes` (l. 879) — Lignes de l'export d'une page du tableau de bord : une par valeur de chaque élément (textes, diagrammes et vues omis).
+- `capDashExporterValeurs` (l. 893) — ⬇ Exporte les valeurs du tableau de bord : la page affichée, et en Excel une seconde feuille avec tous les
+- `capDashDosChoix` (l. 909) — Choix de la page du tableau de bord d'un bloc 📊 Indicateurs (dossier ou contenu automatique d'un modèle de rapport).
+- `capDashDosLignes` (l. 920) — Lignes d'un bloc 📊 Indicateurs de dossier ou de rapport : valeurs de la page choisie du tableau de bord (sans tableau de
+- `capDashScr` (l. 933) — 📐 Indicateurs pour l'API de scripts (`analysis.dashboard`, 82) et le serveur MCP (outil `metrics`, 89).
+- `capDashExample` (l. 945) — Tableau de bord d'exemple adapté au modèle ouvert (type du format, ✨ Modèle de page). @returns {object} Tableau de bord
+- `capRenderDashboard` (l. 953) — Vue « 📐 Tableau de bord » : tableaux de bord personnalisés (indicateurs, graphiques, tableaux, textes),
+- `capDashPrint` (l. 1108) — Imprime un tableau de bord au format A4 : les éléments sont redessinés à la taille de la page
+- `capDashTitre` (l. 1144) — Titre affiché d'un élément du tableau de bord.
+- `capDashImgDraw` (l. 1154) — Dessine un élément « image » : diagramme Capella (image enregistrée avec l'élément) ou 🔗 liens entre couches (redessinés sur le modèle char
+- `capDashSide` (l. 1180) — Panneau de gauche du tableau de bord (mode ✏ Modifier) : ajout ou configuration d'un élément, affiché en direct
 
 ## 36-component-exchange.js — 367 lignes
 
@@ -875,42 +987,44 @@
 - `capWatchShowDelta` (l. 559) — Affiche la fenêtre du delta : version en attente (cumul et enregistrements pas à pas) ou mise à jour de l'historique.
 - `capWatchShowHistory` (l. 639) — Affiche l'historique des mises à jour appliquées pendant la session (chacune ouvre son delta).
 
-## 41-barre-vues.js — 580 lignes
+## 41-barre-vues.js — 593 lignes
 
 - `CAP_NAV_ITEMS` (l. 14) — Catalogue des vues : k = clé (vue capShowView, « ana:… » pour une sous-vue de 🔬 Analyses, « home:… » pour un onglet
-- `CAP_NAV_GROUPS` (l. 79) — Menus déroulants de la barre, dans l'ordre d'affichage (id = identifiant du bouton).
-- `CAP_NAV_DEFAULT` (l. 86) — Réglage par défaut : boutons directs 🏠 Accueil, 🔲 Diagrammes, ▤ Tableau, ▦ Matrice ; niveau Essentiel (v3 : réglage de la
-- `capNavMigrate` (l. 96) — Met à jour un réglage de barre enregistré avant la refonte 3.0 : niveau Expert → Complet, Simplifié ou Personnalisé
-- `capNavVides` (l. 114) — Vues sans données dans le modèle ouvert (pas de scénario, d'exigence, de bibliothèque…) : clés de CAP_NAV_ITEMS.
-- `capNavEff` (l. 157) — Réglage effectivement appliqué à la barre selon le niveau ⚙ (Essentiel ou Complet) et le réglage « vues vides masquées ».
-- `capNavHorsEdition` (l. 165) — Vues d'un format que cette version ne lit pas (version réduite à un format, CAP_EDITION) : absentes des menus quel que soit le niveau.
-- `capNavSetMode` (l. 177) — Change le niveau d'affichage des menus.
-- `capNavTogglePin` (l. 185) — Épingle ou retire une vue de la barre (bouton direct) ; une vue épinglée reste aussi dans son menu.
-- `capNavLbl` (l. 196) — Bouton de la barre : icône, puis libellé masqué en mode ⚙ « icônes seules » (nom complet en infobulle).
-- `capNavFit` (l. 205) — Icônes seules dans la barre : toujours si l'utilisateur les a choisies (⚙), sinon automatiquement
-- `capNavSave` (l. 215) — Enregistre le réglage de la barre dans la page (bloc JSON repris par la 💾 Page HTML).
-- `capNavCurKey` (l. 226) — Clé de la vue affichée (« ana:… » pour une sous-vue de 🔬 Analyses, « home:… » pour un onglet de 🏠 Accueil,
-- `capNavOpen` (l. 239) — Ouvre une vue du catalogue, ou exécute une commande (« @… »).
-- `CAP_NAV_COUCHE_VUE` (l. 257) — Couche propre aux vues qui n'en montrent qu'une (🧱 SA / LA, PA, 🟨 OA) : sert à mémoriser la couche choisie.
-- `capNavCoucheLue` (l. 263) — Couche affichée par une vue ('' = toutes), lue dans l'état de la vue.
-- `capNavCoucheDispo` (l. 277) — Vrai si une vue a des éléments dans une couche (pour n'imposer une couche que si elle montre quelque chose).
-- `capNavCouchePose` (l. 291) — Applique la couche mémorisée (_capNav.couche, '' = toutes) à la vue affichée, si elle a un filtre de couche
-- `capNavCoucheSet` (l. 306) — Choisit la couche commune (sélecteur de la barre de famille) : mémorisée avec la barre, appliquée à la vue affichée.
-- `capNavGroupOpen` (l. 313) — Ouvre une famille de vues : la vue de la couche mémorisée (🧱), sinon la dernière ouverte, sinon la première qui a des données.
-- `capNavFluxTabs` (l. 324) — Barre de famille sous la barre principale (ex. 🧱 Composants & interfaces : SA · System Component, LA · Logical Component…) :
-- `capNavRender` (l. 342) — Reconstruit les boutons de la barre des vues : boutons directs (épingles), menus, champ de recherche, niveau.
-- `capNavSync` (l. 370) — Met à jour l'état actif des boutons de la barre (vue affichée, menu qui la contient).
-- `capNavClose` (l. 384) — Ferme le menu déroulant de la barre des vues.
-- `capNavRow` (l. 395) — Ligne d'une vue dans un menu : ouverture au clic, 📌 pour l'épingler en bouton direct.
-- `capNavMenu` (l. 406) — Ouvre le menu déroulant d'un groupe, d'une commande de droite (Fichier, Aide, ⚙…) ou de la recherche (☰ : résultats
-- `capNavSearchWire` (l. 444) — Branche le champ 🔍 de la barre : saisie = résultats dans le menu ☰, flèches pour choisir, Entrée pour ouvrir.
-- `capNavMenuFill` (l. 463) — Remplit le menu ouvert : vues du groupe, ou (menu ☰) réglage complet ou résultats de la recherche.
-- `capNavSections` (l. 538) — Lignes d'un menu rangées par section (intertitre à chaque changement de section).
+- `CAP_NAV_MOTS` (l. 81) — Mots-clés cachés des vues pour la recherche Ctrl+K : clé de vue → préfixe des mots-clés des indicateurs (`CAP_DASH_MOTS`, 35),
+- `capNavMots` (l. 91) — Mots-clés cachés d'une vue (recherche Ctrl+K du menu ☰).
+- `CAP_NAV_GROUPS` (l. 92)
+- `CAP_NAV_DEFAULT` (l. 99) — Réglage par défaut : boutons directs 🏠 Accueil, 🔲 Diagrammes, ▤ Tableau, ▦ Matrice ; niveau Essentiel (v3 : réglage de la
+- `capNavMigrate` (l. 109) — Met à jour un réglage de barre enregistré avant la refonte 3.0 : niveau Expert → Complet, Simplifié ou Personnalisé
+- `capNavVides` (l. 127) — Vues sans données dans le modèle ouvert (pas de scénario, d'exigence, de bibliothèque…) : clés de CAP_NAV_ITEMS.
+- `capNavEff` (l. 170) — Réglage effectivement appliqué à la barre selon le niveau ⚙ (Essentiel ou Complet) et le réglage « vues vides masquées ».
+- `capNavHorsEdition` (l. 178) — Vues d'un format que cette version ne lit pas (version réduite à un format, CAP_EDITION) : absentes des menus quel que soit le niveau.
+- `capNavSetMode` (l. 190) — Change le niveau d'affichage des menus.
+- `capNavTogglePin` (l. 198) — Épingle ou retire une vue de la barre (bouton direct) ; une vue épinglée reste aussi dans son menu.
+- `capNavLbl` (l. 209) — Bouton de la barre : icône, puis libellé masqué en mode ⚙ « icônes seules » (nom complet en infobulle).
+- `capNavFit` (l. 218) — Icônes seules dans la barre : toujours si l'utilisateur les a choisies (⚙), sinon automatiquement
+- `capNavSave` (l. 228) — Enregistre le réglage de la barre dans la page (bloc JSON repris par la 💾 Page HTML).
+- `capNavCurKey` (l. 239) — Clé de la vue affichée (« ana:… » pour une sous-vue de 🔬 Analyses, « home:… » pour un onglet de 🏠 Accueil,
+- `capNavOpen` (l. 252) — Ouvre une vue du catalogue, ou exécute une commande (« @… »).
+- `CAP_NAV_COUCHE_VUE` (l. 270) — Couche propre aux vues qui n'en montrent qu'une (🧱 SA / LA, PA, 🟨 OA) : sert à mémoriser la couche choisie.
+- `capNavCoucheLue` (l. 276) — Couche affichée par une vue ('' = toutes), lue dans l'état de la vue.
+- `capNavCoucheDispo` (l. 290) — Vrai si une vue a des éléments dans une couche (pour n'imposer une couche que si elle montre quelque chose).
+- `capNavCouchePose` (l. 304) — Applique la couche mémorisée (_capNav.couche, '' = toutes) à la vue affichée, si elle a un filtre de couche
+- `capNavCoucheSet` (l. 319) — Choisit la couche commune (sélecteur de la barre de famille) : mémorisée avec la barre, appliquée à la vue affichée.
+- `capNavGroupOpen` (l. 326) — Ouvre une famille de vues : la vue de la couche mémorisée (🧱), sinon la dernière ouverte, sinon la première qui a des données.
+- `capNavFluxTabs` (l. 337) — Barre de famille sous la barre principale (ex. 🧱 Composants & interfaces : SA · System Component, LA · Logical Component…) :
+- `capNavRender` (l. 355) — Reconstruit les boutons de la barre des vues : boutons directs (épingles), menus, champ de recherche, niveau.
+- `capNavSync` (l. 383) — Met à jour l'état actif des boutons de la barre (vue affichée, menu qui la contient).
+- `capNavClose` (l. 397) — Ferme le menu déroulant de la barre des vues.
+- `capNavRow` (l. 408) — Ligne d'une vue dans un menu : ouverture au clic, 📌 pour l'épingler en bouton direct.
+- `capNavMenu` (l. 419) — Ouvre le menu déroulant d'un groupe, d'une commande de droite (Fichier, Aide, ⚙…) ou de la recherche (☰ : résultats
+- `capNavSearchWire` (l. 457) — Branche le champ 🔍 de la barre : saisie = résultats dans le menu ☰, flèches pour choisir, Entrée pour ouvrir.
+- `capNavMenuFill` (l. 476) — Remplit le menu ouvert : vues du groupe, ou (menu ☰) réglage complet ou résultats de la recherche.
+- `capNavSections` (l. 551) — Lignes d'un menu rangées par section (intertitre à chaque changement de section).
 
 ## 42-tableaux-analyses.js — 157 lignes
 
 - `capTfNorm` (l. 14) — Normalise un texte pour la comparaison (minuscules, sans accents).
-- `capTfEnhanceAll` (l. 19) — Équipe les tableaux pas encore traités d'un conteneur.
+- `capTfEnhanceAll` (l. 19) — Équipe les tableaux pas encore traités d'un conteneur (sauf ceux marqués `cap-tf-non` : tableaux courts à lignes cliquables).
 - `capTfEnhance` (l. 26) — Ajoute la ligne de filtres et les poignées de redimensionnement à un tableau.
 - `capTfScrollWrap` (l. 66) — Place le tableau dans un conteneur à défilement horizontal (seule la vue défile verticalement) et lui ajoute
 - `capTfHBar` (l. 86) — Barre de défilement horizontal flottante d'un tableau : synchronisée avec son conteneur, affichée seulement
@@ -1025,7 +1139,7 @@
 - `capCfgLoadFile` (l. 140) — Ouvre un fichier .json d'interface et propose les parties à appliquer.
 - `capCfgLoadUpdate` (l. 154) — Charge une mise à jour du modèle depuis un autre fichier : comparaison, delta, puis mise à jour après validation (🔄 Suivi).
 
-## 47-composants.js — 510 lignes
+## 47-composants.js — 511 lignes
 
 - `CAP_CB_PAGE` (l. 10)
 - `CAP_CB_LAYERS` (l. 13) — Vues 🧱 par couche : conteneur, clé de vue (barre), libellé.
@@ -1073,17 +1187,19 @@
 - `capScPan` (l. 339) — Déplacement du diagramme par cliquer-glisser (en plus des barres de défilement, de la molette et de Maj + molette).
 - `capRenderScenarios` (l. 352) — Rend la vue 🎬 Scénarios : liste filtrable à gauche, diagramme de séquence (ou contrôles) à droite.
 
-## 50-a-propos.js — 93 lignes
+## 50-a-propos.js — 104 lignes
 
 - `CAP_APP_VERSION` (l. 5)
 - `CAP_APP_AUTHOR` (l. 6)
 - `CAP_APP_NAME` (l. 7)
 - `CAP_APP_SLOGAN` (l. 8)
 - `CAP_APP_REPO` (l. 9)
-- `CAP_D3_LICENSE` (l. 11) — Texte de la licence ISC de D3.js (reproduction obligatoire).
-- `capAboutTech` (l. 19) — Informations techniques (version, navigateur, accès direct aux fichiers, modèle chargé), pour un signalement.
-- `capLogoSvg` (l. 40) — Logo d'Arcalyse (proposition B : la lettre « A » dessinée en graphe, nœuds aux couleurs des couches ARCADIA).
-- `capAboutOpen` (l. 49) — Ouvre la fenêtre « À propos ».
+- `CAP_APP_SITE` (l. 10)
+- `capMajAdresse` (l. 17) — Adresse de la page « Vérifier les mises à jour » du site pour cette version, dans la langue de l'interface.
+- `CAP_D3_LICENSE` (l. 21) — Texte de la licence ISC de D3.js (reproduction obligatoire).
+- `capAboutTech` (l. 29) — Informations techniques (version, navigateur, accès direct aux fichiers, modèle chargé), pour un signalement.
+- `capLogoSvg` (l. 50) — Logo d'Arcalyse (proposition B : la lettre « A » dessinée en graphe, nœuds aux couleurs des couches ARCADIA).
+- `capAboutOpen` (l. 59) — Ouvre la fenêtre « À propos ».
 
 ## 51-tableau.js — 843 lignes
 
@@ -1157,7 +1273,7 @@
 - `capCsvxBuild` (l. 85) — Construit l'en-tête et les lignes finales d'un export selon les choix enregistrés.
 - `capCsvExport` (l. 102) — Export CSV enrichi : ouvre la fenêtre « Colonnes de l'export » puis télécharge le fichier.
 
-## 54-diagrammes.js — 1816 lignes
+## 54-diagrammes.js — 1828 lignes
 
 - `CAP_DIAG_COUCHES` (l. 23) — Ordre des couches ARCADIA (puis des familles SysML / UML) dans la liste et les exports.
 - `capDiagDispo` (l. 26) — @returns {boolean} vrai si la visionneuse d'Arcature est embarquée dans la page
@@ -1195,61 +1311,62 @@
 - `capDiagFit` (l. 628) — Ajuste la hauteur de la vue à la fenêtre.
 - `capDiagSync` (l. 636) — Transmet à la visionneuse le modèle courant (texte XML) et le .aird en attente, si besoin.
 - `capDiagBarreVd` (l. 663) — Réorganise la barre de la visionneuse au-dessus du diagramme, pour qu'elle ne bouge plus d'un diagramme à l'autre :
-- `capDiagModeHtml` (l. 692) — Boutons 🖼 Visuel / ≡ Texte et taille du texte (A− A+, en mode texte) de la ligne 2 de la visionneuse. @returns {string} HTML
-- `capDiagTexteMaj` (l. 704) — ≡ Texte d'un diagramme Capella : la visionneuse n'a pas de rendu textuel, un volet posé sur le dessin (#cdg-texte dans #vd-zone)
-- `capDiagTexteHtml` (l. 719) — Contenu du volet ≡ Texte : nom et description du diagramme, puis les éléments représentés groupés par type (cliquables). @returns {string} H
-- `capDiagRevSlot` (l. 735) — Remplit l'emplacement de la revue (📝 Note de revue, 💬 Calque) à côté de la recherche du diagramme.
-- `capDiagChainesFiltre` (l. 747) — Liste « Chaînes et chemins » : ne garde que les chaînes fonctionnelles et chemins physiques dessinés dans
-- `capRenderDiagrams` (l. 766) — Rendu de la vue 🔲 Diagrammes : enveloppe commune (barre, explorateur, carte) ; dessin par la visionneuse (Capella) ou par les lecteurs (#cd
-- `capDiagReps` (l. 789) — Représentations affichables : diagrammes du .aird chargé ({uid, nom, type, sigle, genre, couche}) ou, pour un modèle SysML / UML, les
-- `capDiagPrets` (l. 800) — Diagrammes Capella prêts pour un filtre : visionneuse créée et .aird lu (sans ouvrir la vue 🔲 Diagrammes).
-- `capDiagContenu` (l. 812) — Contenu d'un diagramme Capella sans l'ouvrir (API `elements` de la visionneuse ; une Part désigne son composant) : éléments du modèle
-- `capDiagFiltreHtml` (l. 832) — Choix « 🔲 Diagramme » d'une vue de liens : diagrammes Capella des couches données (tableaux exclus), puis portée du filtre
-- `capDiagFiltreWire` (l. 855) — Branche le choix « 🔲 Diagramme » rendu par `capDiagFiltreHtml`.
-- `capDiagFiltreLien` (l. 869) — Filtre « 🔲 Diagramme » d'un lien entre deux composants.
-- `capDiagFiltreForme` (l. 881) — Filtre « 🔲 Diagramme » d'un composant (vues par composant) : dessiné dans le diagramme choisi.
-- `capDiagLiensMenu` (l. 895) — ⇄ Liens : pour un diagramme PA, petit menu sous le bouton (🔌 Physical Links entre les nœuds, ou 🔀 Component Exchanges entre les
-- `capDiagLiensOuvrir` (l. 919) — ⇄ Liens du diagramme ouvert : la vue des liens de sa couche, filtrée sur ce diagramme (liens entre les composants affichés) —
-- `capDiagCouche` (l. 936) — Libellé et couleur d'une couche ARCADIA (OA, SA, LA, PA, EPBS) ou d'une famille SysML / UML (STR, BEH, REQ, ORG).
-- `capDiagParents` (l. 946) — Parents et nœuds de l'arbre du modèle (`capTreeData`), pour remonter le chemin d'un élément. @returns {{map:Map<string,object>, noeuds:Map<s
-- `capDiagCibleId` (l. 955) — Élément représenté par un diagramme : cible du descripteur Capella (.aird), élément porteur d'une vue SysML / UML. @param {object} rep - Rep
-- `capDiagParCible` (l. 961) — Diagrammes par élément représenté (classement 🌳 Arborescence, vue 🌳 Arborescence du modèle : 21). @returns {Map<string,object[]>} id → rep
-- `capDiagDe` (l. 977) — Diagrammes d'un élément : ceux dont il est la cible (`cibles`) et ceux où il est dessiné (`presences`) — visionneuse pour Capella,
-- `capDiagSyIdx` (l. 984) — Index des vues des lecteurs : élément porteur → vues, élément dessiné → vues (formes et `data-sem` du SVG). @returns {{lec:object, cibles:Ma
-- `capDiagRang` (l. 998) — Rang d'une couche pour le tri. @param {string} c - Couche @returns {number}
-- `capDiagIcones` (l. 1001) — Icône de chaque diagramme : reprise de la liste (masquée) de la visionneuse, ou dessinée par le lecteur (`capSyVueIco`). @returns {Map<strin
-- `capDiagFiltrees` (l. 1011) — Représentations filtrées par la recherche (nom, type, sigle, couche ; origine pour les lecteurs). @returns {object[]}
-- `capDiagGroupes` (l. 1023) — Regroupe les représentations selon le classement choisi : Capella — couche › type, couche, type, nom ; lecteurs — genre › origine,
-- `capDiagArbo` (l. 1075) — Classement 🌳 Arborescence : chaque diagramme sous l'élément qu'il représente (cible du descripteur Capella, élément porteur d'une
-- `capDiagDefautOuvert` (l. 1099) — Ouverture par défaut d'un groupe : couches et nœuds de l'arborescence ouverts, types repliés.
-- `capDiagOuvert` (l. 1107) — Un groupe est-il ouvert ? Selon le défaut (`capDiagDefautOuvert`) et les bascules de l'utilisateur ; tout est ouvert pendant une recherche.
-- `capDiagListe` (l. 1114) — Rend la liste classée (panneau gauche), commune aux formats : filtre, classement, ⊞ ⊟, groupes repliables ou 🌳 arborescence compacte, cases
-- `capDiagMarquerActif` (l. 1184) — Met en évidence le diagramme ouvert dans la liste.
-- `capDiagRepsGroupe` (l. 1194) — Représentations d'un groupe de la liste (selon la clé).
-- `capDiagClic` (l. 1201) — Clics de la vue : barre (ouvrir, export, sélection), carte, groupes repliables, diagrammes. @param {MouseEvent} e
-- `capDiagOuvrirUid` (l. 1236) — Ouvre un diagramme ou une vue dans la vue 🔲 déjà affichée : visionneuse (Capella) ou partie droite des lecteurs (87).
-- `capDiagChange` (l. 1243) — Cases à cocher (diagramme, groupe, tout) et choix du classement. @param {Event} e
-- `capDiagOpen` (l. 1258) — Ouvre un diagramme dans la vue 🔲 Diagrammes Capella et y met un élément en évidence.
-- `capDiagInfo` (l. 1269) — Panneau de détail d'un diagramme (comme pour un élément du modèle), même fiche pour tous les formats : type, couche ou famille,
-- `capDiagInfoBascule` (l. 1311) — Bouton ℹ Infos de la barre : ouvre la fiche du diagramme dans le panneau de détail ; un second clic, la fiche de ce
-- `capDiagDetail` (l. 1326) — Section « Diagrammes » du panneau de détail, même format pour tous les formats : diagrammes dont l'élément est la cible, diagrammes où
-- `capDiagSvg` (l. 1345) — SVG autonome d'un diagramme, tel que l'exporte la visionneuse (menu ⬇ Exporter › SVG) :
-- `capDiagPlanche` (l. 1382) — Planche d'un diagramme : cadre, en-tête (couche, sigle, nom, type), diagramme centré, cartouche technique
-- `capDiagTexte` (l. 1461) — Texte brut d'une description Capella (attribut XML contenant du HTML).
-- `capDiagDocHtml` (l. 1473) — Documentation HTML d'un diagramme telle qu'écrite dans Capella (entités de l'attribut XML décodées, non filtrée).
-- `capDiagMeta` (l. 1484) — Description et élément représenté d'un diagramme, lus dans le .aird (DRepresentationDescriptor : documentation, target).
-- `capDiagElements` (l. 1508) — Annexe d'un diagramme : éléments du modèle représentés (attributs data-sem du SVG), triés par couche, type et nom.
-- `capDiagAnnexeCsv` (l. 1521) — Annexe au format CSV (séparateur ;, BOM) : en-tête du diagramme, description, puis éléments représentés.
-- `CAP_DIAG_ANX` (l. 1528) — Lignes d'annexe par page PDF.
-- `capDiagAnnexePages` (l. 1537) — Pages d'annexe du PDF (A4 paysage) : tableau des éléments représentés.
-- `capDiagCibles` (l. 1573) — Diagrammes visés par l'export, dans l'ordre de la liste (couche, type, nom).
-- `capDiagExportDialog` (l. 1580) — Fenêtre « Exporter des diagrammes » : portée, mise en page, aperçu de la planche, formats.
-- `capDiagApercu` (l. 1625) — Aperçu de la planche du premier diagramme visé (diagramme ouvert s'il en fait partie).
-- `capDiagPdfSommaire` (l. 1644) — Page de sommaire du PDF (paysage A4) : projet, date, nombre de planches, liste par couche et type avec numéros de page.
-- `CAP_DIAG_PDF_ALERTE` (l. 1686) — Seuil (Mo) au-delà duquel l'export PDF demande confirmation.
-- `capDiagPdfEstimation` (l. 1696) — Taille estimée du PDF, d'après la surface des planches rastérisées (même bornes que capSvgToCanvas)
-- `capDiagExport` (l. 1710) — Export groupé des diagrammes en planches : capture de tous les diagrammes, puis pagination
-- `capDiagExportHtml` (l. 1781) — Rapport HTML autonome : onglet Sommaire (tableau avec liens) et onglet Planches
+- `capDiagModeHtml` (l. 695) — Boutons 🖼 Visuel / ≡ Texte et taille du texte (A− A+, en mode texte) de la ligne 2 de la visionneuse. @returns {string} HTML
+- `capDiagTexteMaj` (l. 707) — ≡ Texte d'un diagramme Capella : la visionneuse n'a pas de rendu textuel, un volet posé sur le dessin (#cdg-texte dans #vd-zone)
+- `capDiagTexteHtml` (l. 722) — Contenu du volet ≡ Texte : nom et description du diagramme, puis les éléments représentés groupés par type (cliquables). @returns {string} H
+- `capDiagRevSlot` (l. 738) — Remplit l'emplacement de la revue (📝 Note de revue, 💬 Calque) à côté de la recherche du diagramme.
+- `capDiagChainesFiltre` (l. 750) — Liste « Chaînes et chemins » : ne garde que les chaînes fonctionnelles et chemins physiques dessinés dans
+- `capRenderDiagrams` (l. 769) — Rendu de la vue 🔲 Diagrammes : enveloppe commune (barre, explorateur, carte) ; dessin par la visionneuse (Capella) ou par les lecteurs (#cd
+- `capDiagReps` (l. 792) — Représentations affichables : diagrammes du .aird chargé ({uid, nom, type, sigle, genre, couche}) ou, pour un modèle SysML / UML, les
+- `capDiagPrets` (l. 803) — Diagrammes Capella prêts pour un filtre : visionneuse créée et .aird lu (sans ouvrir la vue 🔲 Diagrammes).
+- `capDiagContenu` (l. 815) — Contenu d'un diagramme Capella sans l'ouvrir (API `elements` de la visionneuse ; une Part désigne son composant) : éléments du modèle
+- `capDiagFiltreHtml` (l. 835) — Choix « 🔲 Diagramme » d'une vue de liens : diagrammes Capella des couches données (tableaux exclus), puis portée du filtre
+- `capDiagFiltreWire` (l. 858) — Branche le choix « 🔲 Diagramme » rendu par `capDiagFiltreHtml`.
+- `capDiagFiltreLien` (l. 872) — Filtre « 🔲 Diagramme » d'un lien entre deux composants.
+- `capDiagFiltreForme` (l. 884) — Filtre « 🔲 Diagramme » d'un composant (vues par composant) : dessiné dans le diagramme choisi.
+- `capDiagLiensMenu` (l. 898) — ⇄ Liens : pour un diagramme PA, petit menu sous le bouton (🔌 Physical Links entre les nœuds, ou 🔀 Component Exchanges entre les
+- `capDiagLiensOuvrir` (l. 922) — ⇄ Liens du diagramme ouvert : la vue des liens de sa couche, filtrée sur ce diagramme (liens entre les composants affichés) —
+- `capDiagCouche` (l. 939) — Libellé et couleur d'une couche ARCADIA (OA, SA, LA, PA, EPBS) ou d'une famille SysML / UML (STR, BEH, REQ, ORG).
+- `capDiagParents` (l. 949) — Parents et nœuds de l'arbre du modèle (`capTreeData`), pour remonter le chemin d'un élément. @returns {{map:Map<string,object>, noeuds:Map<s
+- `capDiagCibleId` (l. 958) — Élément représenté par un diagramme : cible du descripteur Capella (.aird), élément porteur d'une vue SysML / UML. @param {object} rep - Rep
+- `capDiagParCible` (l. 964) — Diagrammes par élément représenté (classement 🌳 Arborescence, vue 🌳 Arborescence du modèle : 21). @returns {Map<string,object[]>} id → rep
+- `capDiagDe` (l. 980) — Diagrammes d'un élément : ceux dont il est la cible (`cibles`) et ceux où il est dessiné (`presences`) — visionneuse pour Capella,
+- `capDiagSyIdx` (l. 987) — Index des vues des lecteurs : élément porteur → vues, élément dessiné → vues (formes et `data-sem` du SVG). @returns {{lec:object, cibles:Ma
+- `capDiagRang` (l. 1001) — Rang d'une couche pour le tri. @param {string} c - Couche @returns {number}
+- `capDiagIcones` (l. 1004) — Icône de chaque diagramme : reprise de la liste (masquée) de la visionneuse, ou dessinée par le lecteur (`capSyVueIco`). @returns {Map<strin
+- `capDiagFiltrees` (l. 1014) — Représentations filtrées par la recherche (nom, type, sigle, couche ; origine pour les lecteurs). @returns {object[]}
+- `capDiagGroupes` (l. 1026) — Regroupe les représentations selon le classement choisi : Capella — couche › type, couche, type, nom ; lecteurs — genre › origine,
+- `capDiagArbo` (l. 1078) — Classement 🌳 Arborescence : chaque diagramme sous l'élément qu'il représente (cible du descripteur Capella, élément porteur d'une
+- `capDiagDefautOuvert` (l. 1102) — Ouverture par défaut d'un groupe : couches et nœuds de l'arborescence ouverts, types repliés.
+- `capDiagOuvert` (l. 1110) — Un groupe est-il ouvert ? Selon le défaut (`capDiagDefautOuvert`) et les bascules de l'utilisateur ; tout est ouvert pendant une recherche.
+- `capDiagListe` (l. 1117) — Rend la liste classée (panneau gauche), commune aux formats : filtre, classement, ⊞ ⊟, groupes repliables ou 🌳 arborescence compacte, cases
+- `capDiagVarMaj` (l. 1189) — 🎚 Variante surlignée sur le diagramme Capella ouvert (108) : choix de la barre (refait si le modèle a changé) et classes
+- `capDiagMarquerActif` (l. 1196)
+- `capDiagRepsGroupe` (l. 1206) — Représentations d'un groupe de la liste (selon la clé).
+- `capDiagClic` (l. 1213) — Clics de la vue : barre (ouvrir, export, sélection), carte, groupes repliables, diagrammes. @param {MouseEvent} e
+- `capDiagOuvrirUid` (l. 1248) — Ouvre un diagramme ou une vue dans la vue 🔲 déjà affichée : visionneuse (Capella) ou partie droite des lecteurs (87).
+- `capDiagChange` (l. 1255) — Cases à cocher (diagramme, groupe, tout) et choix du classement. @param {Event} e
+- `capDiagOpen` (l. 1270) — Ouvre un diagramme dans la vue 🔲 Diagrammes Capella et y met un élément en évidence.
+- `capDiagInfo` (l. 1281) — Panneau de détail d'un diagramme (comme pour un élément du modèle), même fiche pour tous les formats : type, couche ou famille,
+- `capDiagInfoBascule` (l. 1323) — Bouton ℹ Infos de la barre : ouvre la fiche du diagramme dans le panneau de détail ; un second clic, la fiche de ce
+- `capDiagDetail` (l. 1338) — Section « Diagrammes » du panneau de détail, même format pour tous les formats : diagrammes dont l'élément est la cible, diagrammes où
+- `capDiagSvg` (l. 1357) — SVG autonome d'un diagramme, tel que l'exporte la visionneuse (menu ⬇ Exporter › SVG) :
+- `capDiagPlanche` (l. 1394) — Planche d'un diagramme : cadre, en-tête (couche, sigle, nom, type), diagramme centré, cartouche technique
+- `capDiagTexte` (l. 1473) — Texte brut d'une description Capella (attribut XML contenant du HTML).
+- `capDiagDocHtml` (l. 1485) — Documentation HTML d'un diagramme telle qu'écrite dans Capella (entités de l'attribut XML décodées, non filtrée).
+- `capDiagMeta` (l. 1496) — Description et élément représenté d'un diagramme, lus dans le .aird (DRepresentationDescriptor : documentation, target).
+- `capDiagElements` (l. 1520) — Annexe d'un diagramme : éléments du modèle représentés (attributs data-sem du SVG), triés par couche, type et nom.
+- `capDiagAnnexeCsv` (l. 1533) — Annexe au format CSV (séparateur ;, BOM) : en-tête du diagramme, description, puis éléments représentés.
+- `CAP_DIAG_ANX` (l. 1540) — Lignes d'annexe par page PDF.
+- `capDiagAnnexePages` (l. 1549) — Pages d'annexe du PDF (A4 paysage) : tableau des éléments représentés.
+- `capDiagCibles` (l. 1585) — Diagrammes visés par l'export, dans l'ordre de la liste (couche, type, nom).
+- `capDiagExportDialog` (l. 1592) — Fenêtre « Exporter des diagrammes » : portée, mise en page, aperçu de la planche, formats.
+- `capDiagApercu` (l. 1637) — Aperçu de la planche du premier diagramme visé (diagramme ouvert s'il en fait partie).
+- `capDiagPdfSommaire` (l. 1656) — Page de sommaire du PDF (paysage A4) : projet, date, nombre de planches, liste par couche et type avec numéros de page.
+- `CAP_DIAG_PDF_ALERTE` (l. 1698) — Seuil (Mo) au-delà duquel l'export PDF demande confirmation.
+- `capDiagPdfEstimation` (l. 1708) — Taille estimée du PDF, d'après la surface des planches rastérisées (même bornes que capSvgToCanvas)
+- `capDiagExport` (l. 1722) — Export groupé des diagrammes en planches : capture de tous les diagrammes, puis pagination
+- `capDiagExportHtml` (l. 1793) — Rapport HTML autonome : onglet Sommaire (tableau avec liens) et onglet Planches
 
 ## 55-revue.js — 1353 lignes
 
@@ -1360,72 +1477,72 @@
 - `capRevImportConfirm` (l. 1281) — Fenêtre d'avertissement avant d'importer une revue qui ne semble pas porter sur le modèle chargé :
 - `capRevMerge` (l. 1315) — Fusionne une revue importée : nouveaux commentaires ajoutés (renumérotés si leur numéro est pris),
 
-## 56-accueil.js — 857 lignes
+## 56-accueil.js — 858 lignes
 
 - `CAP_HOME_DND` (l. 23) — Type de données glissées (référence vers un diagramme ou un élément).
 - `capHomeNorm` (l. 30) — Complète des données d'accueil (lues dans la page ou un fichier) avec les valeurs par défaut.
-- `capHomeUid` (l. 44) — Identifiant unique (point, section, document, note). @returns {string}
-- `capHomeSave` (l. 47) — Enregistre l'accueil dans la page (bloc JSON repris par la 💾 Page HTML).
-- `capHomeSaveLater` (l. 54) — Enregistrement différé (saisie au clavier).
-- `capHomeSetData` (l. 59) — Remplace les données de l'accueil (📄 Ouvrir un projet de travail) et réaffiche la vue si elle est ouverte.
-- `capHomeRefEl` (l. 73) — Référence vers un élément du modèle.
-- `capHomeReps` (l. 78) — Représentations du .aird chargé (la visionneuse est préparée si besoin), ou diagrammes et vues du lecteur (SysML, UML). @returns {object[]}
-- `capHomeRefDiag` (l. 89) — Référence vers un diagramme.
-- `capHomeRefOk` (l. 91) — @param {object} ref @returns {boolean} vrai si la cible existe (élément du modèle, diagramme du .aird chargé)
-- `capHomeRefIco` (l. 98) — Icône d'une référence : dessin Capella de l'élément ou du diagramme.
-- `capHomeRefNom` (l. 104) — Nom affiché d'une référence (nom actuel dans le modèle si l'élément existe). @param {object} ref @returns {string}
-- `capHomeRefType` (l. 106) — Type lisible d'une référence. @param {object} ref @returns {string}
-- `capHomeChip` (l. 113) — Pastille d'une référence (dans un point de check-list ou le périmètre d'un plan), cliquable, avec ✕ pour la retirer.
-- `capHomeRefOpen` (l. 123) — Ouvre la cible d'une référence : diagramme (🔲 Diagrammes Capella) ou panneau de détail de l'élément.
-- `capRenderHome` (l. 138) — Affiche la vue 🏠 Accueil (et rafraîchit les check-lists et dossiers ouverts dans une fenêtre séparée).
-- `CAP_HOME_SCROLLS` (l. 167) — Zones qui défilent dans l'accueil (vue ou fenêtre séparée) : page, liste de gauche, document ouvert.
-- `capHomeScrollGet` (l. 173) — Positions de défilement des zones de l'accueil, avant un nouveau rendu.
-- `capHomeScrollSet` (l. 179) — Rétablit les positions de défilement après un rendu (plier un chapitre, cocher une case… ne ramène plus en haut).
-- `capHomeCapellaVersion` (l. 184) — @returns {string} version de Capella du modèle, lue dans les espaces de noms du fichier ('' si inconnue)
-- `capHomeCouches` (l. 193) — Contenu du modèle par couche : nombre d'éléments et types principaux (hors types techniques et paquetages).
-- `capHomeProgress` (l. 200) — @param {object} d - Check-list ou plan @returns {{ok:number, n:number}} points cochés / points
-- `capHomeBar` (l. 202) — Barre d'avancement. @param {{ok:number,n:number}} p @returns {string} HTML
-- `capHomeCartes` (l. 209) — Cartes de l'onglet 🏠 Projet, dans l'ordre par défaut : k = clé, l = titre, w = largeur par défaut (1 ou 2 colonnes),
-- `capHomeCartesOrdre` (l. 251) — @returns {string[]} clés des cartes affichées, dans l'ordre choisi (cartes nouvelles ajoutées à la fin)
-- `capHomeProjetHtml` (l. 257) — Onglet 🏠 Projet : cartes (ordre, largeur et cartes masquées réglables par ⚙ Disposer). @returns {string} HTML
-- `capHomeFormat` (l. 274) — Format du modèle affiché. @returns {'capella'|'sysml2'|'uml'} uml : UML et SysML v1 (lecteur UML d'Arcature)
-- `capHomeFormatPuce` (l. 276) — Pastille du format affiché (nom précis pour UML / SysML v1). @returns {{l:string, c:string}}
-- `capHomeAutresFormats` (l. 278) — Vues des menus propres à un autre format que celui du modèle affiché (elles ne sont pas « sans données »). @returns {Set<string>}
-- `capHomeFamilles` (l. 284) — Familles d'éléments d'un modèle SysML v2 / UML / SysML v1 (structure, comportement, exigences & cas, organisation), avec leurs types les
-- `capHomeCase` (l. 300) — Case de « Fichiers du projet » (en-tête de 🏠 Projet) : un fichier attendu pour le format et son état.
-- `capHomeTaches` (l. 306) — Tâches proposées par « Que voulez-vous faire ? », selon le format et l'état du modèle affiché : [icône, titre, description, clé de vue
-- `capHomeTachesHtml` (l. 336) — Section « Que voulez-vous faire ? » de l'onglet 🏠 Projet (masquable, réaffichée par ⚙ Disposer). @returns {string} HTML
-- `capHomeLibs` (l. 346) — Bibliothèques du projet et leur état : référencées par le modèle (72, capLibScan) ou chargées sans être référencées.
-- `capHomeEnteteHtml` (l. 358) — En-tête de l'onglet 🏠 Projet : pastille du format, nom du modèle, « Fichiers du projet » (une case par fichier attendu pour ce
-- `capHomeModeles` (l. 413) — Modèles de check-lists (ARCADIA) : sections et points proposés.
-- `capHomeNewDoc` (l. 435) — Crée une check-list ou un plan de revue et l'ouvre.
-- `capHomeQuickDoc` (l. 458) — ✚ Check-list rapide : une section, un point par ligne (au moins un point vide), puis ouverture.
-- `capHomeDocsHtml` (l. 468) — Onglet ☑ Check-lists & plans de revue : création (listes « Nouvelle check-list », « Nouveau plan de revue »), import,
-- `capHomeDocHtml` (l. 490) — Document ouvert : en-tête (titre, avancement, actions), champs du plan de revue, sections et points.
-- `capHomePerimIds` (l. 536) — Identifiants du périmètre d'un plan : éléments et diagrammes du périmètre et des points.
-- `capHomeComPerim` (l. 542) — @param {object} c - Commentaire de revue @param {{el:Set,diag:Set}} ids - Périmètre @returns {boolean} vrai si le commentaire porte sur le p
-- `capHomeDocExport` (l. 548) — Document HTML imprimable d'une check-list ou d'un plan de revue.
-- `capHomeDocImport` (l. 576) — Importe une check-list ou un plan de revue enregistré en .json (💾 .json).
-- `CAP_HOME_LARG` (l. 596) — Bornes de largeur des volets réglables (px).
-- `capHomeLargeur` (l. 602) — Attribut style de la largeur choisie pour un volet (rien : largeur par défaut).
-- `capHomeSplit` (l. 608) — Poignée de redimensionnement d'un volet, placée entre le volet et le document (double-clic : largeur par défaut).
-- `capHomeSplitDown` (l. 613) — Glisser la poignée d'un volet : la largeur suit la souris, puis elle est enregistrée dans la page.
-- `capHomePaletteHtml` (l. 628) — Palette à droite (check-lists, dossiers, fenêtres séparées) : recherche, diagrammes, éléments. @returns {string} HTML
-- `capHomePaletteList` (l. 636) — Résultats de la palette : diagrammes (filtrés), éléments dont le nom contient la recherche. @returns {string} HTML
-- `capHomeRender` (l. 655) — Réaffiche la vue 🏠 Accueil si elle est affichée, et les fenêtres séparées ouvertes.
-- `capHomeDocOf` (l. 664) — Check-list ou plan concerné par un élément de l'interface (vue ou fenêtre séparée).
-- `capHomeCurDoc` (l. 666) — @returns {object|undefined} document ouvert dans l'onglet ☑
-- `capHomeWin` (l. 671) — Fenêtre d'un élément de l'interface (la page, ou une fenêtre séparée) : boîtes de dialogue au bon endroit.
-- `capHomeFind` (l. 677) — Premier élément correspondant au sélecteur, dans la page ou les fenêtres séparées (curseur placé après un rendu).
-- `capHomeWire` (l. 687) — Branche (une fois) les écouteurs d'un conteneur (vue ou fenêtre séparée) : clics, saisies, glisser-déposer,
-- `CAP_HOME_CARTE` (l. 727) — Type de données glissées pour réordonner les cartes de 🏠 Projet.
-- `capHomeCarteMove` (l. 733) — Place une carte de 🏠 Projet avant une autre.
-- `capHomeDrop` (l. 744) — Dépôt d'une référence (ou d'un texte) sur une zone : périmètre, point, section, dossier.
-- `capHomeItemAdd` (l. 761) — Ajoute un point à une section (après un point donné, sinon à la fin) et y place le curseur.
-- `capHomeMove` (l. 768) — Déplace un objet d'une liste d'un cran. @param {Array} l @param {number} i @param {number} dir - -1 / +1
-- `capHomeClick` (l. 771) — Clics de la vue et des fenêtres séparées (délégation). @param {MouseEvent} e
-- `capHomeInput` (l. 834) — Saisie : fiche projet, titres, champs du plan, points, recherche de la palette. @param {Event} e
-- `capHomeChange` (l. 848) — Listes et cases : création d'une check-list ou d'un plan, champs du plan, case d'un point. @param {Event} e
+- `capHomeUid` (l. 45) — Identifiant unique (point, section, document, note). @returns {string}
+- `capHomeSave` (l. 48) — Enregistre l'accueil dans la page (bloc JSON repris par la 💾 Page HTML).
+- `capHomeSaveLater` (l. 55) — Enregistrement différé (saisie au clavier).
+- `capHomeSetData` (l. 60) — Remplace les données de l'accueil (📄 Ouvrir un projet de travail) et réaffiche la vue si elle est ouverte.
+- `capHomeRefEl` (l. 74) — Référence vers un élément du modèle.
+- `capHomeReps` (l. 79) — Représentations du .aird chargé (la visionneuse est préparée si besoin), ou diagrammes et vues du lecteur (SysML, UML). @returns {object[]}
+- `capHomeRefDiag` (l. 90) — Référence vers un diagramme.
+- `capHomeRefOk` (l. 92) — @param {object} ref @returns {boolean} vrai si la cible existe (élément du modèle, diagramme du .aird chargé)
+- `capHomeRefIco` (l. 99) — Icône d'une référence : dessin Capella de l'élément ou du diagramme.
+- `capHomeRefNom` (l. 105) — Nom affiché d'une référence (nom actuel dans le modèle si l'élément existe). @param {object} ref @returns {string}
+- `capHomeRefType` (l. 107) — Type lisible d'une référence. @param {object} ref @returns {string}
+- `capHomeChip` (l. 114) — Pastille d'une référence (dans un point de check-list ou le périmètre d'un plan), cliquable, avec ✕ pour la retirer.
+- `capHomeRefOpen` (l. 124) — Ouvre la cible d'une référence : diagramme (🔲 Diagrammes Capella) ou panneau de détail de l'élément.
+- `capRenderHome` (l. 139) — Affiche la vue 🏠 Accueil (et rafraîchit les check-lists et dossiers ouverts dans une fenêtre séparée).
+- `CAP_HOME_SCROLLS` (l. 168) — Zones qui défilent dans l'accueil (vue ou fenêtre séparée) : page, liste de gauche, document ouvert.
+- `capHomeScrollGet` (l. 174) — Positions de défilement des zones de l'accueil, avant un nouveau rendu.
+- `capHomeScrollSet` (l. 180) — Rétablit les positions de défilement après un rendu (plier un chapitre, cocher une case… ne ramène plus en haut).
+- `capHomeCapellaVersion` (l. 185) — @returns {string} version de Capella du modèle, lue dans les espaces de noms du fichier ('' si inconnue)
+- `capHomeCouches` (l. 194) — Contenu du modèle par couche : nombre d'éléments et types principaux (hors types techniques et paquetages).
+- `capHomeProgress` (l. 201) — @param {object} d - Check-list ou plan @returns {{ok:number, n:number}} points cochés / points
+- `capHomeBar` (l. 203) — Barre d'avancement. @param {{ok:number,n:number}} p @returns {string} HTML
+- `capHomeCartes` (l. 210) — Cartes de l'onglet 🏠 Projet, dans l'ordre par défaut : k = clé, l = titre, w = largeur par défaut (1 ou 2 colonnes),
+- `capHomeCartesOrdre` (l. 252) — @returns {string[]} clés des cartes affichées, dans l'ordre choisi (cartes nouvelles ajoutées à la fin)
+- `capHomeProjetHtml` (l. 258) — Onglet 🏠 Projet : cartes (ordre, largeur et cartes masquées réglables par ⚙ Disposer). @returns {string} HTML
+- `capHomeFormat` (l. 275) — Format du modèle affiché. @returns {'capella'|'sysml2'|'uml'} uml : UML et SysML v1 (lecteur UML d'Arcature)
+- `capHomeFormatPuce` (l. 277) — Pastille du format affiché (nom précis pour UML / SysML v1). @returns {{l:string, c:string}}
+- `capHomeAutresFormats` (l. 279) — Vues des menus propres à un autre format que celui du modèle affiché (elles ne sont pas « sans données »). @returns {Set<string>}
+- `capHomeFamilles` (l. 285) — Familles d'éléments d'un modèle SysML v2 / UML / SysML v1 (structure, comportement, exigences & cas, organisation), avec leurs types les
+- `capHomeCase` (l. 301) — Case de « Fichiers du projet » (en-tête de 🏠 Projet) : un fichier attendu pour le format et son état.
+- `capHomeTaches` (l. 307) — Tâches proposées par « Que voulez-vous faire ? », selon le format et l'état du modèle affiché : [icône, titre, description, clé de vue
+- `capHomeTachesHtml` (l. 337) — Section « Que voulez-vous faire ? » de l'onglet 🏠 Projet (masquable, réaffichée par ⚙ Disposer). @returns {string} HTML
+- `capHomeLibs` (l. 347) — Bibliothèques du projet et leur état : référencées par le modèle (72, capLibScan) ou chargées sans être référencées.
+- `capHomeEnteteHtml` (l. 359) — En-tête de l'onglet 🏠 Projet : pastille du format, nom du modèle, « Fichiers du projet » (une case par fichier attendu pour ce
+- `capHomeModeles` (l. 414) — Modèles de check-lists (ARCADIA) : sections et points proposés.
+- `capHomeNewDoc` (l. 436) — Crée une check-list ou un plan de revue et l'ouvre.
+- `capHomeQuickDoc` (l. 459) — ✚ Check-list rapide : une section, un point par ligne (au moins un point vide), puis ouverture.
+- `capHomeDocsHtml` (l. 469) — Onglet ☑ Check-lists & plans de revue : création (listes « Nouvelle check-list », « Nouveau plan de revue »), import,
+- `capHomeDocHtml` (l. 491) — Document ouvert : en-tête (titre, avancement, actions), champs du plan de revue, sections et points.
+- `capHomePerimIds` (l. 537) — Identifiants du périmètre d'un plan : éléments et diagrammes du périmètre et des points.
+- `capHomeComPerim` (l. 543) — @param {object} c - Commentaire de revue @param {{el:Set,diag:Set}} ids - Périmètre @returns {boolean} vrai si le commentaire porte sur le p
+- `capHomeDocExport` (l. 549) — Document HTML imprimable d'une check-list ou d'un plan de revue.
+- `capHomeDocImport` (l. 577) — Importe une check-list ou un plan de revue enregistré en .json (💾 .json).
+- `CAP_HOME_LARG` (l. 597) — Bornes de largeur des volets réglables (px).
+- `capHomeLargeur` (l. 603) — Attribut style de la largeur choisie pour un volet (rien : largeur par défaut).
+- `capHomeSplit` (l. 609) — Poignée de redimensionnement d'un volet, placée entre le volet et le document (double-clic : largeur par défaut).
+- `capHomeSplitDown` (l. 614) — Glisser la poignée d'un volet : la largeur suit la souris, puis elle est enregistrée dans la page.
+- `capHomePaletteHtml` (l. 629) — Palette à droite (check-lists, dossiers, fenêtres séparées) : recherche, diagrammes, éléments. @returns {string} HTML
+- `capHomePaletteList` (l. 637) — Résultats de la palette : diagrammes (filtrés), éléments dont le nom contient la recherche. @returns {string} HTML
+- `capHomeRender` (l. 656) — Réaffiche la vue 🏠 Accueil si elle est affichée, et les fenêtres séparées ouvertes.
+- `capHomeDocOf` (l. 665) — Check-list ou plan concerné par un élément de l'interface (vue ou fenêtre séparée).
+- `capHomeCurDoc` (l. 667) — @returns {object|undefined} document ouvert dans l'onglet ☑
+- `capHomeWin` (l. 672) — Fenêtre d'un élément de l'interface (la page, ou une fenêtre séparée) : boîtes de dialogue au bon endroit.
+- `capHomeFind` (l. 678) — Premier élément correspondant au sélecteur, dans la page ou les fenêtres séparées (curseur placé après un rendu).
+- `capHomeWire` (l. 688) — Branche (une fois) les écouteurs d'un conteneur (vue ou fenêtre séparée) : clics, saisies, glisser-déposer,
+- `CAP_HOME_CARTE` (l. 728) — Type de données glissées pour réordonner les cartes de 🏠 Projet.
+- `capHomeCarteMove` (l. 734) — Place une carte de 🏠 Projet avant une autre.
+- `capHomeDrop` (l. 745) — Dépôt d'une référence (ou d'un texte) sur une zone : périmètre, point, section, dossier.
+- `capHomeItemAdd` (l. 762) — Ajoute un point à une section (après un point donné, sinon à la fin) et y place le curseur.
+- `capHomeMove` (l. 769) — Déplace un objet d'une liste d'un cran. @param {Array} l @param {number} i @param {number} dir - -1 / +1
+- `capHomeClick` (l. 772) — Clics de la vue et des fenêtres séparées (délégation). @param {MouseEvent} e
+- `capHomeInput` (l. 835) — Saisie : fiche projet, titres, champs du plan, points, recherche de la palette. @param {Event} e
+- `capHomeChange` (l. 849) — Listes et cases : création d'une check-list ou d'un plan, champs du plan, case d'un point. @param {Event} e
 
 ## 57-projet-page.js — 210 lignes
 
@@ -1499,7 +1616,7 @@
 - `CAP_HOME_SOURCES` (l. 82) — Éléments des vues qui peuvent être glissés vers une check-list ou un dossier.
 - `capHomeDragRef` (l. 88) — Référence portée par un élément glissable d'une vue (diagramme de la liste, élément de l'Explorateur, chaîne).
 
-## 61-dossier-relecture.js — 1241 lignes
+## 61-dossier-relecture.js — 1243 lignes
 
 - `capDosNorm` (l. 23) — Complète la liste des dossiers lue dans la page (valeurs par défaut, blocs normalisés).
 - `capDosOf` (l. 33) — Dossier concerné par un élément de l'interface (vue ou fenêtre séparée), sinon dossier ouvert dans l'onglet 📑.
@@ -1535,59 +1652,59 @@
 - `capDosRetoursTousHtml` (l. 415) — Tous les retours du dossier, dans l'ordre du document. @param {object} d @returns {string} HTML
 - `capDosTypes` (l. 423) — @returns {object[]} types de retour {k, l} proposés aux relecteurs
 - `capDosClick` (l. 434) — Clics de l'onglet 📑 (délégation depuis capHomeClick).
-- `capDosFocus` (l. 489) — Place le curseur dans le titre (chapitre) ou le texte (bloc) qui vient d'être créé. @param {string} id - Bloc
-- `capDosInput` (l. 495) — Saisies de l'onglet 📑 : champs du dossier, titres, textes ; cases (description, éléments représentés).
-- `capDosDrop` (l. 519) — Dépôt d'une référence ou d'un texte dans le dossier ouvert.
-- `capDosDiagSvgs` (l. 544) — SVG des diagrammes d'une liste (la vue 🔲 Diagrammes Capella est ouverte le temps de l'export, puis la vue précédente rétablie).
-- `capDosRiche` (l. 563) — Description mise en forme gardée dans les exports (page HTML, Word, aperçu) : HTML de Capella filtré par capSafeHtml
-- `capDosContenu` (l. 575) — Contenu du dossier prêt à exporter : chapitres numérotés, descriptions (texte, et html : mise en forme d'origine filtrée), éléments, diagram
-- `capDosEnvoi` (l. 610) — Données exportées d'un dossier (page HTML, Word, aperçu) : contenu résolu sur le modèle chargé et informations d'envoi.
-- `capDosVisu` (l. 623) — 👁 Aperçu du rendu : la page HTML du dossier (ou, pour un 🧩 modèle, du rapport qu'il produirait, sans le créer)
-- `capDosVisuEcrire` (l. 643) — Écrit la page du rapport dans une fenêtre séparée (titre « 👁 … »).
-- `capDosVisuDetacher` (l. 653) — ⧉ Détache l'aperçu dans sa propre fenêtre (par exemple sur un autre écran) ; 👁 Aperçu l'actualise ensuite.
-- `capDosVisuOuvrir` (l. 666) — Fenêtre d'aperçu : page du rapport dans un cadre, bascule 📄 Lecture / 💬 Avec commentaires, 🖨 Imprimer, ⬇ Page HTML,
-- `capDosExport` (l. 698) — Exporte le dossier : page HTML à commenter ou document Word.
-- `capDosBout` (l. 716) — Élément au bout d'un échange : un port est remplacé par son propriétaire (fonction, composant), une Part par son type.
-- `capDosListeLignes` (l. 731) — Lignes d'un tableau d'éléments, lues sur le modèle chargé : nom, type, description ; ou pour des échanges :
-- `capDosB64` (l. 743) — Base64 d'un texte UTF-8 (SVG embarqué dans la page). @param {string} s @returns {string}
-- `capDosPage` (l. 757) — Page HTML autonome (hors ligne) du dossier : sommaire, chapitres numérotés, figures, commentaires par bloc,
-- `$` (l. 811)
-- `esc` (l. 812)
-- `dt` (l. 813)
-- `find` (l. 814)
-- `uid` (l. 815)
-- `ink` (l. 816)
-- `me` (l. 817)
-- `mark` (l. 818)
-- `chaps` (l. 819)
-- `counts` (l. 820)
-- `btn` (l. 822)
-- `zone` (l. 823)
-- `com` (l. 824)
-- `opts` (l. 828)
-- `formHtml` (l. 829)
-- `upd` (l. 832)
-- `updAll` (l. 835)
-- `tbl` (l. 836)
-- `para` (l. 839)
-- `node` (l. 840)
-- `voirId` (l. 862)
-- `toc` (l. 863)
-- `render` (l. 865)
-- `needMe` (l. 875)
-- `dl` (l. 893)
-- `base` (l. 894)
-- `capDocxHtml` (l. 917) — Description mise en forme (HTML filtré par capDosRiche) convertie en paragraphes Word : gras, italique, souligné,
-- `capDosDocx` (l. 986) — Document Word du dossier : page de titre (projet, auteur, consignes, mode d'emploi), sommaire, chapitres en styles
-- `capDosUnzip` (l. 1103) — Lit les fichiers d'une archive ZIP (méthodes « stored » et « deflate », décompression native du navigateur).
-- `capDosXmlTexte` (l. 1123) — Décode les entités XML d'un texte. @param {string} s @returns {string}
-- `capDosWText` (l. 1125) — Texte des runs d'un fragment WordprocessingML (paragraphes séparés par un saut de ligne). @param {string} xml @param {string} [tag] - 't' ou
-- `capDosLireDocx` (l. 1136) — Retours d'un document Word commenté : commentaires (rattachés au dernier signet « arc_… » qui les précède) et
-- `capDosLireFichier` (l. 1165) — Lit un fichier de retours : page HTML enregistrée par un relecteur, .json de ses retours, ou .docx commenté.
-- `capDosLirePage` (l. 1174) — @param {string} texte - Code HTML @returns {object|null} données de la page de relecture (sans l'exécuter)
-- `capDosImporter` (l. 1182) — Choisit et importe un ou plusieurs fichiers de retours (page HTML, .json, .docx).
-- `capDosFusion` (l. 1196) — Rattache des retours lus à leur dossier (même identifiant ; sinon dossier recréé depuis la page, ou dossier ouvert
-- `capDosVersRevue` (l. 1223) — Verse les retours non encore traités dans 💬 Revue : un commentaire par retour, cible = élément du bloc
+- `capDosFocus` (l. 490) — Place le curseur dans le titre (chapitre) ou le texte (bloc) qui vient d'être créé. @param {string} id - Bloc
+- `capDosInput` (l. 496) — Saisies de l'onglet 📑 : champs du dossier, titres, textes ; cases (description, éléments représentés).
+- `capDosDrop` (l. 520) — Dépôt d'une référence ou d'un texte dans le dossier ouvert.
+- `capDosDiagSvgs` (l. 545) — SVG des diagrammes d'une liste (la vue 🔲 Diagrammes Capella est ouverte le temps de l'export, puis la vue précédente rétablie).
+- `capDosRiche` (l. 564) — Description mise en forme gardée dans les exports (page HTML, Word, aperçu) : HTML de Capella filtré par capSafeHtml
+- `capDosContenu` (l. 576) — Contenu du dossier prêt à exporter : chapitres numérotés, descriptions (texte, et html : mise en forme d'origine filtrée), éléments, diagram
+- `capDosEnvoi` (l. 611) — Données exportées d'un dossier (page HTML, Word, aperçu) : contenu résolu sur le modèle chargé et informations d'envoi.
+- `capDosVisu` (l. 624) — 👁 Aperçu du rendu : la page HTML du dossier (ou, pour un 🧩 modèle, du rapport qu'il produirait, sans le créer)
+- `capDosVisuEcrire` (l. 644) — Écrit la page du rapport dans une fenêtre séparée (titre « 👁 … »).
+- `capDosVisuDetacher` (l. 654) — ⧉ Détache l'aperçu dans sa propre fenêtre (par exemple sur un autre écran) ; 👁 Aperçu l'actualise ensuite.
+- `capDosVisuOuvrir` (l. 667) — Fenêtre d'aperçu : page du rapport dans un cadre, bascule 📄 Lecture / 💬 Avec commentaires, 🖨 Imprimer, ⬇ Page HTML,
+- `capDosExport` (l. 699) — Exporte le dossier : page HTML à commenter ou document Word.
+- `capDosBout` (l. 717) — Élément au bout d'un échange : un port est remplacé par son propriétaire (fonction, composant), une Part par son type.
+- `capDosListeLignes` (l. 732) — Lignes d'un tableau d'éléments, lues sur le modèle chargé : nom, type, description ; ou pour des échanges :
+- `capDosB64` (l. 745) — Base64 d'un texte UTF-8 (SVG embarqué dans la page). @param {string} s @returns {string}
+- `capDosPage` (l. 759) — Page HTML autonome (hors ligne) du dossier : sommaire, chapitres numérotés, figures, commentaires par bloc,
+- `$` (l. 813)
+- `esc` (l. 814)
+- `dt` (l. 815)
+- `find` (l. 816)
+- `uid` (l. 817)
+- `ink` (l. 818)
+- `me` (l. 819)
+- `mark` (l. 820)
+- `chaps` (l. 821)
+- `counts` (l. 822)
+- `btn` (l. 824)
+- `zone` (l. 825)
+- `com` (l. 826)
+- `opts` (l. 830)
+- `formHtml` (l. 831)
+- `upd` (l. 834)
+- `updAll` (l. 837)
+- `tbl` (l. 838)
+- `para` (l. 841)
+- `node` (l. 842)
+- `voirId` (l. 864)
+- `toc` (l. 865)
+- `render` (l. 867)
+- `needMe` (l. 877)
+- `dl` (l. 895)
+- `base` (l. 896)
+- `capDocxHtml` (l. 919) — Description mise en forme (HTML filtré par capDosRiche) convertie en paragraphes Word : gras, italique, souligné,
+- `capDosDocx` (l. 988) — Document Word du dossier : page de titre (projet, auteur, consignes, mode d'emploi), sommaire, chapitres en styles
+- `capDosUnzip` (l. 1105) — Lit les fichiers d'une archive ZIP (méthodes « stored » et « deflate », décompression native du navigateur).
+- `capDosXmlTexte` (l. 1125) — Décode les entités XML d'un texte. @param {string} s @returns {string}
+- `capDosWText` (l. 1127) — Texte des runs d'un fragment WordprocessingML (paragraphes séparés par un saut de ligne). @param {string} xml @param {string} [tag] - 't' ou
+- `capDosLireDocx` (l. 1138) — Retours d'un document Word commenté : commentaires (rattachés au dernier signet « arc_… » qui les précède) et
+- `capDosLireFichier` (l. 1167) — Lit un fichier de retours : page HTML enregistrée par un relecteur, .json de ses retours, ou .docx commenté.
+- `capDosLirePage` (l. 1176) — @param {string} texte - Code HTML @returns {object|null} données de la page de relecture (sans l'exécuter)
+- `capDosImporter` (l. 1184) — Choisit et importe un ou plusieurs fichiers de retours (page HTML, .json, .docx).
+- `capDosFusion` (l. 1198) — Rattache des retours lus à leur dossier (même identifiant ; sinon dossier recréé depuis la page, ou dossier ouvert
+- `capDosVersRevue` (l. 1225) — Verse les retours non encore traités dans 💬 Revue : un commentaire par retour, cible = élément du bloc
 
 ## 62-liens-couches.js — 249 lignes
 
@@ -1603,7 +1720,7 @@
 - `capXlWire` (l. 195) — Branche les commandes de la sous-vue (après chaque rendu) : recherche, options, exports, nœuds du dessin.
 - `capXlExport` (l. 225) — Exporte le dessin affiché : SVG, PNG, CSV des liens, ou bloc dans le 📑 dossier de relecture ouvert.
 
-## 63-rapports-auto.js — 493 lignes
+## 63-rapports-auto.js — 496 lignes
 
 - `capDosGabarits` (l. 17) — @returns {{k:string, l:string, t:string}[]} plans types proposés (k : clé, l : libellé, t : description)
 - `capDosOutils` (l. 28) — Outils de construction d'un plan : blocs du dossier, éléments du modèle par couche, diagrammes par type.
@@ -1617,20 +1734,20 @@
 - `CAP_RAP_FILTRES` (l. 246) — Filtres d'une boucle ou d'un tableau automatique.
 - `CAP_RAP_DFILTRES` (l. 252) — Filtres d'une boucle sur des diagrammes (selon l'élément de la boucle englobante).
 - `CAP_RAP_AUTO` (l. 254) — Contenus automatiques proposés.
-- `capRapOpts` (l. 269) — Options d'une liste déroulante.
-- `capRapCouches` (l. 271) — @returns {{k:string,l:string}[]} couches proposées ('' : toutes)
-- `capRapBoucleHtml` (l. 278) — Réglages d'un chapitre « boucle » (sous son titre, dans l'éditeur du modèle).
-- `capRapAutoHtml` (l. 298) — Réglages d'un bloc « contenu automatique ».
-- `capRapAutoLib` (l. 323) — Libellé d'un bloc « contenu automatique ». @param {object} b @returns {string}
-- `capRapFill` (l. 331) — Remplace {nom}, {type}, {couche} par les valeurs de l'élément de la boucle, {sujet} par le 🎯 sujet du modèle.
-- `capRapFonctionsDe` (l. 339) — Fonctions allouées à un composant, à ses sous-composants et aux composants déployés sur lui.
-- `capRapSelect` (l. 353) — Éléments parcourus par une boucle (ou listés par un tableau automatique).
-- `capRapLie` (l. 380) — Vrai si un élément est lié à l'élément de la boucle englobante : fonction allouée au composant (ou impliquée dans la
-- `capRapEval` (l. 401) — Évalue les blocs d'un modèle pour un élément de boucle : boucles déroulées, contenus automatiques calculés,
-- `capRapGenerer` (l. 452) — ▶ Génère un rapport à partir d'un modèle personnalisé : nouveau dossier ordinaire, ouvert dans l'éditeur.
-- `capRapNouveau` (l. 463) — ✚ Nouveau modèle de rapport, prérempli d'un exemple de boucles (à adapter). @returns {object} modèle
-- `capRapJson` (l. 479) — Enregistre un modèle de rapport en .json (réutilisable dans un autre projet). @param {object} m
-- `capRapImporter` (l. 484) — Importe un ou plusieurs modèles de rapport (.json). @param {Window} [W] - Fenêtre d'où part la demande
+- `capRapOpts` (l. 270) — Options d'une liste déroulante.
+- `capRapCouches` (l. 272) — @returns {{k:string,l:string}[]} couches proposées ('' : toutes)
+- `capRapBoucleHtml` (l. 279) — Réglages d'un chapitre « boucle » (sous son titre, dans l'éditeur du modèle).
+- `capRapAutoHtml` (l. 299) — Réglages d'un bloc « contenu automatique ».
+- `capRapAutoLib` (l. 325) — Libellé d'un bloc « contenu automatique ». @param {object} b @returns {string}
+- `capRapFill` (l. 333) — Remplace {nom}, {type}, {couche} par les valeurs de l'élément de la boucle, {sujet} par le 🎯 sujet du modèle.
+- `capRapFonctionsDe` (l. 341) — Fonctions allouées à un composant, à ses sous-composants et aux composants déployés sur lui.
+- `capRapSelect` (l. 355) — Éléments parcourus par une boucle (ou listés par un tableau automatique).
+- `capRapLie` (l. 382) — Vrai si un élément est lié à l'élément de la boucle englobante : fonction allouée au composant (ou impliquée dans la
+- `capRapEval` (l. 403) — Évalue les blocs d'un modèle pour un élément de boucle : boucles déroulées, contenus automatiques calculés,
+- `capRapGenerer` (l. 455) — ▶ Génère un rapport à partir d'un modèle personnalisé : nouveau dossier ordinaire, ouvert dans l'éditeur.
+- `capRapNouveau` (l. 466) — ✚ Nouveau modèle de rapport, prérempli d'un exemple de boucles (à adapter). @returns {object} modèle
+- `capRapJson` (l. 482) — Enregistre un modèle de rapport en .json (réutilisable dans un autre projet). @param {object} m
+- `capRapImporter` (l. 487) — Importe un ou plusieurs modèles de rapport (.json). @param {Window} [W] - Fenêtre d'où part la demande
 
 ## 64-preferences.js — 297 lignes
 
@@ -1682,7 +1799,7 @@
 - `capDosPlanSss` (l. 162) — Plan SSS (DI-IPSC-81431) : spécification du système ou du sous-système et de sa qualification.
 - `capDosPlanSsdd` (l. 232) — Plan SSDD (DI-IPSC-81432) : conception du système ou du sous-système (architecture, exécution, interfaces).
 
-## 67-palette.js — 135 lignes
+## 67-palette.js — 137 lignes
 
 - `CAP_PAL_MAX` (l. 8)
 - `CAP_PAL_MAX_DIAG` (l. 9)
@@ -1693,8 +1810,8 @@
 - `capPalSearch` (l. 67) — Cherche les éléments du modèle et les diagrammes correspondant à une requête.
 - `capPalRow` (l. 84) — Ligne de résultat (élément ou diagramme) du menu ☰.
 - `capPalHtml` (l. 99) — HTML des résultats « Éléments du modèle » et « Diagrammes » du menu ☰ pour une requête ('' si aucun).
-- `capPalRecentHtml` (l. 116) — 🕘 Derniers éléments et diagrammes ouverts par la palette (menu ☰ sans requête ; '' si aucun).
-- `capPalOpen` (l. 127) — Ouvre un résultat de la palette : le panneau de détail d'un élément (en vues Capella) ou un diagramme.
+- `capPalRecentHtml` (l. 117) — 🕘 Derniers éléments et diagrammes ouverts par la palette (menu ☰ sans requête ; '' si aucun).
+- `capPalOpen` (l. 128) — Ouvre un résultat de la palette : le panneau de détail d'un élément (en vues Capella) ou un diagramme.
 
 ## 68-statut-revue.js — 168 lignes
 
@@ -1891,7 +2008,7 @@
 - `capScrSetData` (l. 376) — Remplace le bloc `cap-scripts-data` (📄 Ouvrir un projet de travail, 57) et recharge la console. @param {object} d - Bloc { bib, brouillon, 
 - `capScrRecharger` (l. 384) — Recharge la bibliothèque et le brouillon depuis la page (ouverture d'un projet).
 
-## 82-scripts-analyses.js — 150 lignes
+## 82-scripts-analyses.js — 151 lignes
 
 - `CAP_SCR_RELATIONS` (l. 9) — Relations de 🔗 Liens (CAP_LINK_SECTIONS) → relations publiques de l'API (noms d'Arcature) ; les décompositions ne sont pas reprises (childr
 - `capScrSnapshot` (l. 20) — Instantané du modèle affiché pour un script : éléments (attributs compris), relations, diagrammes et leurs éléments.
@@ -1900,7 +2017,7 @@
 - `capScrCellules` (l. 83) — Cellules d'une ligne de contrôle (HTML de capDiagHtml) : texte, ou { $el, name } pour une cellule qui désigne un élément.
 - `capScrControles` (l. 95) — Contrôles 🩺 de toutes les vues (ou d'une vue), avec le profil appliqué : lignes parsées depuis le HTML des sections.
 - `CAP_SCR_ANALYSES` (l. 107) — Analyses servies aux scripts : nom public → calcul (arguments du script, { $id } pour un élément).
-- `capScrAnalyse` (l. 144) — Calcule une analyse demandée par un script (console : requête du worker, ou exécution dans la page).
+- `capScrAnalyse` (l. 145) — Calcule une analyse demandée par un script (console : requête du worker, ou exécution dans la page).
 
 ## 83-fenetre-diagramme.js — 171 lignes
 
@@ -1956,7 +2073,7 @@
 - `capDetPopBoutons` (l. 97) — Boutons ⧉ des panneaux de détail de la page (créés au chargement du module ; enfoncés pendant que la fenêtre est ouverte), et 🎓 de la visit
 - `capDetPopWatch` (l. 112) — Observe les contenus des panneaux de détail : tout changement est recopié dans la fenêtre séparée ouverte.
 
-## 87-sysml.js — 1041 lignes
+## 87-sysml.js — 1060 lignes
 
 - `CAP_SY_VUES_CAPELLA` (l. 20) — Vues propres à Capella, sans données pour un modèle SysML v2 (retirées des menus en Essentiel, grisées en Complet).
 - `CAP_SY_REL_STYLE` (l. 23) — Couleur et trait des relations SysML dans la 🗺 Relation Map (clé RCFG : « sysml:<relation> »).
@@ -2005,31 +2122,32 @@
 - `capSyVuesCss` (l. 554) — Pose une fois la feuille de styles des vues du lecteur dans la page (`ArcatureLecteurSysml.svgCss`, restreinte par `capSyCssPortee`).
 - `capSyVuesTheme` (l. 561) — Change le thème des SVG affichés quand celui d'Arcalyse change (appelée par `applyTheme`, 02) ou que la barre en choisit un autre.
 - `capSyVueOuvrir` (l. 567) — Ouvre une vue du lecteur dans 🔲 Diagrammes (explorateur, panneau de détail, 🔍 palette, 💬 Revue, ◀ ▶ historique).
-- `capSyRevCtx` (l. 579) — Contexte de la vue affichée pour les notes de 💬 Revue (55) : identifiant « sy:<clé> », nom, SVG, zone qui porte le calque.
-- `capSyTexteHtml` (l. 591) — Rendu textuel d'une vue coloré pour la lecture : titre, sections, « mots-clés », noms, types, compartiments, liens « a → b [genre] ».
-- `capSyCameoPossible` (l. 624) — Vrai si la vue peut être dessinée au style Cameo : diagramme du fichier dessiné par Cameo (CATIA Magic) ou Enterprise Architect.
-- `capSyCameoActif` (l. 632) — Vrai si la vue est dessinée au style Cameo : vue de Cameo ou d'Enterprise Architect, et réglage « Style Cameo » de 🔲 Diagrammes
-- `capSyDessin` (l. 646) — Dessin d'une vue tel qu'il est affiché : celui d'Arcalyse, ou, au style Cameo, le dessin du lecteur au style du fichier
-- `capSyDocument` (l. 663) — Document SVG autonome d'une vue, au style affiché (Arcalyse ou Cameo) : exports, planches, ⧉ comparaison, ⇄ avant / après.
-- `capSyCarteRender` (l. 665)
-- `capSyVuesRender` (l. 684) — Partie droite de la vue 🔲 pour une lecture SysML / UML (conteneur `#cdg-sy`, dans l'enveloppe de 54) : ligne 1 (identité, recherche,
-- `capSyZoomPoser` (l. 779) — Applique un zoom au dessin : largeur et hauteur du SVG (facteur, ou 0 = ajusté à la largeur du conteneur, entre 0,2 et 1,5).
-- `capSyPct` (l. 786) — Pourcentage de zoom affiché dans la ligne 2 (100 % = taille du dessin du lecteur). @param {HTMLElement} box - Conteneur `#cdg-sy`
-- `capSyZoom` (l. 798) — Zoom de la vue affichée : facteur multiplicatif, 0 = ajusté à la largeur, `tout` = toute la vue visible (⤢), `reel` = 100 % (1:1) ;
-- `capSyDefilerVers` (l. 818) — Fait défiler le conteneur pour amener un groupe du SVG au centre de la partie visible.
-- `capSyCentrer` (l. 827) — ⌖ Centre la vue sur l'élément choisi (`sel`), sinon sur le résultat courant de la recherche ; sans l'un ni l'autre, montre toute la vue.
-- `capSyChercher` (l. 839) — 🔍 Recherche dans le dessin : formes et liens (`[data-sem]`) dont le texte propre contient la saisie ; résultats marqués `sy-hit`,
-- `capSyFiltresAppliquer` (l. 858) — ⧩ Filtres d'affichage appliqués au SVG (classe `sy-off`) : liens d'un genre masqué, étiquettes des liens, compartiments. Les liens sont
-- `capSyFiltresBadge` (l. 868) — Met à jour le bouton ⧩ (actif, nombre de filtres engagés). @param {HTMLElement} box - Conteneur `#cdg-sy`
-- `capSyExporter` (l. 878) — ⬇ Export de la vue affichée : SVG (document autonome du lecteur, au thème affiché), PNG ×1 / ×2 (fond clair), impression (fenêtre
-- `capSyTexteZoom` (l. 899) — Taille du texte du rendu ≡ Texte (facteur multiplicatif, ou 0 = taille normale), entre 0,5 et 3.
-- `capSyVuesMain` (l. 910) — Déplacement à la main (glisser sur la vue) et zoom à la molette avec Ctrl, comme la visionneuse Capella ; un glisser n'ouvre pas l'élément.
-- `capSyCarte` (l. 933) — ▣ Carte de la vue, comme le Zoom de Cameo : boîte de taille fixe (sous l'explorateur : largeur du volet × hauteur réglée par le séparateur
-- `capSyGrille` (l. 983) — # Grille du dessin d'une vue des lecteurs (comme la grille de la visionneuse Capella) : quadrillage fin tous les 10 unités et marqué
-- `capSyGrilleBascule` (l. 995) — Affiche ou masque la # grille de la vue ouverte (bouton # de la ligne 1, touche G). @param {HTMLElement} box - Conteneur `#cdg-sy`
-- `capSysmlActif` (l. 1021) — Le modèle affiché vient-il d'une lecture SysML v2 (et non UML / SysML v1, servis par le même chemin : 88) ? @returns {boolean}
-- `capIcoSysml` (l. 1027) — Corps SVG (viewBox 0 0 16 16) de l'icône d'une métaclasse SysML v2, ou '' (icône générique de 84).
-- `capIcoSysmlId` (l. 1036) — Icône SysML v2 d'un élément du modèle affiché (marques de l'élément : direction, rôle…), ou '' s'il n'en a pas.
+- `capSyLienDiagramme` (l. 582) — Vue vers laquelle mène une forme d'un diagramme de Cameo ou d'Enterprise Architect (`data-diag` posé par le lecteur UML :
+- `capSyRevCtx` (l. 591) — Contexte de la vue affichée pour les notes de 💬 Revue (55) : identifiant « sy:<clé> », nom, SVG, zone qui porte le calque.
+- `capSyTexteHtml` (l. 603) — Rendu textuel d'une vue coloré pour la lecture : titre, sections, « mots-clés », noms, types, compartiments, liens « a → b [genre] ».
+- `capSyCameoPossible` (l. 636) — Vrai si la vue peut être dessinée au style Cameo : diagramme du fichier dessiné par Cameo (CATIA Magic) ou Enterprise Architect.
+- `capSyCameoActif` (l. 644) — Vrai si la vue est dessinée au style Cameo : vue de Cameo ou d'Enterprise Architect, et réglage « Style Cameo » de 🔲 Diagrammes
+- `capSyDessin` (l. 658) — Dessin d'une vue tel qu'il est affiché : celui d'Arcalyse, ou, au style Cameo, le dessin du lecteur au style du fichier
+- `capSyDocument` (l. 675) — Document SVG autonome d'une vue, au style affiché (Arcalyse ou Cameo) : exports, planches, ⧉ comparaison, ⇄ avant / après.
+- `capSyCarteRender` (l. 677)
+- `capSyVuesRender` (l. 696) — Partie droite de la vue 🔲 pour une lecture SysML / UML (conteneur `#cdg-sy`, dans l'enveloppe de 54) : ligne 1 (identité, recherche,
+- `capSyZoomPoser` (l. 798) — Applique un zoom au dessin : largeur et hauteur du SVG (facteur, ou 0 = ajusté à la largeur du conteneur, entre 0,2 et 1,5).
+- `capSyPct` (l. 805) — Pourcentage de zoom affiché dans la ligne 2 (100 % = taille du dessin du lecteur). @param {HTMLElement} box - Conteneur `#cdg-sy`
+- `capSyZoom` (l. 817) — Zoom de la vue affichée : facteur multiplicatif, 0 = ajusté à la largeur, `tout` = toute la vue visible (⤢), `reel` = 100 % (1:1) ;
+- `capSyDefilerVers` (l. 837) — Fait défiler le conteneur pour amener un groupe du SVG au centre de la partie visible.
+- `capSyCentrer` (l. 846) — ⌖ Centre la vue sur l'élément choisi (`sel`), sinon sur le résultat courant de la recherche ; sans l'un ni l'autre, montre toute la vue.
+- `capSyChercher` (l. 858) — 🔍 Recherche dans le dessin : formes et liens (`[data-sem]`) dont le texte propre contient la saisie ; résultats marqués `sy-hit`,
+- `capSyFiltresAppliquer` (l. 877) — ⧩ Filtres d'affichage appliqués au SVG (classe `sy-off`) : liens d'un genre masqué, étiquettes des liens, compartiments. Les liens sont
+- `capSyFiltresBadge` (l. 887) — Met à jour le bouton ⧩ (actif, nombre de filtres engagés). @param {HTMLElement} box - Conteneur `#cdg-sy`
+- `capSyExporter` (l. 897) — ⬇ Export de la vue affichée : SVG (document autonome du lecteur, au thème affiché), PNG ×1 / ×2 (fond clair), impression (fenêtre
+- `capSyTexteZoom` (l. 918) — Taille du texte du rendu ≡ Texte (facteur multiplicatif, ou 0 = taille normale), entre 0,5 et 3.
+- `capSyVuesMain` (l. 929) — Déplacement à la main (glisser sur la vue) et zoom à la molette avec Ctrl, comme la visionneuse Capella ; un glisser n'ouvre pas l'élément.
+- `capSyCarte` (l. 952) — ▣ Carte de la vue, comme le Zoom de Cameo : boîte de taille fixe (sous l'explorateur : largeur du volet × hauteur réglée par le séparateur
+- `capSyGrille` (l. 1002) — # Grille du dessin d'une vue des lecteurs (comme la grille de la visionneuse Capella) : quadrillage fin tous les 10 unités et marqué
+- `capSyGrilleBascule` (l. 1014) — Affiche ou masque la # grille de la vue ouverte (bouton # de la ligne 1, touche G). @param {HTMLElement} box - Conteneur `#cdg-sy`
+- `capSysmlActif` (l. 1040) — Le modèle affiché vient-il d'une lecture SysML v2 (et non UML / SysML v1, servis par le même chemin : 88) ? @returns {boolean}
+- `capIcoSysml` (l. 1046) — Corps SVG (viewBox 0 0 16 16) de l'icône d'une métaclasse SysML v2, ou '' (icône générique de 84).
+- `capIcoSysmlId` (l. 1055) — Icône SysML v2 d'un élément du modèle affiché (marques de l'élément : direction, rôle…), ou '' s'il n'en a pas.
 
 ## 88-uml.js — 460 lignes
 
@@ -2066,7 +2184,7 @@
 - `capUmlDashCatalog` (l. 438) — Indicateurs 🧬 UML / SysML v1 du 📐 tableau de bord (vides pour un autre modèle) ; appelée par `capSyDashCatalog` (87).
 - `capRenderUml` (l. 455) — Vue 🧬 UML / SysML v1 (sous-vue `uml` de 🔬 Analyses) : celle de 87 (éléments, liaisons, 🩺 diagnostics) pour une lecture UML.
 
-## 89-ia-outils.js — 659 lignes
+## 89-ia-outils.js — 673 lignes
 
 - `CAP_IA_MAX` (l. 13) — Nombre maximum de lignes rendues par une liste.
 - `CAP_IA_TYPES_GARDES` (l. 15) — Types techniques (CAP_TECHNICAL_TYPES) gardés dans les types principaux du résumé.
@@ -2103,13 +2221,14 @@
 - `capIaElement` (l. 372) — Fiche d'un élément : identité, chemin, description, propriétés, références, enfants, relations, diagrammes ; pour un modèle SysML ou UML,
 - `capIaTracabilite` (l. 421) — Traçabilité inter-couches (liens *Realization) : chaîne d'un élément, couverture par couche, ou éléments non couverts.
 - `capIaTraceLecture` (l. 467) — Traçabilité d'un modèle lu par un lecteur d'Arcature (SysML v2, UML / SysML v1) : liens satisfy, verify, deriveReqt, refine, trace,
-- `capIaControles` (l. 511) — Contrôles 🩺 (profil appliqué) : synthèse des contrôles en défaut, ou lignes d'une vue. Modèle SysML ou UML : seulement la validation
-- `capIaDiagramme` (l. 530) — Diagrammes : liste filtrée et paginée, ou un diagramme et les éléments qu'il montre (avec le rendu textuel d'une vue d'un lecteur
-- `capIaSortieTexte` (l. 555) — Sortie d'un script (lots de l'API) mise en texte : lignes, tableaux (tabulations), fichiers ; éléments notés « nom [E12] ».
-- `capIaScript` (l. 579) — Exécute un script de l'API (lecture seule) dans un worker isolé, sans interaction : ui.ask rend la valeur par défaut,
-- `CAP_IA_OUTILS` (l. 610) — Catalogue des outils : nom (anglais, comme l'API), description et paramètres (schéma JSON), calcul.
-- `capIaOutils` (l. 642) — Définitions des outils (sans leur calcul) au format attendu par MCP : name, description, inputSchema.
-- `capIaAppel` (l. 652) — Appelle un outil sur le modèle chargé.
+- `capIaMetriques` (l. 511) — Indicateurs du 📐 tableau de bord (outil metrics) : liste filtrée et paginée (clé, groupe, libellé, résumé), ou valeur
+- `capIaControles` (l. 522) — Contrôles 🩺 (profil appliqué) : synthèse des contrôles en défaut, ou lignes d'une vue. Modèle SysML ou UML : seulement la validation
+- `capIaDiagramme` (l. 541) — Diagrammes : liste filtrée et paginée, ou un diagramme et les éléments qu'il montre (avec le rendu textuel d'une vue d'un lecteur
+- `capIaSortieTexte` (l. 566) — Sortie d'un script (lots de l'API) mise en texte : lignes, tableaux (tabulations), fichiers ; éléments notés « nom [E12] ».
+- `capIaScript` (l. 590) — Exécute un script de l'API (lecture seule) dans un worker isolé, sans interaction : ui.ask rend la valeur par défaut,
+- `CAP_IA_OUTILS` (l. 621) — Catalogue des outils : nom (anglais, comme l'API), description et paramètres (schéma JSON), calcul.
+- `capIaOutils` (l. 656) — Définitions des outils (sans leur calcul) au format attendu par MCP : name, description, inputSchema.
+- `capIaAppel` (l. 666) — Appelle un outil sur le modèle chargé.
 
 ## 90-tableaux-cameo.js — 493 lignes
 

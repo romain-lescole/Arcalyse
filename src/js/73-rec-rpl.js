@@ -138,5 +138,5 @@ function capRecDashCatalog(add){
   add(G,'rec.ok',_L('REC / RPL — taux de répliques conformes à leur REC'),'pct',()=>R().rpls.length?capDashPct(R().rpls,r=>r.rec&&!capRecEcarts(r)):null);
   add(G,'rec.els',_L('REC / RPL — éléments du modèle sous catalogue'),'n',()=>({n:Object.keys(R().byEl).length}));
   add(G,'rec.by',_L('REC / RPL — répliques par REC'),'series',()=>({cats:R().recs.map(r=>({l:r.name, v:r.rpls.length})).filter(c=>c.v)}));
-  add(_L('Contrôles'),'chk.rec',_L('Contrôles REC / RPL'),'series',()=>({cats:capChkFilter(capRecChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length})).filter(x=>x.v)}));
+  add(_L('Contrôles'),'chk.rec',_L('Contrôles REC / RPL'),'series',()=>({cats:capChkFilter(capRecChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length, ids:capDashIdsItems(x.items)})).filter(x=>x.v)}));
 }

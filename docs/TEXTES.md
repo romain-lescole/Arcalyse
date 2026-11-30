@@ -1,6 +1,6 @@
 # Textes affichés par l'application
 
-Généré par `node tools/textes.js --en` — 10614 textes. Ne pas modifier ce fichier : corriger le texte dans le fichier source à la ligne indiquée, puis régénérer.
+Généré par `node tools/textes.js --en` — 11069 textes. Ne pas modifier ce fichier : corriger le texte dans le fichier source à la ligne indiquée, puis régénérer.
 L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 
 
@@ -633,191 +633,192 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 339 | propriétés et valeurs | properties and values |
 | 339 | ports, pins et paramètres : sens, type, connexions | ports, pins and parameters: direction, type, connections |
 | 339 | présence sur les diagrammes | presence on diagrams |
-| 351 | Familles usuelles | Common families |
-| 352 | Types du modèle | Model types |
-| 353 | Stéréotypes | Stereotypes |
-| 354 | (absent du modèle) | (not in the model) |
-| 365 | toutes les relations | all relationships |
-| 377 | select data- | (inchangé, hors _L) |
-| 377 | Type d'élément : famille usuelle, type exact ou stéréotype du modèle | Element type: common family, exact type or stereotype of the model |
+| 340 | indicateurs du tableau de bord : valeur, détail, objectif | dashboard indicators: value, detail, target |
+| 352 | Familles usuelles | Common families |
+| 353 | Types du modèle | Model types |
+| 354 | Stéréotypes | Stereotypes |
+| 355 | (absent du modèle) | (not in the model) |
+| 366 | toutes les relations | all relationships |
 | 378 | select data- | (inchangé, hors _L) |
-| 378 | Où chercher : « élément englobant » = élément de la boucle englobante, sinon 🎯 sujet du modèle | Where to look: “enclosing element” = element of the enclosing loop, otherwise the template's 🎯 subject |
-| 380 | Choisir le paquetage ou le bloc où chercher | Choose the package or block to search in |
-| 380 | 📍 Choisir… | 📍 Choose… |
-| 382 | select data- | (inchangé, hors _L) |
-| 382 | Relation (liaisons du lecteur, relations Capella) | Relationship (reader links, Capella relationships) |
+| 378 | Type d'élément : famille usuelle, type exact ou stéréotype du modèle | Element type: common family, exact type or stereotype of the model |
+| 379 | select data- | (inchangé, hors _L) |
+| 379 | Où chercher : « élément englobant » = élément de la boucle englobante, sinon 🎯 sujet du modèle | Where to look: “enclosing element” = element of the enclosing loop, otherwise the template's 🎯 subject |
+| 381 | Choisir le paquetage ou le bloc où chercher | Choose the package or block to search in |
+| 381 | 📍 Choisir… | 📍 Choose… |
 | 383 | select data- | (inchangé, hors _L) |
-| 383 | Partir de l'élément (et de son type) ou de tout son intérieur | Start from the element (and its type) or from all its inside |
-| 383 | de l'élément | from the element |
-| 383 | de l'élément et de son intérieur | from the element and its inside |
-| 384 | Définir le chemin suivi depuis l'élément englobant | Define the path followed from the enclosing element |
-| 385 | Chercher aussi depuis ce qui type l'élément (bloc d'une part, part def d'une part…) | Also search from what types the element (block of a part, part def of a part…) |
-| 385 | et son type | and its type |
-| 386 | input data- | (inchangé, hors _L) |
-| 386 | nom contient… | name contains… |
+| 383 | Relation (liaisons du lecteur, relations Capella) | Relationship (reader links, Capella relationships) |
+| 384 | select data- | (inchangé, hors _L) |
+| 384 | Partir de l'élément (et de son type) ou de tout son intérieur | Start from the element (and its type) or from all its inside |
+| 384 | de l'élément | from the element |
+| 384 | de l'élément et de son intérieur | from the element and its inside |
+| 385 | Définir le chemin suivi depuis l'élément englobant | Define the path followed from the enclosing element |
+| 386 | Chercher aussi depuis ce qui type l'élément (bloc d'une part, part def d'une part…) | Also search from what types the element (block of a part, part def of a part…) |
+| 386 | et son type | and its type |
 | 387 | input data- | (inchangé, hors _L) |
-| 387 | texte contient (a\|b)… | text contains (a\|b)… |
-| 387 | Expression cherchée dans le nom, la description et les propriétés (« \| » : ou) | Expression searched in the name, description and properties (“\|”: or) |
-| 388 | select data- | (inchangé, hors _L) |
-| 388 | ordre du modèle | model order |
-| 388 | par nom | by name |
-| 398 | Colonnes : Élément | Columns: Element |
-| 400 | attribut (ex. Requirement.text) | attribute (e.g. Requirement.text) |
-| 401 | → (ligne → eux) | → (row → them) |
-| 401 | ← (eux → ligne) | ← (them → row) |
-| 402 | Définir le chemin suivi depuis chaque ligne | Define the path followed from each row |
-| 403 | Titre de la colonne | Column title |
-| 404 | Retirer la colonne | Remove the column |
-| 405 | Ajouter une colonne | Add a column |
-| 405 | ＋ Colonne | ＋ Column |
-| 423 | 🎯 Sujet du rapport | 🎯 Report subject |
-| 424 | Retirer le sujet | Remove the subject |
-| 424 | aucun : les boucles partent du modèle entier | none: loops start from the whole model |
-| 425 | Choisir le système ou le sous-système décrit (bloc, part…) | Choose the system or subsystem described (block, part…) |
-| 425 | 📍 Choisir… | 📍 Choose… |
-| 426 | Le même modèle sert pour un sous-système : changez seulement le sujet. | The same template works for a subsystem: just change the subject. |
-| 464 | Chargez d'abord un modèle. | Load a model first. |
-| 469 | ✨ Chemin | ✨ Path |
-| 470 | La dernière étape peut être une valeur (nom, attribut…). | The last step can be a value (name, attribute…). |
-| 471 | Étapes | Steps |
-| 471 | ＋ Étape | ＋ Step |
-| 474 | Annuler | Cancel |
-| 474 | 💾 Enregistrer | 💾 Save |
-| 480 | Type de départ | Start type |
-| 481 | Propriété de l'étape | Property of step … |
-| 481 | — choisir une propriété — | — choose a property — |
-| 482 | Supprimer cette étape et les suivantes | Delete this step and the following ones |
-| 488 | ▣ Résultat pour cet élément | ▣ Result for this element |
-| 493 | Chaque étape doit avoir une propriété. | Each step must have a property. |
-| 562 | Chargez d'abord un modèle. | Load a model first. |
-| 563 | [À compléter — | [To be completed — …] |
-| 568 | Satisfaite par | Satisfied by |
-| 568 | Vérifiée par | Verified by |
-| 570 | Exigences repérées : | Requirements found: … |
-| 573 | Entrées | Inputs |
-| 573 | Sorties | Outputs |
-| 576 | Domaine d'application | Scope |
-| 577 | Identification | Identification |
-| 577 | identification complète : numéro, titre, abréviation, version, édition du système ou du sous-système | full identification: number, title, abbreviation, version, release of the system or subsystem |
-| 578 | Présentation du système | System presentation |
-| 579 | objet général du système, nature, historique, parties prenantes (client, utilisateurs, développeur, soutien), sites d'exploitation | general purpose of the system, nature, history, stakeholders (acquirer, user, developer, support agencies), operating sites |
-| 580 | Présentation du document | Document overview |
-| 580 | exigences de sécurité ou de confidentialité liées à l'usage du document | security or privacy considerations associated with its use |
-| 581 | Documents de référence | Reference documents |
-| 581 | numéro, titre, révision et date de tous les documents cités, et leur origine | number, title, revision and date of all documents referenced, and their source |
-| 582 | Traçabilité des exigences | Requirements traceability |
-| 582 | Exigences et éléments liés | Requirements and linked elements |
-| 583 | Satisfaite par | Satisfied by |
-| 583 | Vérifiée par | Verified by |
-| 583 | Dérivée, raffinée, tracée | Derived, refined, traced |
-| 584 | traçabilité de chaque exigence vers les exigences du niveau supérieur qu'elle couvre, et inversement | traceability of each requirement to the higher-level requirements it addresses, and the reverse |
-| 585 | Notes | Notes |
-| 585 | informations générales : sigles, abréviations, glossaire | general information: acronyms, abbreviations, glossary |
-| 587 | Ce document spécifie les exigences du système (ou du sous-système) et les méthodes à employer pour vérifier que chacune est satisfaite (plan MIL-STD-498, DID DI-IPSC-81431). Il est produit à partir du modèle SysML, puis complété. | This document specifies the requirements for the system (or subsystem) and the methods to be used to ensure that each requirement has been met (MIL-STD-498 outline, DID DI-IPSC-81431). It is produced from the SysML model, then completed. |
-| 588 | Exigences | Requirements |
-| 589 | États et modes requis | Required states and modes |
-| 590 | états et modes dans lesquels le système doit fonctionner, et exigences propres à chacun | states and modes in which the system is required to operate, and the requirements of each |
-| 591 | Exigences de capacité du système | System capability requirements |
-| 592 | exigences de capacité : comportement attendu, performances, conditions, réaction aux situations imprévues | capability requirements: required behavior, performance, conditions, response to unexpected situations |
-| 593 | exigences fonctionnelles et de performances de cette capacité | functional and performance requirements of this capability |
-| 594 | Exigences d'interfaces externes | External interface requirements |
-| 595 | Identification des interfaces et diagrammes | Interface identification and diagrams |
-| 596 | identification des interfaces externes, entités concernées, interfaces fixées et à développer | identification of external interfaces, interfacing entities, fixed interfaces and interfaces being developed |
-| 597 | exigences de l'interface avec cet acteur | requirements of the interface with this actor |
-| 599 | priorité de l'interface, type (temps réel, stockage…), éléments de données (format, unités, précision, fréquence), protocoles, caractéristiques physiques | interface priority, type (real-time, storage…), data elements (format, units, accuracy, frequency), protocols, physical characteristics |
-| 600 | Exigences d'interfaces internes | System internal interface requirements |
-| 601 | Exigences sur les données internes | System internal data requirements |
-| 601 | Objets échangés | Exchanged items |
-| 601 | Interfaces | Interfaces |
-| 603 | Exigences d'adaptation | Adaptation requirements |
-| 603 | adaptation\|param[eé]tr\|configur\|site | ❌ |
-| 603 | données dépendantes de l'installation ou paramètres d'exploitation à fournir | installation-dependent data or operational parameters to be provided |
-| 604 | Exigences de sécurité (sûreté) | Safety requirements |
-| 604 | s[ûu]ret[ée]\|safety\|danger\|risque\|hazard | ❌ |
-| 604 | prévention ou réduction des risques pour les personnes, les biens et l'environnement | prevention or minimization of hazards to personnel, property and the environment |
-| 605 | Exigences de sécurité et de confidentialité | Security and privacy requirements |
-| 605 | security\|confidential\|privacy\|cyber\|chiffr\|authentif | (inchangé, hors _L) |
-| 605 | environnement de sécurité, type et degré de sécurité ou de confidentialité, critères de certification | security environment, type and degree of security or privacy, certification criteria |
-| 606 | Exigences d'environnement du système | System environment requirements |
-| 606 | environnement\|environment\|temp[ée]rature\|vibration\|humidit\|climat\|thermal\|thermique | ❌ |
-| 606 | environnement d'utilisation : matériel, système d'exploitation, conditions climatiques, mécaniques… | environment of use: hardware, operating system, climatic and mechanical conditions… |
-| 607 | Exigences sur les ressources informatiques | Computer resource requirements |
-| 608 | Matériel informatique | Computer hardware requirements |
-| 608 | mat[ée]riel\|hardware\|processeur\|processor\|calculateur\|computer | ❌ |
-| 608 | matériel informatique à utiliser : nombre, type, taille, capacité | computer hardware to be used: number, type, size, capacity |
-| 609 | Utilisation des ressources matérielles | Computer hardware resource utilization requirements |
-| 609 | m[ée]moire\|memory\|\bcpu\b\|bande passante\|bandwidth\|power\|puissance | ❌ |
-| 609 | marges d'utilisation : processeur, mémoire, entrées / sorties, stockage, réseau | utilization margins: processor, memory, input/output, storage, network |
-| 610 | Logiciel informatique | Computer software requirements |
-| 610 | logiciel\|software\|operating system | (inchangé, hors _L) |
-| 610 | logiciels à utiliser ou à intégrer : système d'exploitation, bases de données, bibliothèques | software to be used or incorporated: operating system, databases, libraries |
-| 611 | Communications informatiques | Computer communications requirements |
-| 611 | r[ée]seau\|network\|communication\|protocol\|downlink\|liaison | ❌ |
-| 611 | communications : localisation, configuration, débit, protocoles | communications: location, configuration, transmission rates, protocols |
-| 612 | Facteurs de qualité du système | System quality factors |
-| 612 | qualit\|fiabilit\|reliab\|maintenab\|disponib\|availab\|testab\|portab\|usab | (inchangé, hors _L) |
-| 612 | fiabilité, maintenabilité, disponibilité, souplesse, portabilité, réutilisabilité, testabilité, facilité d'utilisation | reliability, maintainability, availability, flexibility, portability, reusability, testability, usability |
-| 613 | Contraintes de conception et de construction | Design and construction constraints |
-| 614 | Exigences de contraintes | Constraint requirements |
-| 614 | contrainte\|constraint\|impos\|norme\|standard\|masse\|mass | (inchangé, hors _L) |
-| 615 | contraintes de conception et de construction : architecture imposée, composants, normes, matériaux, réutilisation | design and construction constraints: imposed architecture, components, standards, materials, reuse |
-| 616 | Exigences liées au personnel | Personnel-related requirements |
-| 616 | personnel\|op[ée]rateur\|operator\|ergonom\|human | ❌ |
-| 616 | effectifs, compétences, postes de travail, facteurs humains | number of people, skills, workstations, human factors |
-| 617 | Exigences liées à la formation | Training-related requirements |
-| 617 | formation\|training | (inchangé, hors _L) |
-| 617 | formation à fournir : matériel, logiciels, documentation, simulateurs | training to be provided: equipment, software, documentation, simulators |
-| 618 | Exigences liées à la logistique | Logistics-related requirements |
-| 618 | logisti\|maintenance\|soutien\|rechange\|spare\|maintain | (inchangé, hors _L) |
-| 618 | maintenance, soutien logiciel, transport, approvisionnement, installations | maintenance, software support, transportation, supply, facilities |
-| 619 | Autres exigences | Other requirements |
-| 619 | autres exigences : documentation à fournir, etc. | other requirements: documentation to be delivered, etc. |
-| 620 | Exigences d'emballage | Packaging requirements |
-| 620 | emballage\|packag\|conditionnement\|livraison | (inchangé, hors _L) |
-| 620 | emballage, marquage, manutention pour la livraison | packaging, labeling and handling for delivery |
-| 621 | Priorité et criticité des exigences | Precedence and criticality of requirements |
-| 621 | Exigences du périmètre | Requirements in the scope |
-| 621 | ordre de priorité, criticité ou poids des exigences (sûreté, sécurité, confidentialité…) | order of precedence, criticality or weighting of requirements (safety, security, privacy…) |
-| 622 | Dispositions de qualification | Qualification provisions |
-| 622 | Méthodes : Démonstration · Essai · Analyse · Inspection · Méthodes particulières (simulations, maquettes…). La colonne « Vérification » reprend l'attribut ou la propriété de chaque exigence. | Methods: Demonstration · Test · Analysis · Inspection · Special qualification methods (simulations, mock-ups…). The “Verification” column shows the attribute or property of each requirement. |
-| 623 | Méthode de qualification de chaque exigence | Qualification method of each requirement |
-| 623 | Vérifiée par | Verified by |
-| 623 | Vérification | Verification |
-| 624 | méthode de qualification de chaque exigence de la section 3 | qualification method for each requirement of section 3 |
-| 627 | Ce document décrit la conception du système (ou du sous-système) dans son ensemble et son architecture (plan MIL-STD-498, DID DI-IPSC-81432). Il est produit à partir du modèle SysML, puis complété. | This document describes the system-wide design and the architectural design of the system (or subsystem) (MIL-STD-498 outline, DID DI-IPSC-81432). It is produced from the SysML model, then completed. |
-| 628 | Décisions de conception à l'échelle du système | System-wide design decisions |
-| 628 | Entrées et sorties (échanges avec l'extérieur) | Inputs and outputs (exchanges with the outside) |
-| 629 | décisions de conception à l'échelle du système : comportement vu de l'utilisateur, entrées et sorties, réactions aux conditions anormales, bases de données, choix de sûreté et de sécurité, justification des choix | system-wide design decisions: behavior from the user's point of view, inputs and outputs, response to abnormal conditions, databases, safety and security choices, rationale |
-| 630 | Architecture du système | System architecture |
-| 631 | Composants du système | System components |
-| 631 | Composants | Components |
-| 633 | Fonctions allouées | Allocated functions |
-| 634 | Ports | Ports |
-| 635 | rôle du composant, exigences qui lui sont allouées, type (matériel, logiciel, manuel), état de développement (nouveau, réutilisé), ressources informatiques | purpose of the component, requirements allocated to it, type (hardware, software, manual), development status (new, reused), computer resources |
-| 636 | Concept d'exécution | Concept of execution |
-| 638 | concept d'exécution entre les composants : flux de commande et de données, comportement dynamique, états et modes, séquencement, concurrence, gestion des erreurs | concept of execution among the components: control and data flow, dynamic behavior, states and modes, sequencing, concurrency, error handling |
-| 639 | Conception des interfaces | Interface design |
-| 640 | Identification des interfaces et diagrammes | Interface identification and diagrams |
-| 640 | Interfaces | Interfaces |
-| 641 | identification des interfaces entre composants et avec l'extérieur, entités concernées | identification of interfaces among components and with external entities, interfacing entities |
-| 643 | type d'interface, éléments de données (format, unités, précision, fréquence, priorité), protocoles, caractéristiques physiques | interface type, data elements (format, units, accuracy, frequency, priority), protocols, physical characteristics |
-| 645 | — modèle SysML | — SysML template |
-| 648 | Document produit automatiquement à partir du modèle, puis complété : relisez chaque chapitre et commentez ce qui est faux, manquant ou ambigu. | Document produced automatically from the model, then completed: read each chapter and comment on what is wrong, missing or ambiguous. |
-| 651 | ✔ Modèle | ✔ … template created…: adjust loops and contents, then ▶ Generate the report |
-| 651 | créé | ✔ … template created…: adjust loops and contents, then ▶ Generate the report |
-| 651 | : adaptez boucles et contenus, puis ▶ Générer le rapport | ✔ … template created…: adjust loops and contents, then ▶ Generate the report |
-| 651 | pour « | ❌ |
-| 658 | Mon modèle de rapport | My report template |
-| 661 | Objet | Purpose |
-| 661 | [À rédiger — objet du document] | [To be written — purpose of the document] |
-| 664 | Fonctions allouées | Allocated functions |
-| 665 | Exigences | Requirements |
-| 665 | Satisfaite par | Satisfied by |
-| 672 | Plans livrés comme 🧩 modèles : boucles, portées et contenus se règlent, puis ▶ Générer le rapport | Outlines delivered as 🧩 templates: adjust loops, scopes and contents, then ▶ Generate the report |
-| 672 | 🧩 Plans SysML à adapter | 🧩 SysML outlines to adapt |
-| 673 | SSS — modèle SysML à adapter | SSS — SysML template to adapt |
-| 674 | SSDD — modèle SysML à adapter | SSDD — SysML template to adapt |
-| 675 | 📘 Plans Capella (peu remplis sur ce format) | 📘 Capella outlines (sparsely filled for this format) |
+| 387 | nom contient… | name contains… |
+| 388 | input data- | (inchangé, hors _L) |
+| 388 | texte contient (a\|b)… | text contains (a\|b)… |
+| 388 | Expression cherchée dans le nom, la description et les propriétés (« \| » : ou) | Expression searched in the name, description and properties (“\|”: or) |
+| 389 | select data- | (inchangé, hors _L) |
+| 389 | ordre du modèle | model order |
+| 389 | par nom | by name |
+| 399 | Colonnes : Élément | Columns: Element |
+| 401 | attribut (ex. Requirement.text) | attribute (e.g. Requirement.text) |
+| 402 | → (ligne → eux) | → (row → them) |
+| 402 | ← (eux → ligne) | ← (them → row) |
+| 403 | Définir le chemin suivi depuis chaque ligne | Define the path followed from each row |
+| 404 | Titre de la colonne | Column title |
+| 405 | Retirer la colonne | Remove the column |
+| 406 | Ajouter une colonne | Add a column |
+| 406 | ＋ Colonne | ＋ Column |
+| 424 | 🎯 Sujet du rapport | 🎯 Report subject |
+| 425 | Retirer le sujet | Remove the subject |
+| 425 | aucun : les boucles partent du modèle entier | none: loops start from the whole model |
+| 426 | Choisir le système ou le sous-système décrit (bloc, part…) | Choose the system or subsystem described (block, part…) |
+| 426 | 📍 Choisir… | 📍 Choose… |
+| 427 | Le même modèle sert pour un sous-système : changez seulement le sujet. | The same template works for a subsystem: just change the subject. |
+| 465 | Chargez d'abord un modèle. | Load a model first. |
+| 470 | ✨ Chemin | ✨ Path |
+| 471 | La dernière étape peut être une valeur (nom, attribut…). | The last step can be a value (name, attribute…). |
+| 472 | Étapes | Steps |
+| 472 | ＋ Étape | ＋ Step |
+| 475 | Annuler | Cancel |
+| 475 | 💾 Enregistrer | 💾 Save |
+| 481 | Type de départ | Start type |
+| 482 | Propriété de l'étape | Property of step … |
+| 482 | — choisir une propriété — | — choose a property — |
+| 483 | Supprimer cette étape et les suivantes | Delete this step and the following ones |
+| 489 | ▣ Résultat pour cet élément | ▣ Result for this element |
+| 494 | Chaque étape doit avoir une propriété. | Each step must have a property. |
+| 563 | Chargez d'abord un modèle. | Load a model first. |
+| 564 | [À compléter — | [To be completed — …] |
+| 569 | Satisfaite par | Satisfied by |
+| 569 | Vérifiée par | Verified by |
+| 571 | Exigences repérées : | Requirements found: … |
+| 574 | Entrées | Inputs |
+| 574 | Sorties | Outputs |
+| 577 | Domaine d'application | Scope |
+| 578 | Identification | Identification |
+| 578 | identification complète : numéro, titre, abréviation, version, édition du système ou du sous-système | full identification: number, title, abbreviation, version, release of the system or subsystem |
+| 579 | Présentation du système | System presentation |
+| 580 | objet général du système, nature, historique, parties prenantes (client, utilisateurs, développeur, soutien), sites d'exploitation | general purpose of the system, nature, history, stakeholders (acquirer, user, developer, support agencies), operating sites |
+| 581 | Présentation du document | Document overview |
+| 581 | exigences de sécurité ou de confidentialité liées à l'usage du document | security or privacy considerations associated with its use |
+| 582 | Documents de référence | Reference documents |
+| 582 | numéro, titre, révision et date de tous les documents cités, et leur origine | number, title, revision and date of all documents referenced, and their source |
+| 583 | Traçabilité des exigences | Requirements traceability |
+| 583 | Exigences et éléments liés | Requirements and linked elements |
+| 584 | Satisfaite par | Satisfied by |
+| 584 | Vérifiée par | Verified by |
+| 584 | Dérivée, raffinée, tracée | Derived, refined, traced |
+| 585 | traçabilité de chaque exigence vers les exigences du niveau supérieur qu'elle couvre, et inversement | traceability of each requirement to the higher-level requirements it addresses, and the reverse |
+| 586 | Notes | Notes |
+| 586 | informations générales : sigles, abréviations, glossaire | general information: acronyms, abbreviations, glossary |
+| 588 | Ce document spécifie les exigences du système (ou du sous-système) et les méthodes à employer pour vérifier que chacune est satisfaite (plan MIL-STD-498, DID DI-IPSC-81431). Il est produit à partir du modèle SysML, puis complété. | This document specifies the requirements for the system (or subsystem) and the methods to be used to ensure that each requirement has been met (MIL-STD-498 outline, DID DI-IPSC-81431). It is produced from the SysML model, then completed. |
+| 589 | Exigences | Requirements |
+| 590 | États et modes requis | Required states and modes |
+| 591 | états et modes dans lesquels le système doit fonctionner, et exigences propres à chacun | states and modes in which the system is required to operate, and the requirements of each |
+| 592 | Exigences de capacité du système | System capability requirements |
+| 593 | exigences de capacité : comportement attendu, performances, conditions, réaction aux situations imprévues | capability requirements: required behavior, performance, conditions, response to unexpected situations |
+| 594 | exigences fonctionnelles et de performances de cette capacité | functional and performance requirements of this capability |
+| 595 | Exigences d'interfaces externes | External interface requirements |
+| 596 | Identification des interfaces et diagrammes | Interface identification and diagrams |
+| 597 | identification des interfaces externes, entités concernées, interfaces fixées et à développer | identification of external interfaces, interfacing entities, fixed interfaces and interfaces being developed |
+| 598 | exigences de l'interface avec cet acteur | requirements of the interface with this actor |
+| 600 | priorité de l'interface, type (temps réel, stockage…), éléments de données (format, unités, précision, fréquence), protocoles, caractéristiques physiques | interface priority, type (real-time, storage…), data elements (format, units, accuracy, frequency), protocols, physical characteristics |
+| 601 | Exigences d'interfaces internes | System internal interface requirements |
+| 602 | Exigences sur les données internes | System internal data requirements |
+| 602 | Objets échangés | Exchanged items |
+| 602 | Interfaces | Interfaces |
+| 604 | Exigences d'adaptation | Adaptation requirements |
+| 604 | adaptation\|param[eé]tr\|configur\|site | ❌ |
+| 604 | données dépendantes de l'installation ou paramètres d'exploitation à fournir | installation-dependent data or operational parameters to be provided |
+| 605 | Exigences de sécurité (sûreté) | Safety requirements |
+| 605 | s[ûu]ret[ée]\|safety\|danger\|risque\|hazard | ❌ |
+| 605 | prévention ou réduction des risques pour les personnes, les biens et l'environnement | prevention or minimization of hazards to personnel, property and the environment |
+| 606 | Exigences de sécurité et de confidentialité | Security and privacy requirements |
+| 606 | security\|confidential\|privacy\|cyber\|chiffr\|authentif | (inchangé, hors _L) |
+| 606 | environnement de sécurité, type et degré de sécurité ou de confidentialité, critères de certification | security environment, type and degree of security or privacy, certification criteria |
+| 607 | Exigences d'environnement du système | System environment requirements |
+| 607 | environnement\|environment\|temp[ée]rature\|vibration\|humidit\|climat\|thermal\|thermique | ❌ |
+| 607 | environnement d'utilisation : matériel, système d'exploitation, conditions climatiques, mécaniques… | environment of use: hardware, operating system, climatic and mechanical conditions… |
+| 608 | Exigences sur les ressources informatiques | Computer resource requirements |
+| 609 | Matériel informatique | Computer hardware requirements |
+| 609 | mat[ée]riel\|hardware\|processeur\|processor\|calculateur\|computer | ❌ |
+| 609 | matériel informatique à utiliser : nombre, type, taille, capacité | computer hardware to be used: number, type, size, capacity |
+| 610 | Utilisation des ressources matérielles | Computer hardware resource utilization requirements |
+| 610 | m[ée]moire\|memory\|\bcpu\b\|bande passante\|bandwidth\|power\|puissance | ❌ |
+| 610 | marges d'utilisation : processeur, mémoire, entrées / sorties, stockage, réseau | utilization margins: processor, memory, input/output, storage, network |
+| 611 | Logiciel informatique | Computer software requirements |
+| 611 | logiciel\|software\|operating system | (inchangé, hors _L) |
+| 611 | logiciels à utiliser ou à intégrer : système d'exploitation, bases de données, bibliothèques | software to be used or incorporated: operating system, databases, libraries |
+| 612 | Communications informatiques | Computer communications requirements |
+| 612 | r[ée]seau\|network\|communication\|protocol\|downlink\|liaison | ❌ |
+| 612 | communications : localisation, configuration, débit, protocoles | communications: location, configuration, transmission rates, protocols |
+| 613 | Facteurs de qualité du système | System quality factors |
+| 613 | qualit\|fiabilit\|reliab\|maintenab\|disponib\|availab\|testab\|portab\|usab | (inchangé, hors _L) |
+| 613 | fiabilité, maintenabilité, disponibilité, souplesse, portabilité, réutilisabilité, testabilité, facilité d'utilisation | reliability, maintainability, availability, flexibility, portability, reusability, testability, usability |
+| 614 | Contraintes de conception et de construction | Design and construction constraints |
+| 615 | Exigences de contraintes | Constraint requirements |
+| 615 | contrainte\|constraint\|impos\|norme\|standard\|masse\|mass | (inchangé, hors _L) |
+| 616 | contraintes de conception et de construction : architecture imposée, composants, normes, matériaux, réutilisation | design and construction constraints: imposed architecture, components, standards, materials, reuse |
+| 617 | Exigences liées au personnel | Personnel-related requirements |
+| 617 | personnel\|op[ée]rateur\|operator\|ergonom\|human | ❌ |
+| 617 | effectifs, compétences, postes de travail, facteurs humains | number of people, skills, workstations, human factors |
+| 618 | Exigences liées à la formation | Training-related requirements |
+| 618 | formation\|training | (inchangé, hors _L) |
+| 618 | formation à fournir : matériel, logiciels, documentation, simulateurs | training to be provided: equipment, software, documentation, simulators |
+| 619 | Exigences liées à la logistique | Logistics-related requirements |
+| 619 | logisti\|maintenance\|soutien\|rechange\|spare\|maintain | (inchangé, hors _L) |
+| 619 | maintenance, soutien logiciel, transport, approvisionnement, installations | maintenance, software support, transportation, supply, facilities |
+| 620 | Autres exigences | Other requirements |
+| 620 | autres exigences : documentation à fournir, etc. | other requirements: documentation to be delivered, etc. |
+| 621 | Exigences d'emballage | Packaging requirements |
+| 621 | emballage\|packag\|conditionnement\|livraison | (inchangé, hors _L) |
+| 621 | emballage, marquage, manutention pour la livraison | packaging, labeling and handling for delivery |
+| 622 | Priorité et criticité des exigences | Precedence and criticality of requirements |
+| 622 | Exigences du périmètre | Requirements in the scope |
+| 622 | ordre de priorité, criticité ou poids des exigences (sûreté, sécurité, confidentialité…) | order of precedence, criticality or weighting of requirements (safety, security, privacy…) |
+| 623 | Dispositions de qualification | Qualification provisions |
+| 623 | Méthodes : Démonstration · Essai · Analyse · Inspection · Méthodes particulières (simulations, maquettes…). La colonne « Vérification » reprend l'attribut ou la propriété de chaque exigence. | Methods: Demonstration · Test · Analysis · Inspection · Special qualification methods (simulations, mock-ups…). The “Verification” column shows the attribute or property of each requirement. |
+| 624 | Méthode de qualification de chaque exigence | Qualification method of each requirement |
+| 624 | Vérifiée par | Verified by |
+| 624 | Vérification | Verification |
+| 625 | méthode de qualification de chaque exigence de la section 3 | qualification method for each requirement of section 3 |
+| 628 | Ce document décrit la conception du système (ou du sous-système) dans son ensemble et son architecture (plan MIL-STD-498, DID DI-IPSC-81432). Il est produit à partir du modèle SysML, puis complété. | This document describes the system-wide design and the architectural design of the system (or subsystem) (MIL-STD-498 outline, DID DI-IPSC-81432). It is produced from the SysML model, then completed. |
+| 629 | Décisions de conception à l'échelle du système | System-wide design decisions |
+| 629 | Entrées et sorties (échanges avec l'extérieur) | Inputs and outputs (exchanges with the outside) |
+| 630 | décisions de conception à l'échelle du système : comportement vu de l'utilisateur, entrées et sorties, réactions aux conditions anormales, bases de données, choix de sûreté et de sécurité, justification des choix | system-wide design decisions: behavior from the user's point of view, inputs and outputs, response to abnormal conditions, databases, safety and security choices, rationale |
+| 631 | Architecture du système | System architecture |
+| 632 | Composants du système | System components |
+| 632 | Composants | Components |
+| 634 | Fonctions allouées | Allocated functions |
+| 635 | Ports | Ports |
+| 636 | rôle du composant, exigences qui lui sont allouées, type (matériel, logiciel, manuel), état de développement (nouveau, réutilisé), ressources informatiques | purpose of the component, requirements allocated to it, type (hardware, software, manual), development status (new, reused), computer resources |
+| 637 | Concept d'exécution | Concept of execution |
+| 639 | concept d'exécution entre les composants : flux de commande et de données, comportement dynamique, états et modes, séquencement, concurrence, gestion des erreurs | concept of execution among the components: control and data flow, dynamic behavior, states and modes, sequencing, concurrency, error handling |
+| 640 | Conception des interfaces | Interface design |
+| 641 | Identification des interfaces et diagrammes | Interface identification and diagrams |
+| 641 | Interfaces | Interfaces |
+| 642 | identification des interfaces entre composants et avec l'extérieur, entités concernées | identification of interfaces among components and with external entities, interfacing entities |
+| 644 | type d'interface, éléments de données (format, unités, précision, fréquence, priorité), protocoles, caractéristiques physiques | interface type, data elements (format, units, accuracy, frequency, priority), protocols, physical characteristics |
+| 646 | — modèle SysML | — SysML template |
+| 649 | Document produit automatiquement à partir du modèle, puis complété : relisez chaque chapitre et commentez ce qui est faux, manquant ou ambigu. | Document produced automatically from the model, then completed: read each chapter and comment on what is wrong, missing or ambiguous. |
+| 652 | ✔ Modèle | ✔ … template created…: adjust loops and contents, then ▶ Generate the report |
+| 652 | créé | ✔ … template created…: adjust loops and contents, then ▶ Generate the report |
+| 652 | : adaptez boucles et contenus, puis ▶ Générer le rapport | ✔ … template created…: adjust loops and contents, then ▶ Generate the report |
+| 652 | pour « | ❌ |
+| 659 | Mon modèle de rapport | My report template |
+| 662 | Objet | Purpose |
+| 662 | [À rédiger — objet du document] | [To be written — purpose of the document] |
+| 665 | Fonctions allouées | Allocated functions |
+| 666 | Exigences | Requirements |
+| 666 | Satisfaite par | Satisfied by |
+| 673 | Plans livrés comme 🧩 modèles : boucles, portées et contenus se règlent, puis ▶ Générer le rapport | Outlines delivered as 🧩 templates: adjust loops, scopes and contents, then ▶ Generate the report |
+| 673 | 🧩 Plans SysML à adapter | 🧩 SysML outlines to adapt |
+| 674 | SSS — modèle SysML à adapter | SSS — SysML template to adapt |
+| 675 | SSDD — modèle SysML à adapter | SSDD — SysML template to adapt |
+| 676 | 📘 Plans Capella (peu remplis sur ce format) | 📘 Capella outlines (sparsely filled for this format) |
 
 ## js/101-reqif.js
 
@@ -1120,266 +1121,397 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 |---:|---|---|
 | 20 | Add-on Filtering de Capella | Capella Filtering add-on |
 | 21 | Propriétés PVMT | PVMT properties |
-| 35 | Fonctions allouées | Allocated functions |
-| 35 | Fonctions feuilles de la variante allouées à un composant (ou acteur, entité) présent dans la variante | Leaf functions of the variant allocated to a component (or actor, entity) present in the variant |
-| 36 | Fonctions réalisées | Realized functions |
-| 36 | Fonctions de la variante réalisées par une fonction présente de la couche suivante (OA → SA → LA → PA), quand la variante a déjà des fonctions dans cette couche | Functions of the variant realized by a present function of the next layer (OA → SA → LA → PA), when the variant already has functions in that layer |
-| 37 | Composants réalisés | Realized components |
-| 37 | Composants et acteurs de la variante réalisés dans la couche suivante (SA → LA → PA), quand la variante a déjà des composants dans cette couche | Components and actors of the variant realized in the next layer (SA → LA → PA), when the variant already has components in that layer |
-| 38 | Échanges alloués | Allocated exchanges |
-| 38 | Functional Exchanges de la variante (SA, LA, PA) alloués à un Component Exchange présent dans la variante | Functional Exchanges of the variant (SA, LA, PA) allocated to a Component Exchange present in the variant |
-| 39 | Composants avec fonction | Components with a function |
-| 39 | Composants feuilles de la variante (SA, LA, PA, hors nœuds physiques) qui reçoivent au moins une fonction présente | Leaf components of the variant (SA, LA, PA, physical nodes excluded) that receive at least one present function |
-| 40 | Éléments décrits | Described elements |
-| 40 | Éléments nommés de la variante dont la description est remplie | Named elements of the variant whose description is filled in |
-| 41 | Éléments validés | Approved elements |
-| 41 | Éléments nommés de la variante dont le statut de revue Capella est validé (REVIEWED, OK…) | Named elements of the variant whose Capella review status is approved (REVIEWED, OK…) |
-| 78 | caractère inattendu « | unexpected character “…” |
-| 87 | expression incomplète | incomplete expression |
-| 88 | parenthèse fermante manquante | missing closing parenthesis |
-| 90 | » inattendu | unexpected “…” |
-| 94 | argument inattendu « | unexpected argument “…” |
-| 95 | parenthèse fermante manquante | missing closing parenthesis |
-| 98 | fonction non prise en charge : | unsupported function: … |
-| 111 | restriction vide | empty restriction |
-| 112 | texte en trop après « | extra text after “…” |
-| 144 | critère posé sur l'élément | criterion set on the element |
-| 147 | critère d'un résultat | criterion of a result |
-| 148 | (aucun critère) | (no criterion) |
-| 158 | résultat d'un résultat composé | result of a composed result |
-| 201 | aucune variante | no variant |
-| 214 | XML illisible | Unreadable XML |
-| 265 | caractéristique(s) choisie(s) — | … feature(s) selected — … |
-| 280 | Variantes (Filtering) | (inchangé, hors _L) |
-| 281 | Variantes (PVMT) | (inchangé, hors _L) |
-| 282 | Variantes (pure::variants) | (inchangé, hors _L) |
-| 306 | critère | criterion … alone |
-| 307 | (aucun critère) | (no criterion) |
-| 334 | 150 % (tout le modèle) | 150% (whole model) |
-| 334 | tous les éléments, toutes variantes confondues | all elements, all variants together |
-| 374 | ses critères | its criteria |
-| 376 | extrémité, type ou conteneur absent | end, type or container absent |
-| 409 | allouée seulement à | allocated only to …, absent from the variant |
-| 409 | , absent(s) de la variante | allocated only to …, absent from the variant |
-| 409 | non allouée | unallocated |
-| 411 | réalisée seulement par des éléments absents de la variante | realized only by elements absent from the variant |
-| 411 | aucune réalisation en | no realization in … |
-| 417 | réalisé seulement par des éléments absents de la variante | realized only by elements absent from the variant |
-| 417 | aucune réalisation en | no realization in … |
-| 420 | ses fonctions sont absentes de la variante | its functions are absent from the variant |
-| 420 | aucune fonction allouée | no allocated function |
-| 424 | alloué seulement à des Component Exchanges absents | allocated only to absent Component Exchanges |
-| 424 | non alloué à un Component Exchange | not allocated to a Component Exchange |
-| 425 | sans description | no description |
-| 427 | sans statut de revue | no review status |
-| 436 | var(--c-ok,#3fb950) | (inchangé, hors _L) |
-| 436 | var(--c-warn,#e3b341) | (inchangé, hors _L) |
-| 436 | var(--c-err,#f85149) | (inchangé, hors _L) |
-| 470 | Commun à toutes les variantes | Common to all variants |
-| 470 | Partagé avec d'autres variantes | Shared with other variants |
-| 471 | Exclusif à cette variante | Exclusive to this variant |
-| 471 | Variable (dans une partie des variantes) | Variable (in some of the variants) |
-| 472 | Retenu par aucune variante | Kept by no variant |
-| 478 | variante(s) | variant(s) |
-| 478 | Variantes lues dans la source | Variants read from the source |
-| 479 | éléments nommés (150 %) | named elements (150%) |
-| 479 | Tous les éléments nommés du modèle, toutes variantes confondues | All named elements of the model, all variants together |
-| 480 | socle commun | common core |
-| 480 | élément(s) présents dans toutes les variantes | … element(s) present in every variant |
-| 481 | élément(s) présents dans une partie des variantes seulement | … element(s) present in only some of the variants |
-| 482 | retenu(s) par aucune variante | kept by no variant |
-| 482 | Éléments absents de toutes les variantes : souvent une marque à revoir (voir 🩺 Contrôles) | Elements absent from every variant: often a mark to review (see 🩺 Checks) |
-| 484 | Longueur des barres : nombre d'éléments, à l'échelle du 150 %. Clic sur une couleur : les éléments concernés. | Bar length: number of elements, at the scale of the 150%. Click a colour: the elements concerned. |
-| 486 | sans objet | not applicable |
-| 508 | Élément | Element |
-| 508 | Type | (inchangé, hors _L) |
-| 540 | identifiant(s) cités par les fichiers pure::variants, absents de ce modèle (autre modèle, élément supprimé ?) | identifier(s) quoted by the pure::variants files, absent from this model (other model, deleted element?) |
-| 542 | Éléments retenus par aucune variante | Elements kept by no variant |
-| 542 | Élément marqué que ni ses critères ni sa restriction ne font entrer dans une variante (alors que son conteneur est présent) : élément mort, ou variante à ajouter | Marked element that neither its criteria nor its restriction bring into a variant (while its container is present): dead element, or variant to add |
-| 542 | Marque | Mark |
-| 543 | Allocation perdue dans une variante | Allocation lost in a variant |
-| 543 | Fonction feuille présente dans la variante, allouée dans le modèle 150 %, mais dont tous les composants sont absents de la variante | Leaf function present in the variant, allocated in the 150% model, but whose components are all absent from the variant |
-| 543 | Allouée à | Allocated to |
-| 543 | Variantes | Variants |
-| 544 | Réalisation perdue dans une variante | Realization lost in a variant |
-| 544 | Élément présent dans la variante, réalisé dans le modèle 150 %, dont toutes les réalisations sont absentes de la variante | Element present in the variant, realized in the 150% model, whose realizations are all absent from the variant |
-| 544 | Réalisé par | Realized by |
-| 544 | Variantes | Variants |
-| 545 | Référence de variabilité introuvable | Variability reference not found |
-| 545 | Critère ou résultat cité par un élément, un résultat ou un résultat composé, absent du modèle | Criterion or result quoted by an element, a result or a composed result, absent from the model |
-| 545 | Référence | Reference |
-| 545 | Identifiant | Identifier |
-| 546 | Restriction illisible | Unreadable restriction |
-| 546 | Expression de présence qu'Arcalyse ne sait pas lire (l'élément est alors compté présent partout) | Presence expression that Arcalyse cannot read (the element is then counted as present everywhere) |
-| 546 | Restriction | Restriction |
-| 546 | Erreur | Error |
-| 547 | Restriction citant une caractéristique inconnue | Restriction quoting an unknown feature |
-| 547 | Nom absent des caractéristiques lues dans les fichiers pure::variants | Name missing from the features read in the pure::variants files |
-| 547 | Restriction | Restriction |
-| 547 | Inconnus | Unknown |
-| 548 | Marque sans effet (conteneur absent) | Mark without effect (container absent) |
-| 548 | Les critères de l'élément le retiennent, mais son conteneur est absent de ces variantes : la marque ne sert à rien | The element's criteria keep it, but its container is absent from these variants: the mark is useless |
-| 548 | Marque | Mark |
-| 548 | Variantes | Variants |
-| 549 | Critères sans élément | Criteria without element |
-| 549 | Critère (ou caractéristique) qu'aucun élément du modèle ne cite | Criterion (or feature) quoted by no element of the model |
-| 549 | Critère | Criterion |
-| 549 | Paquet / fichier | Package / file |
-| 550 | Critères retenus par aucune variante | Criteria kept by no variant |
-| 550 | Critère qu'aucune variante définie ne sélectionne : ses éléments n'entrent dans aucun produit | Criterion selected by no defined variant: its elements go into no product |
-| 550 | Critère | Criterion |
-| 550 | Paquet / fichier | Package / file |
-| 551 | Variante sans critère | Variant without criterion |
-| 551 | Résultat de filtrage ou variante sans aucun critère choisi : seuls les éléments communs y entrent | Filtering result or variant without any selected criterion: only common elements go into it |
-| 551 | Variante | Variant |
-| 551 | Définition | Definition |
-| 552 | Variantes identiques | Identical variants |
-| 552 | Variantes qui retiennent exactement les mêmes éléments | Variants that keep exactly the same elements |
-| 552 | Variantes | Variants |
-| 552 | Éléments | Elements |
-| 553 | Identifiants pure::variants hors du modèle | pure::variants identifiers outside the model |
-| 553 | Identifiants Capella cités par les fichiers pure::variants et absents de ce modèle | Capella identifiers quoted by the pure::variants files and absent from this model |
-| 553 | Nombre | Count |
-| 553 | Remarque | Remark |
-| 566 | 📂 Charger des fichiers pure::variants… | 📂 Load pure::variants files… |
-| 573 | 🎛 Propriétés PVMT qui marquent les variantes | 🎛 PVMT properties that mark the variants … |
-| 573 | (détection automatique : cochez ou décochez pour choisir vous-même) | (automatic detection: tick or untick to choose yourself) |
-| 573 | (choix enregistré avec le projet) | (choice saved with the project) |
-| 574 | Propriété | Property |
-| 574 | Domaine | Domain |
-| 574 | Valeurs | Values |
-| 574 | Éléments | Elements |
-| 575 | Nom reconnu comme un marquage de variantes | Name recognized as a variant marking |
-| 576 | ↺ Revenir à la détection automatique | ↺ Back to automatic detection |
-| 590 | Toutes les couches | All layers |
-| 591 | Hors couche | No layer |
-| 592 | Source | Source |
-| 593 | Source des variantes | Source of the variants |
-| 600 | Variante | Variant |
-| 600 | Éléments | Elements |
-| 600 | Communs à toutes | Common to all |
-| 600 | Partagés | Shared |
-| 600 | Exclusifs | Exclusive |
-| 603 | variante(s), | {0} variant(s), {1} criterion(s) · {2} marked element(s) out of {3} named. Each bar gives, for the variant, the share done of what is expected; click a bar to see the remaining work.{4} |
-| 603 | critère(s) · | {0} variant(s), {1} criterion(s) · {2} marked element(s) out of {3} named. Each bar gives, for the variant, the share done of what is expected; click a bar to see the remaining work.{4} |
-| 603 | élément(s) marqué(s) sur | {0} variant(s), {1} criterion(s) · {2} marked element(s) out of {3} named. Each bar gives, for the variant, the share done of what is expected; click a bar to see the remaining work.{4} |
-| 603 | Couche : | (inchangé, hors _L) |
-| 604 | Variante | Variant |
-| 604 | Définition | Definition |
-| 604 | Éléments | Elements |
-| 604 | Propres | Specific |
-| 605 | Variante ajoutée dans Arcalyse | Variant added in Arcalyse |
-| 608 | Éléments nommés par couche dans chaque variante. | Named elements per layer in each variant. |
-| 609 | Variante | Variant |
-| 609 | Hors couche | No layer |
-| 610 | Variante | Variant |
-| 610 | Définition | Definition |
-| 610 | Éléments | Elements |
-| 610 | Propres | Specific |
-| 610 | (faits) | (done) |
-| 610 | (attendus) | (expected) |
-| 618 | Couche | Layer |
-| 618 | Élément | Element |
-| 618 | Type | (inchangé, hors _L) |
-| 618 | Ce qui manque | What is missing |
-| 618 | ✔ Rien à faire pour cette mesure. | ✔ Nothing to do for this measure. |
-| 619 | Variante | Variant |
-| 619 | Mesure | Measure |
-| 619 | Couche | Layer |
-| 619 | Élément | Element |
-| 619 | Type | (inchangé, hors _L) |
-| 619 | Ce qui manque | What is missing |
-| 626 | : ✔ présent, · absent (survol : pourquoi). La marque est celle de l'élément, ou celle de son conteneur (↳). | …: ✔ present, · absent (hover: why). The mark is the element's own, or its container's (↳). |
-| 626 | Tous les éléments nommés | All named elements |
-| 626 | Éléments dont la présence change d'une variante à l'autre | Elements whose presence changes from one variant to another |
-| 627 | Couche | Layer |
-| 627 | Élément | Element |
-| 627 | Type | (inchangé, hors _L) |
-| 627 | Marque | Mark |
-| 630 | Couche | Layer |
-| 630 | Élément | Element |
-| 630 | Type | (inchangé, hors _L) |
-| 630 | Marque | Mark |
-| 634 | 🧱 Blocs 150 % | 🧱 150% blocks |
-| 634 | 🔀 Critères → variantes | 🔀 Criteria → variants |
-| 634 | 📈 Vue d'ensemble | 📈 Overview |
-| 634 | 📊 Avancement | 📊 Progress |
-| 634 | ✅ Reste à faire | ✅ Remaining work |
-| 634 | ▦ Éléments × variantes | ▦ Elements × variants |
-| 634 | 🏷 Critères & variantes | 🏷 Criteria & variants |
-| 634 | 🩺 Contrôles | 🩺 Checks |
-| 635 | Tous les types | All types |
-| 638 | Nom, type, ce qui manque… | Name, type, what is missing… |
-| 639 | Nom, type, marque… | Name, type, mark… |
-| 639 | Tous les éléments (pas seulement les variables) | All elements (not only the variable ones) |
-| 654 | (affichée) | (displayed) |
-| 654 | critère(s), | … criterion(s), … marked element(s), … defined variant(s) |
-| 654 | élément(s) marqué(s), | … criterion(s), … marked element(s), … defined variant(s) |
-| 654 | variante(s) définie(s) | … criterion(s), … marked element(s), … defined variant(s) |
-| 655 | Sources lues — la source affichée se choisit dans la barre quand il y en a plusieurs. | Sources read — the displayed source is chosen in the bar when there are several. |
-| 656 | Critères ( | Criteria (…)…. |
-| 656 | : caractéristiques des fichiers pure::variants | : features of the pure::variants files |
-| 656 | : valeurs des propriétés PVMT retenues | : values of the selected PVMT properties |
-| 656 | : FilteringCriterion | (inchangé, hors _L) |
-| 657 | Critère | Criterion |
-| 657 | Paquet / fichier | Package / file |
-| 657 | Éléments marqués | Marked elements |
-| 657 | Variantes qui le retiennent | Variants that keep it |
-| 657 | Aucun critère. | No criterion. |
-| 658 | Variantes ( | Variants (…)… ✚: variant added in Arcalyse (saved with the work project). |
-| 658 | ✚ : variante ajoutée dans Arcalyse (enregistrée avec le projet de travail). | Variants (…)… ✚: variant added in Arcalyse (saved with the work project). |
-| 658 | — aucune variante n'est définie dans la source : une par critère. | — no variant is defined in the source: one per criterion. |
-| 659 | Variante | Variant |
-| 659 | Définition | Definition |
-| 659 | Éléments | Elements |
-| 659 | Propres | Specific |
-| 660 | Retirer cette variante | Remove this variant |
-| 660 | Aucune variante. | No variant. |
-| 661 | ✚ Nouvelle variante | ✚ New variant |
-| 661 | Nom | Name |
-| 663 | Ajouter | Add |
-| 665 | 🟦 Fichiers pure::variants — lecture tolérante : caractéristiques (.xfm), restrictions des éléments qui citent un identifiant Capella (.ccfm, .xml), sélections des modèles de variante (.vdm). Ils sont gardés avec le projet de travail. | 🟦 pure::variants files — lenient reading: features (.xfm), restrictions of the elements that quote a Capella identifier (.ccfm, .xml), selections of the variant models (.vdm). They are kept with the work project. |
-| 666 | Fichier | File |
-| 666 | Caractéristiques | Features |
-| 666 | Éléments restreints | Restricted elements |
-| 666 | Variantes | Variants |
-| 667 | Retirer ce fichier | Remove this file |
-| 667 | Aucun fichier chargé. | No file loaded. |
-| 668 | 📂 Charger des fichiers pure::variants… | 📂 Load pure::variants files… |
-| 669 | identifiant(s) cité(s) par les fichiers pure::variants sont absents de ce modèle. | … identifier(s) quoted by the pure::variants files are absent from this model. |
-| 686 | Donnez un nom à la variante. | Give the variant a name. |
-| 687 | Cochez au moins un critère. | Tick at least one criterion. |
-| 688 | ✔ Variante ajoutée | ✔ Variant added |
-| 691 | .xfm,.vdm,.ccfm,.xml | (inchangé, hors _L) |
-| 707 | fichier(s) pure::variants lu(s) | ✔ … pure::variants file(s) read |
-| 708 | Lecture impossible : | Cannot read: |
-| 731 | Variantes | (inchangé, hors _L) |
-| 736 | Absent : | Absent: |
-| 737 | Marque : | Mark: … |
-| 737 | Hérite de | Inherits from … : … |
-| 737 | Aucune marque : élément commun (sauf conteneur ou extrémité absents) | No mark: common element (unless container or end absent) |
-| 738 | Variantes | Variants |
-| 738 | var(--c-accent,#58a6ff) | (inchangé, hors _L) |
-| 739 | voir dans Éléments × variantes | see in Elements × variants |
-| 746 | Variantes | Variants |
-| 748 | var.n | (inchangé, hors _L) |
-| 748 | Variantes — nombre de variantes | Variants — number of variants |
-| 749 | var.marq | (inchangé, hors _L) |
-| 749 | Variantes — éléments marqués | Variants — marked elements |
-| 750 | var.els | (inchangé, hors _L) |
-| 750 | Variantes — éléments par variante | Variants — elements per variant |
-| 751 | var.alloc | (inchangé, hors _L) |
-| 751 | Variantes — fonctions allouées par variante (%) | Variants — allocated functions per variant (%) |
-| 751 | Fonctions feuilles de chaque variante allouées à un composant présent | Leaf functions of each variant allocated to a present component |
-| 752 | var.real | (inchangé, hors _L) |
-| 752 | Variantes — fonctions réalisées par variante (%) | Variants — realized functions per variant (%) |
-| 752 | Fonctions de chaque variante réalisées dans la couche suivante | Functions of each variant realized in the next layer |
-| 753 | var.fe | (inchangé, hors _L) |
-| 753 | Variantes — échanges alloués par variante (%) | Variants — allocated exchanges per variant (%) |
-| 753 | Functional Exchanges de chaque variante alloués à un Component Exchange présent | Functional Exchanges of each variant allocated to a present Component Exchange |
-| 754 | Contrôles | Checks |
-| 754 | chk.var | (inchangé, hors _L) |
-| 754 | Variantes — contrôles | Variants — checks |
+| 23 | Ligne de produits CATIA Magic (MBPLE) | CATIA Magic product line (MBPLE) |
+| 36 | Fonctions allouées | Allocated functions |
+| 36 | Fonctions feuilles de la variante allouées à un composant (ou acteur, entité) présent dans la variante | Leaf functions of the variant allocated to a component (or actor, entity) present in the variant |
+| 37 | Fonctions réalisées | Realized functions |
+| 37 | Fonctions de la variante réalisées par une fonction présente de la couche suivante (OA → SA → LA → PA), quand la variante a déjà des fonctions dans cette couche | Functions of the variant realized by a present function of the next layer (OA → SA → LA → PA), when the variant already has functions in that layer |
+| 38 | Composants réalisés | Realized components |
+| 38 | Composants et acteurs de la variante réalisés dans la couche suivante (SA → LA → PA), quand la variante a déjà des composants dans cette couche | Components and actors of the variant realized in the next layer (SA → LA → PA), when the variant already has components in that layer |
+| 39 | Échanges alloués | Allocated exchanges |
+| 39 | Functional Exchanges de la variante (SA, LA, PA) alloués à un Component Exchange présent dans la variante | Functional Exchanges of the variant (SA, LA, PA) allocated to a Component Exchange present in the variant |
+| 40 | Composants avec fonction | Components with a function |
+| 40 | Composants feuilles de la variante (SA, LA, PA, hors nœuds physiques) qui reçoivent au moins une fonction présente | Leaf components of the variant (SA, LA, PA, physical nodes excluded) that receive at least one present function |
+| 41 | Éléments décrits | Described elements |
+| 41 | Éléments nommés de la variante dont la description est remplie | Named elements of the variant whose description is filled in |
+| 42 | Éléments validés | Approved elements |
+| 42 | Éléments nommés de la variante dont le statut de revue Capella est validé (REVIEWED, OK…) | Named elements of the variant whose Capella review status is approved (REVIEWED, OK…) |
+| 81 | caractère inattendu « | unexpected character “…” |
+| 91 | expression incomplète | incomplete expression |
+| 92 | parenthèse fermante manquante | missing closing parenthesis |
+| 94 | » inattendu | unexpected “…” |
+| 98 | argument inattendu « | unexpected argument “…” |
+| 99 | parenthèse fermante manquante | missing closing parenthesis |
+| 102 | fonction non prise en charge : | unsupported function: … |
+| 118 | restriction vide | empty restriction |
+| 119 | texte en trop après « | extra text after “…” |
+| 152 | critère posé sur l'élément | criterion set on the element |
+| 155 | critère d'un résultat | criterion of a result |
+| 156 | (aucun critère) | (no criterion) |
+| 166 | résultat d'un résultat composé | result of a composed result |
+| 209 | aucune variante | no variant |
+| 222 | XML illisible | Unreadable XML |
+| 273 | caractéristique(s) choisie(s) — | … feature(s) selected — … |
+| 288 | Variantes (Filtering) | (inchangé, hors _L) |
+| 289 | Variantes (PVMT) | (inchangé, hors _L) |
+| 290 | Variantes (pure::variants) | (inchangé, hors _L) |
+| 291 | Variantes (MBPLE) | (inchangé, hors _L) |
+| 316 | critère | criterion … alone |
+| 317 | (aucun critère) | (no criterion) |
+| 344 | 150 % (tout le modèle) | 150% (whole model) |
+| 344 | tous les éléments, toutes variantes confondues | all elements, all variants together |
+| 388 | ses critères | its criteria |
+| 390 | extrémité, type ou conteneur absent | end, type or container absent |
+| 423 | allouée seulement à | allocated only to …, absent from the variant |
+| 423 | , absent(s) de la variante | allocated only to …, absent from the variant |
+| 423 | non allouée | unallocated |
+| 425 | réalisée seulement par des éléments absents de la variante | realized only by elements absent from the variant |
+| 425 | aucune réalisation en | no realization in … |
+| 431 | réalisé seulement par des éléments absents de la variante | realized only by elements absent from the variant |
+| 431 | aucune réalisation en | no realization in … |
+| 434 | ses fonctions sont absentes de la variante | its functions are absent from the variant |
+| 434 | aucune fonction allouée | no allocated function |
+| 438 | alloué seulement à des Component Exchanges absents | allocated only to absent Component Exchanges |
+| 438 | non alloué à un Component Exchange | not allocated to a Component Exchange |
+| 439 | sans description | no description |
+| 441 | sans statut de revue | no review status |
+| 450 | var(--c-ok,#3fb950) | (inchangé, hors _L) |
+| 450 | var(--c-warn,#e3b341) | (inchangé, hors _L) |
+| 450 | var(--c-err,#f85149) | (inchangé, hors _L) |
+| 484 | Commun à toutes les variantes | Common to all variants |
+| 484 | Partagé avec d'autres variantes | Shared with other variants |
+| 485 | Exclusif à cette variante | Exclusive to this variant |
+| 485 | Variable (dans une partie des variantes) | Variable (in some of the variants) |
+| 486 | Retenu par aucune variante | Kept by no variant |
+| 492 | variante(s) | variant(s) |
+| 492 | Variantes lues dans la source | Variants read from the source |
+| 493 | éléments nommés (150 %) | named elements (150%) |
+| 493 | Tous les éléments nommés du modèle, toutes variantes confondues | All named elements of the model, all variants together |
+| 494 | socle commun | common core |
+| 494 | élément(s) présents dans toutes les variantes | … element(s) present in every variant |
+| 495 | élément(s) présents dans une partie des variantes seulement | … element(s) present in only some of the variants |
+| 496 | partagé(s) par plusieurs variantes | shared by several variants |
+| 496 | Présents dans plusieurs variantes, mais pas dans toutes | Present in several variants, but not in all |
+| 497 | propre(s) à une seule variante | specific to a single variant |
+| 497 | Présents dans une seule variante | Present in a single variant |
+| 498 | retenu(s) par aucune variante | kept by no variant |
+| 498 | Éléments absents de toutes les variantes : souvent une marque à revoir (voir 🩺 Contrôles) | Elements absent from every variant: often a mark to review (see 🩺 Checks) |
+| 500 | Longueur des barres : nombre d'éléments, à l'échelle du 150 %. Clic sur une couleur : les éléments concernés. | Bar length: number of elements, at the scale of the 150%. Click a colour: the elements concerned. |
+| 502 | sans objet | not applicable |
+| 517 | Variables (pas dans toutes les variantes) | Variable (not in all variants) |
+| 517 | Tous les éléments | All elements |
+| 517 | Socle commun (dans toutes les variantes) | Common core (in all variants) |
+| 518 | Partagés (plusieurs variantes, pas toutes) | Shared (several variants, not all) |
+| 518 | Propres à une seule variante | Specific to a single variant |
+| 518 | Dans aucune variante | In no variant |
+| 547 | — présents dans | — present in … only |
+| 547 | absents de | absent from … |
+| 570 | Clic : exigé (✔) → exclu (✖) → indifférent | Click: required (✔) → excluded (✖) → any |
+| 572 | Clic : retirer cette condition | Click: remove this condition |
+| 573 | au choix : tapez pour chercher, puis ✔ exiger ou ✖ exclure (Entrée : exiger) | … to choose from: type to search, then ✔ require or ✖ exclude (Enter: require) |
+| 575 | Exiger : présent | Require: present |
+| 575 | Exclure : absent | Exclude: absent |
+| 595 | Aucun nom ne correspond. | No name matches. |
+| 605 | Revenir aux éléments variables, sans condition sur les variantes | Back to variable elements, with no condition on variants |
+| 605 | ✕ Effacer les filtres | ✕ Clear filters |
+| 606 | Absents de toutes les autres variantes | Absent from all other variants |
+| 606 | seulement celles-ci (✔) | these only (✔) |
+| 607 | Variantes : | Variants: |
+| 607 | Ajouter une variante… | Add a variant… |
+| 620 | Tout | All |
+| 622 | (aucun membre) | (no member) |
+| 645 | Socle commun | Common core |
+| 645 | Dans aucune variante | In no variant |
+| 646 | Propre à | Specific to … |
+| 647 | Partagé : | Shared: … |
+| 647 | Partagé par | Shared by … variants |
+| 649 | Combinaison | Combination |
+| 649 | Présent dans | Present in |
+| 649 | Éléments | Elements |
+| 651 | Clic : ces éléments dans ▦ Éléments × variantes | Click: these elements in ▦ Elements × variants |
+| 655 | 🧩 Combinaisons de variantes | 🧩 Variant combinations |
+| 655 | chaque ligne regroupe les éléments présents exactement dans les variantes marquées ● (et absents des autres) : ce qui est propre à une variante, partagé par certaines seulement, ou commun à toutes. Clic : ces éléments dans ▦ Éléments × variantes. | each row groups the elements present exactly in the variants marked ● (and absent from the others): what is specific to one variant, shared by some only, or common to all. Click: these elements in ▦ Elements × variants. |
+| 657 | autre(s) combinaison(s) : filtrez dans ▦ Éléments × variantes. | … other combination(s): filter in ▦ Elements × variants. |
+| 663 | Marqués (eux-mêmes ou par un conteneur) | Marked (themselves or by a container) |
+| 663 | Marqués eux-mêmes | Marked themselves |
+| 663 | Marqués par un conteneur (↳) | Marked by a container (↳) |
+| 664 | Un seul critère | A single criterion |
+| 664 | Plusieurs critères | Several criteria |
+| 664 | Sans marque (communs) | Unmarked (common) |
+| 664 | Tous les éléments | All elements |
+| 715 | Nié : ce critère exclut l'élément | Negated: this criterion excludes the element |
+| 715 | Cité positivement et nié (ou sous XOR, équivalence) | Cited both positively and negated (or under XOR, equivalence) |
+| 716 | Clic : ses éléments | Click: its elements |
+| 733 | Composée | Composed |
+| 736 | par « | by “{0}” |
+| 737 | Éléments retenus | Elements kept … |
+| 737 | Tous les éléments | All elements |
+| 737 | , sauf ceux retenus par | , except those kept by … |
+| 740 | autre(s) | +… more |
+| 741 | Critère seul (aucune variante définie) | Criterion alone (no variant defined) |
+| 741 | Ajoutée dans Arcalyse ✚ | Added in Arcalyse ✚ |
+| 741 | Configuration (instance du modèle de caractéristiques) | Configuration (instance of the feature model) |
+| 741 | Modèle de variante (sélection) | Variant model (selection) |
+| 741 | Simple | Simple |
+| 742 | (aucun critère) | (no criterion) |
+| 742 | Sélection : | Selection: |
+| 744 | Socle commun seul : aucun critère choisi. | Common core only: no criterion chosen. |
+| 745 | Configuration de | Configuration of … choices: elements without an existence variation point, plus those whose condition is true with these choices (an unselected feature is false). |
+| 745 | choix : éléments sans point de variation de présence, plus ceux dont la condition est vraie avec ces choix (une caractéristique non choisie est fausse). | Configuration of … choices: elements without an existence variation point, plus those whose condition is true with these choices (an unselected feature is false). |
+| 746 | Sélection de | Selection of … feature(s): elements without a restriction, plus those whose restriction is true with these selected features (the others count as not selected). |
+| 746 | caractéristique(s) : éléments sans restriction, plus ceux dont la restriction est vraie avec ces caractéristiques choisies (les autres comptent comme non choisies). | Selection of … feature(s): elements without a restriction, plus those whose restriction is true with these selected features (the others count as not selected). |
+| 747 | Éléments sans marque, plus ceux dont la marque est satisfaite par | Unmarked elements, plus those whose mark is satisfied by …: a list “A, B” is if one of them is in it, a restriction (AND, OR, NOT) if it is true. |
+| 747 | : une liste « A, B » l'est si l'un y figure, une restriction (ET, OU, NON) si elle est vraie. | Unmarked elements, plus those whose mark is satisfied by …: a list “A, B” is if one of them is in it, a restriction (AND, OR, NOT) if it is true. |
+| 748 | Éléments sans marque (socle commun), plus ceux qui portent | Unmarked elements (common core), plus those that carry … |
+| 748 | (un seul suffit) | (one is enough) |
+| 753 | union : retenu par l'un des membres | union: kept by one of the members |
+| 753 | intersection : retenu par tous les membres | intersection: kept by all members |
+| 753 | exclusion : retiré s'il est retenu par ce membre | exclusion: removed if kept by this member |
+| 758 | Variante | Variant |
+| 758 | Nature | Nature |
+| 758 | Définition | Definition |
+| 758 | En clair | In plain words |
+| 758 | Éléments | Elements |
+| 767 | Combinaison exacte | Exact combination |
+| 767 | sans marque | unmarked |
+| 768 | les font entrer, et aucun autre critère | — … bring them in, and no other criterion |
+| 768 | les font entrer | — … bring them in |
+| 782 | Sans marque (communs) | Unmarked (common) |
+| 782 | critères | … criteria |
+| 783 | Combinaison | Combination |
+| 783 | Critères | Criteria |
+| 783 | Éléments | Elements |
+| 785 | Clic : ces éléments dans ▦ Éléments × critères | Click: these elements in ▦ Elements × criteria |
+| 786 | nié | negated |
+| 790 | Chaque ligne regroupe les éléments qui portent exactement ces critères (par leur marque ou celle d'un conteneur) : ce qui ne dépend que d'un critère, ce qui en combine plusieurs, et ce qui n'en porte aucun. Clic : ces éléments dans ▦ Éléments × critères. | Each row groups the elements that carry exactly these criteria (by their own mark or a container's): what depends on a single criterion, what combines several, and what carries none. Click: these elements in ▦ Elements × criteria. |
+| 790 | Restrictions en expressions : ● ou pastille simple = le critère fait entrer l'élément, ✖ / « non … » = critère nié, ± = les deux. | Restrictions as expressions: ● or plain chip = the criterion brings the element in, ✖ / “not …” = negated criterion, ± = both. |
+| 790 | Un élément qui porte plusieurs critères (A + B) est retenu par toute variante qui en retient au moins un. | An element that carries several criteria (A + B) is kept by any variant that keeps at least one of them. |
+| 791 | autre(s) combinaison(s) : filtrez dans ▦ Éléments × critères. | … other combination(s): filter in ▦ Elements × criteria. |
+| 797 | Revenir aux éléments marqués, sans condition sur les critères | Back to marked elements, with no condition on criteria |
+| 797 | ✕ Effacer les filtres | ✕ Clear filters |
+| 798 | Ne portent aucun autre critère | Carry no other criterion |
+| 798 | seulement ceux-ci (✔) | these only (✔) |
+| 800 | Critères : | Criteria: |
+| 800 | Ajouter un critère… | Add a criterion… |
+| 802 | critères : une colonne pour chacun de ceux qui ont une condition. | … criteria: one column for each of those with a condition. |
+| 803 | Couche | Layer |
+| 803 | Élément | Element |
+| 803 | Type | (inchangé, hors _L) |
+| 803 | Critères | Criteria |
+| 803 | Variantes | Variants |
+| 804 | par son conteneur | by its container |
+| 806 | nié | negated |
+| 806 | cité positivement et nié | cited positively and negated |
+| 810 | Couche | Layer |
+| 810 | Élément | Element |
+| 810 | Type | (inchangé, hors _L) |
+| 810 | Marque | Mark |
+| 810 | Hérité du conteneur | Inherited from container |
+| 810 | Variantes | Variants |
+| 825 | Élément | Element |
+| 825 | Type | (inchangé, hors _L) |
+| 857 | identifiant(s) cités par les fichiers pure::variants, absents de ce modèle (autre modèle, élément supprimé ?) | identifier(s) quoted by the pure::variants files, absent from this model (other model, deleted element?) |
+| 859 | Éléments retenus par aucune variante | Elements kept by no variant |
+| 859 | Élément marqué que ni ses critères ni sa restriction ne font entrer dans une variante (alors que son conteneur est présent) : élément mort, ou variante à ajouter | Marked element that neither its criteria nor its restriction bring into a variant (while its container is present): dead element, or variant to add |
+| 859 | Marque | Mark |
+| 860 | Allocation perdue dans une variante | Allocation lost in a variant |
+| 860 | Fonction feuille présente dans la variante, allouée dans le modèle 150 %, mais dont tous les composants sont absents de la variante | Leaf function present in the variant, allocated in the 150% model, but whose components are all absent from the variant |
+| 860 | Allouée à | Allocated to |
+| 860 | Variantes | Variants |
+| 861 | Réalisation perdue dans une variante | Realization lost in a variant |
+| 861 | Élément présent dans la variante, réalisé dans le modèle 150 %, dont toutes les réalisations sont absentes de la variante | Element present in the variant, realized in the 150% model, whose realizations are all absent from the variant |
+| 861 | Réalisé par | Realized by |
+| 861 | Variantes | Variants |
+| 862 | Référence de variabilité introuvable | Variability reference not found |
+| 862 | Critère ou résultat cité par un élément, un résultat ou un résultat composé, absent du modèle | Criterion or result quoted by an element, a result or a composed result, absent from the model |
+| 862 | Référence | Reference |
+| 862 | Identifiant | Identifier |
+| 863 | Restriction illisible | Unreadable restriction |
+| 863 | Expression de présence qu'Arcalyse ne sait pas lire (l'élément est alors compté présent partout) | Presence expression that Arcalyse cannot read (the element is then counted as present everywhere) |
+| 863 | Restriction | Restriction |
+| 863 | Erreur | Error |
+| 864 | Restriction citant une caractéristique inconnue | Restriction quoting an unknown feature |
+| 864 | Nom absent des caractéristiques lues dans les fichiers pure::variants | Name missing from the features read in the pure::variants files |
+| 864 | Restriction | Restriction |
+| 864 | Inconnus | Unknown |
+| 865 | Marque sans effet (conteneur absent) | Mark without effect (container absent) |
+| 865 | Les critères de l'élément le retiennent, mais son conteneur est absent de ces variantes : la marque ne sert à rien | The element's criteria keep it, but its container is absent from these variants: the mark is useless |
+| 865 | Marque | Mark |
+| 865 | Variantes | Variants |
+| 866 | Critères sans élément | Criteria without element |
+| 866 | Critère (ou caractéristique) qu'aucun élément du modèle ne cite | Criterion (or feature) quoted by no element of the model |
+| 866 | Critère | Criterion |
+| 866 | Paquet / fichier | Package / file |
+| 867 | Critères retenus par aucune variante | Criteria kept by no variant |
+| 867 | Critère qu'aucune variante définie ne sélectionne : ses éléments n'entrent dans aucun produit | Criterion selected by no defined variant: its elements go into no product |
+| 867 | Critère | Criterion |
+| 867 | Paquet / fichier | Package / file |
+| 868 | Variante sans critère | Variant without criterion |
+| 868 | Résultat de filtrage ou variante sans aucun critère choisi : seuls les éléments communs y entrent | Filtering result or variant without any selected criterion: only common elements go into it |
+| 868 | Variante | Variant |
+| 868 | Définition | Definition |
+| 869 | Variantes identiques | Identical variants |
+| 869 | Variantes qui retiennent exactement les mêmes éléments | Variants that keep exactly the same elements |
+| 869 | Variantes | Variants |
+| 869 | Éléments | Elements |
+| 870 | Identifiants pure::variants hors du modèle | pure::variants identifiers outside the model |
+| 870 | Identifiants Capella cités par les fichiers pure::variants et absents de ce modèle | Capella identifiers quoted by the pure::variants files and absent from this model |
+| 870 | Nombre | Count |
+| 870 | Remarque | Remark |
+| 884 | 📂 Charger des fichiers pure::variants… | 📂 Load pure::variants files… |
+| 891 | 🎛 Propriétés PVMT qui marquent les variantes | 🎛 PVMT properties that mark the variants … |
+| 891 | (détection automatique : cochez ou décochez pour choisir vous-même) | (automatic detection: tick or untick to choose yourself) |
+| 891 | (choix enregistré avec le projet) | (choice saved with the project) |
+| 892 | Propriété | Property |
+| 892 | Domaine | Domain |
+| 892 | Valeurs | Values |
+| 892 | Éléments | Elements |
+| 893 | Nom reconnu comme un marquage de variantes | Name recognized as a variant marking |
+| 894 | ↺ Revenir à la détection automatique | ↺ Back to automatic detection |
+| 908 | 🔀 Critères → variantes | 🔀 Criteria → variants |
+| 908 | 🧱 Blocs 150 % | 🧱 150% blocks |
+| 908 | 🌳 Modèle de caractéristiques | 🌳 Feature model |
+| 908 | ◇ Points de variation | ◇ Variation points |
+| 909 | 📈 Vue d'ensemble | 📈 Overview |
+| 909 | 📊 Avancement | 📊 Progress |
+| 909 | ✅ Reste à faire | ✅ Remaining work |
+| 909 | ▦ Éléments × variantes | ▦ Elements × variants |
+| 909 | 🏷 Critères & variantes | 🏷 Criteria & variants |
+| 909 | 🩺 Contrôles | 🩺 Checks |
+| 911 | Structure | Structure |
+| 911 | Comportement | Behaviour |
+| 911 | Exigences | Requirements |
+| 911 | Organisation | Organization |
+| 914 | Toutes les familles | All families |
+| 914 | Toutes les couches | All layers |
+| 915 | Sans famille | No family |
+| 915 | Hors couche | No layer |
+| 916 | Source | Source |
+| 917 | Source des variantes | Source of the variants |
+| 928 | Variante | Variant |
+| 928 | Éléments | Elements |
+| 928 | Communs à toutes | Common to all |
+| 928 | Partagés | Shared |
+| 928 | Exclusifs | Exclusive |
+| 931 | variante(s), | {0} variant(s), {1} criterion(s) · {2} marked element(s) out of {3} named. Each bar gives, for the variant, the share done of what is expected; click a bar to see the remaining work.{4} |
+| 931 | critère(s) · | {0} variant(s), {1} criterion(s) · {2} marked element(s) out of {3} named. Each bar gives, for the variant, the share done of what is expected; click a bar to see the remaining work.{4} |
+| 931 | élément(s) marqué(s) sur | {0} variant(s), {1} criterion(s) · {2} marked element(s) out of {3} named. Each bar gives, for the variant, the share done of what is expected; click a bar to see the remaining work.{4} |
+| 931 | Couche : | (inchangé, hors _L) |
+| 932 | Variante | Variant |
+| 932 | Définition | Definition |
+| 932 | Éléments | Elements |
+| 932 | Propres | Specific |
+| 933 | Variante ajoutée dans Arcalyse | Variant added in Arcalyse |
+| 936 | Éléments nommés par couche dans chaque variante. | Named elements per layer in each variant. |
+| 937 | Variante | Variant |
+| 937 | Hors couche | No layer |
+| 938 | Variante | Variant |
+| 938 | Définition | Definition |
+| 938 | Éléments | Elements |
+| 938 | Propres | Specific |
+| 938 | (faits) | (done) |
+| 938 | (attendus) | (expected) |
+| 946 | Couche | Layer |
+| 946 | Élément | Element |
+| 946 | Type | (inchangé, hors _L) |
+| 946 | Ce qui manque | What is missing |
+| 946 | ✔ Rien à faire pour cette mesure. | ✔ Nothing to do for this measure. |
+| 947 | Variante | Variant |
+| 947 | Mesure | Measure |
+| 947 | Couche | Layer |
+| 947 | Élément | Element |
+| 947 | Type | (inchangé, hors _L) |
+| 947 | Ce qui manque | What is missing |
+| 957 | Couche | Layer |
+| 957 | Élément | Element |
+| 957 | Type | (inchangé, hors _L) |
+| 957 | Marque | Mark |
+| 957 | Dans | In |
+| 957 | Présent dans | Present in |
+| 962 | Couche | Layer |
+| 962 | Élément | Element |
+| 962 | Type | (inchangé, hors _L) |
+| 962 | Marque | Mark |
+| 962 | Dans | In |
+| 968 | Tous les types | All types |
+| 970 | Nom, élément, caractéristique… | Name, element, feature… |
+| 971 | 🗺 Graphe | 🗺 Graph |
+| 971 | 📐 Définitions des variantes | 📐 Variant definitions |
+| 971 | ▦ Éléments × critères | ▦ Elements × criteria |
+| 971 | 🧩 Combinaisons de critères | 🧩 Criteria combinations |
+| 973 | Nom, type, critère… | Name, type, criterion… |
+| 973 | Marquage | Marking |
+| 974 | Nom, type, ce qui manque… | Name, type, what is missing… |
+| 975 | Nom, type, marque… | Name, type, mark… |
+| 975 | Présence | Presence |
+| 990 | (affichée) | (displayed) |
+| 990 | critère(s), | … criterion(s), … marked element(s), … defined variant(s) |
+| 990 | élément(s) marqué(s), | … criterion(s), … marked element(s), … defined variant(s) |
+| 990 | variante(s) définie(s) | … criterion(s), … marked element(s), … defined variant(s) |
+| 991 | Sources lues — la source affichée se choisit dans la barre quand il y en a plusieurs. | Sources read — the displayed source is chosen in the bar when there are several. |
+| 992 | Critères ( | Criteria (…)…. |
+| 992 | : caractéristiques des fichiers pure::variants | : features of the pure::variants files |
+| 992 | : valeurs des propriétés PVMT retenues | : values of the selected PVMT properties |
+| 992 | : FilteringCriterion | (inchangé, hors _L) |
+| 993 | Critère | Criterion |
+| 993 | Paquet / fichier | Package / file |
+| 993 | Éléments marqués | Marked elements |
+| 993 | Variantes qui le retiennent | Variants that keep it |
+| 993 | Aucun critère. | No criterion. |
+| 994 | Variantes ( | Variants (…)… ✚: variant added in Arcalyse (saved with the work project). |
+| 994 | ✚ : variante ajoutée dans Arcalyse (enregistrée avec le projet de travail). | Variants (…)… ✚: variant added in Arcalyse (saved with the work project). |
+| 994 | — aucune variante n'est définie dans la source : une par critère. | — no variant is defined in the source: one per criterion. |
+| 995 | Variante | Variant |
+| 995 | Définition | Definition |
+| 995 | Éléments | Elements |
+| 995 | Propres | Specific |
+| 996 | Retirer cette variante | Remove this variant |
+| 996 | Aucune variante. | No variant. |
+| 997 | ✚ Nouvelle variante | ✚ New variant |
+| 997 | Nom | Name |
+| 999 | Ajouter | Add |
+| 1001 | 🟦 Fichiers pure::variants — lecture tolérante : caractéristiques (.xfm), restrictions des éléments qui citent un identifiant Capella (.ccfm, .xml), sélections des modèles de variante (.vdm). Ils sont gardés avec le projet de travail. | 🟦 pure::variants files — lenient reading: features (.xfm), restrictions of the elements that quote a Capella identifier (.ccfm, .xml), selections of the variant models (.vdm). They are kept with the work project. |
+| 1002 | Fichier | File |
+| 1002 | Caractéristiques | Features |
+| 1002 | Éléments restreints | Restricted elements |
+| 1002 | Variantes | Variants |
+| 1003 | Retirer ce fichier | Remove this file |
+| 1003 | Aucun fichier chargé. | No file loaded. |
+| 1004 | 📂 Charger des fichiers pure::variants… | 📂 Load pure::variants files… |
+| 1005 | identifiant(s) cité(s) par les fichiers pure::variants sont absents de ce modèle. | … identifier(s) quoted by the pure::variants files are absent from this model. |
+| 1038 | Donnez un nom à la variante. | Give the variant a name. |
+| 1039 | Cochez au moins un critère. | Tick at least one criterion. |
+| 1040 | ✔ Variante ajoutée | ✔ Variant added |
+| 1043 | .xfm,.vdm,.ccfm,.xml | (inchangé, hors _L) |
+| 1059 | fichier(s) pure::variants lu(s) | ✔ … pure::variants file(s) read |
+| 1060 | Lecture impossible : | Cannot read: |
+| 1083 | Variantes | (inchangé, hors _L) |
+| 1088 | Absent : | Absent: |
+| 1089 | Marque : | Mark: … |
+| 1089 | Hérite de | Inherits from … : … |
+| 1089 | Aucune marque : élément commun (sauf conteneur ou extrémité absents) | No mark: common element (unless container or end absent) |
+| 1090 | Variantes | Variants |
+| 1090 | var(--c-accent,#58a6ff) | (inchangé, hors _L) |
+| 1091 | voir dans Éléments × variantes | see in Elements × variants |
+| 1098 | Variantes | Variants |
+| 1100 | var.n | (inchangé, hors _L) |
+| 1100 | Variantes — nombre de variantes | Variants — number of variants |
+| 1101 | var.marq | (inchangé, hors _L) |
+| 1101 | Variantes — éléments marqués | Variants — marked elements |
+| 1102 | var.els | (inchangé, hors _L) |
+| 1102 | Variantes — éléments par variante | Variants — elements per variant |
+| 1103 | var.alloc | (inchangé, hors _L) |
+| 1103 | Variantes — fonctions allouées par variante (%) | Variants — allocated functions per variant (%) |
+| 1103 | Fonctions feuilles de chaque variante allouées à un composant présent | Leaf functions of each variant allocated to a present component |
+| 1104 | var.real | (inchangé, hors _L) |
+| 1104 | Variantes — fonctions réalisées par variante (%) | Variants — realized functions per variant (%) |
+| 1104 | Fonctions de chaque variante réalisées dans la couche suivante | Functions of each variant realized in the next layer |
+| 1105 | var.fe | (inchangé, hors _L) |
+| 1105 | Variantes — échanges alloués par variante (%) | Variants — allocated exchanges per variant (%) |
+| 1105 | Functional Exchanges de chaque variante alloués à un Component Exchange présent | Functional Exchanges of each variant allocated to a present Component Exchange |
+| 1106 | Contrôles | Checks |
+| 1106 | chk.var | (inchangé, hors _L) |
+| 1106 | Variantes — contrôles | Variants — checks |
 
 ## js/104-avant-apres.js
 
@@ -1541,60 +1673,199 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 
 | Ligne | Texte | Anglais |
 |---:|---|---|
-| 161 | Commun à toutes les variantes | Common to all variants |
-| 161 | Retenu par aucune variante | Kept by no variant |
-| 161 | Présent dans | Present in … variant(s) out of … |
-| 161 | variante(s) sur | Present in … variant(s) out of … |
-| 162 | Critères : | Criteria: … |
-| 162 | Marque héritée de | Mark inherited from …: … |
-| 163 | Absent de « | Absent from “…”: … |
-| 172 | commun à toutes les variantes | common to all variants |
-| 172 | retenu par aucune variante | kept by no variant |
-| 172 | variantes (marque héritée) | … / … variants (inherited mark) |
-| 184 | ⚠ présente dans la variante sans aucun de ses composants | ⚠ present in the variant without any of its components |
-| 184 | ⚠ commune, mais allouée seulement à des composants variables | ⚠ common, but allocated only to variable components |
-| 189 | autre(s) fonction(s) | + … other function(s) |
-| 226 | Variante « | Variant “…” |
-| 226 | 150 % — tout le modèle | 150% — the whole model |
-| 227 | variante(s) confondues | … variant(s) together |
-| 230 | Aucun composant nommé dans cette couche. | No named component in this layer. |
-| 260 | éléments nommés | … named elements |
-| 261 | groupe de critères | criteria group |
-| 277 | élément(s) marqué(s) — clic : ces éléments dans ▦ Éléments × variantes | …: … marked element(s) — click: these elements in ▦ Elements × variants |
-| 278 | élément(s) marqué(s) | … marked element(s) |
-| 279 | ne marque aucun élément | marks no element |
-| 279 | retenu par aucune variante | kept by no variant |
-| 284 | élément(s) sur | …: … — … element(s) out of … — click: its blocks in 🧱 150% blocks |
-| 284 | — clic : ses blocs dans 🧱 Blocs 150 % | …: … — … element(s) out of … — click: its blocks in 🧱 150% blocks |
-| 288 | variante composée | composed variant |
-| 289 | aucun critère : le socle commun seul | no criterion: the common core only |
-| 290 | autre(s) critère(s) non dessiné(s) | … other criterion(s) not drawn |
-| 302 | Réduire | Zoom out |
-| 303 | Agrandir | Zoom in |
-| 303 | Taille réelle | Actual size |
-| 304 | ⬇ SVG | (inchangé, hors _L) |
-| 304 | ⬇ PNG | (inchangé, hors _L) |
-| 304 | Ajuster le dessin à la largeur de la vue | Fit the drawing to the view width |
-| 304 | ⤢ Ajuster | ⤢ Fit |
-| 304 | Télécharger le dessin (SVG) | Download the drawing (SVG) |
-| 304 | Télécharger le dessin (PNG, ×2) | Download the drawing (PNG, ×2) |
-| 318 | commun (trait plein) | common (solid line) |
-| 319 | variable (tirets, couleur du 1er critère) | variable (dashes, colour of the 1st criterion) |
-| 320 | retenu par aucune variante | kept by no variant |
-| 321 | fonction sans composant dans la variante | function without a component in the variant |
-| 324 | Couche | Layer |
-| 325 | Variante | Variant |
-| 326 | Échanges | Exchanges |
-| 328 | composant(s), | {0} component(s), {1} allocated function(s), {2} exchange(s) drawn. Click a block: its detail; hover: criteria and presence in the variants. |
-| 328 | fonction(s) allouée(s), | {0} component(s), {1} allocated function(s), {2} exchange(s) drawn. Click a block: its detail; hover: criteria and presence in the variants. |
-| 329 | fonction(s) sans composant | ⚠ … function(s) without a component |
-| 330 | échanges : les | (… exchanges: only the first …) |
-| 330 | premiers seulement) | (… exchanges: only the first …) |
-| 334 | critère(s), | … criterion(s), … variant(s) |
-| 334 | variante(s) | … criterion(s), … variant(s) |
-| 334 | anomalie(s) | ⚠ … anomaly(ies) |
-| 335 | Lien coloré : la variante retient ce critère | Coloured link: the variant keeps this criterion |
-| 335 | Tirets : variante composée (∪ union, ∩ intersection, ∖ exclusion) | Dashes: composed variant (∪ union, ∩ intersection, ∖ exclusion) |
+| 163 | Commun à toutes les variantes | Common to all variants |
+| 163 | Retenu par aucune variante | Kept by no variant |
+| 163 | Présent dans | Present in … variant(s) out of … |
+| 163 | variante(s) sur | Present in … variant(s) out of … |
+| 164 | Critères : | Criteria: … |
+| 164 | Marque héritée de | Mark inherited from …: … |
+| 165 | Absent de « | Absent from “…”: … |
+| 174 | commun à toutes les variantes | common to all variants |
+| 174 | retenu par aucune variante | kept by no variant |
+| 174 | variantes (marque héritée) | … / … variants (inherited mark) |
+| 186 | ⚠ présente dans la variante sans aucun de ses composants | ⚠ present in the variant without any of its components |
+| 186 | ⚠ commune, mais allouée seulement à des composants variables | ⚠ common, but allocated only to variable components |
+| 191 | autre(s) fonction(s) | + … other function(s) |
+| 228 | Variante « | Variant “…” |
+| 228 | 150 % — tout le modèle | 150% — the whole model |
+| 229 | variante(s) confondues | … variant(s) together |
+| 232 | Aucun composant nommé dans cette couche. | No named component in this layer. |
+| 268 | éléments nommés | … named elements |
+| 269 | groupe de critères | criteria group |
+| 286 | Union : présent si l'un de ces membres le retient | Union: present if one of these members keeps it |
+| 286 | Intersection : présent si tous ces membres le retiennent | Intersection: present if all these members keep it |
+| 286 | Exclusion : retiré si ce membre le retient | Exclusion: removed if this member keeps it |
+| 292 | élément(s) marqué(s) — clic : ses éléments dans ▦ Éléments × critères | …: … marked element(s) — click: its elements in ▦ Elements × criteria |
+| 293 | élément(s) marqué(s) | … marked element(s) |
+| 293 | nié(s) | … negated |
+| 293 | point(s) de variation | … variation point(s) |
+| 296 | ne marque aucun élément | marks no element |
+| 296 | retenu par aucune variante | kept by no variant |
+| 301 | élément(s) sur | …: … — … element(s) out of … — click: its blocks in 🧱 150% blocks |
+| 301 | — clic : ses blocs dans 🧱 Blocs 150 % | …: … — … element(s) out of … — click: its blocks in 🧱 150% blocks |
+| 305 | éléments | … / … elements |
+| 305 | variante composée | composed variant |
+| 307 | aucun critère : le socle commun seul | no criterion: the common core only |
+| 308 | autre(s) critère(s) non dessiné(s) | … other criterion(s) not drawn |
+| 321 | Réduire | Zoom out |
+| 322 | Agrandir | Zoom in |
+| 322 | Taille réelle | Actual size |
+| 323 | ⬇ SVG | (inchangé, hors _L) |
+| 323 | ⬇ PNG | (inchangé, hors _L) |
+| 323 | Ajuster le dessin à la largeur de la vue | Fit the drawing to the view width |
+| 323 | ⤢ Ajuster | ⤢ Fit |
+| 323 | Télécharger le dessin (SVG) | Download the drawing (SVG) |
+| 323 | Télécharger le dessin (PNG, ×2) | Download the drawing (PNG, ×2) |
+| 337 | commun (trait plein) | common (solid line) |
+| 338 | variable (tirets, couleur du 1er critère) | variable (dashes, colour of the 1st criterion) |
+| 339 | retenu par aucune variante | kept by no variant |
+| 340 | fonction sans composant dans la variante | function without a component in the variant |
+| 343 | Couche | Layer |
+| 344 | Variante | Variant |
+| 345 | Échanges | Exchanges |
+| 347 | composant(s), | {0} component(s), {1} allocated function(s), {2} exchange(s) drawn. Click a block: its detail; hover: criteria and presence in the variants. |
+| 347 | fonction(s) allouée(s), | {0} component(s), {1} allocated function(s), {2} exchange(s) drawn. Click a block: its detail; hover: criteria and presence in the variants. |
+| 348 | fonction(s) sans composant | ⚠ … function(s) without a component |
+| 349 | échanges : les | (… exchanges: only the first …) |
+| 349 | premiers seulement) | (… exchanges: only the first …) |
+| 353 | critère(s), | … criterion(s), … variant(s) |
+| 353 | variante(s) | … criterion(s), … variant(s) |
+| 353 | anomalie(s) | ⚠ … anomaly(ies) |
+| 354 | Lien coloré : la sélection de la variante contient cette caractéristique | Coloured link: the variant's selection contains this feature |
+| 354 | Lien coloré : la variante choisit ce critère | Coloured link: the variant chooses this criterion |
+| 354 | Lien coloré : la variante simple retient ce critère (un seul suffit : OU) | Coloured link: the simple variant keeps this criterion (one is enough: OR) |
+| 356 | (OU) : retenu par l'un des membres | (OR): kept by one of the members |
+| 356 | (ET) : retenu par tous | (AND): kept by all |
+| 357 | (exclusion) : retiré si ce membre le retient | (exclusion): removed if this member keeps it |
+| 358 | Restrictions en expressions (ET, OU, NON) : critères positifs ou niés dans ▦ Éléments × critères | Restrictions as expressions (AND, OR, NOT): positive or negated criteria in ▦ Elements × criteria |
+
+## js/108-variantes-mbple.js
+
+| Ligne | Texte | Anglais |
+|---:|---|---|
+| 15 | Présence | Presence |
+| 15 | Valeur d'une propriété | Property value |
+| 15 | Élément d'une propriété | Property element |
+| 16 | Valeur d'une étiquette | Tag value |
+| 16 | Élément d'une étiquette | Tag element |
+| 16 | Remplacer et reconnecter | Replace and rewire |
+| 183 | Effectivity : caractéristique introuvable | Effectivity: feature not found |
+| 186 | Effectivity : valeur introuvable | Effectivity: value not found |
+| 191 | condition non déduite (caractéristiques non booléennes) | condition not inferred (non-Boolean features) |
+| 191 | aucune condition ni caractéristique | no condition and no feature |
+| 214 | Configuration de « | Configuration of “…”: … choices |
+| 285 | oui / non | yes / no |
+| 285 | une parmi | one of …: |
+| 292 | Caractéristique | Feature |
+| 292 | Genre | Kind |
+| 294 | Contraintes du modèle de caractéristiques | Feature model constraints |
+| 294 | évaluées sur chaque configuration de leur modèle : ✔ respectée, ✖ violée, ? illisible ou valeur absente, — autre modèle de caractéristiques. | evaluated on each configuration of their model: ✔ met, ✖ violated, ? unreadable or missing value, — other feature model. |
+| 295 | Contrainte | Constraint |
+| 295 | Expression | Expression |
+| 296 | Configuration d'un autre modèle de caractéristiques | Configuration of another feature model |
+| 296 | Expression non évaluée, ou valeur absente de la configuration | Expression not evaluated, or value missing from the configuration |
+| 340 | Expression vide : condition déduite des caractéristiques qui impactent le point (toutes vraies, fausses pour un impact « Not ») | Empty expression: condition inferred from the features impacting the point (all true, false for a “Not” impact) |
+| 340 | (déduite) | (inferred) |
+| 341 | table de | table of … value(s) |
+| 341 | valeur(s) | table of … value(s) |
+| 343 | Points de variation du modèle 150 % : présence (l'élément existe ou non selon la configuration) ou modification (valeur ou élément d'une propriété, d'une étiquette). Chaque colonne donne ce que le point produit dans une configuration : ✔ présent, ✖ absent, valeur calculée, ? expression non lisible. | Variation points of the 150% model: existence (the element exists or not depending on the configuration) or modification (value or element of a property, of a tag). Each column gives what the point produces in a configuration: ✔ present, ✖ absent, computed value, ? unreadable expression. |
+| 344 | Point de variation | Variation point |
+| 344 | Genre | Kind |
+| 344 | Éléments | Elements |
+| 344 | Propriété | Property |
+| 344 | Condition / valeur | Condition / value |
+| 344 | Caractéristiques | Features |
+| 345 | autre(s) | +… more |
+| 347 | Aucun point de variation. | No variation point. |
+| 364 | Point de variation : condition illisible | Variation point: unreadable condition |
+| 364 | Condition de présence qu'Arcalyse ne sait pas lire ou déduire (l'élément est alors compté présent partout) | Existence condition Arcalyse cannot read or infer (the element is then counted present everywhere) |
+| 364 | Point de variation | Variation point |
+| 364 | Condition | Condition |
+| 365 | Configuration qui viole une contrainte du modèle de caractéristiques | Configuration violating a feature model constraint |
+| 365 | Contrainte OCL d'un groupe de caractéristiques fausse pour cette configuration | OCL constraint of a feature group false for this configuration |
+| 365 | Contrainte | Constraint |
+| 365 | Expression | Expression |
+| 365 | Configuration | Configuration |
+| 366 | Choix retenu par aucune configuration | Choice kept by no configuration |
+| 366 | Caractéristique booléenne ou littéral qu'aucune configuration ne choisit | Boolean feature or literal that no configuration chooses |
+| 366 | Choix | Choice |
+| 366 | Groupe | Group |
+| 367 | Point de variation sans élément | Variation point without element |
+| 367 | Point de variation dont la contrainte ne vise aucun élément (constrainedElement vide) | Variation point whose constraint targets no element (empty constrainedElement) |
+| 367 | Point de variation | Variation point |
+| 367 | Genre | Kind |
+| 368 | Point de variation sans caractéristique | Variation point without feature |
+| 368 | Aucun « Feature Impact » ne relie ce point à une caractéristique | No “Feature Impact” links this point to a feature |
+| 368 | Point de variation | Variation point |
+| 368 | Genre | Kind |
+| 388 | Surligner une variante : vert présent, rouge absent, jaune modifié par un point de variation de valeur (comme le surlignage des variantes de CATIA Magic) | Highlight a variant: green present, red absent, yellow modified by a value variation point (like CATIA Magic's variant highlighting) |
+| 389 | 🎚 Variante : aucune | 🎚 Variant: none |
+
+## js/109-indicateurs-transverses.js
+
+| Ligne | Texte | Anglais |
+|---:|---|---|
+| 13 | ^(XMI\|Namespace\|Model\|ReqIF\|ReqIFProject\|SpecHierarchy\|RelationGroup\|Comment\|ProfileApplication\|Property\|Include\|Extend\|Copy)$\| | (inchangé, hors _L) |
+| 14 | Generalization\|ConnectorEnd\|OccurrenceSpecification\|^Region$\|Pseudostate\|Transition\|Import$\|^Association\|Flow$\|Pin$\|Slot$\|Literal\|Expression\| | (inchangé, hors _L) |
+| 15 | Dependency\|Realization\|Abstraction\|Allocate\|Satisfy\|Verify\|Trace\|Refine\|DeriveReqt\|Message$\|Connector$\|InstanceValue\|Relation\|^Spec\w*Type$ | (inchangé, hors _L) |
+| 86 | Modèle | Model |
+| 87 | mdl.desc | (inchangé, hors _L) |
+| 87 | Modèle — éléments décrits, par catégorie | Model — described elements, by category |
+| 89 | Éléments nommés ayant une description, par catégorie (familles de types pour Capella, familles du lecteur sinon) | Named elements with a description, by category (type families for Capella, reader families otherwise) |
+| 90 | mdl.descpct | (inchangé, hors _L) |
+| 90 | Modèle — éléments décrits | Model — described elements |
+| 91 | Tous les éléments nommés des catégories retenues | All named elements of the categories kept |
+| 92 | mdl.diag | (inchangé, hors _L) |
+| 92 | Modèle — éléments représentés sur un diagramme, par catégorie | Model — elements shown on a diagram, by category |
+| 94 | Éléments montrés sur au moins un diagramme (.aird chargé, ou diagrammes du fichier) | Elements shown on at least one diagram (loaded .aird, or the file's diagrams) |
+| 95 | mdl.horsdiag | (inchangé, hors _L) |
+| 95 | Modèle — éléments représentés sur aucun diagramme | Model — elements shown on no diagram |
+| 99 | Catégorie | Category |
+| 99 | Couche | Layer |
+| 99 | Type | Type |
+| 99 | Élément | Element |
+| 102 | Revue | Review |
+| 103 | rev.n | (inchangé, hors _L) |
+| 103 | Revue — commentaires | Review — comments |
+| 104 | non clos · | … not closed · … overdue |
+| 104 | en retard | … not closed · … overdue |
+| 105 | rev.st | (inchangé, hors _L) |
+| 105 | Revue — commentaires par statut | Review — comments by status |
+| 107 | rev.crit | (inchangé, hors _L) |
+| 107 | Revue — commentaires non clos par criticité | Review — open comments by criticality |
+| 109 | rev.cat | (inchangé, hors _L) |
+| 109 | Revue — commentaires par catégorie | Review — comments by category |
+| 109 | Non renseignée | Not set |
+| 110 | rev.clos | (inchangé, hors _L) |
+| 110 | Revue — commentaires clos | Review — closed comments |
+| 110 | Commentaires validés ou rejetés | Comments validated or rejected |
+| 111 | rev.who | (inchangé, hors _L) |
+| 111 | Revue — commentaires non clos par responsable | Review — open comments by assignee |
+| 111 | Sans responsable | No assignee |
+| 112 | rev.late | (inchangé, hors _L) |
+| 112 | Revue — commentaires en retard | Review — overdue comments |
+| 112 | échéance dépassée, non clos | past due date, not closed |
+| 113 | rev.chk | (inchangé, hors _L) |
+| 113 | Revue — commentaires à vérifier | Review — comments to check |
+| 113 | élément modifié ou supprimé, ou « Corrigé, à vérifier » | element changed or deleted, or “Fixed, to check” |
+| 114 | Commentaires non clos dont la cible a changé dans le modèle chargé, ou marqués « Corrigé, à vérifier » | Open comments whose target changed in the loaded model, or marked “Fixed, to check” |
+| 117 | Check-lists & plans de revue | Checklists & review plans |
+| 118 | cl.pct | (inchangé, hors _L) |
+| 118 | Check-lists — points cochés | Checklists — checked items |
+| 119 | Tous les points de toutes les check-lists et de tous les plans de revue | All items of all checklists and review plans |
+| 120 | cl.doc | (inchangé, hors _L) |
+| 120 | Check-lists — avancement par document | Checklists — progress by document |
+| 121 | (sans titre) | (untitled) |
+| 124 | Comparaison de versions | Version comparison |
+| 125 | diff.n | (inchangé, hors _L) |
+| 125 | Comparaison — éléments changés | Comparison — changed elements |
+| 126 | Éléments créés, supprimés ou modifiés depuis la version comparée (⚖ Comparaison de versions) | Elements created, deleted or modified since the compared version (⚖ Version comparison) |
+| 127 | diff.cat | (inchangé, hors _L) |
+| 127 | Comparaison — changements par catégorie | Comparison — changes by category |
+| 129 | diff.fam | (inchangé, hors _L) |
+| 129 | Comparaison — éléments changés par famille | Comparison — changed elements by family |
+| 130 | diff.layer | (inchangé, hors _L) |
+| 130 | Comparaison — éléments changés par couche | Comparison — changed elements by layer |
 
 ## js/11-sauvegarde-toolbar-init.js
 
@@ -2416,6 +2687,7 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 155 | Aucun Component Exchange alloué | No allocated Component Exchange |
 | 159 | var(--c-dim) | (inchangé, hors _L) |
 | 180 | ◧ Vue Blocs | ◧ Blocks view |
+| 180 | ◎ Voisinage | ◎ Neighborhood |
 | 180 | ≡ Vue Ligne | ≡ Line view |
 | 180 | ▣ Vue Composant | ▣ Component view |
 | 180 | ▦ Matrice | ▦ Matrix |
@@ -3008,8 +3280,10 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | Ligne | Texte | Anglais |
 |---:|---|---|
 | 9 | Indicateur chiffré | Figure |
+| 9 | 📈 Évolution (versions) | 📈 Trend (versions) |
 | 10 | Indicateur chiffré | Figure |
 | 10 | Jauge | Gauge |
+| 10 | 📈 Évolution (versions) | 📈 Trend (versions) |
 | 11 | Barres horizontales | Horizontal bars |
 | 11 | Barres verticales | Vertical bars |
 | 11 | Anneau | Donut |
@@ -3024,369 +3298,548 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 16 | Image | Image |
 | 18 | répartition | breakdown |
 | 18 | croisé | cross |
-| 55 | Modèle | Model |
-| 55 | mdl.n | (inchangé, hors _L) |
-| 55 | Éléments du modèle | Model elements |
-| 56 | Modèle | Model |
-| 56 | mdl.layer | (inchangé, hors _L) |
-| 56 | Éléments du modèle par couche | Model elements by layer |
-| 56 | Shared | (inchangé, hors _L) |
-| 56 | Transverse | Cross-layer |
-| 57 | Modèle | Model |
-| 57 | mdl.types | (inchangé, hors _L) |
-| 57 | Types d'éléments les plus représentés | Most frequent element types |
-| 58 | Modèle | Model |
-| 58 | mdl.rels | (inchangé, hors _L) |
-| 58 | Relations Capella par type | Capella relations by type |
-| 64 | profondeur maximale | maximum depth |
-| 65 | taux de description | description rate |
-| 65 | Fonctions (hors racine) ayant une description | Functions (root excluded) with a description |
-| 66 | feuilles allouées | allocated leaves |
-| 67 | feuilles avec échanges | leaves with exchanges |
-| 68 | feuilles tracées | traced leaves |
-| 68 | Feuilles qui réalisent ou sont réalisées par une autre couche | Leaves that realize or are realized by another layer |
-| 69 | feuilles dans une chaîne | leaves in a chain |
-| 70 | feuilles dans une capacité | leaves in a capability |
-| 71 | noms conformes | compliant names |
-| 71 | Règles de ✍ Qualité des noms | ✍ Name quality rules |
-| 72 | Fonctions | Functions |
-| 72 | Fonctions — | Functions — … (layer comparison) |
-| 72 | (comparaison des couches) | Functions — … (layer comparison) |
-| 74 | Système | System |
-| 74 | Acteurs | Actors |
-| 74 | Système + acteur | System + actor |
-| 74 | Non allouées | Unallocated |
-| 75 | Fonctions | Functions |
-| 75 | Fonctions — nature de l'allocation des feuilles, par couche | Functions — leaf allocation kind, by layer |
-| 77 | Forme en -ing en tête | -ing form first |
-| 77 | Nom d'action en tête | Action noun first |
-| 77 | Pas de verbe en tête | No verb first |
-| 77 | Verbe vague | Vague verb |
-| 77 | Minuscule en tête | Lowercase first letter |
-| 77 | Espaces superflus | Extra spaces |
-| 77 | Ponctuation finale | Trailing punctuation |
-| 77 | Nom trop long | Name too long |
-| 77 | Un seul mot | Single word |
-| 78 | Fonctions | Functions |
-| 78 | Fonctions — problèmes de nommage par nature | Functions — naming issues by kind |
-| 79 | Fonctions | Functions |
-| 79 | fn.top | (inchangé, hors _L) |
-| 79 | Fonctions les plus connectées | Most connected functions |
-| 79 | Couche | Layer |
-| 79 | Fonction | Function |
-| 79 | Échanges | Exchanges |
-| 82 | Fonctions | Functions |
-| 83 | Fonctions | Functions … — … |
-| 84 | Fonctions | Functions … — allocation kind (leaves) |
-| 84 | — nature de l'allocation (feuilles) | Functions … — allocation kind (leaves) |
-| 85 | Fonctions | Functions … — by allocation target |
-| 85 | — par allocataire | Functions … — by allocation target |
-| 86 | Fonctions | Functions … — by subsystem |
-| 86 | — par sous-système | Functions … — by subsystem |
-| 86 | Premier niveau sous le système | First level under the system |
-| 87 | Fonctions | Functions … — by depth level |
-| 87 | — par niveau de profondeur | Functions … — by depth level |
-| 87 | Niveau | Level |
-| 92 | Chaînes | Chains |
-| 92 | Nombre de chaînes | Number of chains |
-| 92 | vide(s) | of which … empty |
-| 93 | Chaînes | Chains |
-| 93 | ch.type | (inchangé, hors _L) |
-| 93 | Chaînes par type | Chains by type |
-| 94 | Chaînes | Chains |
-| 94 | ch.layer | (inchangé, hors _L) |
-| 94 | Chaînes par couche | Chains by layer |
-| 94 | Non classées | Unclassified |
-| 95 | Chaînes | Chains |
-| 95 | ch.empty | (inchangé, hors _L) |
-| 95 | Chaînes vides / non vides | Empty / non-empty chains |
-| 95 | Non vides | Non-empty |
-| 95 | Vides | Empty |
-| 96 | Chaînes | Chains |
-| 96 | ch.full | (inchangé, hors _L) |
-| 96 | Chaînes non vides | Non-empty chains |
-| 97 | Chaînes | Chains |
-| 97 | ch.avg | (inchangé, hors _L) |
-| 97 | Étapes par chaîne (moyenne) | Steps per chain (average) |
-| 97 | chaînes non vides | non-empty chains |
-| 98 | Chaînes | Chains |
-| 98 | ch.kind | (inchangé, hors _L) |
-| 98 | Étapes des chaînes par nature d'allocation | Chain steps by allocation kind |
-| 99 | Système | System |
-| 99 | Acteurs | Actors |
-| 99 | Non allouées | Unallocated |
-| 100 | Chaînes | Chains |
-| 100 | ch.top | (inchangé, hors _L) |
-| 100 | Chaînes les plus longues | Longest chains |
-| 100 | Chaîne | Chain |
-| 100 | Type | (inchangé, hors _L) |
-| 100 | Couche | Layer |
-| 100 | Étapes | Steps |
-| 100 | Échanges | Exchanges |
-| 105 | → Orienté | → Oriented |
-| 105 | ← Inversé | ← Reversed |
-| 105 | ⇄ Bidirectionnel | ⇄ Bidirectional |
-| 105 | ? Non orienté | ? Not oriented |
-| 106 | Component Exchanges | Component Exchanges |
-| 106 | Nombre de Component Exchanges | Number of Component Exchanges |
-| 107 | Component Exchanges | Component Exchanges |
-| 107 | ce.kind | (inchangé, hors _L) |
-| 107 | Component Exchanges par kind | Component Exchanges by kind |
-| 108 | Component Exchanges | Component Exchanges |
-| 108 | ce.dir | (inchangé, hors _L) |
-| 108 | Sens des Component Exchanges | Direction of Component Exchanges |
-| 108 | ⚠ Incohérent | ⚠ Inconsistent |
-| 109 | Component Exchanges | Component Exchanges |
-| 109 | ce.layer | (inchangé, hors _L) |
-| 109 | Component Exchanges par couche | Component Exchanges by layer |
-| 110 | Component Exchanges | Component Exchanges |
-| 110 | Component Exchanges avec FE alloué | Component Exchanges with an allocated FE |
-| 111 | Component Exchanges | Component Exchanges |
-| 111 | ce.orph | (inchangé, hors _L) |
-| 111 | Ports de composant orphelins | Orphan component ports |
-| 111 | ComponentPort sans exchange | ComponentPort without exchange |
-| 112 | Component Exchanges | Component Exchanges |
-| 112 | ce.papl | (inchangé, hors _L) |
-| 112 | CE de couche PA sans Physical Link | PA-layer CE without Physical Link |
-| 113 | Component Exchanges | Component Exchanges |
-| 113 | ce.comp | (inchangé, hors _L) |
-| 113 | Component Exchanges par composant | Component Exchanges by component |
-| 117 | Physical Links | Physical Links |
-| 117 | Nombre de Physical Links | Number of Physical Links |
-| 118 | Physical Links | Physical Links |
-| 118 | pl.layer | (inchangé, hors _L) |
-| 118 | Physical Links par couche | Physical Links by layer |
-| 119 | Physical Links | Physical Links |
-| 119 | Physical Links portant un CE | Physical Links carrying a CE |
-| 120 | Physical Links | Physical Links |
-| 120 | pl.orph | (inchangé, hors _L) |
-| 120 | Ports physiques sans lien | Physical ports without link |
-| 121 | Physical Links | Physical Links |
-| 121 | pl.nocp | (inchangé, hors _L) |
-| 121 | Ports physiques sans Component Port | Physical ports without Component Port |
-| 122 | Physical Links | Physical Links |
-| 122 | pl.comp | (inchangé, hors _L) |
-| 122 | Physical Links par composant | Physical Links by component |
-| 126 | Ports | Ports |
-| 126 | Function Ports alloués à un Component Port | Function Ports allocated to a Component Port |
-| 127 | Ports | Ports |
-| 127 | Component Ports (PA) alloués à un port physique | Component Ports (PA) allocated to a physical port |
-| 128 | Ports | Ports |
-| 128 | Ports physiques portant un Component Port | Physical ports carrying a Component Port |
-| 132 | Traçabilité | Traceability |
-| 132 | Liens de réalisation | Realization links |
-| 133 | Traçabilité | Traceability |
-| 133 | tr.tab | (inchangé, hors _L) |
-| 133 | Couverture de traçabilité (▼ réalisés · ▲ réalisants) | Traceability coverage (▼ realized · ▲ realizing) |
-| 136 | Catégorie | Category |
-| 140 | Traçabilité | Traceability |
-| 140 | Traçabilité — | Traceability — …: % … per transition |
-| 140 | par passage | Traceability — …: % … per transition |
-| 142 | Éléments de la couche haute réalisés par la couche basse | Upper-layer elements realized by the lower layer |
-| 142 | Éléments de la couche basse qui réalisent la couche haute | Lower-layer elements realizing the upper layer |
-| 143 | réalisés ▼ | realized ▼ |
-| 143 | réalisants ▲ | realizing ▲ |
-| 145 | Tableau de bord : traçabilité indisponible | ❌ |
-| 149 | Capacités | Capabilities |
-| 149 | cap.n | (inchangé, hors _L) |
-| 149 | Capacités et missions | Capabilities and missions |
-| 150 | Capacités | Capabilities |
-| 150 | cap.type | (inchangé, hors _L) |
-| 150 | Capacités par type | Capabilities by type |
-| 151 | Capacités | Capabilities |
-| 151 | cap.layer | (inchangé, hors _L) |
-| 151 | Capacités par couche | Capabilities by layer |
-| 152 | Capacités | Capabilities |
-| 152 | cap.fn | (inchangé, hors _L) |
-| 152 | Capacités décrites par des fonctions ou chaînes | Capabilities described by functions or chains |
-| 153 | Capacités | Capabilities |
-| 153 | cap.chk | (inchangé, hors _L) |
-| 153 | Contrôles des capacités | Capability checks |
-| 154 | Sans fonction ni chaîne | No function or chain |
-| 155 | Sans acteur ni composant | No actor or component |
-| 156 | Sans scénario | No scenario |
-| 157 | Missions sans capacité | Missions without capability |
-| 161 | Modes & états | Modes & states |
-| 161 | Machines à états | State machines |
-| 161 | états/modes · | … states/modes · … transitions |
-| 162 | Modes & états | Modes & states |
-| 162 | sm.owner | (inchangé, hors _L) |
-| 162 | États et modes par machine | States and modes by machine |
-| 163 | Modes & états | Modes & states |
-| 163 | sm.chk | (inchangé, hors _L) |
-| 163 | Contrôles des machines à états | State machine checks |
-| 164 | Régions sans état initial | Regions without initial state |
-| 164 | États inatteignables | Unreachable states |
-| 164 | États sans issue | Dead-end states |
-| 164 | Transitions sans déclencheur | Transitions without trigger |
-| 168 | Contrôles | Checks |
-| 168 | chk.fn | (inchangé, hors _L) |
-| 168 | Contrôles des fonctions | Function checks |
-| 169 | Contrôles | Checks |
-| 169 | chk.pt | (inchangé, hors _L) |
-| 169 | Contrôles des ports | Port checks |
-| 170 | Contrôles | Checks |
-| 170 | chk.ce | (inchangé, hors _L) |
-| 170 | Contrôles des Component Exchanges | Component Exchange checks |
-| 171 | Sans Functional Exchange | No Functional Exchange |
-| 171 | Ports orphelins | Orphan ports |
-| 172 | Orientations incohérentes | Inconsistent orientations |
-| 172 | Non orientés | Unoriented |
-| 173 | PA sans Physical Link | PA without Physical Link |
-| 174 | Contrôles | Checks |
-| 174 | chk.pl | (inchangé, hors _L) |
-| 174 | Contrôles des Physical Links | Physical Link checks |
-| 175 | Sans Component Exchange | No Component Exchange |
-| 175 | Ports physiques sans lien | Physical ports without link |
-| 176 | Ports physiques sans Component Port | Physical ports without Component Port |
-| 176 | CE (PA) non alloués | Unallocated CEs (PA) |
-| 177 | Contrôles | Checks |
-| 177 | chk.sum | (inchangé, hors _L) |
-| 177 | Synthèse des contrôles par domaine | Summary of checks by domain |
-| 178 | Fonctions | Functions |
-| 178 | chk.fn | (inchangé, hors _L) |
-| 178 | Ports | Ports |
-| 178 | chk.pt | (inchangé, hors _L) |
-| 178 | Component Exchanges | Component Exchanges |
-| 178 | chk.ce | (inchangé, hors _L) |
-| 178 | Physical Links | Physical Links |
-| 178 | chk.pl | (inchangé, hors _L) |
-| 178 | Chaînes | Chains |
-| 178 | chk.ch | (inchangé, hors _L) |
-| 178 | Capacités | Capabilities |
-| 178 | cap.chk | (inchangé, hors _L) |
-| 178 | Modes & états | Modes & states |
-| 178 | sm.chk | (inchangé, hors _L) |
-| 178 | Exigences | Requirements |
-| 178 | rq.chk | (inchangé, hors _L) |
-| 178 | Propriétés | Properties |
-| 178 | pv.chk | (inchangé, hors _L) |
-| 178 | Données & interfaces | Data & interfaces |
-| 178 | dm.chk | (inchangé, hors _L) |
-| 178 | Contraintes | Constraints |
-| 178 | ct.chk | (inchangé, hors _L) |
-| 178 | Catégories d'échanges | Exchange categories |
-| 178 | chk.ec | (inchangé, hors _L) |
-| 178 | Bibliothèques | Libraries |
-| 178 | chk.lib | (inchangé, hors _L) |
-| 178 | REC / RPL | REC / RPL |
-| 178 | chk.rec | (inchangé, hors _L) |
-| 178 | Déploiement & EPBS | Deployment & EPBS |
-| 178 | chk.dep | (inchangé, hors _L) |
-| 178 | Nombre total de constats par domaine | Total number of findings by domain |
-| 196 | Mise en page | Layout |
-| 196 | Texte libre (titre, commentaire) | Free text (title, comment) |
-| 197 | Diagrammes et vues | Diagrams and views |
-| 197 | 🔲 Diagramme Capella | 🔲 Capella diagram |
-| 198 | Diagrammes et vues | Diagrams and views |
-| 198 | ⇶ Liens entre couches | ⇶ Cross-layer links |
-| 207 | Indicateur | (inchangé, hors _L) |
-| 223 | à surveiller | to watch |
-| 233 | Autres ( | Others (…) |
-| 245 | Texte vide — ⚙ pour le modifier. | Empty text — ⚙ to edit it. |
-| 246 | Indicateur indisponible pour ce modèle. | Indicator not available for this model. |
-| 247 | Aucune donnée dans ce modèle. | No data in this model. |
-| 248 | var(--c-dim) | (inchangé, hors _L) |
-| 248 | var(--c-text) | (inchangé, hors _L) |
-| 248 | var(--c-bg2) | (inchangé, hors _L) |
-| 266 | Catégorie | Category |
-| 266 | Taux | Rate |
-| 266 | Nombre | Count |
-| 266 | Détail | Detail |
-| 266 | Part | (inchangé, hors _L) |
-| 269 | autre(s) ligne(s) — agrandir le cadre pour tout voir | … and … more row(s) — enlarge the frame to see everything |
-| 274 | catégorie(s) | … … category(ies) |
-| 287 | Autres ( | Others (…) |
-| 296 | Autres ( | Others (…) |
-| 339 | Synthèse du modèle — | Model summary — |
-| 339 | Capella | Capella |
-| 340 | mdl.n | (inchangé, hors _L) |
-| 340 | Fonctions (toutes couches) | Functions (all layers) |
-| 341 | mdl.layer | (inchangé, hors _L) |
-| 342 | fn.L.desc | (inchangé, hors _L) |
-| 342 | ch.empty | (inchangé, hors _L) |
-| 343 | ce.dir | (inchangé, hors _L) |
-| 344 | chk.sum | (inchangé, hors _L) |
-| 344 | tr.tab | (inchangé, hors _L) |
-| 345 | Synthèse du modèle | Model summary |
-| 371 | — double-clic pour renommer | {3} {4} |
-| 373 | ✔ Terminer | ✔ Done |
-| 373 | ✏ Modifier | ✏ Edit |
-| 374 | ＋ Ajouter un élément | ＋ Add an item … ⧉ Duplicate ✨ Example 🗑 Delete |
-| 376 | ⧉ Dupliquer ✨ Exemple | ＋ Add an item … ⧉ Duplicate ✨ Example 🗑 Delete |
-| 379 | 🗑 Supprimer | ＋ Add an item … ⧉ Duplicate ✨ Example 🗑 Delete |
-| 388 | Glisser un élément par son titre pour le déplacer · coin inférieur droit pour le redimensionner · ＋ à gauche d'un élément pour en insérer un avant lui · ⚙ configurer (panneau à gauche) · ⧉ dupliquer · ✕ retirer. Les tableaux de bord sont conservés dans la 💾 Page HTML. | Drag an item by its title to move it · bottom-right corner to resize it · ＋ on the left of an item to insert one before it · ⚙ configure (left panel) · ⧉ duplicate · ✕ remove. Dashboards are kept in the 💾 HTML Page. |
-| 389 | ,minmax(0,1fr)) | … ＋ … … A4 portrait A4 landscape 🖨 Print 🌐 HTML ⬇ JSON ⬆ JSON … … … … … |
-| 394 | ＋ Ajouter un élément | ＋ Add an item |
-| 395 | Tableau de bord vide. | Empty dashboard. … |
-| 395 | Cliquez sur « ＋ Ajouter un élément ». | Click “＋ Add an item”. |
-| 395 | Cliquez sur « ✏ Modifier » pour ajouter des indicateurs. | Click “✏ Edit” to add indicators. |
-| 402 | Nouvel élément : choisissez un indicateur, un diagramme ou une vue dans le panneau de gauche. | New item: choose an indicator, a diagram or a view in the left panel. |
-| 421 | Tableau de bord | Dashboard |
-| 423 | Page | Page |
-| 424 | (copie) | (copy) |
-| 426 | Supprimer le tableau de bord « | Delete the dashboard “…”? |
-| 433 | Tableau importé | Imported dashboard |
-| 434 | Fichier de tableau de bord invalide. | Invalid dashboard file. |
-| 441 | ,minmax(0,1fr)) | {0} {2} |
-| 443 | élément(s) | … element(s) |
-| 443 | Tableau de bord | Dashboard |
-| 447 | Ouvrir | Open |
-| 495 | Modèle Capella | Capella model |
-| 539 | Choisissez un diagramme dans le panneau de gauche (le .aird du projet doit être ouvert). | Choose a diagram in the left panel (the project's .aird must be open). |
-| 542 | Choisissez l'élément de départ dans le panneau de gauche. | Choose the starting element in the left panel. |
-| 543 | Aucun modèle chargé. | No model loaded. |
-| 545 | Aucun lien de réalisation. | No realization link. |
-| 564 | Mise en page | Layout |
-| 564 | Diagrammes et vues | Diagrams and views |
-| 574 | ⚙ Configurer l'élément | ⚙ Configure the item |
-| 574 | ＋ Nouvel élément | ＋ New item |
-| 574 | Fermer sans enregistrer | Close without saving |
-| 576 | 🔍 Rechercher un indicateur… | 🔍 Search an indicator… |
-| 577 | Déplier toutes les catégories | Expand all categories |
-| 577 | ⊞ Tout déplier | ⊞ Expand all |
-| 577 | Replier toutes les catégories | Collapse all categories |
-| 577 | ⊟ Tout replier | ⊟ Collapse all |
-| 579 | Annuler | Cancel |
-| 579 | ✔ Enregistrer | ✔ Save |
-| 579 | ✔ Ajouter dans la grille | ✔ Add to the grid |
-| 586 | Aucun indicateur. | No indicator. |
-| 595 | Choisissez ci-dessous un indicateur, un diagramme ou une vue : il apparaît aussitôt dans la grille, à sa place. | Choose an indicator, a diagram or a view below: it appears at once in the grid, in its place. |
-| 597 | Taille | Size |
-| 597 | col. | … col. |
-| 599 | Élément | Element |
-| 600 | Titre | Title |
-| 603 | Diagramme | Diagram |
-| 603 | Reprendre l'image du diagramme dans le .aird chargé | Take the diagram image again from the loaded .aird |
-| 603 | ↻ Mettre à jour | ↻ Update |
-| 604 | 🔍 Choisir un diagramme… | 🔍 Choose a diagram… |
-| 605 | Aucun .aird chargé : | No .aird loaded: |
-| 605 | 📂 Ouvrir le .aird… | 📂 Open the .aird… |
-| 608 | Mode | Mode |
-| 608 | À partir d'un élément | From an element |
-| 608 | Toute une catégorie | A whole category |
-| 609 | Catégorie | Category |
-| 610 | Départ | Start |
-| 610 | à choisir | to be chosen |
-| 610 | 🔍 Élément de départ… | 🔍 Starting element… |
-| 611 | Sens | Direction |
-| 611 | Réalisations vers le haut et vers le bas | Realizations upwards and downwards |
-| 611 | Tous les liens de proche en proche | All links, step by step |
-| 612 | Fonctions des chaînes | Chain functions |
-| 614 | Texte | Text |
-| 615 | Représentation | Chart |
-| 616 | Catégories | Categories |
-| 616 | 5 premières | Top 5 |
-| 616 | 8 premières | Top 8 |
-| 616 | 10 premières | Top 10 |
-| 616 | 15 premières | Top 15 |
-| 616 | 20 premières | Top 20 |
-| 616 | Toutes | All |
-| 617 | Tri | Sort |
-| 617 | Par défaut | Default |
-| 617 | Valeur décroissante | Descending value |
-| 617 | Ordre naturel | Natural order |
-| 626 | ⏳ Image du diagramme… | ⏳ Diagram image… |
+| 90 | mdl.layer | (inchangé, hors _L) |
+| 90 | mdl.rels | (inchangé, hors _L) |
+| 131 | ligne(s) | … row(s) |
+| 209 | var(--c-dim) | (inchangé, hors _L) |
+| 210 | Version précédente : | Previous version: … (…) — … |
+| 210 | depuis la version précédente | since the previous version |
+| 222 | Une seule version relevée : l'évolution apparaîtra quand une autre version du modèle sera ouverte dans ce projet. | Only one version recorded: the trend will appear when another version of the model is opened in this project. |
+| 228 | var(--c-accent) | (inchangé, hors _L) |
+| 245 | Indicateurs Ctrl+K | (inchangé, hors _L) |
+| 254 | Aucune donnée dans ce modèle | No data in this model |
+| 255 | sans données | no data |
+| 256 | 📐 Indicateurs | 📐 Indicators |
+| 257 | autre(s) dans le catalogue du 📐 Tableau de bord | … and … more in the 📐 Dashboard catalogue |
+| 332 | Modèle | Model |
+| 332 | mdl.n | (inchangé, hors _L) |
+| 332 | Éléments du modèle | Model elements |
+| 333 | Modèle | Model |
+| 333 | mdl.layer | (inchangé, hors _L) |
+| 333 | Éléments du modèle par couche | Model elements by layer |
+| 333 | Shared | (inchangé, hors _L) |
+| 333 | Transverse | Cross-layer |
+| 334 | Modèle | Model |
+| 334 | mdl.types | (inchangé, hors _L) |
+| 334 | Types d'éléments les plus représentés | Most frequent element types |
+| 335 | Modèle | Model |
+| 335 | mdl.rels | (inchangé, hors _L) |
+| 335 | Relations Capella par type | Capella relations by type |
+| 341 | profondeur maximale | maximum depth |
+| 342 | taux de description | description rate |
+| 342 | Fonctions (hors racine) ayant une description | Functions (root excluded) with a description |
+| 343 | feuilles allouées | allocated leaves |
+| 344 | feuilles avec échanges | leaves with exchanges |
+| 345 | feuilles tracées | traced leaves |
+| 345 | Feuilles qui réalisent ou sont réalisées par une autre couche | Leaves that realize or are realized by another layer |
+| 346 | feuilles dans une chaîne | leaves in a chain |
+| 347 | feuilles dans une capacité | leaves in a capability |
+| 348 | noms conformes | compliant names |
+| 348 | Règles de ✍ Qualité des noms | ✍ Name quality rules |
+| 349 | Fonctions | Functions |
+| 349 | Fonctions — | Functions — … (layer comparison) |
+| 349 | (comparaison des couches) | Functions — … (layer comparison) |
+| 351 | Système | System |
+| 351 | Acteurs | Actors |
+| 351 | Système + acteur | System + actor |
+| 351 | Non allouées | Unallocated |
+| 352 | Fonctions | Functions |
+| 352 | Fonctions — nature de l'allocation des feuilles, par couche | Functions — leaf allocation kind, by layer |
+| 354 | Forme en -ing en tête | -ing form first |
+| 354 | Nom d'action en tête | Action noun first |
+| 354 | Pas de verbe en tête | No verb first |
+| 354 | Verbe vague | Vague verb |
+| 354 | Minuscule en tête | Lowercase first letter |
+| 354 | Espaces superflus | Extra spaces |
+| 354 | Ponctuation finale | Trailing punctuation |
+| 354 | Nom trop long | Name too long |
+| 354 | Un seul mot | Single word |
+| 355 | Fonctions | Functions |
+| 355 | Fonctions — problèmes de nommage par nature | Functions — naming issues by kind |
+| 356 | Fonctions | Functions |
+| 356 | fn.top | (inchangé, hors _L) |
+| 356 | Fonctions les plus connectées | Most connected functions |
+| 356 | Couche | Layer |
+| 356 | Fonction | Function |
+| 356 | Échanges | Exchanges |
+| 359 | Fonctions | Functions |
+| 360 | Fonctions | Functions … — … |
+| 361 | Fonctions | Functions … — allocation kind (leaves) |
+| 361 | — nature de l'allocation (feuilles) | Functions … — allocation kind (leaves) |
+| 362 | Fonctions | Functions … — by allocation target |
+| 362 | — par allocataire | Functions … — by allocation target |
+| 363 | Fonctions | Functions … — by subsystem |
+| 363 | — par sous-système | Functions … — by subsystem |
+| 363 | Premier niveau sous le système | First level under the system |
+| 364 | Fonctions | Functions … — by depth level |
+| 364 | — par niveau de profondeur | Functions … — by depth level |
+| 364 | Niveau | Level |
+| 369 | Chaînes | Chains |
+| 369 | Nombre de chaînes | Number of chains |
+| 369 | vide(s) | of which … empty |
+| 370 | Chaînes | Chains |
+| 370 | ch.type | (inchangé, hors _L) |
+| 370 | Chaînes par type | Chains by type |
+| 371 | Chaînes | Chains |
+| 371 | ch.layer | (inchangé, hors _L) |
+| 371 | Chaînes par couche | Chains by layer |
+| 371 | Non classées | Unclassified |
+| 372 | Chaînes | Chains |
+| 372 | ch.empty | (inchangé, hors _L) |
+| 372 | Chaînes vides / non vides | Empty / non-empty chains |
+| 373 | Non vides | Non-empty |
+| 373 | Vides | Empty |
+| 374 | Chaînes | Chains |
+| 374 | ch.full | (inchangé, hors _L) |
+| 374 | Chaînes non vides | Non-empty chains |
+| 375 | Chaînes | Chains |
+| 375 | ch.avg | (inchangé, hors _L) |
+| 375 | Étapes par chaîne (moyenne) | Steps per chain (average) |
+| 375 | chaînes non vides | non-empty chains |
+| 376 | Chaînes | Chains |
+| 376 | ch.kind | (inchangé, hors _L) |
+| 376 | Étapes des chaînes par nature d'allocation | Chain steps by allocation kind |
+| 377 | Système | System |
+| 377 | Acteurs | Actors |
+| 377 | Non allouées | Unallocated |
+| 378 | Chaînes | Chains |
+| 378 | ch.top | (inchangé, hors _L) |
+| 378 | Chaînes les plus longues | Longest chains |
+| 378 | Chaîne | Chain |
+| 378 | Type | (inchangé, hors _L) |
+| 378 | Couche | Layer |
+| 378 | Étapes | Steps |
+| 378 | Échanges | Exchanges |
+| 383 | → Orienté | → Oriented |
+| 383 | ← Inversé | ← Reversed |
+| 383 | ⇄ Bidirectionnel | ⇄ Bidirectional |
+| 383 | ? Non orienté | ? Not oriented |
+| 384 | Component Exchanges | Component Exchanges |
+| 384 | Nombre de Component Exchanges | Number of Component Exchanges |
+| 385 | Component Exchanges | Component Exchanges |
+| 385 | ce.kind | (inchangé, hors _L) |
+| 385 | Component Exchanges par kind | Component Exchanges by kind |
+| 386 | Component Exchanges | Component Exchanges |
+| 386 | ce.dir | (inchangé, hors _L) |
+| 386 | Sens des Component Exchanges | Direction of Component Exchanges |
+| 386 | ⚠ Incohérent | ⚠ Inconsistent |
+| 387 | Component Exchanges | Component Exchanges |
+| 387 | ce.layer | (inchangé, hors _L) |
+| 387 | Component Exchanges par couche | Component Exchanges by layer |
+| 388 | Component Exchanges | Component Exchanges |
+| 388 | Component Exchanges avec FE alloué | Component Exchanges with an allocated FE |
+| 389 | Component Exchanges | Component Exchanges |
+| 389 | ce.orph | (inchangé, hors _L) |
+| 389 | Ports de composant orphelins | Orphan component ports |
+| 389 | ComponentPort sans exchange | ComponentPort without exchange |
+| 390 | Component Exchanges | Component Exchanges |
+| 390 | ce.papl | (inchangé, hors _L) |
+| 390 | CE de couche PA sans Physical Link | PA-layer CE without Physical Link |
+| 391 | Component Exchanges | Component Exchanges |
+| 391 | ce.comp | (inchangé, hors _L) |
+| 391 | Component Exchanges par composant | Component Exchanges by component |
+| 395 | Physical Links | Physical Links |
+| 395 | Nombre de Physical Links | Number of Physical Links |
+| 396 | Physical Links | Physical Links |
+| 396 | pl.layer | (inchangé, hors _L) |
+| 396 | Physical Links par couche | Physical Links by layer |
+| 397 | Physical Links | Physical Links |
+| 397 | Physical Links portant un CE | Physical Links carrying a CE |
+| 398 | Physical Links | Physical Links |
+| 398 | pl.orph | (inchangé, hors _L) |
+| 398 | Ports physiques sans lien | Physical ports without link |
+| 399 | Physical Links | Physical Links |
+| 399 | pl.nocp | (inchangé, hors _L) |
+| 399 | Ports physiques sans Component Port | Physical ports without Component Port |
+| 400 | Physical Links | Physical Links |
+| 400 | pl.comp | (inchangé, hors _L) |
+| 400 | Physical Links par composant | Physical Links by component |
+| 404 | Ports | Ports |
+| 404 | Function Ports alloués à un Component Port | Function Ports allocated to a Component Port |
+| 405 | Ports | Ports |
+| 405 | Component Ports (PA) alloués à un port physique | Component Ports (PA) allocated to a physical port |
+| 406 | Ports | Ports |
+| 406 | Ports physiques portant un Component Port | Physical ports carrying a Component Port |
+| 410 | Traçabilité | Traceability |
+| 410 | Liens de réalisation | Realization links |
+| 411 | Traçabilité | Traceability |
+| 411 | tr.tab | (inchangé, hors _L) |
+| 411 | Couverture de traçabilité (▼ réalisés · ▲ réalisants) | Traceability coverage (▼ realized · ▲ realizing) |
+| 414 | Catégorie | Category |
+| 418 | Traçabilité | Traceability |
+| 418 | Traçabilité — | Traceability — …: % … per transition |
+| 418 | par passage | Traceability — …: % … per transition |
+| 420 | Éléments de la couche haute réalisés par la couche basse | Upper-layer elements realized by the lower layer |
+| 420 | Éléments de la couche basse qui réalisent la couche haute | Lower-layer elements realizing the upper layer |
+| 421 | réalisés ▼ | realized ▼ |
+| 421 | réalisants ▲ | realizing ▲ |
+| 423 | Tableau de bord : traçabilité indisponible | ❌ |
+| 427 | Capacités | Capabilities |
+| 427 | cap.n | (inchangé, hors _L) |
+| 427 | Capacités et missions | Capabilities and missions |
+| 428 | Capacités | Capabilities |
+| 428 | cap.type | (inchangé, hors _L) |
+| 428 | Capacités par type | Capabilities by type |
+| 429 | Capacités | Capabilities |
+| 429 | cap.layer | (inchangé, hors _L) |
+| 429 | Capacités par couche | Capabilities by layer |
+| 430 | Capacités | Capabilities |
+| 430 | cap.fn | (inchangé, hors _L) |
+| 430 | Capacités décrites par des fonctions ou chaînes | Capabilities described by functions or chains |
+| 431 | Capacités | Capabilities |
+| 431 | cap.chk | (inchangé, hors _L) |
+| 431 | Contrôles des capacités | Capability checks |
+| 432 | Sans fonction ni chaîne | No function or chain |
+| 433 | Sans acteur ni composant | No actor or component |
+| 434 | Sans scénario | No scenario |
+| 435 | Missions sans capacité | Missions without capability |
+| 439 | Modes & états | Modes & states |
+| 439 | Machines à états | State machines |
+| 439 | états/modes · | … states/modes · … transitions |
+| 440 | Modes & états | Modes & states |
+| 440 | sm.owner | (inchangé, hors _L) |
+| 440 | États et modes par machine | States and modes by machine |
+| 441 | Modes & états | Modes & states |
+| 441 | sm.chk | (inchangé, hors _L) |
+| 441 | Contrôles des machines à états | State machine checks |
+| 442 | Régions sans état initial | Regions without initial state |
+| 442 | États inatteignables | Unreachable states |
+| 442 | États sans issue | Dead-end states |
+| 442 | Transitions sans déclencheur | Transitions without trigger |
+| 446 | Contrôles | Checks |
+| 446 | chk.fn | (inchangé, hors _L) |
+| 446 | Contrôles des fonctions | Function checks |
+| 447 | Contrôles | Checks |
+| 447 | chk.pt | (inchangé, hors _L) |
+| 447 | Contrôles des ports | Port checks |
+| 448 | Contrôles | Checks |
+| 448 | chk.ce | (inchangé, hors _L) |
+| 448 | Contrôles des Component Exchanges | Component Exchange checks |
+| 449 | Sans Functional Exchange | No Functional Exchange |
+| 449 | Ports orphelins | Orphan ports |
+| 450 | Orientations incohérentes | Inconsistent orientations |
+| 450 | Non orientés | Unoriented |
+| 451 | PA sans Physical Link | PA without Physical Link |
+| 452 | Contrôles | Checks |
+| 452 | chk.pl | (inchangé, hors _L) |
+| 452 | Contrôles des Physical Links | Physical Link checks |
+| 453 | Sans Component Exchange | No Component Exchange |
+| 453 | Ports physiques sans lien | Physical ports without link |
+| 454 | Ports physiques sans Component Port | Physical ports without Component Port |
+| 454 | CE (PA) non alloués | Unallocated CEs (PA) |
+| 455 | Contrôles | Checks |
+| 455 | chk.sum | (inchangé, hors _L) |
+| 455 | Synthèse des contrôles par domaine | Summary of checks by domain |
+| 456 | Fonctions | Functions |
+| 456 | chk.fn | (inchangé, hors _L) |
+| 456 | Ports | Ports |
+| 456 | chk.pt | (inchangé, hors _L) |
+| 456 | Component Exchanges | Component Exchanges |
+| 456 | chk.ce | (inchangé, hors _L) |
+| 456 | Physical Links | Physical Links |
+| 456 | chk.pl | (inchangé, hors _L) |
+| 456 | Chaînes | Chains |
+| 456 | chk.ch | (inchangé, hors _L) |
+| 456 | Capacités | Capabilities |
+| 456 | cap.chk | (inchangé, hors _L) |
+| 456 | Modes & états | Modes & states |
+| 456 | sm.chk | (inchangé, hors _L) |
+| 456 | Exigences | Requirements |
+| 456 | rq.chk | (inchangé, hors _L) |
+| 456 | Propriétés | Properties |
+| 456 | pv.chk | (inchangé, hors _L) |
+| 456 | Données & interfaces | Data & interfaces |
+| 456 | dm.chk | (inchangé, hors _L) |
+| 456 | Contraintes | Constraints |
+| 456 | ct.chk | (inchangé, hors _L) |
+| 456 | Catégories d'échanges | Exchange categories |
+| 456 | chk.ec | (inchangé, hors _L) |
+| 456 | Bibliothèques | Libraries |
+| 456 | chk.lib | (inchangé, hors _L) |
+| 456 | REC / RPL | REC / RPL |
+| 456 | chk.rec | (inchangé, hors _L) |
+| 456 | Déploiement & EPBS | Deployment & EPBS |
+| 456 | chk.dep | (inchangé, hors _L) |
+| 456 | Nombre total de constats par domaine | Total number of findings by domain |
+| 475 | Mise en page | Layout |
+| 475 | Texte libre (titre, commentaire) | Free text (title, comment) |
+| 476 | Diagrammes et vues | Diagrams and views |
+| 476 | 🔲 Diagramme Capella | 🔲 Capella diagram |
+| 477 | Diagrammes et vues | Diagrams and views |
+| 477 | ⇶ Liens entre couches | ⇶ Cross-layer links |
+| 487 | Indicateur | (inchangé, hors _L) |
+| 508 | à surveiller | to watch |
+| 522 | Objectif | Target |
+| 522 | Plus haut = mieux (défaut) | Higher is better (default) |
+| 522 | Plus haut = mieux | Higher is better |
+| 522 | Plus bas = mieux | Lower is better |
+| 525 | Objectif | Target |
+| 525 | Aucun | None |
+| 525 | Au plus | At most |
+| 525 | Au moins | At least |
+| 537 | non atteint | target … not met |
+| 548 | Autres ( | Others (…) |
+| 563 | ✖ Hors critère | ✖ Not meeting it |
+| 563 | ✔ Comptés | ✔ Counted |
+| 563 | Éléments | Elements |
+| 564 | Aucun élément du modèle derrière cette valeur. | No model element behind this value. |
+| 570 | Ouvrir dans le panneau de détail | Open in the detail panel |
+| 570 | (sans nom) | (unnamed) |
+| 571 | Fermer (Échap) | Close (Esc) |
+| 573 | Ouvrir ces éléments dans un onglet de ▤ Tableau (colonnes, filtres, export) | Open these elements in a ▤ Table tab (columns, filters, export) |
+| 573 | ▤ Ouvrir dans ▤ Tableau | ▤ Open in ▤ Table |
+| 573 | Copier la liste (élément, type, couche) : à coller dans un tableur | Copy the list (element, type, layer): to paste into a spreadsheet |
+| 573 | 📋 Copier | 📋 Copy |
+| 574 | 🔍 Filtrer (nom, type, couche)… | 🔍 Filter (name, type, layer)… |
+| 575 | Aucun élément. | No element. |
+| 575 | autre(s) : ▤ Ouvrir dans ▤ Tableau pour tout voir | … and … more: ▤ Open in ▤ Table to see them all |
+| 579 | Élément | Element |
+| 579 | Type | (inchangé, hors _L) |
+| 579 | Couche | Layer |
+| 579 | élément(s) copié(s) | ✔ … element(s) copied |
+| 596 | Tableau de bord | Dashboard |
+| 599 | élément(s) ouverts dans ▤ Tableau | ✔ … element(s) opened in ▤ Table |
+| 667 | Tout le modèle | Whole model |
+| 668 | ◆ Choisir un élément… | ◆ Choose an element… |
+| 690 | Texte vide — ⚙ pour le modifier. | Empty text — ⚙ to edit it. |
+| 691 | Indicateur indisponible pour ce modèle. | Indicator not available for this model. |
+| 692 | Rien dans la portée de cette page. | Nothing within the scope of this page. |
+| 692 | Aucune donnée dans ce modèle. | No data in this model. |
+| 694 | Cet indicateur ne connaît pas ses éléments : valeur calculée sur tout le modèle, sans la portée de la page | This indicator does not know its elements: value computed on the whole model, without the scope of the page |
+| 694 | tout le modèle | whole model |
+| 695 | var(--c-dim) | (inchangé, hors _L) |
+| 695 | var(--c-text) | (inchangé, hors _L) |
+| 695 | var(--c-bg2) | (inchangé, hors _L) |
+| 716 | Catégorie | Category |
+| 716 | Taux | Rate |
+| 716 | Nombre | Count |
+| 716 | Détail | Detail |
+| 716 | Part | (inchangé, hors _L) |
+| 719 | autre(s) ligne(s) — agrandir le cadre pour tout voir | … and … more row(s) — enlarge the frame to see everything |
+| 725 | catégorie(s) | … … category(ies) |
+| 738 | Autres ( | Others (…) |
+| 747 | Autres ( | Others (…) |
+| 796 | 📊 Synthèse du modèle | 📊 Model summary |
+| 796 | Chiffres clés, fonctions, chaînes, échanges, traçabilité, contrôles | Key figures, functions, chains, exchanges, traceability, checks |
+| 796 | mdl.n | (inchangé, hors _L) |
+| 797 | Synthèse du modèle — | Model summary — |
+| 797 | mdl.n | (inchangé, hors _L) |
+| 797 | Fonctions (toutes couches) | Functions (all layers) |
+| 798 | mdl.layer | (inchangé, hors _L) |
+| 798 | fn.L.desc | (inchangé, hors _L) |
+| 798 | ch.empty | (inchangé, hors _L) |
+| 799 | ce.dir | (inchangé, hors _L) |
+| 799 | chk.sum | (inchangé, hors _L) |
+| 799 | tr.tab | (inchangé, hors _L) |
+| 800 | 🏁 Revue de jalon — complétude | 🏁 Milestone review — completeness |
+| 800 | Descriptions, présence sur les diagrammes, traçabilité, allocation, santé et contrôles, avec objectifs | Descriptions, presence on diagrams, traceability, allocation, health and checks, with targets |
+| 800 | mdl.descpct | (inchangé, hors _L) |
+| 801 | Revue de jalon — | Milestone review — |
+| 801 | sante.score | (inchangé, hors _L) |
+| 801 | mdl.descpct | (inchangé, hors _L) |
+| 801 | sante.err | (inchangé, hors _L) |
+| 801 | sante.pts | (inchangé, hors _L) |
+| 802 | mdl.desc | (inchangé, hors _L) |
+| 802 | mdl.diag | (inchangé, hors _L) |
+| 802 | fn.L.trace | (inchangé, hors _L) |
+| 802 | fn.L.alloc | (inchangé, hors _L) |
+| 803 | rq.cov | (inchangé, hors _L) |
+| 803 | chk.sum | (inchangé, hors _L) |
+| 803 | tr.tab | (inchangé, hors _L) |
+| 803 | mdl.horsdiag | (inchangé, hors _L) |
+| 804 | 💬 Avancement de la revue | 💬 Review progress |
+| 804 | Commentaires (statut, criticité, responsables, retards), check-lists, statut de revue, changements depuis la version comparée | Comments (status, criticality, assignees, overdue), checklists, review status, changes since the compared version |
+| 804 | rev.n | (inchangé, hors _L) |
+| 804 | cl.pct | (inchangé, hors _L) |
+| 804 | diff.n | (inchangé, hors _L) |
+| 805 | Avancement de la revue — | Review progress — |
+| 805 | rev.n | (inchangé, hors _L) |
+| 805 | rev.late | (inchangé, hors _L) |
+| 805 | rev.chk | (inchangé, hors _L) |
+| 805 | rev.clos | (inchangé, hors _L) |
+| 806 | rev.st | (inchangé, hors _L) |
+| 806 | rev.crit | (inchangé, hors _L) |
+| 806 | rev.who | (inchangé, hors _L) |
+| 806 | cl.doc | (inchangé, hors _L) |
+| 806 | cl.pct | (inchangé, hors _L) |
+| 807 | st.pct | (inchangé, hors _L) |
+| 807 | st.cls | (inchangé, hors _L) |
+| 807 | diff.cat | (inchangé, hors _L) |
+| 807 | diff.fam | (inchangé, hors _L) |
+| 808 | 🎚 Modèle 150 % — variantes | 🎚 150% model — variants |
+| 808 | Variantes, éléments marqués, avancement de chaque variante, contrôles | Variants, marked elements, progress of each variant, checks |
+| 808 | var.n | (inchangé, hors _L) |
+| 809 | Modèle 150 % — | 150% model — |
+| 809 | var.n | (inchangé, hors _L) |
+| 809 | var.marq | (inchangé, hors _L) |
+| 809 | var.els | (inchangé, hors _L) |
+| 810 | var.alloc | (inchangé, hors _L) |
+| 810 | var.real | (inchangé, hors _L) |
+| 810 | var.fe | (inchangé, hors _L) |
+| 810 | chk.var | (inchangé, hors _L) |
+| 811 | 🧩 Modèle SysML v2 | 🧩 SysML v2 model |
+| 811 | Éléments par famille et métaclasse, liaisons, vues, diagnostics, complétude | Elements by family and metaclass, links, views, diagnostics, completeness |
+| 812 | Modèle SysML v2 — | SysML v2 model — |
+| 812 | sante.score | (inchangé, hors _L) |
+| 812 | sante.err | (inchangé, hors _L) |
+| 812 | mdl.descpct | (inchangé, hors _L) |
+| 813 | sy.fam | (inchangé, hors _L) |
+| 813 | sy.type | (inchangé, hors _L) |
+| 813 | sy.rel | (inchangé, hors _L) |
+| 813 | sy.vues | (inchangé, hors _L) |
+| 813 | sy.diag | (inchangé, hors _L) |
+| 813 | mdl.desc | (inchangé, hors _L) |
+| 813 | mdl.diag | (inchangé, hors _L) |
+| 813 | mdl.horsdiag | (inchangé, hors _L) |
+| 814 | 🧬 Modèle UML / SysML v1 | 🧬 UML / SysML v1 model |
+| 814 | Éléments, liaisons, diagrammes, exigences SysML, blocs et ports, écarts à la norme, complétude | Elements, links, diagrams, SysML requirements, blocks and ports, deviations from the standard, completeness |
+| 814 | uml.n | (inchangé, hors _L) |
+| 815 | Modèle UML / SysML v1 — | UML / SysML v1 model — |
+| 815 | uml.n | (inchangé, hors _L) |
+| 815 | uml.req.n | (inchangé, hors _L) |
+| 815 | uml.blk.n | (inchangé, hors _L) |
+| 815 | sante.err | (inchangé, hors _L) |
+| 816 | uml.req.sat | (inchangé, hors _L) |
+| 816 | uml.req.ver | (inchangé, hors _L) |
+| 816 | uml.diag | (inchangé, hors _L) |
+| 817 | uml.fam | (inchangé, hors _L) |
+| 817 | uml.type | (inchangé, hors _L) |
+| 817 | uml.rel | (inchangé, hors _L) |
+| 817 | uml.tr.niv | (inchangé, hors _L) |
+| 817 | uml.vues | (inchangé, hors _L) |
+| 817 | mdl.desc | (inchangé, hors _L) |
+| 817 | mdl.diag | (inchangé, hors _L) |
+| 818 | 📑 Exigences ReqIF | 📑 ReqIF requirements |
+| 818 | Exigences par spécification, relations, diagnostics, textes renseignés | Requirements by specification, relations, diagnostics, filled-in texts |
+| 819 | Exigences — | Requirements — |
+| 819 | mdl.descpct | (inchangé, hors _L) |
+| 819 | Objets avec un texte | Objects with a text |
+| 819 | sante.err | (inchangé, hors _L) |
+| 820 | rq.spec | (inchangé, hors _L) |
+| 820 | rq.rel | (inchangé, hors _L) |
+| 820 | rq.diag | (inchangé, hors _L) |
+| 820 | mdl.desc | (inchangé, hors _L) |
+| 844 | Ajouter une page prête à l'emploi, adaptée au modèle ouvert (modifiable ensuite) | Add a ready-made page, adapted to the open model (editable afterwards) |
+| 844 | ✨ Modèle de page… | ✨ Page template… |
+| 845 | sans données pour l'instant | no data yet |
+| 880 | Élément | Element |
+| 880 | Groupe | Group |
+| 880 | Indicateur | Indicator |
+| 880 | Catégorie | Category |
+| 880 | Valeur | Value |
+| 880 | Unité | Unit |
+| 880 | Détail | Detail |
+| 880 | Objectif | Target |
+| 880 | Niveau | Level |
+| 883 | Aucune donnée dans ce modèle | No data in this model |
+| 894 | tableau de bord | dashboard |
+| 898 | Aucune donnée dans ce modèle | No data in this model |
+| 900 | Page | Page |
+| 901 | Tous les indicateurs | All indicators |
+| 901 | Groupe | Group |
+| 901 | Indicateur | Indicator |
+| 901 | Clé | Key |
+| 901 | Catégorie | Category |
+| 901 | Valeur | Value |
+| 901 | Unité | Unit |
+| 901 | Détail | Detail |
+| 911 | select data- | (inchangé, hors _L) |
+| 911 | Page du 📐 tableau de bord reprise (ses indicateurs, leurs valeurs et objectifs) | 📐 Dashboard page used (its indicators, their values and targets) |
+| 912 | 📐 première page du tableau de bord | 📐 first dashboard page |
+| 921 | Indicateur | Indicator |
+| 921 | Valeur | Value |
+| 924 | Indicateur | Indicator |
+| 924 | Catégorie | Category |
+| 924 | Valeur | Value |
+| 924 | Détail | Detail |
+| 924 | Objectif | Target |
+| 941 | Indicateur ou page inconnu : « | Unknown indicator or page: “…” (analysis.dashboard() for the list) |
+| 941 | » (analysis.dashboard() pour la liste) | Unknown indicator or page: “…” (analysis.dashboard() for the list) |
+| 975 | — double-clic pour renommer | {3} {4} |
+| 978 | ✔ Terminer | ✔ Done |
+| 978 | ✏ Modifier | ✏ Edit |
+| 979 | ＋ Ajouter un élément | ＋ Add an item … ⧉ Duplicate … 🗑 Delete |
+| 981 | ⧉ Dupliquer | ＋ Add an item … ⧉ Duplicate … 🗑 Delete |
+| 984 | 🗑 Supprimer | ＋ Add an item … ⧉ Duplicate … 🗑 Delete |
+| 990 | ⬇ JSON ⬆ JSON | … ＋ … … … A4 portrait A4 landscape 🖨 Print 🌐 HTML … ⬇ JSON ⬆ JSON … … … … … |
+| 990 | Exporter les valeurs : cette page, et en Excel tous les indicateurs du modèle (format : ⚙ Préférences › Exports) | Export the values: this page, and in Excel every indicator of the model (format: ⚙ Preferences › Exports) |
+| 990 | ⬇ Valeurs | ⬇ Values |
+| 994 | Glisser un élément par son titre pour le déplacer · coin inférieur droit pour le redimensionner · ＋ à gauche d'un élément pour en insérer un avant lui · ⚙ configurer (panneau à gauche) · ⧉ dupliquer · ✕ retirer. Les tableaux de bord sont conservés dans la 💾 Page HTML. | Drag an item by its title to move it · bottom-right corner to resize it · ＋ on the left of an item to insert one before it · ⚙ configure (left panel) · ⧉ duplicate · ✕ remove. Dashboards are kept in the 💾 HTML Page. |
+| 995 | ,minmax(0,1fr)) | … ＋ … … … A4 portrait A4 landscape 🖨 Print 🌐 HTML … ⬇ JSON ⬆ JSON … … … … … |
+| 995 | Glisser pour élargir ou rétrécir le panneau · double-clic : largeur par défaut · ← → au clavier | Drag to widen or narrow the panel · double-click: default width · ← → on the keyboard |
+| 1000 | ＋ Ajouter un élément | ＋ Add an item |
+| 1001 | Tableau de bord vide. | Empty dashboard. … |
+| 1001 | Cliquez sur « ＋ Ajouter un élément ». | Click “＋ Add an item”. |
+| 1001 | Cliquez sur « ✏ Modifier » pour ajouter des indicateurs. | Click “✏ Edit” to add indicators. |
+| 1008 | Nouvel élément : choisissez un indicateur, un diagramme ou une vue dans le panneau de gauche. | New item: choose an indicator, a diagram or a view in the left panel. |
+| 1028 | Tableau de bord | Dashboard |
+| 1030 | Page | Page |
+| 1031 | (copie) | (copy) |
+| 1033 | Supprimer le tableau de bord « | Delete the dashboard “…”? |
+| 1046 | Tableau importé | Imported dashboard |
+| 1047 | Fichier de tableau de bord invalide. | Invalid dashboard file. |
+| 1054 | ,minmax(0,1fr)) | {0} {2} |
+| 1056 | élément(s) | … element(s) |
+| 1056 | Tableau de bord | Dashboard |
+| 1060 | Ouvrir | Open |
+| 1113 | Modèle Capella | Capella model |
+| 1157 | Choisissez un diagramme dans le panneau de gauche (le .aird du projet doit être ouvert). | Choose a diagram in the left panel (the project's .aird must be open). |
+| 1160 | Choisissez l'élément de départ dans le panneau de gauche. | Choose the starting element in the left panel. |
+| 1161 | Aucun modèle chargé. | No model loaded. |
+| 1163 | Aucun lien de réalisation. | No realization link. |
+| 1182 | Mise en page | Layout |
+| 1182 | Diagrammes et vues | Diagrams and views |
+| 1192 | ⚙ Configurer l'élément | ⚙ Configure the item |
+| 1192 | ＋ Nouvel élément | ＋ New item |
+| 1192 | Fermer sans enregistrer | Close without saving |
+| 1194 | 🔍 Rechercher un indicateur… | 🔍 Search an indicator… |
+| 1195 | Déplier toutes les catégories | Expand all categories |
+| 1195 | ⊞ Tout déplier | ⊞ Expand all |
+| 1195 | Replier toutes les catégories | Collapse all categories |
+| 1195 | ⊟ Tout replier | ⊟ Collapse all |
+| 1196 | Retirer du catalogue les indicateurs qui n'ont aucune donnée dans ce modèle (sinon grisés) | Remove from the catalogue the indicators that have no data in this model (otherwise greyed out) |
+| 1196 | Masquer sans données | Hide those without data |
+| 1198 | Annuler | Cancel |
+| 1198 | ✔ Enregistrer | ✔ Save |
+| 1198 | ✔ Ajouter dans la grille | ✔ Add to the grid |
+| 1204 | Aucune donnée dans ce modèle | No data in this model |
+| 1210 | Aucun indicateur. | No indicator. |
+| 1219 | Choisissez ci-dessous un indicateur, un diagramme ou une vue : il apparaît aussitôt dans la grille, à sa place. | Choose an indicator, a diagram or a view below: it appears at once in the grid, in its place. |
+| 1221 | Taille | Size |
+| 1221 | col. | … col. |
+| 1223 | Élément | Element |
+| 1224 | Titre | Title |
+| 1227 | Diagramme | Diagram |
+| 1227 | Reprendre l'image du diagramme dans le .aird chargé | Take the diagram image again from the loaded .aird |
+| 1227 | ↻ Mettre à jour | ↻ Update |
+| 1228 | 🔍 Choisir un diagramme… | 🔍 Choose a diagram… |
+| 1229 | Aucun .aird chargé : | No .aird loaded: |
+| 1229 | 📂 Ouvrir le .aird… | 📂 Open the .aird… |
+| 1232 | Mode | Mode |
+| 1232 | À partir d'un élément | From an element |
+| 1232 | Toute une catégorie | A whole category |
+| 1233 | Catégorie | Category |
+| 1234 | Départ | Start |
+| 1234 | à choisir | to be chosen |
+| 1234 | 🔍 Élément de départ… | 🔍 Starting element… |
+| 1235 | Sens | Direction |
+| 1235 | Réalisations vers le haut et vers le bas | Realizations upwards and downwards |
+| 1235 | Tous les liens de proche en proche | All links, step by step |
+| 1236 | Fonctions des chaînes | Chain functions |
+| 1238 | Texte | Text |
+| 1239 | Représentation | Chart |
+| 1240 | Catégories | Categories |
+| 1240 | 5 premières | Top 5 |
+| 1240 | 8 premières | Top 8 |
+| 1240 | 10 premières | Top 10 |
+| 1240 | 15 premières | Top 15 |
+| 1240 | 20 premières | Top 20 |
+| 1240 | Toutes | All |
+| 1241 | Tri | Sort |
+| 1241 | Par défaut | Default |
+| 1241 | Valeur décroissante | Descending value |
+| 1241 | Ordre naturel | Natural order |
+| 1256 | ⏳ Image du diagramme… | ⏳ Diagram image… |
 
 ## js/36-component-exchange.js
 
@@ -3424,6 +3877,7 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 226 | Exchanges de couche PA non alloués à un Physical Link | PA-layer exchanges not allocated to a Physical Link |
 | 226 | Aucune ComponentExchangeAllocation depuis un PhysicalLink | No ComponentExchangeAllocation from a PhysicalLink |
 | 235 | ◧ Vue Blocs | ◧ Blocks view |
+| 235 | ◎ Voisinage | ◎ Neighborhood |
 | 235 | ≡ Vue Ligne | ≡ Line view |
 | 235 | ▣ Vue Composant | ▣ Component view |
 | 235 | ▦ Matrice | ▦ Matrix |
@@ -4066,53 +4520,53 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 76 | @scripts | (inchangé, hors _L) |
 | 76 | 📜 Scripts | 📜 Scripts |
 | 76 | Console de scripts : parcourir et analyser le modèle avec l'API, comme les macros de Catia Magic (Alt+4) | Script console: browse and analyse the model with the API, like Catia Magic macros (Alt+4) |
-| 80 | 🏗 Architecture | 🏗 Architecture |
-| 81 | ✅ Vérifier | ✅ Check |
-| 81 | Le modèle est-il juste et complet ? Santé du modèle et contrôles, traçabilité, exigences, propriétés, contraintes, comparaison de versions, statut de revue | Is the model correct and complete? Model health and checks, traceability, requirements, properties, constraints, version comparison, review status |
-| 82 | 💬 Revue & documents | 💬 Review & documents |
-| 82 | Relire et produire : commentaires, check-lists et plans de revue, dossiers à faire relire, rapports automatiques, tableaux de bord | Review and produce: comments, checklists and review plans, files to send for review, automatic reports, dashboards |
-| 179 | ⚙ Menus : Complet (toutes les vues) | ⚙ Menus: Full (all views) |
-| 179 | ⚙ Menus : Essentiel (vues avancées masquées, accessibles par la recherche) | ⚙ Menus: Essential (advanced views hidden, available through search) |
-| 331 | (absent de ce modèle) | (not in this model) |
-| 333 | Couche commune aux vues de la famille (mémorisée d'une vue à l'autre) | Layer shared by the views of the family (kept from one view to another) |
-| 333 | Couche | Layer |
-| 334 | Toutes | All |
-| 337 | Contrôles de cette vue dans ✅ Vérifier › 💚 Santé & contrôles | Checks of this view in ✅ Check › 💚 Health & checks |
-| 337 | contrôle(s) en défaut | … failing check(s) |
-| 337 | Contrôles sans défaut | No failing check |
-| 337 | Contrôles | Checks |
-| 355 | 🔍 Ctrl K | 🔍 Ctrl K |
-| 361 | Essentiel | Essential Full |
-| 361 | Complet | Essential Full |
-| 378 | Vue affichée : | Displayed view: |
-| 397 | (absent de ce modèle) | (not in this model) |
-| 397 | (mode Complet) | (Full mode) |
-| 398 | Retirer de la barre | Remove from the bar |
-| 398 | Épingler dans la barre (bouton direct) | Pin to the bar (direct button) |
-| 468 | (le sélecteur les propose tous d'office) | 📂 Open a model… 📁 Open the project folder… 📄 Open a work project (HTML page)… New version of Arcalyse? Open in it the project page saved with the previous one: all the work is carried over. 🔄 Load a model update… Update: delta shown before validation; warning if the two files seem to be different projects. Capella: the .aird is read again if it was opened with direct access (project folder), otherwise the up-to-date .aird is requested. SysML, UML, ReqIF: the file is read again by its reader (.notation and other project files taken from the opening). |
-| 474 | 🔄 Suivi du fichier… | 🔄 File watch…… |
-| 475 | 💾 Enregistrer | 💾 Save… 💾 Save as…… 🌐 Download the HTML page 📗 Excel workbook of the analyses The saved HTML page contains: the loaded model and its diagrams (.aird), 🏠 the home (project sheet, checklists, review plans, review packages), the views bar (menus, pins), the dashboards, the ▤ Table tabs and columns, the theme, the naming rules and the 💬 Review comments. Not kept: the version loaded for ⚖ Comparison, the filters of the other views. ⚙ Save the interface and views… ⚙ Load an interface and views… To reuse your settings with another model or a new version of the page. |
-| 476 | 💾 Enregistrer sous… | 💾 Save… 💾 Save as…… 🌐 Download the HTML page 📗 Excel workbook of the analyses The saved HTML page contains: the loaded model and its diagrams (.aird), 🏠 the home (project sheet, checklists, review plans, review packages), the views bar (menus, pins), the dashboards, the ▤ Table tabs and columns, the theme, the naming rules and the 💬 Review comments. Not kept: the version loaded for ⚖ Comparison, the filters of the other views. ⚙ Save the interface and views… ⚙ Load an interface and views… To reuse your settings with another model or a new version of the page. |
-| 476 | Ctrl+S | Ctrl+S |
-| 477 | 🌐 Télécharger la page HTML 📗 Classeur Excel des analyses La page HTML enregistrée contient : le modèle chargé et ses diagrammes (.aird), 🏠 l'accueil (fiche projet, check-lists, plans de revue, dossiers), la barre des vues (menus, épingles), les tableaux de bord, les onglets et colonnes du ▤ Tableau, le thème, les règles de nommage et les commentaires de 💬 Revue. Non conservés : la version chargée pour ⚖ Comparaison, les filtres des autres vues. ⚙ Enregistrer l'interface et les vues… ⚙ Charger une interface et des vues… Pour réutiliser vos réglages avec un autre modèle ou une nouvelle version de la page. | 💾 Save… 💾 Save as…… 🌐 Download the HTML page 📗 Excel workbook of the analyses The saved HTML page contains: the loaded model and its diagrams (.aird), 🏠 the home (project sheet, checklists, review plans, review packages), the views bar (menus, pins), the dashboards, the ▤ Table tabs and columns, the theme, the naming rules and the 💬 Review comments. Not kept: the version loaded for ⚖ Comparison, the filters of the other views. ⚙ Save the interface and views… ⚙ Load an interface and views… To reuse your settings with another model or a new version of the page. |
-| 477 | Ctrl+Maj+S | Ctrl+Maj+S |
-| 489 | 📖 Aide complète 🎓 Visite guidée | 📖 Full help 🎓 Guided tour |
-| 491 | 🎯 Visite de cette vue | 🎯 Tour of this view … |
-| 492 | 🎯 Chargez un modèle pour la visite de chaque vue. | 🎯 Load a model for the tour of each view. |
-| 493 | 💬 Visite de la revue | 💬 Review tour |
-| 494 | 🔎 Visite du panneau de détail | 🔎 Detail panel tour |
-| 495 | ⧉ Visite de la fenêtre de comparaison | ⧉ Comparison window tour |
-| 496 | ⚙ Visite des préférences | ⚙ Preferences tour |
-| 497 | 📜 Visite des scripts | 📜 Scripts tour |
-| 498 | ℹ À propos | ℹ About |
-| 505 | 🎨 Personnaliser… | 🎨 Customize… |
-| 510 | vue(s) avancée(s) en mode Complet | ➕ … advanced view(s) in Full mode |
-| 511 | vue(s) sans données dans ce modèle, retirée(s) du menu (⚙ Préférences › Affichage). | … view(s) without data in this model, removed from the menu (⚙ Preferences › Display). |
-| 512 | 📌 épingle une vue en bouton direct dans la barre. | 📌 pins a view as a direct button in the bar. |
-| 520 | Vues | Views |
-| 521 | Aucune vue, aucun élément ni diagramme ne correspond. | No view, element or diagram matches. |
-| 526 | Boutons directs | Direct buttons |
-| 528 | ↺ Rétablir la barre par défaut 📌 = bouton direct dans la barre. Les vues du mode Complet restent accessibles ici et par la recherche. Réglage enregistré avec la 💾 Page HTML. | ↺ Restore the default bar 📌 = direct button in the toolbar. Full-mode views remain available here and through search. Setting saved with the 💾 HTML page. |
+| 93 | 🏗 Architecture | 🏗 Architecture |
+| 94 | ✅ Vérifier | ✅ Check |
+| 94 | Le modèle est-il juste et complet ? Santé du modèle et contrôles, traçabilité, exigences, propriétés, contraintes, comparaison de versions, statut de revue | Is the model correct and complete? Model health and checks, traceability, requirements, properties, constraints, version comparison, review status |
+| 95 | 💬 Revue & documents | 💬 Review & documents |
+| 95 | Relire et produire : commentaires, check-lists et plans de revue, dossiers à faire relire, rapports automatiques, tableaux de bord | Review and produce: comments, checklists and review plans, files to send for review, automatic reports, dashboards |
+| 192 | ⚙ Menus : Complet (toutes les vues) | ⚙ Menus: Full (all views) |
+| 192 | ⚙ Menus : Essentiel (vues avancées masquées, accessibles par la recherche) | ⚙ Menus: Essential (advanced views hidden, available through search) |
+| 344 | (absent de ce modèle) | (not in this model) |
+| 346 | Couche commune aux vues de la famille (mémorisée d'une vue à l'autre) | Layer shared by the views of the family (kept from one view to another) |
+| 346 | Couche | Layer |
+| 347 | Toutes | All |
+| 350 | Contrôles de cette vue dans ✅ Vérifier › 💚 Santé & contrôles | Checks of this view in ✅ Check › 💚 Health & checks |
+| 350 | contrôle(s) en défaut | … failing check(s) |
+| 350 | Contrôles sans défaut | No failing check |
+| 350 | Contrôles | Checks |
+| 368 | 🔍 Ctrl K | 🔍 Ctrl K |
+| 374 | Essentiel | Essential Full |
+| 374 | Complet | Essential Full |
+| 391 | Vue affichée : | Displayed view: |
+| 410 | (absent de ce modèle) | (not in this model) |
+| 410 | (mode Complet) | (Full mode) |
+| 411 | Retirer de la barre | Remove from the bar |
+| 411 | Épingler dans la barre (bouton direct) | Pin to the bar (direct button) |
+| 481 | (le sélecteur les propose tous d'office) | 📂 Open a model… 📁 Open the project folder… 📄 Open a work project (HTML page)… New version of Arcalyse? Open in it the project page saved with the previous one: all the work is carried over. 🔄 Load a model update… Update: delta shown before validation; warning if the two files seem to be different projects. Capella: the .aird is read again if it was opened with direct access (project folder), otherwise the up-to-date .aird is requested. SysML, UML, ReqIF: the file is read again by its reader (.notation and other project files taken from the opening). |
+| 487 | 🔄 Suivi du fichier… | 🔄 File watch…… |
+| 488 | 💾 Enregistrer | 💾 Save… 💾 Save as…… 🌐 Download the HTML page 📗 Excel workbook of the analyses The saved HTML page contains: the loaded model and its diagrams (.aird), 🏠 the home (project sheet, checklists, review plans, review packages), the views bar (menus, pins), the dashboards, the ▤ Table tabs and columns, the theme, the naming rules and the 💬 Review comments. Not kept: the version loaded for ⚖ Comparison, the filters of the other views. ⚙ Save the interface and views… ⚙ Load an interface and views… To reuse your settings with another model or a new version of the page. |
+| 489 | 💾 Enregistrer sous… | 💾 Save… 💾 Save as…… 🌐 Download the HTML page 📗 Excel workbook of the analyses The saved HTML page contains: the loaded model and its diagrams (.aird), 🏠 the home (project sheet, checklists, review plans, review packages), the views bar (menus, pins), the dashboards, the ▤ Table tabs and columns, the theme, the naming rules and the 💬 Review comments. Not kept: the version loaded for ⚖ Comparison, the filters of the other views. ⚙ Save the interface and views… ⚙ Load an interface and views… To reuse your settings with another model or a new version of the page. |
+| 489 | Ctrl+S | Ctrl+S |
+| 490 | 🌐 Télécharger la page HTML 📗 Classeur Excel des analyses La page HTML enregistrée contient : le modèle chargé et ses diagrammes (.aird), 🏠 l'accueil (fiche projet, check-lists, plans de revue, dossiers), la barre des vues (menus, épingles), les tableaux de bord, les onglets et colonnes du ▤ Tableau, le thème, les règles de nommage et les commentaires de 💬 Revue. Non conservés : la version chargée pour ⚖ Comparaison, les filtres des autres vues. ⚙ Enregistrer l'interface et les vues… ⚙ Charger une interface et des vues… Pour réutiliser vos réglages avec un autre modèle ou une nouvelle version de la page. | 💾 Save… 💾 Save as…… 🌐 Download the HTML page 📗 Excel workbook of the analyses The saved HTML page contains: the loaded model and its diagrams (.aird), 🏠 the home (project sheet, checklists, review plans, review packages), the views bar (menus, pins), the dashboards, the ▤ Table tabs and columns, the theme, the naming rules and the 💬 Review comments. Not kept: the version loaded for ⚖ Comparison, the filters of the other views. ⚙ Save the interface and views… ⚙ Load an interface and views… To reuse your settings with another model or a new version of the page. |
+| 490 | Ctrl+Maj+S | Ctrl+Maj+S |
+| 502 | 📖 Aide complète 🎓 Visite guidée | 📖 Full help 🎓 Guided tour |
+| 504 | 🎯 Visite de cette vue | 🎯 Tour of this view … |
+| 505 | 🎯 Chargez un modèle pour la visite de chaque vue. | 🎯 Load a model for the tour of each view. |
+| 506 | 💬 Visite de la revue | 💬 Review tour |
+| 507 | 🔎 Visite du panneau de détail | 🔎 Detail panel tour |
+| 508 | ⧉ Visite de la fenêtre de comparaison | ⧉ Comparison window tour |
+| 509 | ⚙ Visite des préférences | ⚙ Preferences tour |
+| 510 | 📜 Visite des scripts | 📜 Scripts tour |
+| 511 | ℹ À propos | ℹ About |
+| 518 | 🎨 Personnaliser… | 🎨 Customize… |
+| 523 | vue(s) avancée(s) en mode Complet | ➕ … advanced view(s) in Full mode |
+| 524 | vue(s) sans données dans ce modèle, retirée(s) du menu (⚙ Préférences › Affichage). | … view(s) without data in this model, removed from the menu (⚙ Preferences › Display). |
+| 525 | 📌 épingle une vue en bouton direct dans la barre. | 📌 pins a view as a direct button in the bar. |
+| 533 | Vues | Views |
+| 534 | Aucune vue, aucun élément ni diagramme ne correspond. | No view, element or diagram matches. |
+| 539 | Boutons directs | Direct buttons |
+| 541 | ↺ Rétablir la barre par défaut 📌 = bouton direct dans la barre. Les vues du mode Complet restent accessibles ici et par la recherche. Réglage enregistré avec la 💾 Page HTML. | ↺ Restore the default bar 📌 = direct button in the toolbar. Full-mode views remain available here and through search. Setting saved with the 💾 HTML page. |
 
 ## js/42-tableaux-analyses.js
 
@@ -5526,7 +5980,7 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 482 | Retirer les lignes données par « | Remove the rows given by “…”? The tab will then show all elements of the checked types. |
 | 482 | » ? L'onglet montrera alors tous les éléments des types cochés. | Remove the rows given by “…”? The tab will then show all elements of the checked types. |
 | 482 | Retirer | Remove |
-| 520 | tout le modèle | the whole model |
+| 520 | tout le modèle | whole model |
 | 521 | 1 élément | 1 element |
 | 522 | éléments | elements |
 | 531 | 🎯 Portée : | 🎯 Scope: |
@@ -5666,189 +6120,189 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 621 | diagramme(s) | … diagram(s) |
 | 621 | Ouvrez le fichier .aird du projet (à côté du .capella), ou déposez-le sur la fenêtre. | Open the project's .aird file (next to the .capella), or drop it on the window. |
 | 666 | vd-barre cdg-vd-l2 | (inchangé, hors _L) |
-| 694 | Dessin du diagramme | Diagram drawing |
-| 694 | 🖼 Visuel | 🖼 Visual |
-| 695 | Rendu textuel : éléments représentés, par type (clic : panneau de détail) | Text rendering: represented elements, by type (click: detail panel) |
-| 695 | ≡ Texte | ≡ Text |
-| 696 | Texte plus petit | Smaller text |
-| 696 | Texte plus grand | Larger text |
-| 724 | élément(s) | … element(s) |
-| 731 | Aucun élément. | No element. |
-| 762 | Mettre en évidence une chaîne fonctionnelle ou un chemin physique dessiné dans ce diagramme | Highlight a functional chain or physical path drawn in this diagram |
-| 769 | Visionneuse de diagrammes absente de cette page. | Diagram viewer missing from this page. |
-| 839 | Ne garder que ce qui est affiché dans un diagramme du .aird | Keep only what is shown in a diagram of the .aird |
-| 839 | 🔲 Diagramme | 🔲 Diagram |
-| 840 | Tous les diagrammes | All diagrams |
-| 842 | Liens dessinés : ceux qui figurent dans le diagramme. Entre composants affichés : tous les liens du modèle dont les deux extrémités sont dessinées, même s'ils ne le sont pas eux-mêmes. | Drawn links: those that appear in the diagram. Between shown components: every link of the model whose two ends are drawn, even if the link itself is not. |
-| 843 | entre composants affichés | between shown components |
-| 844 | liens dessinés | drawn links |
-| 845 | Retirer ce filtre | Remove this filter |
-| 900 | Physical Links entre les nœuds affichés (ports physiques, Component Exchanges alloués) | Physical Links between the nodes shown (physical ports, allocated Component Exchanges) |
-| 900 | 🔌 Physical Links | 🔌 Physical Links |
-| 901 | Component Exchanges entre les composants Behavior affichés (ports, Functional Exchanges alloués) | Component Exchanges between the Behavior components shown (ports, allocated Functional Exchanges) |
-| 901 | 🔀 Component Exchanges (Behavior) | 🔀 Component Exchanges (Behavior) |
-| 921 | Ouvrez d'abord un diagramme. | Open a diagram first. |
-| 923 | ⇄ Liens : diagrammes des couches SA, LA et PA seulement. | ⇄ Links: diagrams of the SA, LA and PA layers only. |
-| 942 | Autres | Others |
-| 1089 | Sans élément représenté | No represented element |
-| 1118 | Aucun diagramme ni aucune vue calculable dans ce modèle. | No diagram and no computable view in this model. |
-| 1119 | Aucun .aird chargé. | No .aird loaded. |
-| 1119 | 📂 Ouvrir le .aird… s'ouvre dans le dossier du .capella (Edge / Chrome). | 📂 Open the .aird… opens in the .capella folder (Edge / Chrome). |
-| 1120 | Ou, depuis l'écran d'accueil, 📁 Dossier du projet… : le .capella et ses diagrammes sont chargés ensemble. | Or, from the home screen, 📁 Project folder…: the .capella and its diagrams are loaded together. |
-| 1128 | Cocher / décocher le groupe | Check / uncheck the group |
-| 1137 | Informations du diagramme (panneau de détail) | Diagram information (details panel) |
-| 1166 | Genre › origine | Kind › origin |
-| 1166 | Genre de diagramme | Diagram kind |
-| 1166 | Origine | Origin |
-| 1166 | Nom (A → Z) | Name (A → Z) |
-| 1166 | 🌳 Arborescence | 🌳 Tree |
-| 1167 | Couche › type | Layer › type |
-| 1167 | Couche | Layer |
-| 1167 | Type de diagramme | Diagram type |
-| 1167 | Nom (A → Z) | Name (A → Z) |
-| 1167 | 🌳 Arborescence | 🌳 Tree |
-| 1171 | Filtrer (nom, genre, sigle, origine)… | Filter (name, kind, acronym, origin)… |
-| 1171 | Filtrer (nom, type, sigle, couche)… | Filter (name, type, acronym, layer)… |
-| 1172 | Classement de la liste | List grouping |
-| 1173 | Tout déplier | Expand all |
-| 1173 | Tout replier | Collapse all |
-| 1174 | sélectionné(s) pour l'export | … selected for export |
-| 1174 | diagramme(s) | … diagram(s) |
-| 1176 | sélectionné(s) pour l'export | … selected for export |
-| 1176 | diagramme(s) — cochez pour exporter | … diagram(s) — check to export |
-| 1177 | Aucun diagramme ne correspond. | No matching diagram. |
-| 1279 | var(--c-dim) | (inchangé, hors _L) |
-| 1281 | Diagramme | Diagram |
-| 1281 | Diagramme de séquence | Sequence diagram |
-| 1281 | Tableau | Table |
-| 1282 | 🔲 Diagramme Capella | 🔲 Capella diagram |
-| 1282 | 🔲 Diagramme | 🔲 Diagram … |
-| 1282 | 🔲 Vue calculée | 🔲 Computed … view |
-| 1286 | 🔲 Afficher le diagramme | 🔲 Show the diagram |
-| 1287 | Attributs | Attributes |
-| 1287 | Type | Type |
-| 1287 | Sigle | Acronym |
-| 1288 | Origine | Origin |
-| 1288 | Famille | Family |
-| 1288 | Couche | Layer |
-| 1289 | Nature | Nature |
-| 1290 | Contenu | Content |
-| 1290 | forme(s) · | … shape(s) · … link(s) |
-| 1290 | lien(s) | … shape(s) · … link(s) |
-| 1291 | Éléments | Elements |
-| 1292 | Modifié le | Modified on |
-| 1292 | Fichier | File |
-| 1292 | Clé | Key |
-| 1293 | Description | (inchangé, hors _L) |
-| 1294 | Élément porteur | Owning element |
-| 1294 | Élément représenté | Represented element |
-| 1297 | Éléments affichés ( | Displayed elements (…) |
-| 1334 | Diagrammes ( | Diagrams (…) |
-| 1348 | vue introuvable | view not found |
-| 1362 | export SVG de la visionneuse introuvable | viewer SVG export not found |
-| 1369 | diagramme vide ou non exportable | empty or non-exportable diagram |
-| 1390 | Segoe UI,Arial,sans-serif | (inchangé, hors _L) |
-| 1391 | Projet Capella | Capella project |
-| 1398 | Projet | Project |
-| 1398 | Couche | Layer |
-| 1399 | Diagramme | Diagram |
-| 1399 | Contenu | Content |
-| 1399 | élément(s) | … element(s) |
-| 1400 | Type | (inchangé, hors _L) |
-| 1400 | Date | Date |
-| 1401 | Sources | Sources |
-| 1401 | Planche | Sheet |
-| 1419 | ) scale( | (inchangé, hors _L) |
-| 1428 | Élément représenté | Represented element |
-| 1430 | ) scale( | (inchangé, hors _L) |
-| 1434 | ) scale( | (inchangé, hors _L) |
-| 1435 | Arcalyse · planche générée le | Arcalyse · sheet generated on … |
-| 1451 | ) scale( | (inchangé, hors _L) |
-| 1523 | Élément représenté | Represented element |
-| 1523 | Description | (inchangé, hors _L) |
-| 1524 | Élément | Element |
-| 1524 | Type | (inchangé, hors _L) |
-| 1524 | Couche | Layer |
-| 1539 | Élément | Element |
-| 1539 | Type | (inchangé, hors _L) |
-| 1539 | Couche | Layer |
-| 1545 | 700 20px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1546 | 700 28px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1548 | 20px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1549 | élément(s) représenté(s) | … represented element(s) |
-| 1549 | Planche | Sheet |
-| 1550 | 700 18px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1553 | 18px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1590 | ⬇ Exporter des diagrammes | ⬇ Export diagrams |
-| 1592 | Diagrammes | Diagrams |
-| 1593 | Cochés dans la liste | Checked in the list |
-| 1593 | Affichés (filtre en cours) | Displayed (current filter) |
-| 1593 | Tous | All |
-| 1594 | Mise en page | Layout |
-| 1595 | Cadre et en-tête | Frame and header |
-| 1595 | Cadre, bandeau de couche, sigle, nom et type du diagramme | Frame, layer band, acronym, name and type of the diagram |
-| 1596 | Cartouche | Title block |
-| 1596 | Cartouche technique en bas à droite : projet, diagramme, type, couche, contenu, sources, date, planche | Technical title block at the bottom right: project, diagram, type, layer, content, sources, date, sheet |
-| 1597 | Description | Description |
-| 1597 | Description Capella du diagramme et élément représenté, sous l'en-tête | Capella description of the diagram and represented element, below the header |
-| 1598 | Annexes | Appendices |
-| 1598 | Éléments représentés dans chaque diagramme : PDF, page(s) d'annexe après la planche · ZIP, un CSV par diagramme · HTML, tableau repliable | Elements represented in each diagram: PDF, appendix page(s) after the sheet · ZIP, one CSV per diagram · HTML, collapsible table |
-| 1599 | Sommaire | Contents |
-| 1599 | PDF : page de sommaire par couche et type · HTML : onglet Sommaire | PDF: contents page by layer and type · HTML: Contents tab |
-| 1600 | Résolution des images PNG / PDF | Resolution of PNG / PDF images |
-| 1600 | Résolution | Resolution |
-| 1601 | Format | Format |
-| 1603 | 📄 PDF | (inchangé, hors _L) |
-| 1603 | Un PDF : sommaire, une planche par diagramme (A4 orientée automatiquement), signets | One PDF: contents, one sheet per diagram (A4, oriented automatically), bookmarks |
-| 1604 | 🗜 ZIP PNG | (inchangé, hors _L) |
-| 1604 | Archive ZIP des planches en PNG, un dossier par couche | ZIP archive of the sheets as PNG, one folder per layer |
-| 1605 | 🗜 ZIP SVG | (inchangé, hors _L) |
-| 1605 | Archive ZIP des planches en SVG (vectoriel), un dossier par couche | ZIP archive of the sheets as SVG (vector), one folder per layer |
-| 1606 | 🌐 HTML | (inchangé, hors _L) |
-| 1606 | Rapport HTML autonome : sommaire et planches classées par couche et type, repliables | Standalone HTML report: contents and sheets grouped by layer and type, collapsible |
-| 1609 | Aperçu de la planche | Sheet preview |
-| 1610 | Fermer | Close |
-| 1611 | Lancer l'export dans le format choisi | Start the export in the chosen format |
-| 1611 | ⬇ Exporter | ⬇ Export |
-| 1629 | Aucun diagramme. | No diagram. |
-| 1646 | Projet Capella | Capella project |
-| 1656 | 700 46px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1657 | 26px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1660 | planche(s) | … sheet(s) |
-| 1668 | 700 17px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1669 | 700 21px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1674 | 700 15px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1675 | 19px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
-| 1713 | Aucun diagramme à exporter. | No diagram to export. |
-| 1714 | Capella | (inchangé, hors _L) |
-| 1729 | aucun diagramme exportable | no exportable diagram |
-| 1739 | Le PDF fera environ | The PDF will be about … MB (… pages).\n\nTo make it lighter: resolution ×1, no appendices, or fewer diagrams (☐ Select…).\n\nContinue anyway? |
-| 1739 | pages). Pour l'alléger : résolution ×1, sans annexes, ou moins de diagrammes (☐ Sélectionner…). Continuer quand même ? | The PDF will be about … MB (… pages).\n\nTo make it lighter: resolution ×1, no appendices, or fewer diagrams (☐ Select…).\n\nContinue anyway? |
-| 1739 | PDF volumineux | Large PDF |
-| 1739 | Continuer | Continue |
-| 1740 | Export annulé : PDF estimé à | Export cancelled: PDF estimated at … MB. |
-| 1743 | Sommaire | Contents |
-| 1747 | Planche | Sheet |
-| 1749 | Autres | Others |
-| 1750 | - annexe | - appendix |
-| 1763 | Diagrammes — | Diagrams — … |
-| 1766 | diagramme(s) exporté(s) | ✔ … diagram(s) exported |
-| 1766 | pages) | (… pages) |
-| 1767 | ignoré(s) : | — … skipped: |
-| 1768 | ⚠ Échec de l'export : | ⚠ Export failed: |
-| 1787 | Type | (inchangé, hors _L) |
-| 1787 | Couche | Layer |
-| 1787 | Sigle | Acronym |
-| 1787 | Diagramme | Diagram |
-| 1787 | Éléments | Elements |
-| 1798 | Type | (inchangé, hors _L) |
-| 1798 | Annexe | Appendix |
-| 1798 | élément(s) représenté(s) | … represented element(s) |
-| 1798 | Élément | Element |
-| 1798 | Couche | Layer |
-| 1812 | diagramme(s) | … diagram(s) |
-| 1813 | 📋 Sommaire | 📋 Contents |
-| 1813 | 🔲 Planches | 🔲 Sheets |
+| 697 | Dessin du diagramme | Diagram drawing |
+| 697 | 🖼 Visuel | 🖼 Visual |
+| 698 | Rendu textuel : éléments représentés, par type (clic : panneau de détail) | Text rendering: represented elements, by type (click: detail panel) |
+| 698 | ≡ Texte | ≡ Text |
+| 699 | Texte plus petit | Smaller text |
+| 699 | Texte plus grand | Larger text |
+| 727 | élément(s) | … element(s) |
+| 734 | Aucun élément. | No element. |
+| 765 | Mettre en évidence une chaîne fonctionnelle ou un chemin physique dessiné dans ce diagramme | Highlight a functional chain or physical path drawn in this diagram |
+| 772 | Visionneuse de diagrammes absente de cette page. | Diagram viewer missing from this page. |
+| 842 | Ne garder que ce qui est affiché dans un diagramme du .aird | Keep only what is shown in a diagram of the .aird |
+| 842 | 🔲 Diagramme | 🔲 Diagram |
+| 843 | Tous les diagrammes | All diagrams |
+| 845 | Liens dessinés : ceux qui figurent dans le diagramme. Entre composants affichés : tous les liens du modèle dont les deux extrémités sont dessinées, même s'ils ne le sont pas eux-mêmes. | Drawn links: those that appear in the diagram. Between shown components: every link of the model whose two ends are drawn, even if the link itself is not. |
+| 846 | entre composants affichés | between shown components |
+| 847 | liens dessinés | drawn links |
+| 848 | Retirer ce filtre | Remove this filter |
+| 903 | Physical Links entre les nœuds affichés (ports physiques, Component Exchanges alloués) | Physical Links between the nodes shown (physical ports, allocated Component Exchanges) |
+| 903 | 🔌 Physical Links | 🔌 Physical Links |
+| 904 | Component Exchanges entre les composants Behavior affichés (ports, Functional Exchanges alloués) | Component Exchanges between the Behavior components shown (ports, allocated Functional Exchanges) |
+| 904 | 🔀 Component Exchanges (Behavior) | 🔀 Component Exchanges (Behavior) |
+| 924 | Ouvrez d'abord un diagramme. | Open a diagram first. |
+| 926 | ⇄ Liens : diagrammes des couches SA, LA et PA seulement. | ⇄ Links: diagrams of the SA, LA and PA layers only. |
+| 945 | Autres | Others |
+| 1092 | Sans élément représenté | No represented element |
+| 1121 | Aucun diagramme ni aucune vue calculable dans ce modèle. | No diagram and no computable view in this model. |
+| 1122 | Aucun .aird chargé. | No .aird loaded. |
+| 1122 | 📂 Ouvrir le .aird… s'ouvre dans le dossier du .capella (Edge / Chrome). | 📂 Open the .aird… opens in the .capella folder (Edge / Chrome). |
+| 1123 | Ou, depuis l'écran d'accueil, 📁 Dossier du projet… : le .capella et ses diagrammes sont chargés ensemble. | Or, from the home screen, 📁 Project folder…: the .capella and its diagrams are loaded together. |
+| 1131 | Cocher / décocher le groupe | Check / uncheck the group |
+| 1140 | Informations du diagramme (panneau de détail) | Diagram information (details panel) |
+| 1169 | Genre › origine | Kind › origin |
+| 1169 | Genre de diagramme | Diagram kind |
+| 1169 | Origine | Origin |
+| 1169 | Nom (A → Z) | Name (A → Z) |
+| 1169 | 🌳 Arborescence | 🌳 Tree |
+| 1170 | Couche › type | Layer › type |
+| 1170 | Couche | Layer |
+| 1170 | Type de diagramme | Diagram type |
+| 1170 | Nom (A → Z) | Name (A → Z) |
+| 1170 | 🌳 Arborescence | 🌳 Tree |
+| 1174 | Filtrer (nom, genre, sigle, origine)… | Filter (name, kind, acronym, origin)… |
+| 1174 | Filtrer (nom, type, sigle, couche)… | Filter (name, type, acronym, layer)… |
+| 1175 | Classement de la liste | List grouping |
+| 1176 | Tout déplier | Expand all |
+| 1176 | Tout replier | Collapse all |
+| 1177 | sélectionné(s) pour l'export | … selected for export |
+| 1177 | diagramme(s) | … diagram(s) |
+| 1179 | sélectionné(s) pour l'export | … selected for export |
+| 1179 | diagramme(s) — cochez pour exporter | … diagram(s) — check to export |
+| 1180 | Aucun diagramme ne correspond. | No matching diagram. |
+| 1291 | var(--c-dim) | (inchangé, hors _L) |
+| 1293 | Diagramme | Diagram |
+| 1293 | Diagramme de séquence | Sequence diagram |
+| 1293 | Tableau | Table |
+| 1294 | 🔲 Diagramme Capella | 🔲 Capella diagram |
+| 1294 | 🔲 Diagramme | 🔲 Diagram … |
+| 1294 | 🔲 Vue calculée | 🔲 Computed … view |
+| 1298 | 🔲 Afficher le diagramme | 🔲 Show the diagram |
+| 1299 | Attributs | Attributes |
+| 1299 | Type | Type |
+| 1299 | Sigle | Acronym |
+| 1300 | Origine | Origin |
+| 1300 | Famille | Family |
+| 1300 | Couche | Layer |
+| 1301 | Nature | Nature |
+| 1302 | Contenu | Content |
+| 1302 | forme(s) · | … shape(s) · … link(s) |
+| 1302 | lien(s) | … shape(s) · … link(s) |
+| 1303 | Éléments | Elements |
+| 1304 | Modifié le | Modified on |
+| 1304 | Fichier | File |
+| 1304 | Clé | Key |
+| 1305 | Description | (inchangé, hors _L) |
+| 1306 | Élément porteur | Owning element |
+| 1306 | Élément représenté | Represented element |
+| 1309 | Éléments affichés ( | Displayed elements (…) |
+| 1346 | Diagrammes ( | Diagrams (…) |
+| 1360 | vue introuvable | view not found |
+| 1374 | export SVG de la visionneuse introuvable | viewer SVG export not found |
+| 1381 | diagramme vide ou non exportable | empty or non-exportable diagram |
+| 1402 | Segoe UI,Arial,sans-serif | (inchangé, hors _L) |
+| 1403 | Projet Capella | Capella project |
+| 1410 | Projet | Project |
+| 1410 | Couche | Layer |
+| 1411 | Diagramme | Diagram |
+| 1411 | Contenu | Content |
+| 1411 | élément(s) | … element(s) |
+| 1412 | Type | (inchangé, hors _L) |
+| 1412 | Date | Date |
+| 1413 | Sources | Sources |
+| 1413 | Planche | Sheet |
+| 1431 | ) scale( | (inchangé, hors _L) |
+| 1440 | Élément représenté | Represented element |
+| 1442 | ) scale( | (inchangé, hors _L) |
+| 1446 | ) scale( | (inchangé, hors _L) |
+| 1447 | Arcalyse · planche générée le | Arcalyse · sheet generated on … |
+| 1463 | ) scale( | (inchangé, hors _L) |
+| 1535 | Élément représenté | Represented element |
+| 1535 | Description | (inchangé, hors _L) |
+| 1536 | Élément | Element |
+| 1536 | Type | (inchangé, hors _L) |
+| 1536 | Couche | Layer |
+| 1551 | Élément | Element |
+| 1551 | Type | (inchangé, hors _L) |
+| 1551 | Couche | Layer |
+| 1557 | 700 20px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1558 | 700 28px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1560 | 20px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1561 | élément(s) représenté(s) | … represented element(s) |
+| 1561 | Planche | Sheet |
+| 1562 | 700 18px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1565 | 18px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1602 | ⬇ Exporter des diagrammes | ⬇ Export diagrams |
+| 1604 | Diagrammes | Diagrams |
+| 1605 | Cochés dans la liste | Checked in the list |
+| 1605 | Affichés (filtre en cours) | Displayed (current filter) |
+| 1605 | Tous | All |
+| 1606 | Mise en page | Layout |
+| 1607 | Cadre et en-tête | Frame and header |
+| 1607 | Cadre, bandeau de couche, sigle, nom et type du diagramme | Frame, layer band, acronym, name and type of the diagram |
+| 1608 | Cartouche | Title block |
+| 1608 | Cartouche technique en bas à droite : projet, diagramme, type, couche, contenu, sources, date, planche | Technical title block at the bottom right: project, diagram, type, layer, content, sources, date, sheet |
+| 1609 | Description | Description |
+| 1609 | Description Capella du diagramme et élément représenté, sous l'en-tête | Capella description of the diagram and represented element, below the header |
+| 1610 | Annexes | Appendices |
+| 1610 | Éléments représentés dans chaque diagramme : PDF, page(s) d'annexe après la planche · ZIP, un CSV par diagramme · HTML, tableau repliable | Elements represented in each diagram: PDF, appendix page(s) after the sheet · ZIP, one CSV per diagram · HTML, collapsible table |
+| 1611 | Sommaire | Contents |
+| 1611 | PDF : page de sommaire par couche et type · HTML : onglet Sommaire | PDF: contents page by layer and type · HTML: Contents tab |
+| 1612 | Résolution des images PNG / PDF | Resolution of PNG / PDF images |
+| 1612 | Résolution | Resolution |
+| 1613 | Format | Format |
+| 1615 | 📄 PDF | (inchangé, hors _L) |
+| 1615 | Un PDF : sommaire, une planche par diagramme (A4 orientée automatiquement), signets | One PDF: contents, one sheet per diagram (A4, oriented automatically), bookmarks |
+| 1616 | 🗜 ZIP PNG | (inchangé, hors _L) |
+| 1616 | Archive ZIP des planches en PNG, un dossier par couche | ZIP archive of the sheets as PNG, one folder per layer |
+| 1617 | 🗜 ZIP SVG | (inchangé, hors _L) |
+| 1617 | Archive ZIP des planches en SVG (vectoriel), un dossier par couche | ZIP archive of the sheets as SVG (vector), one folder per layer |
+| 1618 | 🌐 HTML | (inchangé, hors _L) |
+| 1618 | Rapport HTML autonome : sommaire et planches classées par couche et type, repliables | Standalone HTML report: contents and sheets grouped by layer and type, collapsible |
+| 1621 | Aperçu de la planche | Sheet preview |
+| 1622 | Fermer | Close |
+| 1623 | Lancer l'export dans le format choisi | Start the export in the chosen format |
+| 1623 | ⬇ Exporter | ⬇ Export |
+| 1641 | Aucun diagramme. | No diagram. |
+| 1658 | Projet Capella | Capella project |
+| 1668 | 700 46px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1669 | 26px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1672 | planche(s) | … sheet(s) |
+| 1680 | 700 17px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1681 | 700 21px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1686 | 700 15px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1687 | 19px Segoe UI, Arial, sans-serif | (inchangé, hors _L) |
+| 1725 | Aucun diagramme à exporter. | No diagram to export. |
+| 1726 | Capella | (inchangé, hors _L) |
+| 1741 | aucun diagramme exportable | no exportable diagram |
+| 1751 | Le PDF fera environ | The PDF will be about … MB (… pages).\n\nTo make it lighter: resolution ×1, no appendices, or fewer diagrams (☐ Select…).\n\nContinue anyway? |
+| 1751 | pages). Pour l'alléger : résolution ×1, sans annexes, ou moins de diagrammes (☐ Sélectionner…). Continuer quand même ? | The PDF will be about … MB (… pages).\n\nTo make it lighter: resolution ×1, no appendices, or fewer diagrams (☐ Select…).\n\nContinue anyway? |
+| 1751 | PDF volumineux | Large PDF |
+| 1751 | Continuer | Continue |
+| 1752 | Export annulé : PDF estimé à | Export cancelled: PDF estimated at … MB. |
+| 1755 | Sommaire | Contents |
+| 1759 | Planche | Sheet |
+| 1761 | Autres | Others |
+| 1762 | - annexe | - appendix |
+| 1775 | Diagrammes — | Diagrams — … |
+| 1778 | diagramme(s) exporté(s) | ✔ … diagram(s) exported |
+| 1778 | pages) | (… pages) |
+| 1779 | ignoré(s) : | — … skipped: |
+| 1780 | ⚠ Échec de l'export : | ⚠ Export failed: |
+| 1799 | Type | (inchangé, hors _L) |
+| 1799 | Couche | Layer |
+| 1799 | Sigle | Acronym |
+| 1799 | Diagramme | Diagram |
+| 1799 | Éléments | Elements |
+| 1810 | Type | (inchangé, hors _L) |
+| 1810 | Annexe | Appendix |
+| 1810 | élément(s) représenté(s) | … represented element(s) |
+| 1810 | Élément | Element |
+| 1810 | Couche | Layer |
+| 1824 | diagramme(s) | … diagram(s) |
+| 1825 | 📋 Sommaire | 📋 Contents |
+| 1825 | 🔲 Planches | 🔲 Sheets |
 
 ## js/55-revue.js
 
@@ -6169,394 +6623,394 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 
 | Ligne | Texte | Anglais |
 |---:|---|---|
-| 106 | Diagramme | Diagram |
-| 115 | diagramme non chargé (.aird) | diagram not loaded (.aird) |
-| 115 | absent du modèle chargé | missing from the loaded model |
-| 117 | Retirer | Remove |
-| 126 | » : ouvrez le .aird du projet (🔲 Diagrammes Capella › 📂 Ouvrir le .aird) pour voir ce diagramme | 🔲 “…”: open the project's .aird (🔲 Capella Diagrams › 📂 Open the .aird) to see this diagram |
-| 129 | » n'existe plus dans le modèle chargé | “…” no longer exists in the loaded model |
-| 153 | ☑ Check-lists & plans de revue | ☑ Checklists & review plans |
-| 153 | Listes à cocher et plans de revue, liés à des diagrammes et des éléments | Checklists and review plans, linked to diagrams and elements |
-| 154 | 📑 Faire relire | 📑 Send for review |
-| 155 | 📘 Rapports automatiques | 📘 Automatic reports |
-| 155 | Rapports produits à partir du modèle selon un plan type ou un de vos modèles, modifiables, exportables en HTML à commenter ou en Word | Reports produced from the model following a standard outline or one of your templates, editable, exportable as HTML to comment on or as Word |
-| 156 | 🏠 Projet | 🏠 Project |
-| 156 | Informations du projet, tâches courantes, fiche, contenu du modèle, revue | Project information, common tasks, project sheet, model content, review |
-| 157 | 💬 Revue & documents | 💬 Review & documents |
-| 157 | 🏠 Accueil | 🏠 Home |
-| 158 | Panneau 💬 Revue : commentaires sur le modèle et les diagrammes, envoi aux relecteurs | 💬 Review panel: comments on the model and diagrams, sending to reviewers |
-| 158 | 💬 Commentaires | 💬 Comments |
-| 159 | Visite guidée de 💬 Revue & documents | Guided tour of 💬 Review & documents |
-| 195 | Shared | (inchangé, hors _L) |
-| 202 | point(s) cochés | … / … item(s) checked |
-| 211 | Ouvrir dans une fenêtre séparée (par exemple sur un autre écran) | Open in a separate window (on another screen, for example) |
-| 213 | 📋 Projet | 📋 Project |
-| 215 | 🔲 Ouvrir les diagrammes | 🔲 Open the diagrams |
-| 215 | diagramme(s) | … diagram(s) |
-| 217 | aucun .aird chargé | no .aird loaded |
-| 217 | 📂 Ouvrir le .aird… | 📂 Open the .aird… |
-| 218 | aucune différence | no difference |
-| 218 | dans la session) | (… in the session) |
-| 218 | aucune depuis l'ouverture | none since opening |
-| 219 | Compare un autre fichier au modèle affiché, montre le delta, puis met à jour après validation | Compares another file with the displayed model, shows the delta, then updates after confirmation |
-| 223 | spécification(s) · | … specification(s) · … attachment(s) |
-| 223 | pièce(s) jointe(s) | … specification(s) · … attachment(s) |
-| 223 | vue(s) calculée(s) | … computed view(s) |
-| 223 | diagramme(s) · | … diagram(s) · … table(s) or matrix(ces) |
-| 223 | tableau(x) ou matrice(s) | … diagram(s) · … table(s) or matrix(ces) |
-| 223 | diagramme(s) de l'outil | … tool diagram(s) |
-| 224 | Projet | Project |
-| 224 | Format | Format |
-| 224 | Modèle | Model |
-| 224 | Fichier(s) | File(s) |
-| 225 | Vues | Views |
-| 225 | Contenu | Content |
-| 225 | Diagrammes | Diagrams |
-| 225 | Éléments | Elements |
-| 226 | Mise à jour | Update |
-| 226 | Page de projet | Project page |
-| 226 | Arcalyse | Arcalyse |
-| 227 | 📝 Fiche projet | 📝 Project sheet |
-| 229 | Objet | Purpose |
-| 229 | Système étudié, but du modèle | System studied, purpose of the model |
-| 230 | Phase / jalon | Phase / milestone |
-| 230 | ex. SRR, PDR, CDR | e.g. SRR, PDR, CDR |
-| 230 | Version du modèle | Model version |
-| 231 | Responsable | Owner |
-| 231 | Nom | Name |
-| 231 | Équipe | Team |
-| 231 | Noms, rôles | Names, roles |
-| 232 | Notes | Notes |
-| 232 | Hypothèses, liens, informations utiles… | Assumptions, links, useful information… |
-| 233 | ☑ Check-lists & plans de revue | ☑ Checklists & review plans |
-| 233 | (sans titre) | (untitled) |
-| 234 | Aucune check-list ni plan de revue. | No checklist or review plan. |
-| 235 | Crée une check-list vide et place le curseur sur le premier point | Creates an empty checklist and puts the cursor on the first item |
-| 235 | ✚ Check-list rapide | ✚ Quick checklist |
-| 235 | Nouvelle check-list à partir d'un modèle, nouveau plan de revue | New checklist from a template, new review plan |
-| 235 | ☑ Modèles et plans de revue | ☑ Templates and review plans |
-| 236 | 🧩 Contenu du modèle | 🧩 Model content |
-| 242 | 💚 Santé du modèle | 💚 Model health |
-| 243 | 💬 Revue | 💬 Review |
-| 244 | non clos | not closed |
-| 246 | à vérifier | to check |
-| 246 | en retard | overdue |
-| 247 | au total | … in total |
-| 247 | Aucun commentaire de revue. | No review comment. |
-| 248 | 💬 Ouvrir la revue | 💬 Open the review |
-| 248 | Page HTML à envoyer aux relecteurs : ils répondent aux commentaires choisis, puis leurs réponses sont réimportées ici | HTML page to send to reviewers: they answer the chosen comments, then their answers are imported back here |
-| 248 | 📤 Faire relire des commentaires… | 📤 Have comments reviewed… |
-| 248 | 📑 Dossiers de relecture | 📑 Review packages |
-| 259 | Réorganiser la page : glisser les cartes, largeur, cartes masquées | Rearrange the page: drag cards, width, hidden cards |
-| 259 | ✔ Terminer la disposition | ✔ Finish arranging |
-| 259 | ⚙ Disposer les cartes | ⚙ Arrange the cards |
-| 261 | Masquées : | Hidden: |
-| 261 | ＋ Que voulez-vous faire ? | ＋ What do you want to do? |
-| 263 | ↺ Disposition par défaut | ↺ Default layout |
-| 268 | Glisser pour déplacer | Drag to move |
-| 269 | Largeur : 1 ou 2 colonnes | Width: 1 or 2 columns |
-| 269 | Masquer la carte | Hide the card |
-| 286 | Structure | Structure |
-| 286 | Comportement | Behaviour |
-| 286 | Exigences & cas | Requirements & cases |
-| 286 | Organisation | Organization |
-| 308 | Préparer une revue | Prepare a review |
-| 308 | Commenter les éléments et les diagrammes, suivre une check-list, faire relire un dossier. | Comment on elements and diagrams, follow a checklist, send a file for review. |
-| 308 | @revue | (inchangé, hors _L) |
-| 308 | 💬 Revue & documents › 💬 Commentaires | 💬 Review & documents › 💬 Comments |
-| 309 | Comparer deux versions | Compare two versions |
-| 309 | Ce qui a changé depuis la version précédente du modèle : éléments et diagrammes. | What has changed since the previous version of the model: elements and diagrams. |
-| 309 | ✅ Vérifier › ⚖ Comparaison de versions | ✅ Check › ⚖ Version comparison |
-| 310 | Sortir un tableau Excel | Export an Excel table |
-| 310 | Éléments, attributs et relations, avec les colonnes de votre choix. | Elements, attributes and relations, with the columns of your choice. |
-| 310 | ▤ Tableau | ▤ Table |
-| 311 | Vérifier la qualité du modèle | Check the quality of the model |
-| 311 | Tous les contrôles, un score par couche, la liste de ce qu'il faut corriger. | All the checks, a score per layer, the list of what to fix. |
-| 311 | ✅ Vérifier › 💚 Santé & contrôles | ✅ Check › 💚 Health & checks |
-| 315 | Parcourir les | Browse the … diagrams |
-| 315 | 🔲 Diagrammes | 🔲 Diagrams |
-| 316 | Ajouter les diagrammes | Add the diagrams |
-| 316 | Ouvrez le .aird du projet, rangé à côté du .capella : 🔲 Diagrammes s'ouvre, un clic sur un élément ouvre sa fiche. | Open the project's .aird, stored next to the .capella: 🔲 Diagrams opens, clicking an element opens its details. |
-| 316 | 📂 Ouvrir le .aird… | 📂 Open the .aird… |
-| 316 | À faire | To do |
-| 318 | Produire un document | Produce a document |
-| 318 | Rapport automatique : spécification, dossier de conception, SSS / SSDD, en Word ou HTML. | Automatic report: specification, design file, SSS / SSDD, as Word or HTML. |
-| 318 | 💬 Revue & documents › 📘 Rapports automatiques | 💬 Review & documents › 📘 Automatic reports |
-| 321 | 🏗 Architecture › 🧬 UML / SysML v1 | 🏗 Architecture › 🧬 UML / SysML v1 |
-| 321 | 🏗 Architecture › 🧩 SysML v2 | 🏗 Architecture › 🧩 SysML v2 |
-| 322 | Parcourir les | Browse the … diagrams |
-| 322 | Les diagrammes de | The … diagrams, and its … table(s) or matrix(ces). |
-| 322 | , et ses | The … diagrams, and its … table(s) or matrix(ces). |
-| 322 | tableau(x) ou matrice(s). | The … diagrams, and its … table(s) or matrix(ces). |
-| 322 | , tels qu'ils ont été mis en page. | The … diagrams, as they were laid out. |
-| 322 | 🔲 Diagrammes | 🔲 Diagrams |
-| 323 | Aucun diagramme dans ce fichier | No diagram in this file |
+| 107 | Diagramme | Diagram |
+| 116 | diagramme non chargé (.aird) | diagram not loaded (.aird) |
+| 116 | absent du modèle chargé | missing from the loaded model |
+| 118 | Retirer | Remove |
+| 127 | » : ouvrez le .aird du projet (🔲 Diagrammes Capella › 📂 Ouvrir le .aird) pour voir ce diagramme | 🔲 “…”: open the project's .aird (🔲 Capella Diagrams › 📂 Open the .aird) to see this diagram |
+| 130 | » n'existe plus dans le modèle chargé | “…” no longer exists in the loaded model |
+| 154 | ☑ Check-lists & plans de revue | ☑ Checklists & review plans |
+| 154 | Listes à cocher et plans de revue, liés à des diagrammes et des éléments | Checklists and review plans, linked to diagrams and elements |
+| 155 | 📑 Faire relire | 📑 Send for review |
+| 156 | 📘 Rapports automatiques | 📘 Automatic reports |
+| 156 | Rapports produits à partir du modèle selon un plan type ou un de vos modèles, modifiables, exportables en HTML à commenter ou en Word | Reports produced from the model following a standard outline or one of your templates, editable, exportable as HTML to comment on or as Word |
+| 157 | 🏠 Projet | 🏠 Project |
+| 157 | Informations du projet, tâches courantes, fiche, contenu du modèle, revue | Project information, common tasks, project sheet, model content, review |
+| 158 | 💬 Revue & documents | 💬 Review & documents |
+| 158 | 🏠 Accueil | 🏠 Home |
+| 159 | Panneau 💬 Revue : commentaires sur le modèle et les diagrammes, envoi aux relecteurs | 💬 Review panel: comments on the model and diagrams, sending to reviewers |
+| 159 | 💬 Commentaires | 💬 Comments |
+| 160 | Visite guidée de 💬 Revue & documents | Guided tour of 💬 Review & documents |
+| 196 | Shared | (inchangé, hors _L) |
+| 203 | point(s) cochés | … / … item(s) checked |
+| 212 | Ouvrir dans une fenêtre séparée (par exemple sur un autre écran) | Open in a separate window (on another screen, for example) |
+| 214 | 📋 Projet | 📋 Project |
+| 216 | 🔲 Ouvrir les diagrammes | 🔲 Open the diagrams |
+| 216 | diagramme(s) | … diagram(s) |
+| 218 | aucun .aird chargé | no .aird loaded |
+| 218 | 📂 Ouvrir le .aird… | 📂 Open the .aird… |
+| 219 | aucune différence | no difference |
+| 219 | dans la session) | (… in the session) |
+| 219 | aucune depuis l'ouverture | none since opening |
+| 220 | Compare un autre fichier au modèle affiché, montre le delta, puis met à jour après validation | Compares another file with the displayed model, shows the delta, then updates after confirmation |
+| 224 | spécification(s) · | … specification(s) · … attachment(s) |
+| 224 | pièce(s) jointe(s) | … specification(s) · … attachment(s) |
+| 224 | vue(s) calculée(s) | … computed view(s) |
+| 224 | diagramme(s) · | … diagram(s) · … table(s) or matrix(ces) |
+| 224 | tableau(x) ou matrice(s) | … diagram(s) · … table(s) or matrix(ces) |
+| 224 | diagramme(s) de l'outil | … tool diagram(s) |
+| 225 | Projet | Project |
+| 225 | Format | Format |
+| 225 | Modèle | Model |
+| 225 | Fichier(s) | File(s) |
+| 226 | Vues | Views |
+| 226 | Contenu | Content |
+| 226 | Diagrammes | Diagrams |
+| 226 | Éléments | Elements |
+| 227 | Mise à jour | Update |
+| 227 | Page de projet | Project page |
+| 227 | Arcalyse | Arcalyse |
+| 228 | 📝 Fiche projet | 📝 Project sheet |
+| 230 | Objet | Purpose |
+| 230 | Système étudié, but du modèle | System studied, purpose of the model |
+| 231 | Phase / jalon | Phase / milestone |
+| 231 | ex. SRR, PDR, CDR | e.g. SRR, PDR, CDR |
+| 231 | Version du modèle | Model version |
+| 232 | Responsable | Owner |
+| 232 | Nom | Name |
+| 232 | Équipe | Team |
+| 232 | Noms, rôles | Names, roles |
+| 233 | Notes | Notes |
+| 233 | Hypothèses, liens, informations utiles… | Assumptions, links, useful information… |
+| 234 | ☑ Check-lists & plans de revue | ☑ Checklists & review plans |
+| 234 | (sans titre) | (untitled) |
+| 235 | Aucune check-list ni plan de revue. | No checklist or review plan. |
+| 236 | Crée une check-list vide et place le curseur sur le premier point | Creates an empty checklist and puts the cursor on the first item |
+| 236 | ✚ Check-list rapide | ✚ Quick checklist |
+| 236 | Nouvelle check-list à partir d'un modèle, nouveau plan de revue | New checklist from a template, new review plan |
+| 236 | ☑ Modèles et plans de revue | ☑ Templates and review plans |
+| 237 | 🧩 Contenu du modèle | 🧩 Model content |
+| 243 | 💚 Santé du modèle | 💚 Model health |
+| 244 | 💬 Revue | 💬 Review |
+| 245 | non clos | not closed |
+| 247 | à vérifier | to check |
+| 247 | en retard | overdue |
+| 248 | au total | … in total |
+| 248 | Aucun commentaire de revue. | No review comment. |
+| 249 | 💬 Ouvrir la revue | 💬 Open the review |
+| 249 | Page HTML à envoyer aux relecteurs : ils répondent aux commentaires choisis, puis leurs réponses sont réimportées ici | HTML page to send to reviewers: they answer the chosen comments, then their answers are imported back here |
+| 249 | 📤 Faire relire des commentaires… | 📤 Have comments reviewed… |
+| 249 | 📑 Dossiers de relecture | 📑 Review packages |
+| 260 | Réorganiser la page : glisser les cartes, largeur, cartes masquées | Rearrange the page: drag cards, width, hidden cards |
+| 260 | ✔ Terminer la disposition | ✔ Finish arranging |
+| 260 | ⚙ Disposer les cartes | ⚙ Arrange the cards |
+| 262 | Masquées : | Hidden: |
+| 262 | ＋ Que voulez-vous faire ? | ＋ What do you want to do? |
+| 264 | ↺ Disposition par défaut | ↺ Default layout |
+| 269 | Glisser pour déplacer | Drag to move |
+| 270 | Largeur : 1 ou 2 colonnes | Width: 1 or 2 columns |
+| 270 | Masquer la carte | Hide the card |
+| 287 | Structure | Structure |
+| 287 | Comportement | Behaviour |
+| 287 | Exigences & cas | Requirements & cases |
+| 287 | Organisation | Organization |
+| 309 | Préparer une revue | Prepare a review |
+| 309 | Commenter les éléments et les diagrammes, suivre une check-list, faire relire un dossier. | Comment on elements and diagrams, follow a checklist, send a file for review. |
+| 309 | @revue | (inchangé, hors _L) |
+| 309 | 💬 Revue & documents › 💬 Commentaires | 💬 Review & documents › 💬 Comments |
+| 310 | Comparer deux versions | Compare two versions |
+| 310 | Ce qui a changé depuis la version précédente du modèle : éléments et diagrammes. | What has changed since the previous version of the model: elements and diagrams. |
+| 310 | ✅ Vérifier › ⚖ Comparaison de versions | ✅ Check › ⚖ Version comparison |
+| 311 | Sortir un tableau Excel | Export an Excel table |
+| 311 | Éléments, attributs et relations, avec les colonnes de votre choix. | Elements, attributes and relations, with the columns of your choice. |
+| 311 | ▤ Tableau | ▤ Table |
+| 312 | Vérifier la qualité du modèle | Check the quality of the model |
+| 312 | Tous les contrôles, un score par couche, la liste de ce qu'il faut corriger. | All the checks, a score per layer, the list of what to fix. |
+| 312 | ✅ Vérifier › 💚 Santé & contrôles | ✅ Check › 💚 Health & checks |
+| 316 | Parcourir les | Browse the … diagrams |
+| 316 | 🔲 Diagrammes | 🔲 Diagrams |
+| 317 | Ajouter les diagrammes | Add the diagrams |
+| 317 | Ouvrez le .aird du projet, rangé à côté du .capella : 🔲 Diagrammes s'ouvre, un clic sur un élément ouvre sa fiche. | Open the project's .aird, stored next to the .capella: 🔲 Diagrams opens, clicking an element opens its details. |
+| 317 | 📂 Ouvrir le .aird… | 📂 Open the .aird… |
+| 317 | À faire | To do |
+| 319 | Produire un document | Produce a document |
+| 319 | Rapport automatique : spécification, dossier de conception, SSS / SSDD, en Word ou HTML. | Automatic report: specification, design file, SSS / SSDD, as Word or HTML. |
+| 319 | 💬 Revue & documents › 📘 Rapports automatiques | 💬 Review & documents › 📘 Automatic reports |
+| 322 | 🏗 Architecture › 🧬 UML / SysML v1 | 🏗 Architecture › 🧬 UML / SysML v1 |
+| 322 | 🏗 Architecture › 🧩 SysML v2 | 🏗 Architecture › 🧩 SysML v2 |
+| 323 | Parcourir les | Browse the … diagrams |
+| 323 | Les diagrammes de | The … diagrams, and its … table(s) or matrix(ces). |
+| 323 | , et ses | The … diagrams, and its … table(s) or matrix(ces). |
+| 323 | tableau(x) ou matrice(s). | The … diagrams, and its … table(s) or matrix(ces). |
+| 323 | , tels qu'ils ont été mis en page. | The … diagrams, as they were laid out. |
 | 323 | 🔲 Diagrammes | 🔲 Diagrams |
-| 323 | À faire | To do |
-| 324 | Parcourir les | Browse the … computed views |
-| 324 | vues calculées | Browse the … computed views |
-| 324 | Vue générale, interconnexions, états, flux d'actions : dessinées depuis le texte, cliquables. | General view, interconnections, states, action flow: drawn from the text, clickable. |
+| 324 | Aucun diagramme dans ce fichier | No diagram in this file |
 | 324 | 🔲 Diagrammes | 🔲 Diagrams |
-| 325 | Explorer les éléments et liaisons | Explore elements and relationships |
-| 325 | Métaclasses, stéréotypes, texte des exigences, extrait XMI. | Metaclasses, stereotypes, requirement text, XMI excerpt. |
-| 325 | Par famille et par type, avec la déclaration et la ligne du fichier source. | By family and type, with the declaration and the source file line. |
-| 329 | Regarder | Look at … inconsistency(ies) in the model |
-| 329 | incohérence(s) du modèle | Look at … inconsistency(ies) in the model |
-| 329 | Corriger | Fix … reading error(s) |
-| 329 | erreur(s) de lecture | Fix … reading error(s) |
-| 329 | écart(s) moins importants, expliqués règle par règle) | (and … less important deviation(s), explained rule by rule) |
-| 329 | incohérence(s) | … inconsistency(ies) |
-| 329 | erreur(s) | … error(s) |
-| 330 | Passer en revue les écarts à la norme | Review the deviations from the standard |
-| 330 | : chaque règle est expliquée (cause probable, gravité, correction), et peut être désactivée. | …: each rule is explained (likely cause, severity, fix) and can be disabled. |
-| 331 | Vérifier le modèle | Check the model |
-| 331 | Validation UML / SysML / UAF et contrôles communs, score de santé. | UML / SysML / UAF validation and common checks, health score. |
-| 331 | Diagnostics du lecteur et contrôles communs, score de santé. | Reader diagnostics and common checks, health score. |
-| 331 | ✅ Vérifier › 💚 Santé & contrôles | ✅ Check › 💚 Health & checks |
-| 338 | Que voulez-vous faire ? | What do you want to do? |
-| 338 | Masquer cette section (⚙ Disposer les cartes pour la réafficher) | Hide this section (⚙ Arrange the cards to show it again) |
-| 365 | Capella | Capella … · … elements |
-| 365 | éléments | Capella … · … elements |
-| 368 | Diagrammes | Diagrams |
-| 368 | diagramme(s) | … diagram(s) |
-| 369 | 🔲 Ouvrir | 🔲 Open |
-| 370 | Diagrammes | Diagrams |
-| 370 | Pas de .aird | No .aird |
-| 370 | Le .aird est rangé à côté du .capella, dans le dossier du projet. | The .aird is stored next to the .capella, in the project folder. |
-| 371 | Les diagrammes Capella sont dans le fichier .aird, à côté du .capella | Capella diagrams are in the .aird file, next to the .capella |
-| 371 | 📂 Ajouter le .aird… | 📂 Add the .aird… |
-| 374 | Bibliothèques | Libraries |
-| 374 | chargée(s) · | … loaded · … to handle |
-| 374 | à traiter | … loaded · … to handle |
-| 374 | Bibliothèques Capella référencées par le modèle. | Capella libraries referenced by the model. |
-| 375 | État des bibliothèques Capella référencées par le modèle | Status of the Capella libraries referenced by the model |
-| 375 | Détail | Detail |
-| 376 | Bibliothèques | Libraries |
-| 376 | Aucune référencée | None referenced |
-| 376 | Le modèle ne pointe vers aucun autre .capella. | The model does not point to any other .capella. |
-| 377 | Modèle | Model |
-| 378 | Chargée | Loaded |
-| 378 | Chargée, cibles absentes | Loaded, missing targets |
-| 378 | Fichier absent | File missing |
-| 378 | Jamais utilisée | Never used |
-| 378 | Chargée, non référencée | Loaded, not referenced |
-| 379 | Bibliothèque | Library |
-| 379 | État | State |
-| 379 | Références depuis le modèle | References from the model |
-| 381 | aucune : la déclaration peut sans doute être retirée dans Capella | none: the declaration can probably be removed in Capella |
-| 381 | référence(s), cibles inconnues tant que le fichier n'est pas chargé | … reference(s), targets unknown until the file is loaded |
-| 382 | référence(s) | … reference(s) |
-| 382 | cible(s) absente(s) de la bibliothèque | … target(s) missing from the library |
-| 383 | Charger le fichier… | Load the file… |
-| 383 | Voir les références | See the references |
-| 384 | déclarée dans le modèle | declared in the model |
-| 384 | chargée à la main ou depuis le dossier | loaded by hand or from the folder |
-| 384 | non déclarée (référence directe) | not declared (direct reference) |
-| 386 | Les éléments venus d'une bibliothèque se résolvent dans le panneau de détail. | Elements coming from a library are resolved in the details panel. |
-| 387 | 📚 Vue Bibliothèques et contrôles | 📚 Libraries view and checks |
-| 387 | Charger des bibliothèques… | Load libraries… |
-| 390 | éléments | …… elements |
-| 396 | Sans données dans ce modèle, retirées des menus en mode Essentiel : | No data in this model, removed from the menus in Essential mode: |
-| 397 | vues ARCADIA, propres à Capella, sont sans objet pour ce format (retirées des menus en mode Essentiel). | … ARCADIA views, specific to Capella, do not apply to this format (removed from the menus in Essential mode). |
-| 398 | Masquer la liste ▴ | Hide the list ▴ |
-| 398 | Voir la liste ▾ | Show the list ▾ |
-| 401 | Compare un autre fichier au modèle affiché, montre le delta, puis met à jour après validation | Compares another file with the displayed model, shows the delta, then updates after confirmation |
-| 401 | 🔄 Mettre à jour… | 🔄 Update… |
-| 402 | Fichiers du projet | Project files |
-| 403 | Contenu | Content |
-| 414 | ☐ Check-list vide | ☐ Empty checklist |
-| 414 | Points | Items |
-| 415 | ✔ Qualité du modèle | ✔ Model quality |
-| 416 | Nommage et descriptions | Naming and descriptions |
-| 416 | Les fonctions sont nommées par un verbe à l'infinitif + complément | Functions are named with a verb + object |
-| 416 | Pas de doublon de nom dans une même couche | No duplicate name within a layer |
-| 416 | Les éléments principaux ont une description | Main elements have a description |
-| 417 | Fonctions et échanges | Functions and exchanges |
-| 417 | Chaque fonction feuille est allouée à un composant ou un acteur | Each leaf function is allocated to a component or an actor |
-| 417 | Aucune fonction isolée (sans échange) | No isolated function (without exchange) |
-| 417 | Les échanges fonctionnels relient des ports de fonctions | Functional exchanges connect function ports |
-| 418 | Composants et interfaces | Components and interfaces |
-| 418 | Les échanges de composants portent des échanges fonctionnels | Component exchanges carry functional exchanges |
-| 418 | Les ports de composants sont orientés (IN / OUT / INOUT) | Component ports are oriented (IN / OUT / INOUT) |
-| 418 | Les interfaces et les Exchange Items sont définis | Interfaces and Exchange Items are defined |
-| 419 | Traçabilité | Traceability |
-| 419 | Les fonctions réalisent celles de la couche supérieure | Functions realize those of the upper layer |
-| 419 | Chaque capacité est couverte par des chaînes fonctionnelles ou des scénarios | Each capability is covered by functional chains or scenarios |
-| 419 | Les exigences sont tracées vers le modèle | Requirements are traced to the model |
-| 420 | 🟦 Revue OA (analyse opérationnelle) | 🟦 OA review (operational analysis) |
-| 421 | Points de contrôle OA | OA checkpoints |
-| 421 | Entités et acteurs opérationnels identifiés | Operational entities and actors identified |
-| 421 | Capacités opérationnelles décrites | Operational capabilities described |
-| 421 | Activités opérationnelles allouées aux entités | Operational activities allocated to entities |
-| 421 | Interactions entre activités définies | Interactions between activities defined |
-| 421 | Processus et scénarios opérationnels couvrant les capacités | Operational processes and scenarios covering the capabilities |
-| 422 | 🟩 Revue SA (analyse système) | 🟩 SA review (system analysis) |
-| 423 | Points de contrôle SA | SA checkpoints |
-| 423 | Missions et capacités du système définies | System missions and capabilities defined |
-| 423 | Acteurs externes identifiés | External actors identified |
-| 423 | Fonctions système allouées au système ou aux acteurs | System functions allocated to the system or to actors |
-| 423 | Échanges fonctionnels avec les acteurs | Functional exchanges with actors |
-| 423 | Chaînes fonctionnelles ou scénarios par capacité | Functional chains or scenarios per capability |
-| 423 | Modes et états du système | System modes and states |
-| 423 | Exigences système tracées | System requirements traced |
-| 423 | Traçabilité OA → SA | OA → SA traceability |
-| 424 | 🟨 Revue LA (architecture logique) | 🟨 LA review (logical architecture) |
-| 425 | Points de contrôle LA | LA checkpoints |
-| 425 | Décomposition en composants logiques justifiée | Breakdown into logical components justified |
-| 425 | Fonctions logiques allouées aux composants | Logical functions allocated to components |
-| 425 | Ports et échanges de composants | Component ports and exchanges |
-| 425 | Interfaces entre composants définies | Interfaces between components defined |
-| 425 | Scénarios d'échanges | Exchange scenarios |
-| 425 | Traçabilité SA → LA | SA → LA traceability |
-| 426 | 🟧 Revue PA (architecture physique) | 🟧 PA review (physical architecture) |
-| 427 | Points de contrôle PA | PA checkpoints |
-| 427 | Composants physiques de comportement et nœuds | Behavior physical components and nodes |
-| 427 | Déploiement des composants de comportement sur les nœuds | Deployment of behavior components on nodes |
-| 427 | Liens physiques et chemins physiques | Physical links and physical paths |
-| 427 | Échanges de composants alloués aux liens physiques | Component exchanges allocated to physical links |
-| 427 | Propriétés (PVMT) : masse, puissance, coûts… | Properties (PVMT): mass, power, costs… |
-| 427 | Traçabilité LA → PA | LA → PA traceability |
-| 441 | Plan de revue | Review plan |
-| 443 | 1. Critères d'entrée | 1. Entry criteria |
-| 443 | Version du modèle figée et diffusée aux relecteurs | Model version frozen and sent to reviewers |
-| 443 | Contrôles automatiques passés (ƒ Fonctions › Contrôles, qualité des noms) | Automatic checks passed (ƒ Functions › Checks, name quality) |
-| 443 | Commentaires de la revue précédente traités | Comments from the previous review handled |
-| 444 | 2. Points de contrôle | 2. Checkpoints |
-| 445 | 3. Critères de sortie | 3. Exit criteria |
-| 445 | Aucun commentaire bloquant ouvert | No open blocking comment |
-| 445 | Commentaires majeurs traités ou planifiés | Major comments handled or planned |
-| 445 | Décision de revue prononcée et diffusée | Review decision made and communicated |
-| 446 | 4. Actions et décisions | 4. Actions and decisions |
-| 447 | Nouvelle check-list | New checklist |
-| 460 | Check-list du | Checklist of … |
-| 461 | Points | Items |
-| 472 | ☑ Nouvelle check-list | ☑ New checklist |
-| 472 | Crée une check-list : vide (à remplir) ou à partir d'un modèle ARCADIA | Creates a checklist: empty (to fill in) or from an ARCADIA template |
-| 473 | Choisir un modèle… | Choose a template… |
-| 473 | Vide (à remplir) | Empty (to fill in) |
-| 474 | 📋 Nouveau plan de revue | 📋 New review plan |
-| 474 | Crée un plan de revue : objet, jalon, participants, périmètre, critères d'entrée et de sortie, points de contrôle, actions | Creates a review plan: purpose, milestone, participants, scope, entry and exit criteria, checkpoints, actions |
-| 475 | Choisir les points de contrôle… | Choose the checkpoints… |
-| 475 | Plan vide (points à écrire) | Empty plan (items to write) |
-| 476 | Importer une check-list ou un plan enregistré en .json (autre projet) | Import a checklist or a plan saved as .json (other project) |
-| 476 | 📂 Importer… | 📂 Import… |
-| 477 | (sans titre) | (untitled) |
-| 478 | Ouvrir dans une fenêtre séparée (par exemple sur un autre écran) | Open in a separate window (on another screen, for example) |
-| 479 | Créez une check-list ou un plan de revue avec les listes ci-dessus. Glissez ensuite des diagrammes et des éléments depuis la palette 📎 à droite sur les points. | Create a checklist or a review plan with the lists above. Then drag diagrams and elements from the 📎 palette on the right onto the items. |
-| 492 | 📋 Plan de revue | 📋 Review plan |
-| 492 | ☑ Check-list | ☑ Checklist |
-| 492 | Titre | Title |
-| 493 | Document HTML imprimable (points, cases, liens, commentaires de revue du périmètre) | Printable HTML document (items, boxes, links, review comments on the scope) |
-| 493 | ⬇ HTML | ⬇ HTML |
-| 494 | Enregistrer en .json pour le réutiliser dans un autre projet (📂 Importer…) | Save as .json to reuse it in another project (📂 Import…) |
-| 494 | 💾 .json | 💾 .json |
-| 495 | Dupliquer (cases décochées) | Duplicate (boxes unchecked) |
-| 495 | Supprimer | Delete |
-| 501 | Objet de la revue | Review purpose |
-| 501 | Ce qui est revu et pourquoi | What is reviewed and why |
-| 502 | Jalon / type | Milestone / type |
-| 502 | ex. PDR, revue interne | e.g. PDR, internal review |
-| 502 | Date | Date |
-| 502 | Lieu / visio | Place / video call |
-| 502 | Animateur | Moderator |
-| 502 | Nom | Name |
-| 503 | Statut | Status |
-| 503 | En préparation | In preparation |
-| 503 | En cours | In progress |
-| 503 | Terminée | Completed |
-| 504 | Décision | Decision |
-| 504 | Acceptée | Accepted |
-| 504 | Acceptée avec réserves | Accepted with reservations |
-| 504 | Refusée | Rejected |
-| 504 | Reportée | Postponed |
-| 505 | Participants et rôles | Participants and roles |
-| 505 | Un participant par ligne : nom — rôle (auteur, relecteur, expert, décideur…) | One participant per line: name — role (author, reviewer, expert, decision maker…) |
-| 506 | Documents de référence | Reference documents |
-| 506 | Spécifications, exigences, versions… | Specifications, requirements, versions… |
-| 507 | Périmètre : diagrammes et éléments revus | Scope: reviewed diagrams and elements |
-| 508 | Glissez ici des diagrammes et des éléments (palette 📎) | Drag diagrams and elements here (📎 palette) |
-| 509 | commentaire(s) non clos sur le périmètre | 💬 … open comment(s) on the scope |
-| 510 | 📤 Faire relire les commentaires du périmètre… | 📤 Have the scope's comments reviewed… |
-| 511 | Nouveau dossier de relecture : un chapitre par élément ou diagramme du périmètre (description, diagrammes) | New review package: one chapter per element or diagram of the scope (description, diagrams) |
-| 511 | 📑 Dossier de relecture du périmètre | 📑 Review package of the scope |
-| 515 | Section | Section |
-| 516 | Monter | Move up |
-| 516 | Descendre | Move down |
-| 516 | Supprimer la section | Delete the section |
-| 520 | Point à vérifier | Item to check |
-| 521 | Qui | Who |
-| 521 | Responsable | Owner |
-| 522 | Échéance | Due date |
-| 523 | Constat, remarque | Finding, remark |
-| 523 | Monter | Move up |
-| 523 | Descendre | Move down |
-| 523 | Supprimer le point | Delete the item |
-| 525 | Constat, remarque… | Finding, remark… |
-| 527 | ✚ Point | ✚ Item |
-| 527 | ou glissez ici un diagramme ou un élément : nouveau point lié | or drag a diagram or an element here: new linked item |
-| 529 | ✚ Section | ✚ Section |
-| 551 | En préparation | In preparation |
-| 551 | En cours | In progress |
-| 551 | Terminée | Completed |
-| 551 | Acceptée | Accepted |
-| 551 | Acceptée avec réserves | Accepted with reservations |
-| 551 | Refusée | Rejected |
-| 551 | Reportée | Postponed |
-| 552 | Projet : | Project: … · model … · …/… item(s) checked · generated on … |
-| 552 | · modèle | Project: … · model … · …/… item(s) checked · generated on … |
-| 552 | point(s) cochés · édité le | Project: … · model … · …/… item(s) checked · generated on … |
-| 555 | Objet | Purpose |
-| 555 | Jalon / type | Milestone / type |
-| 555 | Date | Date |
-| 555 | Lieu / visio | Place / video call |
-| 556 | Animateur | Moderator |
-| 556 | Statut | Status |
-| 556 | Décision | Decision |
-| 556 | Participants et rôles | Participants and roles |
-| 557 | Documents de référence | Reference documents |
-| 557 | Périmètre | Scope |
-| 559 | 💬 Commentaires de revue sur le périmètre | 💬 Review comments on the scope |
-| 559 | Statut | Status |
-| 559 | Criticité | Severity |
-| 559 | Commentaire | Comment |
-| 559 | Responsables | Assignees |
-| 563 | Point | Item |
-| 563 | Liens | Links |
-| 563 | Qui | Who |
-| 563 | Échéance | Due date |
-| 571 | Produit par Arcalyse | Produced by Arcalyse |
-| 580 | Fichier illisible (JSON attendu). | Unreadable file (JSON expected). |
-| 582 | Ce fichier n'est pas une check-list Arcalyse. | This file is not an Arcalyse checklist. |
-| 587 | check-list(s) importée(s) | ✔ … checklist(s) imported |
-| 608 | Glisser pour régler la largeur (double-clic : largeur par défaut) | Drag to adjust the width (double-click: default width) |
-| 629 | Afficher la palette 📎 Glisser-déposer | Show the 📎 Drag and drop palette |
-| 630 | 📎 Glisser-déposer | 📎 Drag and drop |
-| 630 | Replier la palette (plus de place pour le document) | Collapse the palette (more room for the document) |
-| 631 | 🔍 Diagramme ou élément… | 🔍 Diagram or element… |
-| 633 | Astuce : ouvrez une check-list ou un dossier dans une fenêtre séparée (⧉) pour y glisser aussi des diagrammes depuis 🔲 Diagrammes Capella et des éléments depuis 🧭 Explorateur ou ⚡ Chaînes. | Tip: open a checklist or a review package in a separate window (⧉) to also drag into it diagrams from 🔲 Capella Diagrams and elements from 🧭 Explorer or ⚡ Chains. |
-| 640 | glisser, ou clic pour ouvrir | drag, or click to open |
-| 641 | 🔲 Diagrammes | 🔲 Diagrams |
-| 643 | Aucun .aird chargé. | No .aird loaded. |
-| 643 | 📂 Ouvrir le .aird… | 📂 Open the .aird… |
-| 645 | autre(s) : précisez la recherche | … … more: refine the search |
-| 645 | Aucun diagramme ne correspond. | No matching diagram. |
-| 646 | 🧩 Éléments | 🧩 Elements |
-| 647 | Tapez au moins 2 lettres du nom d'un élément. | Type at least 2 letters of an element name. |
-| 649 | autre(s) : précisez la recherche | … … more: refine the search |
-| 649 | Aucun élément ne correspond. | No element matches. |
-| 765 | ] .hm-item-t | (inchangé, hors _L) |
-| 797 | Section masquée — ⚙ Disposer les cartes pour la réafficher | Section hidden — ⚙ Arrange the cards to show it again |
-| 809 | Carte masquée — ⚙ Disposer › Masquées pour la réafficher | Card hidden — ⚙ Arrange › Hidden to show it again |
-| 810 | ] .hm-item-t | (inchangé, hors _L) |
-| 818 | (copie) | (copy) |
-| 819 | Supprimer « | Delete “…”? |
-| 819 | (sans titre) | (untitled) |
-| 821 | Nouvelle section | New section |
-| 823 | Supprimer la section « | Delete the section “…” and its … item(s)? |
-| 823 | » et ses | Delete the section “…” and its … item(s)? |
-| 823 | point(s) ? | Delete the section “…” and its … item(s)? |
-| 840 | (sans titre) | (untitled) |
-| 852 | ] .hm-item-t | (inchangé, hors _L) |
+| 324 | À faire | To do |
+| 325 | Parcourir les | Browse the … computed views |
+| 325 | vues calculées | Browse the … computed views |
+| 325 | Vue générale, interconnexions, états, flux d'actions : dessinées depuis le texte, cliquables. | General view, interconnections, states, action flow: drawn from the text, clickable. |
+| 325 | 🔲 Diagrammes | 🔲 Diagrams |
+| 326 | Explorer les éléments et liaisons | Explore elements and relationships |
+| 326 | Métaclasses, stéréotypes, texte des exigences, extrait XMI. | Metaclasses, stereotypes, requirement text, XMI excerpt. |
+| 326 | Par famille et par type, avec la déclaration et la ligne du fichier source. | By family and type, with the declaration and the source file line. |
+| 330 | Regarder | Look at … inconsistency(ies) in the model |
+| 330 | incohérence(s) du modèle | Look at … inconsistency(ies) in the model |
+| 330 | Corriger | Fix … reading error(s) |
+| 330 | erreur(s) de lecture | Fix … reading error(s) |
+| 330 | écart(s) moins importants, expliqués règle par règle) | (and … less important deviation(s), explained rule by rule) |
+| 330 | incohérence(s) | … inconsistency(ies) |
+| 330 | erreur(s) | … error(s) |
+| 331 | Passer en revue les écarts à la norme | Review the deviations from the standard |
+| 331 | : chaque règle est expliquée (cause probable, gravité, correction), et peut être désactivée. | …: each rule is explained (likely cause, severity, fix) and can be disabled. |
+| 332 | Vérifier le modèle | Check the model |
+| 332 | Validation UML / SysML / UAF et contrôles communs, score de santé. | UML / SysML / UAF validation and common checks, health score. |
+| 332 | Diagnostics du lecteur et contrôles communs, score de santé. | Reader diagnostics and common checks, health score. |
+| 332 | ✅ Vérifier › 💚 Santé & contrôles | ✅ Check › 💚 Health & checks |
+| 339 | Que voulez-vous faire ? | What do you want to do? |
+| 339 | Masquer cette section (⚙ Disposer les cartes pour la réafficher) | Hide this section (⚙ Arrange the cards to show it again) |
+| 366 | Capella | Capella … · … elements |
+| 366 | éléments | Capella … · … elements |
+| 369 | Diagrammes | Diagrams |
+| 369 | diagramme(s) | … diagram(s) |
+| 370 | 🔲 Ouvrir | 🔲 Open |
+| 371 | Diagrammes | Diagrams |
+| 371 | Pas de .aird | No .aird |
+| 371 | Le .aird est rangé à côté du .capella, dans le dossier du projet. | The .aird is stored next to the .capella, in the project folder. |
+| 372 | Les diagrammes Capella sont dans le fichier .aird, à côté du .capella | Capella diagrams are in the .aird file, next to the .capella |
+| 372 | 📂 Ajouter le .aird… | 📂 Add the .aird… |
+| 375 | Bibliothèques | Libraries |
+| 375 | chargée(s) · | … loaded · … to handle |
+| 375 | à traiter | … loaded · … to handle |
+| 375 | Bibliothèques Capella référencées par le modèle. | Capella libraries referenced by the model. |
+| 376 | État des bibliothèques Capella référencées par le modèle | Status of the Capella libraries referenced by the model |
+| 376 | Détail | Detail |
+| 377 | Bibliothèques | Libraries |
+| 377 | Aucune référencée | None referenced |
+| 377 | Le modèle ne pointe vers aucun autre .capella. | The model does not point to any other .capella. |
+| 378 | Modèle | Model |
+| 379 | Chargée | Loaded |
+| 379 | Chargée, cibles absentes | Loaded, missing targets |
+| 379 | Fichier absent | File missing |
+| 379 | Jamais utilisée | Never used |
+| 379 | Chargée, non référencée | Loaded, not referenced |
+| 380 | Bibliothèque | Library |
+| 380 | État | State |
+| 380 | Références depuis le modèle | References from the model |
+| 382 | aucune : la déclaration peut sans doute être retirée dans Capella | none: the declaration can probably be removed in Capella |
+| 382 | référence(s), cibles inconnues tant que le fichier n'est pas chargé | … reference(s), targets unknown until the file is loaded |
+| 383 | référence(s) | … reference(s) |
+| 383 | cible(s) absente(s) de la bibliothèque | … target(s) missing from the library |
+| 384 | Charger le fichier… | Load the file… |
+| 384 | Voir les références | See the references |
+| 385 | déclarée dans le modèle | declared in the model |
+| 385 | chargée à la main ou depuis le dossier | loaded by hand or from the folder |
+| 385 | non déclarée (référence directe) | not declared (direct reference) |
+| 387 | Les éléments venus d'une bibliothèque se résolvent dans le panneau de détail. | Elements coming from a library are resolved in the details panel. |
+| 388 | 📚 Vue Bibliothèques et contrôles | 📚 Libraries view and checks |
+| 388 | Charger des bibliothèques… | Load libraries… |
+| 391 | éléments | …… elements |
+| 397 | Sans données dans ce modèle, retirées des menus en mode Essentiel : | No data in this model, removed from the menus in Essential mode: |
+| 398 | vues ARCADIA, propres à Capella, sont sans objet pour ce format (retirées des menus en mode Essentiel). | … ARCADIA views, specific to Capella, do not apply to this format (removed from the menus in Essential mode). |
+| 399 | Masquer la liste ▴ | Hide the list ▴ |
+| 399 | Voir la liste ▾ | Show the list ▾ |
+| 402 | Compare un autre fichier au modèle affiché, montre le delta, puis met à jour après validation | Compares another file with the displayed model, shows the delta, then updates after confirmation |
+| 402 | 🔄 Mettre à jour… | 🔄 Update… |
+| 403 | Fichiers du projet | Project files |
+| 404 | Contenu | Content |
+| 415 | ☐ Check-list vide | ☐ Empty checklist |
+| 415 | Points | Items |
+| 416 | ✔ Qualité du modèle | ✔ Model quality |
+| 417 | Nommage et descriptions | Naming and descriptions |
+| 417 | Les fonctions sont nommées par un verbe à l'infinitif + complément | Functions are named with a verb + object |
+| 417 | Pas de doublon de nom dans une même couche | No duplicate name within a layer |
+| 417 | Les éléments principaux ont une description | Main elements have a description |
+| 418 | Fonctions et échanges | Functions and exchanges |
+| 418 | Chaque fonction feuille est allouée à un composant ou un acteur | Each leaf function is allocated to a component or an actor |
+| 418 | Aucune fonction isolée (sans échange) | No isolated function (without exchange) |
+| 418 | Les échanges fonctionnels relient des ports de fonctions | Functional exchanges connect function ports |
+| 419 | Composants et interfaces | Components and interfaces |
+| 419 | Les échanges de composants portent des échanges fonctionnels | Component exchanges carry functional exchanges |
+| 419 | Les ports de composants sont orientés (IN / OUT / INOUT) | Component ports are oriented (IN / OUT / INOUT) |
+| 419 | Les interfaces et les Exchange Items sont définis | Interfaces and Exchange Items are defined |
+| 420 | Traçabilité | Traceability |
+| 420 | Les fonctions réalisent celles de la couche supérieure | Functions realize those of the upper layer |
+| 420 | Chaque capacité est couverte par des chaînes fonctionnelles ou des scénarios | Each capability is covered by functional chains or scenarios |
+| 420 | Les exigences sont tracées vers le modèle | Requirements are traced to the model |
+| 421 | 🟦 Revue OA (analyse opérationnelle) | 🟦 OA review (operational analysis) |
+| 422 | Points de contrôle OA | OA checkpoints |
+| 422 | Entités et acteurs opérationnels identifiés | Operational entities and actors identified |
+| 422 | Capacités opérationnelles décrites | Operational capabilities described |
+| 422 | Activités opérationnelles allouées aux entités | Operational activities allocated to entities |
+| 422 | Interactions entre activités définies | Interactions between activities defined |
+| 422 | Processus et scénarios opérationnels couvrant les capacités | Operational processes and scenarios covering the capabilities |
+| 423 | 🟩 Revue SA (analyse système) | 🟩 SA review (system analysis) |
+| 424 | Points de contrôle SA | SA checkpoints |
+| 424 | Missions et capacités du système définies | System missions and capabilities defined |
+| 424 | Acteurs externes identifiés | External actors identified |
+| 424 | Fonctions système allouées au système ou aux acteurs | System functions allocated to the system or to actors |
+| 424 | Échanges fonctionnels avec les acteurs | Functional exchanges with actors |
+| 424 | Chaînes fonctionnelles ou scénarios par capacité | Functional chains or scenarios per capability |
+| 424 | Modes et états du système | System modes and states |
+| 424 | Exigences système tracées | System requirements traced |
+| 424 | Traçabilité OA → SA | OA → SA traceability |
+| 425 | 🟨 Revue LA (architecture logique) | 🟨 LA review (logical architecture) |
+| 426 | Points de contrôle LA | LA checkpoints |
+| 426 | Décomposition en composants logiques justifiée | Breakdown into logical components justified |
+| 426 | Fonctions logiques allouées aux composants | Logical functions allocated to components |
+| 426 | Ports et échanges de composants | Component ports and exchanges |
+| 426 | Interfaces entre composants définies | Interfaces between components defined |
+| 426 | Scénarios d'échanges | Exchange scenarios |
+| 426 | Traçabilité SA → LA | SA → LA traceability |
+| 427 | 🟧 Revue PA (architecture physique) | 🟧 PA review (physical architecture) |
+| 428 | Points de contrôle PA | PA checkpoints |
+| 428 | Composants physiques de comportement et nœuds | Behavior physical components and nodes |
+| 428 | Déploiement des composants de comportement sur les nœuds | Deployment of behavior components on nodes |
+| 428 | Liens physiques et chemins physiques | Physical links and physical paths |
+| 428 | Échanges de composants alloués aux liens physiques | Component exchanges allocated to physical links |
+| 428 | Propriétés (PVMT) : masse, puissance, coûts… | Properties (PVMT): mass, power, costs… |
+| 428 | Traçabilité LA → PA | LA → PA traceability |
+| 442 | Plan de revue | Review plan |
+| 444 | 1. Critères d'entrée | 1. Entry criteria |
+| 444 | Version du modèle figée et diffusée aux relecteurs | Model version frozen and sent to reviewers |
+| 444 | Contrôles automatiques passés (ƒ Fonctions › Contrôles, qualité des noms) | Automatic checks passed (ƒ Functions › Checks, name quality) |
+| 444 | Commentaires de la revue précédente traités | Comments from the previous review handled |
+| 445 | 2. Points de contrôle | 2. Checkpoints |
+| 446 | 3. Critères de sortie | 3. Exit criteria |
+| 446 | Aucun commentaire bloquant ouvert | No open blocking comment |
+| 446 | Commentaires majeurs traités ou planifiés | Major comments handled or planned |
+| 446 | Décision de revue prononcée et diffusée | Review decision made and communicated |
+| 447 | 4. Actions et décisions | 4. Actions and decisions |
+| 448 | Nouvelle check-list | New checklist |
+| 461 | Check-list du | Checklist of … |
+| 462 | Points | Items |
+| 473 | ☑ Nouvelle check-list | ☑ New checklist |
+| 473 | Crée une check-list : vide (à remplir) ou à partir d'un modèle ARCADIA | Creates a checklist: empty (to fill in) or from an ARCADIA template |
+| 474 | Choisir un modèle… | Choose a template… |
+| 474 | Vide (à remplir) | Empty (to fill in) |
+| 475 | 📋 Nouveau plan de revue | 📋 New review plan |
+| 475 | Crée un plan de revue : objet, jalon, participants, périmètre, critères d'entrée et de sortie, points de contrôle, actions | Creates a review plan: purpose, milestone, participants, scope, entry and exit criteria, checkpoints, actions |
+| 476 | Choisir les points de contrôle… | Choose the checkpoints… |
+| 476 | Plan vide (points à écrire) | Empty plan (items to write) |
+| 477 | Importer une check-list ou un plan enregistré en .json (autre projet) | Import a checklist or a plan saved as .json (other project) |
+| 477 | 📂 Importer… | 📂 Import… |
+| 478 | (sans titre) | (untitled) |
+| 479 | Ouvrir dans une fenêtre séparée (par exemple sur un autre écran) | Open in a separate window (on another screen, for example) |
+| 480 | Créez une check-list ou un plan de revue avec les listes ci-dessus. Glissez ensuite des diagrammes et des éléments depuis la palette 📎 à droite sur les points. | Create a checklist or a review plan with the lists above. Then drag diagrams and elements from the 📎 palette on the right onto the items. |
+| 493 | 📋 Plan de revue | 📋 Review plan |
+| 493 | ☑ Check-list | ☑ Checklist |
+| 493 | Titre | Title |
+| 494 | Document HTML imprimable (points, cases, liens, commentaires de revue du périmètre) | Printable HTML document (items, boxes, links, review comments on the scope) |
+| 494 | ⬇ HTML | ⬇ HTML |
+| 495 | Enregistrer en .json pour le réutiliser dans un autre projet (📂 Importer…) | Save as .json to reuse it in another project (📂 Import…) |
+| 495 | 💾 .json | 💾 .json |
+| 496 | Dupliquer (cases décochées) | Duplicate (boxes unchecked) |
+| 496 | Supprimer | Delete |
+| 502 | Objet de la revue | Review purpose |
+| 502 | Ce qui est revu et pourquoi | What is reviewed and why |
+| 503 | Jalon / type | Milestone / type |
+| 503 | ex. PDR, revue interne | e.g. PDR, internal review |
+| 503 | Date | Date |
+| 503 | Lieu / visio | Place / video call |
+| 503 | Animateur | Moderator |
+| 503 | Nom | Name |
+| 504 | Statut | Status |
+| 504 | En préparation | In preparation |
+| 504 | En cours | In progress |
+| 504 | Terminée | Completed |
+| 505 | Décision | Decision |
+| 505 | Acceptée | Accepted |
+| 505 | Acceptée avec réserves | Accepted with reservations |
+| 505 | Refusée | Rejected |
+| 505 | Reportée | Postponed |
+| 506 | Participants et rôles | Participants and roles |
+| 506 | Un participant par ligne : nom — rôle (auteur, relecteur, expert, décideur…) | One participant per line: name — role (author, reviewer, expert, decision maker…) |
+| 507 | Documents de référence | Reference documents |
+| 507 | Spécifications, exigences, versions… | Specifications, requirements, versions… |
+| 508 | Périmètre : diagrammes et éléments revus | Scope: reviewed diagrams and elements |
+| 509 | Glissez ici des diagrammes et des éléments (palette 📎) | Drag diagrams and elements here (📎 palette) |
+| 510 | commentaire(s) non clos sur le périmètre | 💬 … open comment(s) on the scope |
+| 511 | 📤 Faire relire les commentaires du périmètre… | 📤 Have the scope's comments reviewed… |
+| 512 | Nouveau dossier de relecture : un chapitre par élément ou diagramme du périmètre (description, diagrammes) | New review package: one chapter per element or diagram of the scope (description, diagrams) |
+| 512 | 📑 Dossier de relecture du périmètre | 📑 Review package of the scope |
+| 516 | Section | Section |
+| 517 | Monter | Move up |
+| 517 | Descendre | Move down |
+| 517 | Supprimer la section | Delete the section |
+| 521 | Point à vérifier | Item to check |
+| 522 | Qui | Who |
+| 522 | Responsable | Owner |
+| 523 | Échéance | Due date |
+| 524 | Constat, remarque | Finding, remark |
+| 524 | Monter | Move up |
+| 524 | Descendre | Move down |
+| 524 | Supprimer le point | Delete the item |
+| 526 | Constat, remarque… | Finding, remark… |
+| 528 | ✚ Point | ✚ Item |
+| 528 | ou glissez ici un diagramme ou un élément : nouveau point lié | or drag a diagram or an element here: new linked item |
+| 530 | ✚ Section | ✚ Section |
+| 552 | En préparation | In preparation |
+| 552 | En cours | In progress |
+| 552 | Terminée | Completed |
+| 552 | Acceptée | Accepted |
+| 552 | Acceptée avec réserves | Accepted with reservations |
+| 552 | Refusée | Rejected |
+| 552 | Reportée | Postponed |
+| 553 | Projet : | Project: … · model … · …/… item(s) checked · generated on … |
+| 553 | · modèle | Project: … · model … · …/… item(s) checked · generated on … |
+| 553 | point(s) cochés · édité le | Project: … · model … · …/… item(s) checked · generated on … |
+| 556 | Objet | Purpose |
+| 556 | Jalon / type | Milestone / type |
+| 556 | Date | Date |
+| 556 | Lieu / visio | Place / video call |
+| 557 | Animateur | Moderator |
+| 557 | Statut | Status |
+| 557 | Décision | Decision |
+| 557 | Participants et rôles | Participants and roles |
+| 558 | Documents de référence | Reference documents |
+| 558 | Périmètre | Scope |
+| 560 | 💬 Commentaires de revue sur le périmètre | 💬 Review comments on the scope |
+| 560 | Statut | Status |
+| 560 | Criticité | Severity |
+| 560 | Commentaire | Comment |
+| 560 | Responsables | Assignees |
+| 564 | Point | Item |
+| 564 | Liens | Links |
+| 564 | Qui | Who |
+| 564 | Échéance | Due date |
+| 572 | Produit par Arcalyse | Produced by Arcalyse |
+| 581 | Fichier illisible (JSON attendu). | Unreadable file (JSON expected). |
+| 583 | Ce fichier n'est pas une check-list Arcalyse. | This file is not an Arcalyse checklist. |
+| 588 | check-list(s) importée(s) | ✔ … checklist(s) imported |
+| 609 | Glisser pour régler la largeur (double-clic : largeur par défaut) | Drag to adjust the width (double-click: default width) |
+| 630 | Afficher la palette 📎 Glisser-déposer | Show the 📎 Drag and drop palette |
+| 631 | 📎 Glisser-déposer | 📎 Drag and drop |
+| 631 | Replier la palette (plus de place pour le document) | Collapse the palette (more room for the document) |
+| 632 | 🔍 Diagramme ou élément… | 🔍 Diagram or element… |
+| 634 | Astuce : ouvrez une check-list ou un dossier dans une fenêtre séparée (⧉) pour y glisser aussi des diagrammes depuis 🔲 Diagrammes Capella et des éléments depuis 🧭 Explorateur ou ⚡ Chaînes. | Tip: open a checklist or a review package in a separate window (⧉) to also drag into it diagrams from 🔲 Capella Diagrams and elements from 🧭 Explorer or ⚡ Chains. |
+| 641 | glisser, ou clic pour ouvrir | drag, or click to open |
+| 642 | 🔲 Diagrammes | 🔲 Diagrams |
+| 644 | Aucun .aird chargé. | No .aird loaded. |
+| 644 | 📂 Ouvrir le .aird… | 📂 Open the .aird… |
+| 646 | autre(s) : précisez la recherche | … … more: refine the search |
+| 646 | Aucun diagramme ne correspond. | No matching diagram. |
+| 647 | 🧩 Éléments | 🧩 Elements |
+| 648 | Tapez au moins 2 lettres du nom d'un élément. | Type at least 2 letters of an element name. |
+| 650 | autre(s) : précisez la recherche | … … more: refine the search |
+| 650 | Aucun élément ne correspond. | No element matches. |
+| 766 | ] .hm-item-t | (inchangé, hors _L) |
+| 798 | Section masquée — ⚙ Disposer les cartes pour la réafficher | Section hidden — ⚙ Arrange the cards to show it again |
+| 810 | Carte masquée — ⚙ Disposer › Masquées pour la réafficher | Card hidden — ⚙ Arrange › Hidden to show it again |
+| 811 | ] .hm-item-t | (inchangé, hors _L) |
+| 819 | (copie) | (copy) |
+| 820 | Supprimer « | Delete “…”? |
+| 820 | (sans titre) | (untitled) |
+| 822 | Nouvelle section | New section |
+| 824 | Supprimer la section « | Delete the section “…” and its … item(s)? |
+| 824 | » et ses | Delete the section “…” and its … item(s)? |
+| 824 | point(s) ? | Delete the section “…” and its … item(s)? |
+| 841 | (sans titre) | (untitled) |
+| 853 | ] .hm-item-t | (inchangé, hors _L) |
 
 ## js/57-projet-page.js
 
@@ -6873,6 +7327,8 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 247 | Commentaires généraux | General comments |
 | 249 | ✚ Chapitre | ✚ Chapter |
 | 249 | ✚ Texte | ✚ Text |
+| 249 | Tableau des indicateurs d'une page du 📐 tableau de bord, relu sur le modèle à chaque export | Table of the indicators of a 📐 dashboard page, recomputed on the model at each export |
+| 249 | ✚ 📊 Indicateurs | ✚ 📊 Indicators |
 | 250 | ou glissez ici un élément (capacité, chaîne fonctionnelle…) ou un diagramme : nouveau chapitre | or drop here an element (capability, functional chain…) or a diagram: new chapter |
 | 251 | Commencez par un chapitre : ✚ Chapitre (titre libre), ou glissez depuis la palette 📎 une capacité, une chaîne fonctionnelle ou tout autre élément : le chapitre reprend son nom, sa description et les diagrammes dont il est l'élément représenté. Dans un chapitre, glissez des diagrammes et des éléments (bloc), ou sur « sous-chapitre » pour les mettre dans un sous-chapitre. | Start with a chapter: ✚ Chapter (free title), or drag from the 📎 palette a capability, a functional chain or any other element: the chapter takes its name, its description and the diagrams whose represented element it is. In a chapter, drop diagrams and elements (block), or on “sub-chapter” to put them in a sub-chapter. |
 | 268 | Chapitre répété pour chaque élément trouvé (type, couche, filtre) | Chapter repeated for each element found (type, layer, filter) |
@@ -6903,6 +7359,8 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 356 | Description | Description |
 | 359 | bloc(s) replié(s) | … collapsed block(s) |
 | 362 | ✚ Texte | ✚ Text |
+| 362 | Tableau des indicateurs d'une page du 📐 tableau de bord, relu sur le modèle à chaque export | Table of the indicators of a 📐 dashboard page, recomputed on the model at each export |
+| 362 | ✚ 📊 Indicateurs | ✚ 📊 Indicators |
 | 362 | glissez un diagramme ou un élément | drop a diagram or an element |
 | 363 | ✚ Sous-chapitre | ✚ Sub-chapter |
 | 363 | ou glissez-le ici | or drop it here |
@@ -6942,138 +7400,139 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 451 | » et ses | Delete the package “…” and its … feedback item(s)? |
 | 451 | retour(s) ? | Delete the package “…” and its … feedback item(s)? |
 | 451 | (sans titre) | (untitled) |
-| 467 | Retirer le chapitre « | Remove the chapter “…” and its … block(s)? |
-| 467 | » et ses | Remove the chapter “…” and its … block(s)? |
-| 467 | bloc(s) ? | Remove the chapter “…” and its … block(s)? |
-| 467 | Retirer | Remove |
-| 481 | Supprimer ce retour ? | Delete this feedback item? |
-| 489 | ] .dos-txt | (inchangé, hors _L) |
-| 501 | (sans titre) | (untitled) |
-| 550 | ⏳ Diagramme | ⏳ Diagram …/… — … |
-| 551 | Diagramme non exporté : | ❌ |
-| 591 | Liens entre couches | Cross-layer links |
-| 612 | Dossier de relecture | Review package |
-| 626 | Chargez d'abord un modèle. | Load a model first. |
-| 628 | Le dossier est vide : ajoutez au moins un chapitre. | The package is empty: add at least one chapter. |
-| 631 | ✔ Aperçu actualisé dans sa fenêtre | ✔ Preview refreshed in its window |
-| 633 | Aperçu impossible : | Preview impossible: |
-| 654 | width=1150,height=900 | (inchangé, hors _L) |
-| 655 | Le navigateur a bloqué la fenêtre : autorisez les fenêtres surgissantes pour cette page, puis recommencez. | The browser blocked the window: allow pop-ups for this page, then try again. |
-| 670 | 👁 Aperçu | 👁 Preview |
-| 671 | rendu du rapport que produirait ce modèle (non créé) | rendering of the report this template would produce (not created) |
-| 672 | Rapport à lire et imprimer | Report to read and print |
-| 672 | 📄 Lecture | 📄 Reading |
-| 673 | Page telle que la voient les relecteurs, avec les 💬 | Page as reviewers see it, with the 💬 |
-| 673 | 💬 Avec commentaires | 💬 With comments |
-| 674 | 🖨 Imprimer | 🖨 Print |
-| 674 | Télécharger cette page HTML | Download this HTML page |
-| 674 | ⬇ Page HTML | ⬇ HTML page |
-| 676 | Fermer (Échap) | Close (Esc) |
-| 676 | Aperçu | Preview |
-| 699 | Le dossier est vide : ajoutez au moins un chapitre. | The package is empty: add at least one chapter. |
-| 705 | un modèle de rapport ne s'exporte pas : ▶ Générer le rapport, puis exportez le rapport | a report template is not exported: ▶ Generate the report, then export the report |
-| 706 | ✔ Document Word créé : les relecteurs le commentent (Révision › Nouveau commentaire), puis 📥 Réimporter le .docx commenté | ✔ Word document created: reviewers comment it (Review › New Comment), then 📥 Re-import the commented .docx |
-| 707 | ✔ Page de relecture créée : envoyez-la aux relecteurs, puis 📥 Réimporter la page qu'ils ont enregistrée | ✔ Review page created: send it to the reviewers, then 📥 Re-import the page they saved |
-| 708 | Export impossible : | Export failed: |
-| 737 | Échange | Exchange |
-| 737 | Source | Source |
-| 737 | Cible | Target |
-| 737 | Éléments échangés | Exchanged items |
-| 739 | Élément | Element |
-| 739 | Type | (inchangé, hors _L) |
-| 739 | Description | (inchangé, hors _L) |
-| 758 | Relecteur | Reviewer |
-| 758 | Votre nom | Your name |
-| 758 | 💾 Enregistrer la page | 💾 Save the page |
-| 758 | ⬇ Retours .json | ⬇ Feedback .json |
-| 758 | 🖨 Imprimer | 🖨 Print |
-| 759 | ● modifications non enregistrées | ● unsaved changes |
-| 759 | ✔ Page enregistrée : renvoyez-la à l'auteur | ✔ Page saved: send it back to the author |
-| 759 | Indiquez d'abord votre nom (en haut de la page). | First enter your name (at the top of the page). |
-| 760 | Commenter ce passage | Comment on this passage |
-| 760 | Commentaires généraux | General comments |
-| 760 | 💬 Commentaire général | 💬 General comment |
-| 760 | Sommaire | Contents |
-| 760 | Consignes | Instructions |
-| 761 | Figure | Figure |
-| 761 | Relu | Reviewed |
-| 761 | commentaire(s) | comment(s) |
-| 761 | de vous | by you |
-| 761 | chapitre(s) relu(s) | chapter(s) reviewed |
-| 761 | Enregistrer | Save |
-| 761 | Annuler | Cancel |
-| 762 | Votre commentaire… | Your comment… |
-| 762 | Passage commenté | Commented passage |
-| 762 | Supprimer | Delete |
-| 762 | Modifier | Edit |
-| 762 | Supprimer ce commentaire ? | Delete this comment? |
-| 763 | Projet | Project |
-| 763 | Modèle | Model |
-| 763 | Auteur | Author |
-| 763 | Envoyé le | Sent on |
-| 763 | Retour attendu le | Feedback expected by |
-| 763 | Éléments représentés | Represented elements |
-| 764 | Élément représenté | Represented element |
-| 764 | voir § | see § |
-| 764 | cliquez pour les afficher et les commenter un par un | click to show them and comment on each one |
-| 764 | Description | Description |
-| 764 | (pas de description) | (no description) |
-| 764 | Diagramme non joint (.aird non chargé lors de l'export) | Diagram not included (.aird not loaded at export time) |
-| 765 | absent du modèle | missing from the model |
-| 765 | Élément | Element |
-| 765 | Type | (inchangé, hors _L) |
-| 765 | Couche | Layer |
-| 766 | Cliquer pour agrandir / réduire | Click to enlarge / reduce |
-| 766 | Produit par Arcalyse | Produced by Arcalyse |
-| 767 | — Criticité — | — Severity — |
-| 997 | Projet | Project |
-| 997 | Modèle | Model |
-| 997 | Auteur | Author |
-| 997 | Envoyé le | Sent on |
-| 997 | Retour attendu le | Feedback expected by |
-| 1000 | Consignes | Instructions |
-| 1001 | Relecture : insérez des commentaires Word (Révision › Nouveau commentaire) sur les passages concernés, ou modifiez le texte en mode Suivi des modifications, puis renvoyez le fichier .docx. Chaque commentaire est rattaché au chapitre, à la description ou au diagramme commenté. | Review: insert Word comments (Review › New Comment) on the relevant passages, or edit the text with Track Changes on, then send the .docx file back. Each comment is attached to the commented chapter, description or diagram. |
-| 1005 | Sommaire | Contents |
-| 1019 | Heading | (inchangé, hors _L) |
-| 1021 | (pas de description) | (no description) |
-| 1022 | voir § | see § |
-| 1033 | (aucun élément) | (no element) |
-| 1036 | (pas de description) | (no description) |
-| 1039 | ⏳ Image | ⏳ Image … — … |
-| 1043 | Figure | Figure |
-| 1046 | .png"/ | (inchangé, hors _L) |
-| 1049 | Diagramme non joint (.aird non chargé lors de l'export) | Diagram not included (.aird not loaded at export time) |
-| 1050 | Figure | Figure |
-| 1050 | Caption | (inchangé, hors _L) |
-| 1051 | Élément représenté | Represented element |
-| 1053 | Éléments représentés | Represented elements |
-| 1063 | Title | (inchangé, hors _L) |
-| 1064 | Heading | (inchangé, hors _L) |
-| 1065 | TOC Heading | (inchangé, hors _L) |
-| 1066 | Caption | (inchangé, hors _L) |
-| 1067 | Arcalyse — Cellule | (inchangé, hors _L) |
-| 1068 | Arcalyse — Description | (inchangé, hors _L) |
-| 1069 | Arcalyse — Consignes | (inchangé, hors _L) |
-| 1070 | Arcalyse — Aide | (inchangé, hors _L) |
-| 1074 | .png"/ | (inchangé, hors _L) |
-| 1077 | [Content_Types].xml | (inchangé, hors _L) |
-| 1086 | Arcalyse | (inchangé, hors _L) |
-| 1088 | word/_rels/document.xml.rels | (inchangé, hors _L) |
-| 1091 | word/media/image | (inchangé, hors _L) |
-| 1106 | archive ZIP illisible | unreadable ZIP archive |
-| 1116 | navigateur trop ancien pour lire un .docx | browser too old to read a .docx |
-| 1138 | ce fichier n'est pas un document Word | this file is not a Word document |
-| 1168 | cette page n'est pas un dossier de relecture Arcalyse | this page is not an Arcalyse review package |
-| 1169 | fichier illisible (JSON attendu) | unreadable file (JSON expected) |
-| 1170 | ce fichier n'est pas un retour de dossier de relecture | this file is not review package feedback |
-| 1184 | .html,.htm,.json,.docx | (inchangé, hors _L) |
-| 1201 | » : dossier d'origine introuvable dans ce projet. Rattacher ses retours au dossier ouvert « | “…”: original package not found in this project. Attach its feedback to the open package “…”? |
-| 1201 | Rattacher | Attach |
-| 1214 | retour(s) ajouté(s) | ✔ …: … feedback item(s) added |
-| 1214 | déjà présent(s) | , … already present |
-| 1214 | commentaire(s) créé(s) dans 💬 Revue | — … comment(s) created in 💬 Review |
-| 1233 | 📑 Dossier de relecture | 📑 Review package |
-| 1238 | commentaire(s) créé(s) dans 💬 Revue | ✔ … comment(s) created in 💬 Review |
+| 453 | Indicateurs | Indicators |
+| 468 | Retirer le chapitre « | Remove the chapter “…” and its … block(s)? |
+| 468 | » et ses | Remove the chapter “…” and its … block(s)? |
+| 468 | bloc(s) ? | Remove the chapter “…” and its … block(s)? |
+| 468 | Retirer | Remove |
+| 482 | Supprimer ce retour ? | Delete this feedback item? |
+| 490 | ] .dos-txt | (inchangé, hors _L) |
+| 502 | (sans titre) | (untitled) |
+| 551 | ⏳ Diagramme | ⏳ Diagram …/… — … |
+| 552 | Diagramme non exporté : | ❌ |
+| 592 | Liens entre couches | Cross-layer links |
+| 613 | Dossier de relecture | Review package |
+| 627 | Chargez d'abord un modèle. | Load a model first. |
+| 629 | Le dossier est vide : ajoutez au moins un chapitre. | The package is empty: add at least one chapter. |
+| 632 | ✔ Aperçu actualisé dans sa fenêtre | ✔ Preview refreshed in its window |
+| 634 | Aperçu impossible : | Preview impossible: |
+| 655 | width=1150,height=900 | (inchangé, hors _L) |
+| 656 | Le navigateur a bloqué la fenêtre : autorisez les fenêtres surgissantes pour cette page, puis recommencez. | The browser blocked the window: allow pop-ups for this page, then try again. |
+| 671 | 👁 Aperçu | 👁 Preview |
+| 672 | rendu du rapport que produirait ce modèle (non créé) | rendering of the report this template would produce (not created) |
+| 673 | Rapport à lire et imprimer | Report to read and print |
+| 673 | 📄 Lecture | 📄 Reading |
+| 674 | Page telle que la voient les relecteurs, avec les 💬 | Page as reviewers see it, with the 💬 |
+| 674 | 💬 Avec commentaires | 💬 With comments |
+| 675 | 🖨 Imprimer | 🖨 Print |
+| 675 | Télécharger cette page HTML | Download this HTML page |
+| 675 | ⬇ Page HTML | ⬇ HTML page |
+| 677 | Fermer (Échap) | Close (Esc) |
+| 677 | Aperçu | Preview |
+| 700 | Le dossier est vide : ajoutez au moins un chapitre. | The package is empty: add at least one chapter. |
+| 706 | un modèle de rapport ne s'exporte pas : ▶ Générer le rapport, puis exportez le rapport | a report template is not exported: ▶ Generate the report, then export the report |
+| 707 | ✔ Document Word créé : les relecteurs le commentent (Révision › Nouveau commentaire), puis 📥 Réimporter le .docx commenté | ✔ Word document created: reviewers comment it (Review › New Comment), then 📥 Re-import the commented .docx |
+| 708 | ✔ Page de relecture créée : envoyez-la aux relecteurs, puis 📥 Réimporter la page qu'ils ont enregistrée | ✔ Review page created: send it to the reviewers, then 📥 Re-import the page they saved |
+| 709 | Export impossible : | Export failed: |
+| 739 | Échange | Exchange |
+| 739 | Source | Source |
+| 739 | Cible | Target |
+| 739 | Éléments échangés | Exchanged items |
+| 741 | Élément | Element |
+| 741 | Type | (inchangé, hors _L) |
+| 741 | Description | (inchangé, hors _L) |
+| 760 | Relecteur | Reviewer |
+| 760 | Votre nom | Your name |
+| 760 | 💾 Enregistrer la page | 💾 Save the page |
+| 760 | ⬇ Retours .json | ⬇ Feedback .json |
+| 760 | 🖨 Imprimer | 🖨 Print |
+| 761 | ● modifications non enregistrées | ● unsaved changes |
+| 761 | ✔ Page enregistrée : renvoyez-la à l'auteur | ✔ Page saved: send it back to the author |
+| 761 | Indiquez d'abord votre nom (en haut de la page). | First enter your name (at the top of the page). |
+| 762 | Commenter ce passage | Comment on this passage |
+| 762 | Commentaires généraux | General comments |
+| 762 | 💬 Commentaire général | 💬 General comment |
+| 762 | Sommaire | Contents |
+| 762 | Consignes | Instructions |
+| 763 | Figure | Figure |
+| 763 | Relu | Reviewed |
+| 763 | commentaire(s) | comment(s) |
+| 763 | de vous | by you |
+| 763 | chapitre(s) relu(s) | chapter(s) reviewed |
+| 763 | Enregistrer | Save |
+| 763 | Annuler | Cancel |
+| 764 | Votre commentaire… | Your comment… |
+| 764 | Passage commenté | Commented passage |
+| 764 | Supprimer | Delete |
+| 764 | Modifier | Edit |
+| 764 | Supprimer ce commentaire ? | Delete this comment? |
+| 765 | Projet | Project |
+| 765 | Modèle | Model |
+| 765 | Auteur | Author |
+| 765 | Envoyé le | Sent on |
+| 765 | Retour attendu le | Feedback expected by |
+| 765 | Éléments représentés | Represented elements |
+| 766 | Élément représenté | Represented element |
+| 766 | voir § | see § |
+| 766 | cliquez pour les afficher et les commenter un par un | click to show them and comment on each one |
+| 766 | Description | Description |
+| 766 | (pas de description) | (no description) |
+| 766 | Diagramme non joint (.aird non chargé lors de l'export) | Diagram not included (.aird not loaded at export time) |
+| 767 | absent du modèle | missing from the model |
+| 767 | Élément | Element |
+| 767 | Type | (inchangé, hors _L) |
+| 767 | Couche | Layer |
+| 768 | Cliquer pour agrandir / réduire | Click to enlarge / reduce |
+| 768 | Produit par Arcalyse | Produced by Arcalyse |
+| 769 | — Criticité — | — Severity — |
+| 999 | Projet | Project |
+| 999 | Modèle | Model |
+| 999 | Auteur | Author |
+| 999 | Envoyé le | Sent on |
+| 999 | Retour attendu le | Feedback expected by |
+| 1002 | Consignes | Instructions |
+| 1003 | Relecture : insérez des commentaires Word (Révision › Nouveau commentaire) sur les passages concernés, ou modifiez le texte en mode Suivi des modifications, puis renvoyez le fichier .docx. Chaque commentaire est rattaché au chapitre, à la description ou au diagramme commenté. | Review: insert Word comments (Review › New Comment) on the relevant passages, or edit the text with Track Changes on, then send the .docx file back. Each comment is attached to the commented chapter, description or diagram. |
+| 1007 | Sommaire | Contents |
+| 1021 | Heading | (inchangé, hors _L) |
+| 1023 | (pas de description) | (no description) |
+| 1024 | voir § | see § |
+| 1035 | (aucun élément) | (no element) |
+| 1038 | (pas de description) | (no description) |
+| 1041 | ⏳ Image | ⏳ Image … — … |
+| 1045 | Figure | Figure |
+| 1048 | .png"/ | (inchangé, hors _L) |
+| 1051 | Diagramme non joint (.aird non chargé lors de l'export) | Diagram not included (.aird not loaded at export time) |
+| 1052 | Figure | Figure |
+| 1052 | Caption | (inchangé, hors _L) |
+| 1053 | Élément représenté | Represented element |
+| 1055 | Éléments représentés | Represented elements |
+| 1065 | Title | (inchangé, hors _L) |
+| 1066 | Heading | (inchangé, hors _L) |
+| 1067 | TOC Heading | (inchangé, hors _L) |
+| 1068 | Caption | (inchangé, hors _L) |
+| 1069 | Arcalyse — Cellule | (inchangé, hors _L) |
+| 1070 | Arcalyse — Description | (inchangé, hors _L) |
+| 1071 | Arcalyse — Consignes | (inchangé, hors _L) |
+| 1072 | Arcalyse — Aide | (inchangé, hors _L) |
+| 1076 | .png"/ | (inchangé, hors _L) |
+| 1079 | [Content_Types].xml | (inchangé, hors _L) |
+| 1088 | Arcalyse | (inchangé, hors _L) |
+| 1090 | word/_rels/document.xml.rels | (inchangé, hors _L) |
+| 1093 | word/media/image | (inchangé, hors _L) |
+| 1108 | archive ZIP illisible | unreadable ZIP archive |
+| 1118 | navigateur trop ancien pour lire un .docx | browser too old to read a .docx |
+| 1140 | ce fichier n'est pas un document Word | this file is not a Word document |
+| 1170 | cette page n'est pas un dossier de relecture Arcalyse | this page is not an Arcalyse review package |
+| 1171 | fichier illisible (JSON attendu) | unreadable file (JSON expected) |
+| 1172 | ce fichier n'est pas un retour de dossier de relecture | this file is not review package feedback |
+| 1186 | .html,.htm,.json,.docx | (inchangé, hors _L) |
+| 1203 | » : dossier d'origine introuvable dans ce projet. Rattacher ses retours au dossier ouvert « | “…”: original package not found in this project. Attach its feedback to the open package “…”? |
+| 1203 | Rattacher | Attach |
+| 1216 | retour(s) ajouté(s) | ✔ …: … feedback item(s) added |
+| 1216 | déjà présent(s) | , … already present |
+| 1216 | commentaire(s) créé(s) dans 💬 Revue | — … comment(s) created in 💬 Review |
+| 1235 | 📑 Dossier de relecture | 📑 Review package |
+| 1240 | commentaire(s) créé(s) dans 💬 Revue | ✔ … comment(s) created in 💬 Review |
 
 ## js/62-liens-couches.js
 
@@ -7380,59 +7839,61 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 260 | Chaînes qui impliquent la fonction | Chains involving the function |
 | 261 | ⇶ Liens entre couches | ⇶ Cross-layer links |
 | 261 | Présence des éléments sur les diagrammes (tableau croisé) | Presence of elements on diagrams (cross table) |
-| 271 | toutes couches | all layers |
-| 280 | 🔁 Pour chaque | 🔁 For each |
-| 281 | au plus | at most |
-| 282 | Si la boucle ne trouve rien | If the loop finds nothing |
-| 282 | si aucun : le dire | if none: say so |
-| 282 | si aucun : rien | if none: nothing |
-| 284 | 🔁 Pour chaque | 🔁 For each |
-| 286 | types : LAB, SDFB… (vide : tous) | types: LAB, SDFB… (empty: all) |
-| 287 | Dans une boucle sur des éléments : garder les diagrammes où figure l'élément de la boucle englobante | In a loop over elements: keep the diagrams showing the element of the enclosing loop |
-| 289 | nom contient… | name contains… |
-| 290 | au plus | at most |
-| 299 | Aussi ce que porte son type (bloc d'une part, part def…) | Also what its type carries (block of a part, part def…) |
-| 299 | et son type | and its type |
-| 300 | Garder le tableau même s'il est vide | Keep the table even when empty |
-| 300 | même vide | even if empty |
-| 302 | Diagrammes retenus pour l'élément de la boucle | Diagrams kept for the loop element |
-| 302 | dont il est l'élément représenté | of which it is the represented element |
-| 302 | où il est dessiné | where it is drawn |
-| 302 | les deux | both |
-| 303 | genres : ibd, AD… (vide : tous) | kinds: ibd, AD… (empty: all) |
-| 304 | Nombre de diagrammes au plus | Maximum number of diagrams |
-| 304 | au plus | at most |
-| 307 | entrées et sorties | inputs and outputs |
-| 307 | entrées | inputs |
-| 308 | touchant l'élément ou ses ports | touching the element or its ports |
-| 308 | internes (possédées par l'élément) | internal (owned by the element) |
-| 309 | Définir le chemin suivi depuis l'élément englobant | Define the path followed from the enclosing element |
-| 312 | types : SAB, ES… (vide : tous) | types: SAB, ES… (empty: all) |
-| 313 | types : LAB, SDFB… (vide : tous) | types: LAB, SDFB… (empty: all) |
-| 314 | Diagrammes croisés | Crossed diagrams |
-| 314 | ces diagrammes | these diagrams |
-| 314 | ceux de l'élément (ou du diagramme) de la boucle englobante | those of the element (or diagram) of the enclosing loop |
-| 315 | Types d'éléments retenus dans le tableau | Element types kept in the table |
-| 317 | nom contient… | name contains… |
-| 318 | avec l'extérieur seulement | with the outside only |
-| 363 | Capability | (inchangé, hors _L) |
-| 363 | Mission | (inchangé, hors _L) |
-| 411 | Diagramme | Diagram |
-| 415 | aucun élément pour « | no element for “…” |
-| 453 | Chargez d'abord un modèle. | Load a model first. |
-| 454 | Rapport | Report |
-| 457 | Sujet du modèle introuvable dans le modèle chargé : « | Template subject not found in the loaded model: “{0}”. The report starts from the whole model; choose another 🎯 subject. |
-| 458 | ⚠ Ce modèle de rapport a été écrit pour un autre format : vérifiez le résultat. | ⚠ This report template was written for another format: check the result. |
-| 460 | ✔ Rapport généré à partir du modèle « | ✔ Report generated from the template “…” |
-| 460 | — ouvrez le .aird du projet puis régénérez pour y avoir les diagrammes | — open the project's .aird then generate again to include the diagrams |
-| 467 | Mon modèle de rapport | My report template |
-| 470 | Objet | Purpose |
-| 470 | [À rédiger — objet du document] | [To be written — purpose of the document] |
-| 471 | Architecture du système | System architecture |
-| 472 | Fonctions du système | System functions |
-| 474 | Constituants physiques | Physical constituents |
-| 487 | ce fichier n'est pas un modèle de rapport Arcalyse | this file is not an Arcalyse report template |
-| 490 | modèle(s) de rapport importé(s) | ✔ … report template(s) imported |
+| 262 | 📊 Indicateurs du tableau de bord (une page) | 📊 Dashboard indicators (one page) |
+| 272 | toutes couches | all layers |
+| 281 | 🔁 Pour chaque | 🔁 For each |
+| 282 | au plus | at most |
+| 283 | Si la boucle ne trouve rien | If the loop finds nothing |
+| 283 | si aucun : le dire | if none: say so |
+| 283 | si aucun : rien | if none: nothing |
+| 285 | 🔁 Pour chaque | 🔁 For each |
+| 287 | types : LAB, SDFB… (vide : tous) | types: LAB, SDFB… (empty: all) |
+| 288 | Dans une boucle sur des éléments : garder les diagrammes où figure l'élément de la boucle englobante | In a loop over elements: keep the diagrams showing the element of the enclosing loop |
+| 290 | nom contient… | name contains… |
+| 291 | au plus | at most |
+| 300 | Aussi ce que porte son type (bloc d'une part, part def…) | Also what its type carries (block of a part, part def…) |
+| 300 | et son type | and its type |
+| 301 | Garder le tableau même s'il est vide | Keep the table even when empty |
+| 301 | même vide | even if empty |
+| 303 | Diagrammes retenus pour l'élément de la boucle | Diagrams kept for the loop element |
+| 303 | dont il est l'élément représenté | of which it is the represented element |
+| 303 | où il est dessiné | where it is drawn |
+| 303 | les deux | both |
+| 304 | genres : ibd, AD… (vide : tous) | kinds: ibd, AD… (empty: all) |
+| 305 | Nombre de diagrammes au plus | Maximum number of diagrams |
+| 305 | au plus | at most |
+| 308 | entrées et sorties | inputs and outputs |
+| 308 | entrées | inputs |
+| 309 | touchant l'élément ou ses ports | touching the element or its ports |
+| 309 | internes (possédées par l'élément) | internal (owned by the element) |
+| 310 | Définir le chemin suivi depuis l'élément englobant | Define the path followed from the enclosing element |
+| 313 | types : SAB, ES… (vide : tous) | types: SAB, ES… (empty: all) |
+| 314 | types : LAB, SDFB… (vide : tous) | types: LAB, SDFB… (empty: all) |
+| 315 | Diagrammes croisés | Crossed diagrams |
+| 315 | ces diagrammes | these diagrams |
+| 315 | ceux de l'élément (ou du diagramme) de la boucle englobante | those of the element (or diagram) of the enclosing loop |
+| 316 | Types d'éléments retenus dans le tableau | Element types kept in the table |
+| 318 | nom contient… | name contains… |
+| 320 | avec l'extérieur seulement | with the outside only |
+| 365 | Capability | (inchangé, hors _L) |
+| 365 | Mission | (inchangé, hors _L) |
+| 413 | Diagramme | Diagram |
+| 417 | aucun élément pour « | no element for “…” |
+| 445 | Indicateurs | Indicators |
+| 456 | Chargez d'abord un modèle. | Load a model first. |
+| 457 | Rapport | Report |
+| 460 | Sujet du modèle introuvable dans le modèle chargé : « | Template subject not found in the loaded model: “{0}”. The report starts from the whole model; choose another 🎯 subject. |
+| 461 | ⚠ Ce modèle de rapport a été écrit pour un autre format : vérifiez le résultat. | ⚠ This report template was written for another format: check the result. |
+| 463 | ✔ Rapport généré à partir du modèle « | ✔ Report generated from the template “…” |
+| 463 | — ouvrez le .aird du projet puis régénérez pour y avoir les diagrammes | — open the project's .aird then generate again to include the diagrams |
+| 470 | Mon modèle de rapport | My report template |
+| 473 | Objet | Purpose |
+| 473 | [À rédiger — objet du document] | [To be written — purpose of the document] |
+| 474 | Architecture du système | System architecture |
+| 475 | Fonctions du système | System functions |
+| 477 | Constituants physiques | Physical constituents |
+| 490 | ce fichier n'est pas un modèle de rapport Arcalyse | this file is not an Arcalyse report template |
+| 493 | modèle(s) de rapport importé(s) | ✔ … report template(s) imported |
 
 ## js/64-preferences.js
 
@@ -7729,7 +8190,7 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 103 | autre(s) : précisez la recherche (nom, type, couche) | … and … more: refine the search (name, type, layer) |
 | 106 | Diagrammes | Diagrams |
 | 107 | autre(s) diagramme(s) | … and … more diagram(s) |
-| 120 | 🕘 Derniers ouverts | 🕘 Recently opened |
+| 121 | 🕘 Derniers ouverts | 🕘 Recently opened |
 
 ## js/68-statut-revue.js
 
@@ -8644,8 +9105,8 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 |---:|---|---|
 | 99 | (erreur de calcul) | (computation error) |
 | 102 | Vue de contrôles inconnue : | Unknown checks view: … (…) |
-| 146 | Analyse inconnue : | Unknown analysis: … (…) |
-| 148 | Analyse | Analysis …: … |
+| 147 | Analyse inconnue : | Unknown analysis: … (…) |
+| 149 | Analyse | Analysis …: … |
 
 ## js/83-fenetre-diagramme.js
 
@@ -8998,65 +9459,65 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 518 | Vue calculée | Computed view |
 | 539 | svg.sy-vue-svg | (inchangé, hors _L) |
 | 539 | svg.sy-carte-svg | (inchangé, hors _L) |
-| 604 | var(--c-dim) | (inchangé, hors _L) |
-| 645 | Style Cameo : | (inchangé, hors _L) |
-| 666 | ▣ Carte | ▣ Map |
-| 666 | Afficher la carte dans le diagramme | Show the map in the diagram |
-| 667 | ▣ Carte | ▣ Map |
-| 667 | dans le diagramme | in the diagram |
-| 667 | Afficher la carte sous l'explorateur | Show the map below the explorer |
-| 668 | Carte : clic ou glisser pour se déplacer | Map: click or drag to move around |
-| 689 | diagramme(s) et tableau(x) enregistrés dans le fichier (Cameo, Enterprise Architect, Papyrus) : choisissez-en un à gauche (ou depuis le panneau de détail d'un élément). | … diagram(s) and table(s) saved in the file (Cameo, Enterprise Architect, Papyrus): choose one on the left (or from the detail panel of an element). |
-| 689 | vue(s) calculée(s) depuis le texte SysML v2 : choisissez-en une à gauche (ou depuis le panneau de détail d'un élément). | … view(s) computed from the SysML v2 text: pick one on the left (or from an element's detail panel). |
-| 689 | Aucun diagramme enregistré dans ce fichier (un .uml de Papyrus montre les siens avec son .notation : ouvrez les deux ensemble). | No diagram saved in this file (a Papyrus .uml shows its own with its .notation: open both together). |
-| 689 | Aucune vue calculable dans ce modèle (pas de définition de part, d'état ni d'action). | No view can be computed in this model (no part, state or action definition). |
-| 699 | Chercher (Ctrl+F) | Search (Ctrl+F) |
-| 699 | Chercher dans le diagramme — Entrée : suivant · Maj+Entrée : précédent · Échap : effacer | Search in the diagram — Enter: next · Shift+Enter: previous · Esc: clear |
-| 699 | Résultat précédent (Maj+Entrée) | Previous result (Shift+Enter) |
-| 699 | Résultat suivant (Entrée) | Next result (Enter) |
-| 700 | Grille : quadrillage sous le dessin (G) | Grid: squared background under the drawing (G) |
-| 701 | 🎨 Style Cameo | 🎨 Cameo style |
-| 702 | Thème du dessin : celui d'Arcalyse (Auto), clair ou sombre | Drawing theme: Arcalyse's (Auto), light or dark |
-| 702 | ◐ Auto | ◐ Auto |
-| 702 | ◐ Clair | ◐ Light |
-| 702 | ◐ Sombre | ◐ Dark |
-| 703 | Exporter : SVG, PNG, impression ou PDF, texte | Export: SVG, PNG, print or PDF, text |
-| 704 | SVG (vectoriel) | SVG (vector) |
-| 704 | PNG, taille réelle | PNG, actual size |
-| 704 | PNG, haute définition (×2) | PNG, high definition (×2) |
-| 704 | Imprimer / PDF… | Print / PDF… |
-| 704 | Texte | Text |
-| 705 | Fermer la vue | Close the view |
-| 708 | Note de revue : glissez-la sur la vue (déposée sur un élément, elle lui est liée) ou cliquez pour la poser au centre. Les notes forment un calque indépendant du modèle. | Review note: drag it onto the view (dropped on an element, it is linked to it) or click to place it in the centre. Notes form a layer independent of the model. |
-| 708 | 📝 Note | 📝 Note |
-| 708 | Afficher ou masquer le calque des notes de revue | Show or hide the review notes layer |
-| 708 | 💬 Calque | 💬 Layer |
-| 709 | Filtres d'affichage, pour toutes les vues : étiquettes des liens, compartiments, liens par genre | Display filters, for all views: link labels, compartments, links by kind |
-| 710 | Étiquettes des liens | Link labels |
-| 710 | Compartiments | Compartments |
-| 711 | Liens | Links |
-| 712 | Tout afficher | Show all |
-| 713 | Dézoomer (Ctrl+molette) | Zoom out (Ctrl+wheel) |
-| 713 | Texte plus petit | Smaller text |
-| 713 | Zoomer (Ctrl+molette) | Zoom in (Ctrl+wheel) |
-| 713 | Texte plus grand | Larger text |
-| 714 | Voir toute la vue | See the whole view |
-| 714 | Taille réelle (100 %) | Actual size (100%) |
-| 714 | Centrer sur l'élément choisi (F) | Center on the chosen element (F) |
-| 714 | Taille normale du texte | Normal text size |
-| 715 | Carte : vue d'ensemble et position affichée (clic : s'y rendre) | Map: overview and displayed position (click: go there) |
-| 716 | forme(s) · | … shape(s) · … link(s) |
-| 716 | lien(s) | … shape(s) · … link(s) |
-| 717 | Dessin de la vue | View drawing |
-| 717 | 🖼 Visuel | 🖼 Visual |
-| 717 | Rendu textuel de la vue | Textual rendering of the view |
-| 717 | ≡ Texte | ≡ Text |
-| 718 | Ctrl + molette : taille du texte | Ctrl + wheel: text size |
-| 719 | Glisser : déplacer la vue · Ctrl + molette : zoom · clic : élément | Drag: move the view · Ctrl + wheel: zoom · click: element |
-| 720 | Carte : clic ou glisser pour se déplacer | Map: click or drag to move around |
-| 877 | Le navigateur a bloqué la fenêtre : autorisez les fenêtres surgissantes pour cette page, puis recommencez. | The browser blocked the window: allow pop-ups for this page, then try again. |
-| 882 | ⚠ Échec de l'export : | ⚠ Export failed: |
-| 931 | Glisser : taille de l'affichage (zoom) | Drag: display size (zoom) |
+| 616 | var(--c-dim) | (inchangé, hors _L) |
+| 662 | Style Cameo : | (inchangé, hors _L) |
+| 683 | ▣ Carte | ▣ Map |
+| 683 | Afficher la carte dans le diagramme | Show the map in the diagram |
+| 684 | ▣ Carte | ▣ Map |
+| 684 | dans le diagramme | in the diagram |
+| 684 | Afficher la carte sous l'explorateur | Show the map below the explorer |
+| 685 | Carte : clic ou glisser pour se déplacer | Map: click or drag to move around |
+| 706 | diagramme(s) et tableau(x) enregistrés dans le fichier (Cameo, Enterprise Architect, Papyrus) : choisissez-en un à gauche (ou depuis le panneau de détail d'un élément). | … diagram(s) and table(s) saved in the file (Cameo, Enterprise Architect, Papyrus): choose one on the left (or from the detail panel of an element). |
+| 706 | vue(s) calculée(s) depuis le texte SysML v2 : choisissez-en une à gauche (ou depuis le panneau de détail d'un élément). | … view(s) computed from the SysML v2 text: pick one on the left (or from an element's detail panel). |
+| 706 | Aucun diagramme enregistré dans ce fichier (un .uml de Papyrus montre les siens avec son .notation : ouvrez les deux ensemble). | No diagram saved in this file (a Papyrus .uml shows its own with its .notation: open both together). |
+| 706 | Aucune vue calculable dans ce modèle (pas de définition de part, d'état ni d'action). | No view can be computed in this model (no part, state or action definition). |
+| 716 | Chercher (Ctrl+F) | Search (Ctrl+F) |
+| 716 | Chercher dans le diagramme — Entrée : suivant · Maj+Entrée : précédent · Échap : effacer | Search in the diagram — Enter: next · Shift+Enter: previous · Esc: clear |
+| 716 | Résultat précédent (Maj+Entrée) | Previous result (Shift+Enter) |
+| 716 | Résultat suivant (Entrée) | Next result (Enter) |
+| 717 | Grille : quadrillage sous le dessin (G) | Grid: squared background under the drawing (G) |
+| 718 | 🎨 Style Cameo | 🎨 Cameo style |
+| 719 | Thème du dessin : celui d'Arcalyse (Auto), clair ou sombre | Drawing theme: Arcalyse's (Auto), light or dark |
+| 719 | ◐ Auto | ◐ Auto |
+| 719 | ◐ Clair | ◐ Light |
+| 719 | ◐ Sombre | ◐ Dark |
+| 720 | Exporter : SVG, PNG, impression ou PDF, texte | Export: SVG, PNG, print or PDF, text |
+| 721 | SVG (vectoriel) | SVG (vector) |
+| 721 | PNG, taille réelle | PNG, actual size |
+| 721 | PNG, haute définition (×2) | PNG, high definition (×2) |
+| 721 | Imprimer / PDF… | Print / PDF… |
+| 721 | Texte | Text |
+| 722 | Fermer la vue | Close the view |
+| 725 | Note de revue : glissez-la sur la vue (déposée sur un élément, elle lui est liée) ou cliquez pour la poser au centre. Les notes forment un calque indépendant du modèle. | Review note: drag it onto the view (dropped on an element, it is linked to it) or click to place it in the centre. Notes form a layer independent of the model. |
+| 725 | 📝 Note | 📝 Note |
+| 725 | Afficher ou masquer le calque des notes de revue | Show or hide the review notes layer |
+| 725 | 💬 Calque | 💬 Layer |
+| 726 | Filtres d'affichage, pour toutes les vues : étiquettes des liens, compartiments, liens par genre | Display filters, for all views: link labels, compartments, links by kind |
+| 727 | Étiquettes des liens | Link labels |
+| 727 | Compartiments | Compartments |
+| 728 | Liens | Links |
+| 729 | Tout afficher | Show all |
+| 730 | Dézoomer (Ctrl+molette) | Zoom out (Ctrl+wheel) |
+| 730 | Texte plus petit | Smaller text |
+| 730 | Zoomer (Ctrl+molette) | Zoom in (Ctrl+wheel) |
+| 730 | Texte plus grand | Larger text |
+| 731 | Voir toute la vue | See the whole view |
+| 731 | Taille réelle (100 %) | Actual size (100%) |
+| 731 | Centrer sur l'élément choisi (F) | Center on the chosen element (F) |
+| 731 | Taille normale du texte | Normal text size |
+| 732 | Carte : vue d'ensemble et position affichée (clic : s'y rendre) | Map: overview and displayed position (click: go there) |
+| 733 | forme(s) · | … shape(s) · … link(s) |
+| 733 | lien(s) | … shape(s) · … link(s) |
+| 735 | Dessin de la vue | View drawing |
+| 735 | 🖼 Visuel | 🖼 Visual |
+| 735 | Rendu textuel de la vue | Textual rendering of the view |
+| 735 | ≡ Texte | ≡ Text |
+| 736 | Ctrl + molette : taille du texte | Ctrl + wheel: text size |
+| 737 | Glisser : déplacer la vue · Ctrl + molette : zoom · clic : élément | Drag: move the view · Ctrl + wheel: zoom · click: element |
+| 738 | Carte : clic ou glisser pour se déplacer | Map: click or drag to move around |
+| 906 | Le navigateur a bloqué la fenêtre : autorisez les fenêtres surgissantes pour cette page, puis recommencez. | The browser blocked the window: allow pop-ups for this page, then try again. |
+| 911 | ⚠ Échec de l'export : | ⚠ Export failed: |
+| 960 | Glisser : taille de l'affichage (zoom) | Drag: display size (zoom) |
 
 ## js/88-uml.js
 
@@ -9198,40 +9659,44 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 469 | , appeler traceability avec id (liens satisfy, verify, deriveReqt, refine, trace, allocate…) ou sans paramètre (couverture des exigences). | category, layer and direction are specific to Capella (ARCADIA layers): for a … model, call traceability with id (satisfy, verify, deriveReqt, refine, trace, allocate… links) or without parameters (requirement coverage). |
 | 472 | Élément inconnu : | Unknown element: … |
 | 502 | exigences qu'aucun élément ne satisfait (aucun lien satisfy entrant) | requirements that no element satisfies (no incoming satisfy link) |
-| 514 | Vue de contrôles propre à Capella, sans objet pour un modèle | Check view specific to Capella, not applicable to a … model: available view … (validation of the Arcature reader). |
-| 514 | : vue disponible | Check view specific to Capella, not applicable to a … model: available view … (validation of the Arcature reader). |
-| 514 | (validation du lecteur d'Arcature). | Check view specific to Capella, not applicable to a … model: available view … (validation of the Arcature reader). |
-| 532 | Diagramme inconnu : | Unknown diagram: … (short D3 identifiers returned by diagrams or get_element). |
-| 532 | (identifiants courts D3 rendus par diagrams ou get_element). | Unknown diagram: … (short D3 identifiers returned by diagrams or get_element). |
-| 546 | Aucun diagramme ni aucune vue calculable dans ce modèle. | No diagram and no computable view in this model. |
-| 546 | Aucun diagramme : le .aird n'est pas chargé (open_model le cherche à côté du .capella, ou paramètre aird). | No diagrams: the .aird is not loaded (open_model looks for it next to the .capella, or aird parameter). |
-| 564 | ligne(s) de plus | … … more row(s) |
-| 566 | caractères] | [file …: … characters] |
-| 570 | … sortie tronquée | … output truncated |
-| 581 | Script vide. | Empty script. |
-| 589 | Arrêté après | Stopped after … s. |
-| 611 | Résumé du modèle chargé : fichier, format (Capella, SysML v2, UML, SysML v1), nombre d'éléments par couche ARCADIA (OA, SA, LA, PA, EPBS) pour Capella ou par famille (STR structure, BEH comportement, REQ exigences, ORG organisation) pour SysML et UML, types les plus nombreux, nombre de diagrammes (et de vues calculées), diagnostics du lecteur, vues de contrôles disponibles. À appeler en premier. | Summary of the loaded model: file, format (Capella, SysML v2, UML, SysML v1), number of elements per ARCADIA layer (OA, SA, LA, PA, EPBS) for Capella or per family (STR structure, BEH behavior, REQ requirements, ORG organization) for SysML and UML, most frequent types, number of diagrams (and computed views), reader diagnostics, available check views. Call it first. |
-| 614 | Texte contenu dans le nom, ou identifiant exact | Text contained in the name, or exact identifier |
-| 614 | Type, stéréotype ou métaclasse, ou une partie | Type, stereotype or metaclass, or part of it |
-| 615 | Couche ARCADIA (Capella) | ARCADIA layer (Capella) |
-| 615 | Famille (SysML, UML) : STR structure, BEH comportement, REQ exigences, ORG organisation | Family (SysML, UML): STR structure, BEH behavior, REQ requirements, ORG organization |
-| 616 | Nombre de lignes (30 par défaut, 200 au plus) | Number of rows (30 by default, 200 at most) |
-| 616 | Première ligne (pagination) | First row (pagination) |
-| 619 | Identifiant court (E12) ou complet | Short (E12) or full identifier |
-| 619 | Description complète | Full description |
-| 622 | Diagramme (D3 ou identifiant complet) : éléments montrés | Diagram (D3 or full identifier): elements shown |
-| 622 | Texte contenu dans le nom, le sigle ou le type | Text contained in the name, code or type |
-| 623 | Rendu textuel de la vue (SysML, UML) | Text rendering of the view (SysML, UML) |
-| 626 | Élément (facultatif) | Element (optional) |
-| 626 | Catégorie d'éléments | Element category |
-| 627 | Couche | Layer |
-| 628 | Fonctions feuilles seulement (vrai par défaut) | Leaf functions only (true by default) |
-| 631 | Clé de la vue de contrôles | Check view key |
-| 631 | Partie du titre du contrôle | Part of the check title |
-| 634 | Texte du script | Script text |
-| 634 | Délai maximal en secondes (60 par défaut) | Maximum duration in seconds (60 by default) |
-| 654 | Outil inconnu : | Unknown tool: … |
-| 655 | Aucun modèle chargé. | No model loaded. |
+| 514 | sans données | no data |
+| 525 | Vue de contrôles propre à Capella, sans objet pour un modèle | Check view specific to Capella, not applicable to a … model: available view … (validation of the Arcature reader). |
+| 525 | : vue disponible | Check view specific to Capella, not applicable to a … model: available view … (validation of the Arcature reader). |
+| 525 | (validation du lecteur d'Arcature). | Check view specific to Capella, not applicable to a … model: available view … (validation of the Arcature reader). |
+| 543 | Diagramme inconnu : | Unknown diagram: … (short D3 identifiers returned by diagrams or get_element). |
+| 543 | (identifiants courts D3 rendus par diagrams ou get_element). | Unknown diagram: … (short D3 identifiers returned by diagrams or get_element). |
+| 557 | Aucun diagramme ni aucune vue calculable dans ce modèle. | No diagram and no computable view in this model. |
+| 557 | Aucun diagramme : le .aird n'est pas chargé (open_model le cherche à côté du .capella, ou paramètre aird). | No diagrams: the .aird is not loaded (open_model looks for it next to the .capella, or aird parameter). |
+| 575 | ligne(s) de plus | … … more row(s) |
+| 577 | caractères] | [file …: … characters] |
+| 581 | … sortie tronquée | … output truncated |
+| 592 | Script vide. | Empty script. |
+| 600 | Arrêté après | Stopped after … s. |
+| 622 | Résumé du modèle chargé : fichier, format (Capella, SysML v2, UML, SysML v1), nombre d'éléments par couche ARCADIA (OA, SA, LA, PA, EPBS) pour Capella ou par famille (STR structure, BEH comportement, REQ exigences, ORG organisation) pour SysML et UML, types les plus nombreux, nombre de diagrammes (et de vues calculées), diagnostics du lecteur, vues de contrôles disponibles. À appeler en premier. | Summary of the loaded model: file, format (Capella, SysML v2, UML, SysML v1), number of elements per ARCADIA layer (OA, SA, LA, PA, EPBS) for Capella or per family (STR structure, BEH behavior, REQ requirements, ORG organization) for SysML and UML, most frequent types, number of diagrams (and computed views), reader diagnostics, available check views. Call it first. |
+| 625 | Texte contenu dans le nom, ou identifiant exact | Text contained in the name, or exact identifier |
+| 625 | Type, stéréotype ou métaclasse, ou une partie | Type, stereotype or metaclass, or part of it |
+| 626 | Couche ARCADIA (Capella) | ARCADIA layer (Capella) |
+| 626 | Famille (SysML, UML) : STR structure, BEH comportement, REQ exigences, ORG organisation | Family (SysML, UML): STR structure, BEH behavior, REQ requirements, ORG organization |
+| 627 | Nombre de lignes (30 par défaut, 200 au plus) | Number of rows (30 by default, 200 at most) |
+| 627 | Première ligne (pagination) | First row (pagination) |
+| 630 | Identifiant court (E12) ou complet | Short (E12) or full identifier |
+| 630 | Description complète | Full description |
+| 633 | Diagramme (D3 ou identifiant complet) : éléments montrés | Diagram (D3 or full identifier): elements shown |
+| 633 | Texte contenu dans le nom, le sigle ou le type | Text contained in the name, code or type |
+| 634 | Rendu textuel de la vue (SysML, UML) | Text rendering of the view (SysML, UML) |
+| 637 | Élément (facultatif) | Element (optional) |
+| 637 | Catégorie d'éléments | Element category |
+| 638 | Couche | Layer |
+| 639 | Fonctions feuilles seulement (vrai par défaut) | Leaf functions only (true by default) |
+| 642 | Clé de la vue de contrôles | Check view key |
+| 642 | Partie du titre du contrôle | Part of the check title |
+| 645 | Recherche (mots dans n'importe quel ordre, sans accents) | Search (words in any order, accents ignored) |
+| 645 | Clé d'un indicateur (rendue par la liste) | Indicator key (given by the list) |
+| 645 | Seulement les indicateurs qui ont des données (vrai par défaut) | Only the indicators that have data (true by default) |
+| 648 | Texte du script | Script text |
+| 648 | Délai maximal en secondes (60 par défaut) | Maximum duration in seconds (60 by default) |
+| 668 | Outil inconnu : | Unknown tool: … |
+| 669 | Aucun modèle chargé. | No model loaded. |
 
 ## js/90-tableaux-cameo.js
 
@@ -9462,7 +9927,7 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 | 469 | Retirer ce type | Remove this type |
 | 470 | éléments | … elements |
 | 470 | (directement) | (directly) |
-| 470 | tout le modèle | the whole model |
+| 470 | tout le modèle | whole model |
 | 471 | élément(s) | … element(s) |
 | 472 | Types | Types |
 | 472 | ＋ Types… | ＋ Types… |
@@ -11115,21 +11580,21 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 
 ## Textes sans traduction anglaise (27)
 
-- `js/100-rapports-sysml.js:603` — adaptation\|param[eé]tr\|configur\|site
-- `js/100-rapports-sysml.js:604` — s[ûu]ret[ée]\|safety\|danger\|risque\|hazard
-- `js/100-rapports-sysml.js:606` — environnement\|environment\|temp[ée]rature\|vibration\|humidit\|climat\|thermal\|thermique
-- `js/100-rapports-sysml.js:608` — mat[ée]riel\|hardware\|processeur\|processor\|calculateur\|computer
-- `js/100-rapports-sysml.js:609` — m[ée]moire\|memory\|\bcpu\b\|bande passante\|bandwidth\|power\|puissance
-- `js/100-rapports-sysml.js:611` — r[ée]seau\|network\|communication\|protocol\|downlink\|liaison
-- `js/100-rapports-sysml.js:616` — personnel\|op[ée]rateur\|operator\|ergonom\|human
-- `js/100-rapports-sysml.js:651` — pour «
+- `js/100-rapports-sysml.js:604` — adaptation\|param[eé]tr\|configur\|site
+- `js/100-rapports-sysml.js:605` — s[ûu]ret[ée]\|safety\|danger\|risque\|hazard
+- `js/100-rapports-sysml.js:607` — environnement\|environment\|temp[ée]rature\|vibration\|humidit\|climat\|thermal\|thermique
+- `js/100-rapports-sysml.js:609` — mat[ée]riel\|hardware\|processeur\|processor\|calculateur\|computer
+- `js/100-rapports-sysml.js:610` — m[ée]moire\|memory\|\bcpu\b\|bande passante\|bandwidth\|power\|puissance
+- `js/100-rapports-sysml.js:612` — r[ée]seau\|network\|communication\|protocol\|downlink\|liaison
+- `js/100-rapports-sysml.js:617` — personnel\|op[ée]rateur\|operator\|ergonom\|human
+- `js/100-rapports-sysml.js:652` — pour «
 - `js/14-profil-controles.js:97` — Profil de contrôles : vue
 - `js/20-capella-chargement.js:151` — Fichiers du modèle illisibles :
 - `js/20-capella-chargement.js:172` — Vue non rétablie :
 - `js/20-capella-chargement.js:182` — Modèle non rechargé :
 - `js/20-capella-chargement.js:414` — Sélecteur à accès direct indisponible :
 - `js/33-qualite-noms.js:43` — contrôle
-- `js/35-tableau-de-bord.js:145` — Tableau de bord : traçabilité indisponible
+- `js/35-tableau-de-bord.js:423` — Tableau de bord : traçabilité indisponible
 - `js/39-exigences-donnees.js:607` — Détail étendu indisponible
 - `js/40-suivi-fichier.js:89` — Suivi du fichier :
 - `js/40-suivi-fichier.js:223` — Sélecteur à accès direct indisponible :
@@ -11137,7 +11602,7 @@ L'aide utilisateur est dans `src/html/aide.html` (non recopiée ici).
 - `js/46-config-interface.js:92` — Vues enregistrées illisibles :
 - `js/54-diagrammes.js:192` — Relecture du .aird impossible :
 - `js/58-revue-ciblee.js:102` — Diagramme non exporté :
-- `js/61-dossier-relecture.js:551` — Diagramme non exporté :
+- `js/61-dossier-relecture.js:552` — Diagramme non exporté :
 - `js/69-sante-modele.js:41` — Santé : vue
 - `js/69-sante-modele.js:51` — Santé : indicateur
 - `js/72-bibliotheques.js:90` — Bibliothèque

@@ -674,6 +674,9 @@ function capDiagBarreVd() {
   sep(); ['#vd-moins', '#vd-zoom', '#vd-plus', '#vd-ajuster', '#vd-reel', '#vd-zoom-choix', '#vd-carte-bt'].forEach(prendre);
   const ressort = document.createElement('span'); ressort.className = 'ressort'; ressort.style.flex = '1'; l2.appendChild(ressort);
   const mode = document.createElement('span'); mode.id = 'cdg-mode'; mode.className = 'cdg-mode'; mode.innerHTML = capDiagModeHtml(); l2.appendChild(mode);   // 🖼 Visuel / ≡ Texte, taille du texte
+  // 🎚 Variante surlignée (108) : rempli et réappliqué après chaque dessin par capDiagVarMaj
+  const vr = document.createElement('span'); vr.id = 'cdg-var'; l2.insertBefore(vr, mode);
+  vr.addEventListener('change', e => { if (!e.target.matches('[data-syvar]')) return; _capDiag.variante = e.target.value; capVarSurligner(document.getElementById('vd-svg'), _capDiag.variante); });
   prendre('#vd-edition'); prendre('#vd-tableau-info');
   // Thème et export : à droite de la ligne 1, avant ✕ (le nom du diagramme est tronqué pour leur laisser la place)
   // Recherche (champ, ▲ ▼, résultats) à droite de la ligne 1, avant le thème : position fixe quel que soit le nom du diagramme
@@ -683,7 +686,7 @@ function capDiagBarreVd() {
   const ponts = document.getElementById('vd-ponts'); if (ponts) ponts.style.display = 'none';
   // Chaînes et chemins : seulement ceux dessinés dans le diagramme ouvert (liste remplie par la visionneuse à chaque ouverture)
   let raf = 0;
-  new MutationObserver(ms => { if (ms.every(m => m.target.closest && m.target.closest('.crv-layer,#cdg-texte'))) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { capDiagChainesFiltre(); if (_capDiag.texte) capDiagTexteMaj(); if (!_capDiag.export) capPlanMaj(); }); })
+  new MutationObserver(ms => { if (ms.every(m => m.target.closest && m.target.closest('.crv-layer,#cdg-texte'))) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { capDiagChainesFiltre(); if (_capDiag.texte) capDiagTexteMaj(); if (!_capDiag.export) capPlanMaj(); capDiagVarMaj(); }); })
     .observe(document.getElementById('vue-diagramme'), { subtree: true, childList: true });
   capDiagRevSlot(); capDiagChainesFiltre();
 }
@@ -1181,6 +1184,15 @@ function capDiagListe() {
 }
 
 /** Met en évidence le diagramme ouvert dans la liste. */
+/** 🎚 Variante surlignée sur le diagramme Capella ouvert (108) : choix de la barre (refait si le modèle a changé) et classes
+ * var-hl-* posées sur le dessin de la visionneuse. */
+function capDiagVarMaj() {
+  const vr = document.getElementById('cdg-var'); if (!vr) return;
+  let sig = ''; try { sig = capVarExiste() ? capVarCompute().vars.map(v => v.id).join('|') : ''; } catch (e) { sig = ''; }
+  if (vr._sig !== sig) { vr._sig = sig; if (!sig.split('|').includes(_capDiag.variante || '')) _capDiag.variante = ''; vr.innerHTML = capVarSurlignageHtml(_capDiag.variante || ''); }
+  if (_capDiag.variante && !_capDiag.export) capVarSurligner(document.getElementById('vd-svg'), _capDiag.variante);
+}
+
 function capDiagMarquerActif() {
   document.querySelectorAll('#cdg-gauche .cdg-it').forEach(e => e.classList.toggle('actif', e.dataset.uid === _capDiag.actif));
   if (typeof capAvSuivre === 'function') capAvSuivre();   // ⇄ avant / après : suit le diagramme ouvert (104)

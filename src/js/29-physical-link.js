@@ -177,13 +177,13 @@ function capRenderPhysLink(){
    */
   async function exportHtml(all){
     const f=getFiltered();
-    const VIEWS=[['block',_L('◧ Vue Blocs')],['line',_L('≡ Vue Ligne')],['card',_L('▣ Vue Composant')],['matrix',_L('▦ Matrice')],['diag',_L('🩺 Contrôles')]];
+    const VIEWS=[['block',_L('◧ Vue Blocs')],['focus',_L('◎ Voisinage')],['line',_L('≡ Vue Ligne')],['card',_L('▣ Vue Composant')],['matrix',_L('▦ Matrice')],['diag',_L('🩺 Contrôles')]];
     const keys=all?await capHtmlVuesChoix(VIEWS):[st.view]; if(!keys) return;   // vues choisies (26), 🩺 Contrôles décoché par défaut
-    const blocs=()=>{ if(!container._cbBlocsHtml) capRenderComponentBlocks('PN', document.createElement('div'), container);   // ◧ Vue Blocs (47), même si elle n'a pas été ouverte
-      return container._cbBlocsHtml?container._cbBlocsHtml():''; };
+    const blocs=(k='block')=>{ if(!container._cbBlocsHtml) capRenderComponentBlocks('PN', document.createElement('div'), container);   // ◧ Vue Blocs / ◎ Voisinage (47), même si la Vue Blocs n'a pas été ouverte
+      const r=k==='focus'?container._cbFocusHtml:container._cbBlocsHtml; return r?r():''; };
     const lineHtml=f.length?f.map(l=>`<div data-lid="${capEsc(l.linkId)}">${buildContent([l],'line')}</div>`).join(''):buildContent(f,'line');
     const tabs=VIEWS.filter(v=>keys.includes(v[0])||(v[0]==='line'&&keys.includes('matrix'))).map(([k,label])=>({key:k,label,
-      html:k==='block'?blocs():k==='line'?lineHtml:k==='card'?buildContent(f,'card').replace(/class="phl-comp-(hdr|body|toggle)"/g,'class="phl-comp-$1 open"'):buildContent(f,k)}));
+      html:k==='block'||k==='focus'?blocs(k):k==='line'?lineHtml:k==='card'?buildContent(f,'card').replace(/class="phl-comp-(hdr|body|toggle)"/g,'class="phl-comp-$1 open"'):buildContent(f,k)}));
     const cells={}; Object.entries(container._phlCells||{}).forEach(([k,ls])=>cells[k]=ls.map(l=>l.linkId));
     const dg=st.diag&&capDiagContenu(st.diag);
     const fi=[dg&&(st.diagMode==='dessines'?_L(`dessinés dans « ${dg.nom} »`):_L(`entre les composants de « ${dg.nom} »`)),st.nodeFilter&&_L(`composant « ${st.nodeFilter} »`),st.nameFilter&&_L(`lien « ${st.nameFilter} »`),st.ceFilter!=='all'&&(st.ceFilter==='with'?_L('avec CE'):_L('sans CE'))].filter(Boolean).join(', ');

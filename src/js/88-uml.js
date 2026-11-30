@@ -438,7 +438,7 @@ function capUmlVuesBoutons(id){ const b=capUmlBlkDetail(id)+capUmlReqDetail(id)+
 function capUmlDashCatalog(add){
   const G=_L('UML / SysML v1'), fams=()=>(capUmlDispo()&&ArcatureLecteurUml.familles)||{}, uml=()=>typeof capSyUml==='function'&&capSyUml();
   const els=()=>uml()?_capSysml.lecture.elements().filter(e=>!e.racine):[];
-  add(G,'uml.n',_L('UML / SysML v1 — éléments'),'n',()=>({n:els().length, sub:uml()?_capSysml.lecture.outil||'':''}));
+  add(G,'uml.n',_L('UML / SysML v1 — éléments'),'n',()=>({n:els().length, ids:els().map(e=>e.id), sub:uml()?_capSysml.lecture.outil||'':''}));
   add(G,'uml.fam',_L('UML / SysML v1 — éléments par famille'),'series',()=>{ const m={}; els().forEach(e=>{ m[e.famille]=(m[e.famille]||0)+1; }); return {cats:Object.entries(m).map(([k,v])=>({l:fams()[k]||k, v, c:CAP_SY_FAM_COULEUR[k]})).filter(c=>c.v)}; });
   add(G,'uml.type',_L('UML / SysML v1 — éléments par type'),'series',()=>{ const m={}; els().filter(e=>!e.technique).forEach(e=>{ m[e.type]=(m[e.type]||0)+1; }); return {cats:Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>({l:k, v}))}; });
   add(G,'uml.rel',_L('UML / SysML v1 — liaisons par relation'),'series',()=>{ const m={}; (uml()?capSysmlLiaisons():[]).forEach(l=>{ m[l.relation]=(m[l.relation]||0)+1; }); return {cats:Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({l:capSyRelLibelle(k), v, c:(CAP_SY_REL_STYLE[k]||[])[0]}))}; });

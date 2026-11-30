@@ -2,11 +2,21 @@
  * Fenêtre « À propos » d'Arcalyse (menu ❓ Aide ▾) : identité et version, auteur, licence Apache 2.0, contact,
  * composants tiers (D3.js, licence ISC à reproduire), marques citées, informations techniques copiables.
  */
-var CAP_APP_VERSION='5.3';   // à mettre à jour à chaque livraison (node build.js --livraison)
+var CAP_APP_VERSION='5.4';   // à mettre à jour à chaque livraison (node build.js --livraison)
 var CAP_APP_AUTHOR=_L('Romain Lescole');
 var CAP_APP_NAME=_L('Arcalyse');
 var CAP_APP_SLOGAN=_L('Votre modèle, sous toutes ses coutures.');
 var CAP_APP_REPO='github.com/romain-lescole/arcalyse';
+var CAP_APP_SITE='arcalyse.com';   // site vitrine : pages /version/X.Y/ (FR) et /en/version/X.Y/ (EN) produites par son construire.js
+
+/**
+ * Adresse de la page « Vérifier les mises à jour » du site pour cette version, dans la langue de l'interface.
+ * Simple lien ouvert dans le navigateur à la demande de l'utilisateur : Arcalyse n'envoie rien sur le réseau.
+ * @returns {string} Par exemple « https://arcalyse.com/version/5.4/ ».
+ */
+function capMajAdresse(){
+  return 'https://'+CAP_APP_SITE+'/'+(CAP_LANG==='en'?'en/':'')+'version/'+encodeURIComponent(CAP_APP_VERSION)+'/';
+}
 /** Texte de la licence ISC de D3.js (reproduction obligatoire). */
 var CAP_D3_LICENSE=`Copyright 2010-2023 Mike Bostock
 
@@ -56,6 +66,7 @@ function capAboutOpen(){
     <div class="cw-d-body">
       <div class="ab-id"><div class="ab-logo">${capLogoSvg(56)}</div><div><div class="ab-name">${e(CAP_APP_NAME)}</div><div class="ab-slogan">${e(CAP_APP_SLOGAN)}</div>
         <div class="ab-ver">Version ${e(CAP_APP_VERSION)} · ${e(tech[1][1])}</div>
+        <div class="ab-maj"><a href="${e(capMajAdresse())}" target="_blank" rel="noopener" title="Ouvre dans le navigateur la page de cette version sur le site d'Arcalyse : elle indique si une version plus récente existe et ce qu'elle apporte. Arcalyse lui-même n'envoie rien sur le réseau.">🔄 Vérifier les mises à jour</a> <span class="ana-dim">(page du site ${e(CAP_APP_SITE)}, ouverte dans le navigateur)</span></div>
         <div class="ana-dim">Explorateur et analyseur hors ligne de modèles d'architecture — Capella / ARCADIA, SysML v2, UML et SysML v1 : exploration, flux et interfaces, scénarios, analyses, contrôles et exports, dans un seul fichier HTML.</div></div></div>
       <h4>Auteur et licence</h4>
       <table class="ana-t ana-kv">

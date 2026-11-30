@@ -22,7 +22,7 @@ const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src');
 const withEn = process.argv.includes('--en');
 
 // Déclarations qui contiennent des données (pas des libellés d'interface)
-const DATA_DECL = new Set(['CAP_HUMAN_NAMES', 'CAP_EN_VERBS', 'CAP_FR_VERBS', 'CAP_FR_ER_NOUNS', 'CAP_VAGUE_VERBS', 'THEMES', 'CAP_DASH_PAL']);
+const DATA_DECL = new Set(['CAP_HUMAN_NAMES', 'CAP_EN_VERBS', 'CAP_FR_VERBS', 'CAP_FR_ER_NOUNS', 'CAP_VAGUE_VERBS', 'THEMES', 'CAP_DASH_PAL', 'CAP_DASH_MOTS', 'CAP_NAV_MOTS']);
 // Appels dont l'argument texte est un sélecteur, un identifiant ou un nom technique
 const TECH_CALLS = new Set(['getElementById', 'querySelector', 'querySelectorAll', 'closest', 'matches', 'getAttribute', 'setAttribute', 'hasAttribute',
   'removeAttribute', 'createElement', 'createElementNS', 'addEventListener', 'removeEventListener', 'getPropertyValue', 'setProperty', 'RegExp', 'split',

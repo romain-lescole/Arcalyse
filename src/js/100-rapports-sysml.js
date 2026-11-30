@@ -336,7 +336,8 @@ function capRapLignes(b){
 /** Description courte d'un tableau propre aux modèles génériques (éditeur du dossier). @param {object} b @returns {string} vide pour les autres */
 function capRapListeLib(b){
   return {perso:_L('colonnes au choix'), rel:_L('liens : relation, sens, élément, type'), cnx:_L('connexions : de, vers, objets transportés'),
-    props:_L('propriétés et valeurs'), port:_L('ports, pins et paramètres : sens, type, connexions'), presence:_L('présence sur les diagrammes')}[b.cols]||'';
+    props:_L('propriétés et valeurs'), port:_L('ports, pins et paramètres : sens, type, connexions'), presence:_L('présence sur les diagrammes'),
+    indic:_L('indicateurs du tableau de bord : valeur, détail, objectif')}[b.cols]||'';
 }
 
 /* ── Éditeur : réglages ──────────────────────────────────────────────── */

@@ -91,9 +91,9 @@ function capCbDashCatalog(add, LC){
   const C=()=>capComputeComponentBlocks();
   Object.entries(CAP_CB_LAYERS).forEach(([L,V])=>{
     const cs=()=>C().comps.filter(c=>c.layer===L), g=V.l.replace('🧱 ','');
-    add(g,'cb.n.'+L,_L(`${V.what} — nombre`),'n',()=>({n:cs().length, sub:_L(`dont ${cs().filter(c=>c.actor).length} acteur(s)`)}));
+    add(g,'cb.n.'+L,_L(`${V.what} — nombre`),'n',()=>({n:cs().length, ids:cs().map(c=>c.id), sub:_L(`dont ${cs().filter(c=>c.actor).length} acteur(s)`)}));
     add(g,'cb.ports.'+L,_L(`${V.what} — ports connectés`),'pct',()=>capDashPct(cs().flatMap(c=>c.ports),p=>(C().portLinks[p.id]||[]).length),_L('Component Ports reliés à au moins un Component Exchange'));
-    add(g,'cb.chk.'+L,_L(`${V.what} — contrôles`),'series',()=>({cats:capCbChecks(L).map(s=>({l:s.title,v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+    add(g,'cb.chk.'+L,_L(`${V.what} — contrôles`),'series',()=>({cats:capCbChecks(L).map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
   });
 }
 
@@ -504,6 +504,7 @@ function capRenderComponentBlocks(L, host, holder){
     wireMain();
   }
   holder._cbBlocsHtml=()=>buildContent('block');   // Vue Blocs complète (filtres appliqués) pour le rapport « toutes les vues » de 🔀 / 🔌
+  holder._cbFocusHtml=()=>buildContent('focus');   // ◎ Voisinage (composant au centre, filtres appliqués) pour le même rapport
   render();
   if(_capCbGo&&_capCbGo.L===L){ const g=_capCbGo.id; _capCbGo=null; gotoComp(g); }
 }

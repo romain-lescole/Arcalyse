@@ -18,7 +18,7 @@ var _capSysml={lecture:null, nom:'', doc:null, L:null, format:''};
 var _capSy={view:'els', q:'', fam:'', type:'', rel:'', fic:''};
 /** Vues propres à Capella, sans données pour un modèle SysML v2 (retirées des menus en Essentiel, grisées en Complet). */
 const CAP_SY_VUES_CAPELLA=['functions','fex','oav','csys','cblk','compex','physlink','ports','chains','scen',
-  'ana:states','ana:caps','ana:data','ana:deploy','ana:trace','ana:xlay','ana:reqs','ana:pvmt','ana:cts','ana:status','ana:variants','ana:cats','ana:rec','ana:libs'];
+  'ana:states','ana:caps','ana:data','ana:deploy','ana:trace','ana:xlay','ana:reqs','ana:pvmt','ana:cts','ana:status','ana:cats','ana:rec','ana:libs'];
 /** Couleur et trait des relations SysML dans la 🗺 Relation Map (clé RCFG : « sysml:<relation> »). */
 const CAP_SY_REL_STYLE={typage:['#58a6ff',''], specialisation:['#a78bfa','6,3'], 'sous-ensemble':['#a78bfa','3,3'], redefinition:['#a78bfa','2,3'],
   composition:['#e3b341',''], reference:['#e3b341','4,3'], connexion:['#3fb950',''], flux:['#3fb950','6,3'], liaison:['#3fb950','3,3'], allocation:['#f0883e','6,3'],
@@ -438,7 +438,7 @@ function capSyDashCatalog(add){
   if(typeof capReqifDashCatalog==='function') capReqifDashCatalog(add);   // 📑 ReqIF (101)
   const els=()=>_capSysml.lecture&&sy()?_capSysml.lecture.elements().filter(e=>!e.racine&&!e.projet):[];
   if(typeof capUmlDashCatalog==='function') capUmlDashCatalog(add);   // 88 : indicateurs UML / SysML v1
-  add(G,'sy.n',_L('SysML v2 — éléments'),'n',()=>({n:els().length, sub:_L(`${(_capSysml.lecture&&_capSysml.lecture.fichiers||[]).length} fichier(s)`)}));
+  add(G,'sy.n',_L('SysML v2 — éléments'),'n',()=>({n:els().length, ids:els().map(e=>e.id), sub:_L(`${(_capSysml.lecture&&_capSysml.lecture.fichiers||[]).length} fichier(s)`)}));
   add(G,'sy.fam',_L('SysML v2 — éléments par famille'),'series',()=>{ const m={}; els().forEach(e=>{ m[e.famille]=(m[e.famille]||0)+1; }); return {cats:Object.entries(m).map(([k,v])=>({l:fams()[k]||k, v, c:CAP_SY_FAM_COULEUR[k]})).filter(c=>c.v)}; });
   add(G,'sy.type',_L('SysML v2 — éléments par métaclasse'),'series',()=>{ const m={}; els().forEach(e=>{ m[e.type]=(m[e.type]||0)+1; }); return {cats:Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>({l:k, v}))}; });
   add(G,'sy.rel',_L('SysML v2 — liaisons par relation'),'series',()=>{ const m={}; (!sy()?[]:capSysmlLiaisons()).forEach(l=>{ m[l.relation]=(m[l.relation]||0)+1; }); return {cats:Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({l:capSyRelLibelle(k), v, c:(CAP_SY_REL_STYLE[k]||[])[0]}))}; });
@@ -456,7 +456,7 @@ function capSyDashCatalog(add){
 /** État de la partie droite : vue ouverte (`cle`, dernière rendue `rendue`), mode visuel / texte, zoom (0 = ajusté à la largeur), taille du
  * texte, recherche dans le dessin (`q`, résultat courant `hit`), élément mis en évidence, thème (`auto` = celui d'Arcalyse), filtres
  * d'affichage (étiquettes des liens, compartiments, liens par genre masqués), ▣ carte dans la vue affichée (`carteVue`), défilement à rétablir. */
-var _capSyVues={cle:'', rendue:'', mode:'visuel', zoom:0, texteZoom:1, q:'', hit:0, sel:'', theme:'auto', filtres:{etiq:true, comp:true, genres:{}}, carteVue:true, defil:null, grille:false};   // grille : # quadrillage du dessin (touche G)
+var _capSyVues={cle:'', rendue:'', mode:'visuel', zoom:0, texteZoom:1, q:'', hit:0, sel:'', theme:'auto', filtres:{etiq:true, comp:true, genres:{}}, carteVue:true, defil:null, grille:false, variante:''};   // grille : # quadrillage du dessin (touche G) ; variante : 🎚 surlignée (108)
 
 /** Icône d'un genre de diagramme ou de vue, dessinée par le lecteur d'Arcature (`iconeVue`, SVG de classe `ico`) : cadre de
  * diagramme et son étiquette, couleur propre au genre (la même pour les genres semblables d'UML et de SysML) ; étiquette pleine
@@ -571,6 +571,18 @@ function capSyVueOuvrir(cle, id){
   if(capCurrentView!=='diag'){ capNavOpen('diag'); return; }   // capRenderDiagrams (54) rend l'enveloppe puis cette partie
   const box=document.getElementById('cdg-sy'); if(box&&box.offsetParent!==null) capSyVuesRender(box);
   if(typeof capDiagMarquerActif==='function') capDiagMarquerActif();
+}
+
+/**
+ * Vue vers laquelle mène une forme d'un diagramme de Cameo ou d'Enterprise Architect (`data-diag` posé par le lecteur UML :
+ * forme de diagramme, hyperlien actif «HyperlinkOwner», référence de diagramme, hyperlien ou élément composite d'EA).
+ * @param {Element} cible élément cliqué dans le dessin @param {object} vue vue du lecteur (formes, `diagramme` : clé de la vue liée)
+ * @returns {string|null} clé de la vue liée, si le lecteur la connaît
+ */
+function capSyLienDiagramme(cible, vue){
+  const g=cible&&cible.closest&&cible.closest('[data-diag]'); if(!g) return null;
+  const f=(vue.formes||[]).find(x=>x.id===g.dataset.v), cle=(f&&f.diagramme)||'cameo:'+g.dataset.diag;
+  return capSyVuesListe().some(v=>v.cle===cle)?cle:null;
 }
 
 /** Contexte de la vue affichée pour les notes de 💬 Revue (55) : identifiant « sy:<clé> », nom, SVG, zone qui porte le calque.
@@ -719,6 +731,7 @@ function capSyVuesRender(box){
         (visuel?`<button class="cap-lf-btn" data-syzoom="tout" title="${_L('Voir toute la vue')}">⤢</button><button class="cap-lf-btn" data-syzoom="1" title="${_L('Taille réelle (100 %)')}">1:1</button><button class="cap-lf-btn" data-syzoom="sel" title="${_L('Centrer sur l\'élément choisi (F)')}">⌖</button>`:`<button class="cap-lf-btn" data-syzoom="0" title="${_L('Taille normale du texte')}">⊡</button>`)+`</span>`+
       (visuel&&D.carte==='diagramme'?`<button class="cap-lf-btn${st.carteVue?' active':''}" data-sycarte-vue="1" title="${_L('Carte : vue d\'ensemble et position affichée (clic : s\'y rendre)')}">▣</button>`:'')+
       `<span style="flex:1"></span><span class="cdg-cnt">${_L(`${vue.formes.length} forme(s) · ${vue.liens.length} lien(s)`)}</span>`+
+      (visuel?capVarSurlignageHtml(st.variante||''):'')+   // 🎚 surlignage d'une variante (108)
       `<span class="tb-grp"><button class="cap-lf-btn${visuel?' active':''}" data-symode="visuel" title="${_L('Dessin de la vue')}">${_L('🖼 Visuel')}</button><button class="cap-lf-btn${!visuel?' active':''}" data-symode="texte" title="${_L('Rendu textuel de la vue')}">${_L('≡ Texte')}</button></span></div>`;
     if(!visuel) h+=`<pre class="sy-texte sy-vue-texte" style="font-size:${(11.5*(st.texteZoom||1)).toFixed(1)}px" title="${_L('Ctrl + molette : taille du texte')}">${capSyTexteHtml(vue.texte||'')}</pre>`;
     else h+=`<div class="sy-vue-droite-corps"><div class="sy-vue-hote" title="${_L('Glisser : déplacer la vue · Ctrl + molette : zoom · clic : élément')}"><div class="sy-vue-cadre"><svg class="sy-vue-svg ${th}${dess.cls}" xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" data-w="${vb[2]}" data-h="${vb[3]}">${dess.svg}</svg></div></div>`+
@@ -730,9 +743,15 @@ function capSyVuesRender(box){
     if(st.sel) svg.querySelectorAll(`[data-sem="${CSS.escape(st.sel)}"]`).forEach(g=>g.classList.add('sy-sel'));
     if(st.defil){ hote.scrollLeft=st.defil[0]; hote.scrollTop=st.defil[1]; st.defil=null; }
     else if(st.sel){ const g=svg.querySelector(`[data-sem="${CSS.escape(st.sel)}"]`); if(g) requestAnimationFrame(()=>capSyDefilerVers(hote, g)); }
-    svg.addEventListener('click',e=>{ if(hote._deplace) return; const g=e.target.closest('[data-sem]'); if(!g) return; const id=g.dataset.sem; st.sel=id; svg.querySelectorAll('.sy-sel').forEach(x=>x.classList.remove('sy-sel')); svg.querySelectorAll(`[data-sem="${CSS.escape(id)}"]`).forEach(x=>x.classList.add('sy-sel')); if(capGetElementById_(id)) capOpenDetailById(id); });
+    // Lien vers un autre diagramme (forme de diagramme de Cameo : clic ; hyperlien actif de Cameo, référence ou composite d'EA : double-clic, comme l'outil)
+    svg.addEventListener('dblclick',e=>{ if(hote._deplace) return; const cle=capSyLienDiagramme(e.target, vue); if(cle){ e.preventDefault(); capDiagOpen('sy:'+cle); } });
+    svg.addEventListener('click',e=>{ if(hote._deplace) return;
+      const lien=e.target.closest('[data-diag]'); if(lien&&lien.dataset.symbole==='lien-diagramme'){ const cle=capSyLienDiagramme(e.target, vue); if(cle){ capDiagOpen('sy:'+cle); return; } }
+      const g=e.target.closest('[data-sem]'); if(!g) return; const id=g.dataset.sem; st.sel=id; svg.querySelectorAll('.sy-sel').forEach(x=>x.classList.remove('sy-sel')); svg.querySelectorAll(`[data-sem="${CSS.escape(id)}"]`).forEach(x=>x.classList.add('sy-sel')); if(capGetElementById_(id)) capOpenDetailById(id); });
     capSyVuesMain(hote, box);
     capSyFiltresAppliquer(svg, vue);
+    if(st.variante) capVarSurligner(svg, st.variante);   // 🎚 variante surlignée (108)
+    box.querySelector('[data-syvar]')?.addEventListener('change',e=>{ st.variante=e.target.value; capVarSurligner(svg, st.variante); });
     capSyGrille(svg);
     capSyCarte(box, hote, svg);
     if(st.q) capSyChercher(box, 0);

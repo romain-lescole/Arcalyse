@@ -25,7 +25,7 @@ const all = fs.readdirSync(JS).filter(f => f.endsWith('.js')).map(f => path.join
 const targets = files.length ? files : all;
 
 // Déclarations qui contiennent des données (pas des libellés d'interface)
-const DATA_DECL = new Set(['CAP_HUMAN_NAMES', 'CAP_EN_VERBS', 'CAP_FR_VERBS', 'CAP_FR_ER_NOUNS', 'CAP_VAGUE_VERBS', 'THEMES', 'CAP_DASH_PAL', 'CAP_D3_LICENSE']);
+const DATA_DECL = new Set(['CAP_HUMAN_NAMES', 'CAP_EN_VERBS', 'CAP_FR_VERBS', 'CAP_FR_ER_NOUNS', 'CAP_VAGUE_VERBS', 'THEMES', 'CAP_DASH_PAL', 'CAP_D3_LICENSE', 'CAP_DASH_MOTS', 'CAP_NAV_MOTS']);
 // Appels dont l'argument texte est un sélecteur, un identifiant ou un nom technique
 const TECH_CALLS = new Set(['getElementById', 'querySelector', 'querySelectorAll', 'closest', 'matches', 'getAttribute', 'setAttribute', 'hasAttribute',
   'removeAttribute', 'createElement', 'createElementNS', 'addEventListener', 'removeEventListener', 'getPropertyValue', 'setProperty', 'RegExp', 'split',

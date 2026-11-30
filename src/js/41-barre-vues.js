@@ -62,7 +62,7 @@ var CAP_NAV_ITEMS=[
   {k:'ana:cts',   l:_L('🔒 Contraintes'),              m:'grp:prop', c:_L('🔒 Contraintes'), g:'verif'},
   {k:'grp:prop',  l:_L('🎛 Propriétés & contraintes'), g:'verif', f:['ana:pvmt','ana:cts'], t:_L('Propriétés PVMT (groupes, valeurs, définitions) et contraintes (expressions, éléments contraints)')},
   {k:'ana:diff',  l:_L('⚖ Comparaison de versions'),  g:'verif'},
-  {k:'ana:variants',l:_L('🎚 Variantes (150 %)'),      g:'verif', t:_L('Modèle 150 % : variantes marquées par l\'add-on Filtering de Capella, des propriétés PVMT ou pure::variants ; avancement de chaque variante, reste à faire, éléments × variantes, contrôles de cohérence')},
+  {k:'ana:variants',l:_L('🎚 Variantes (150 %)'),      g:'verif', t:_L('Modèle 150 % : variantes marquées par l\'add-on Filtering de Capella, des propriétés PVMT, pure::variants ou la ligne de produits de CATIA Magic (MBPLE) ; avancement de chaque variante, reste à faire, éléments × variantes, contrôles de cohérence')},
   {k:'ana:status',l:_L('🔖 Statut de revue'),          g:'verif', t:_L('Statut (DRAFT, TO BE REVIEWED, REVIEWED…) et commentaire de revue Capella de chaque élément : liste, répartition, contrôles')},
   {k:'ana:cats',  l:_L('🏷 Catégories d\'échanges'),   g:'verif', s:_L('Avancé'), x:1, t:_L('ExchangeCategory, ComponentExchangeCategory, PhysicalLinkCategory : échanges par catégorie, taux de catégorisation, contrôles')},
   {k:'ana:rec',   l:_L('📦 REC / RPL'),                g:'verif', s:_L('Avancé'), x:1, t:_L('Éléments réutilisables : REC (gabarits) et RPL (répliques), comparaison élément par élément, écarts, contrôles')},
@@ -76,6 +76,19 @@ var CAP_NAV_ITEMS=[
   {k:'@scripts',  l:_L('📜 Scripts'),           g:'revue', x:1, t:_L('Console de scripts : parcourir et analyser le modèle avec l\'API, comme les macros de Catia Magic (Alt+4)')}
 ];
 /** Menus déroulants de la barre, dans l'ordre d'affichage (id = identifiant du bouton). */
+/** Mots-clés cachés des vues pour la recherche Ctrl+K : clé de vue → préfixe des mots-clés des indicateurs (`CAP_DASH_MOTS`, 35),
+ * ou mots écrits ici (s'ils contiennent une espace). Jamais affichés ni traduits. */
+const CAP_NAV_MOTS={functions:'fn', fex:'fex', oav:'fex', csys:'cb', cblk:'cb', compex:'cb', physlink:'pl', ports:'pt', chains:'ch', scen:'sc',
+  'ana:states':'sm', 'ana:caps':'cap', 'ana:data':'dm', 'ana:deploy':'dep', 'ana:reqif':'rq', 'ana:sysml':'sy', 'grp:uml':'uml', 'ana:uml':'uml',
+  'ana:sante':'sante', 'ana:trace':'tr', 'ana:xlay':'tr', 'ana:reqs':'rq', 'ana:umlreq':'rq', 'ana:pvmt':'pv', 'ana:cts':'ct', 'ana:diff':'diff', 'ana:variants':'var',
+  'ana:status':'st', 'ana:cats':'ec', 'ana:rec':'rec', 'ana:libs':'lib', '@revue':'rev', 'home:docs':'cl', matrix:'mx', diag:'dg',
+  dashboard:'indicateurs indicators metriques metrics kpi statistiques statistics graphiques charts synthese summary reporting'};
+/**
+ * Mots-clés cachés d'une vue (recherche Ctrl+K du menu ☰).
+ * @param {object} i - Vue de CAP_NAV_ITEMS
+ * @returns {string} mots-clés ('' si aucun)
+ */
+function capNavMots(i){ const v=CAP_NAV_MOTS[i.k]; return !v?'':/\s/.test(v)?v:(typeof CAP_DASH_MOTS!=='undefined'&&CAP_DASH_MOTS[v])||''; }
 var CAP_NAV_GROUPS=[
   {g:'arch',  id:'cap-v-arch',  l:_L('🏗 Architecture'),        t:_L('Comment le système est construit : fonctions et échanges, composants et interfaces, chaînes et scénarios, modes et états, capacités, données, déploiement ; Relation Map et arborescence')},
   {g:'verif', id:'cap-v-verif', l:_L('✅ Vérifier'),            t:_L('Le modèle est-il juste et complet ? Santé du modèle et contrôles, traçabilité, exigences, propriétés, contraintes, comparaison de versions, statut de revue')},
@@ -510,11 +523,11 @@ function capNavMenuFill(){
     res.innerHTML=capNavSections(its)+(n?_L(`<div class="ctx-i cap-nav-more" data-lvl="complet" title="Afficher toutes les vues dans les menus">➕ ${n} vue(s) avancée(s) en mode Complet</div>`):'')+
     (nv?_L(`<div class="cap-nav-hint">${nv} vue(s) sans données dans ce modèle, retirée(s) du menu (⚙ Préférences › Affichage).</div>`):'')+
     _L(`<div class="cap-nav-hint">📌 épingle une vue en bouton direct dans la barre.</div>`); return; }
-  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/(\d)\s+%/g,'$1%');   // « 150 % » = « 150% »
   const q=norm((document.getElementById('cap-nav-q')||{}).value||'').trim();
   const gl=x=>(CAP_NAV_GROUPS.find(G=>G.g===x)||{}).l||'';
   if(q){
-    const hit=CAP_NAV_ITEMS.filter(i=>q.split(/\s+/).every(w=>norm(i.l+' '+gl(i.g)+' '+(i.s||'')+' '+(i.t||'')).includes(w)));
+    const hit=CAP_NAV_ITEMS.filter(i=>q.split(/\s+/).every(w=>norm(i.l+' '+gl(i.g)+' '+(i.s||'')+' '+(i.t||'')+' '+capNavMots(i)).includes(w)));   // mots-clés cachés
     const inName=i=>q.split(/\s+/).every(w=>norm(i.l).includes(w)); hit.sort((a,b)=>inName(b)-inName(a));   // le nom de la vue prime sur l'info-bulle
     const pal=capPalHtml(q);   // éléments du modèle et diagrammes (67)
     res.innerHTML=(hit.length?(pal?_L('<div class="cap-nav-h">Vues</div>'):'')+hit.map(i=>capNavRow(i,gl(i.g))).join(''):'')+pal

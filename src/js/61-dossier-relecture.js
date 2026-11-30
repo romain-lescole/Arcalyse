@@ -246,7 +246,7 @@ function capDosHtml(d){
   const gen=d.retours.filter(r=>!r.bloc);
   if(gen.length) h+=`<div class="dos-gen"><b>${_L('Commentaires généraux')}</b>${gen.map(r=>capDosRetourHtml(r)).join('')}</div>`;
   h+=`<div class="dos-plan">${capDosListeHtml(d, d.blocs, '', 0)}</div>`;
-  h+=`<div class="dos-add dos-add-root" data-drop="dos-new"><button class="cap-lf-btn" data-da="chap-add">${_L('✚ Chapitre')}</button><button class="cap-lf-btn" data-da="txt-add">${_L('✚ Texte')}</button>${d.modele?capDosModeleBoutons():''}`+
+  h+=`<div class="dos-add dos-add-root" data-drop="dos-new"><button class="cap-lf-btn" data-da="chap-add">${_L('✚ Chapitre')}</button><button class="cap-lf-btn" data-da="txt-add">${_L('✚ Texte')}</button><button class="cap-lf-btn" data-da="indic-add" title="${_L('Tableau des indicateurs d\'une page du 📐 tableau de bord, relu sur le modèle à chaque export')}">${_L('✚ 📊 Indicateurs')}</button>${d.modele?capDosModeleBoutons():''}`+
     `<span class="hm-drop-hint">${_L('ou glissez ici un élément (capacité, chaîne fonctionnelle…) ou un diagramme : nouveau chapitre')}</span></div>`;
   if(!d.blocs.length) h+=`<div class="hm-empty">${_L('Commencez par un chapitre : ✚ Chapitre (titre libre), ou glissez depuis la palette 📎 une capacité, une chaîne fonctionnelle ou tout autre élément : le chapitre reprend son nom, sa description et les diagrammes dont il est l\'élément représenté.<br>Dans un chapitre, glissez des diagrammes et des éléments (bloc), ou sur « sous-chapitre » pour les mettre dans un sous-chapitre.')}</div>`;
   return h;
@@ -359,7 +359,7 @@ function capDosChapHtml(d, c, num, niv){
   if(pli){ let n=0; capDosParcours(c.blocs,()=>n++); return h+`<div class="dos-plie">${_L(`${n} bloc(s) replié(s)`)}</div></div>`; }
   if(c.ref&&c.desc) h+=capDosApercu(c.ref);
   h+=`<div class="dos-chap-c">${capDosListeHtml(d, c.blocs, num, niv+1)}`+
-    `<div class="dos-add"><span class="dos-drop" data-drop="dos-in"><button class="cap-lf-btn" data-da="txt-add">${_L('✚ Texte')}</button><span class="hm-drop-hint">${_L('glissez un diagramme ou un élément')}</span></span>`+
+    `<div class="dos-add"><span class="dos-drop" data-drop="dos-in"><button class="cap-lf-btn" data-da="txt-add">${_L('✚ Texte')}</button><button class="cap-lf-btn" data-da="indic-add" title="${_L('Tableau des indicateurs d\'une page du 📐 tableau de bord, relu sur le modèle à chaque export')}">${_L('✚ 📊 Indicateurs')}</button><span class="hm-drop-hint">${_L('glissez un diagramme ou un élément')}</span></span>`+
     `<span class="dos-drop" data-drop="dos-sub"><button class="cap-lf-btn" data-da="sub-add">${_L('✚ Sous-chapitre')}</button><span class="hm-drop-hint">${_L('ou glissez-le ici')}</span></span>`+
     (d.modele?capDosModeleBoutons():'')+`</div></div></div>`;
   return h;
@@ -379,7 +379,7 @@ function capDosBlocHtml(d, b){
   else if(b.k==='el') h+=`<span class="dos-ico">◆</span>${capHomeChip(b.ref,'')}<label class="dos-opt"><input type="checkbox" data-bf="desc"${b.desc?' checked':''}> ${_L('Description')}</label>`;
   else if(b.k==='liste') h+=`<span class="dos-ico">▤</span><input class="dos-liste-t" data-bf="titre" value="${esc(b.titre||'')}" placeholder="${_L('Titre du tableau')}">`+
     `<span class="ana-dim">${capRapListeLib(b)?_L(`${capDosListeLignes(b).rows.length} ligne(s)`)+' · '+capRapListeLib(b):_L(`${b.ids.length} élément(s)`)+' · '+(b.cols==='ech'?_L('échanges : source, cible, éléments échangés'):b.cols==='req'?_L('exigences : identifiant, texte, priorité, vérification, éléments liés'):_L('nom, type, description'))}</span>`+
-    `<button class="cap-lf-btn" data-da="liste-voir">${_capDosUi.listes.has(b.id)?_L('▴ Masquer'):_L('▾ Voir / modifier')}</button>`;
+    (b.cols==='indic'?capDashDosChoix(b):`<button class="cap-lf-btn" data-da="liste-voir">${_capDosUi.listes.has(b.id)?_L('▴ Masquer'):_L('▾ Voir / modifier')}</button>`);
   else if(b.k==='auto') h+=capRapAutoHtml(b);
   else if(b.k==='xlay') h+=`<span class="dos-ico">⇶</span><span class="dos-blk-l">${esc(capXlTitre(b.opts||{}))}</span><button class="cap-lf-btn" data-da="xl-open" title="${_L('Ouvrir dans 🔬 Analyses › ⇶ Liens entre couches')}">${_L('⇶ Ouvrir')}</button>`;
   else { const ok=capHomeRefOk(b.ref);
@@ -450,6 +450,7 @@ function capDosClick(e){
       capDosParcours(c.blocs,b=>{ b.id=capHomeUid(); }); _capHome.dossiers.push(c); u.cur=c.id; } break;
     case 'del': if(d) capConfirm(_L(`Supprimer le dossier « ${d.titre||_L('(sans titre)')} » et ses ${d.retours.length} retour(s) ?`),{win:W, danger:true}).then(ok=>{ if(!ok) return; capHomePopClose('dos',d.id); _capHome.dossiers=_capHome.dossiers.filter(x=>x!==d); capHomeSave(); capHomeRender(); }); return true;
     case 'chap-add': if(d){ const c=capDosChapDe(null,''); d.blocs.push(c); capHomeSave(); capHomeRender(); capDosFocus(c.id); } return true;
+    case 'indic-add': if(d){ const l=f&&f.b.k==='chap'?f.b.blocs:d.blocs; l.push({id:capHomeUid(), k:'liste', titre:_L('Indicateurs'), cols:'indic', dash:'', ids:[]}); capHomeSave(); capHomeRender(); } return true;   // 📊 indicateurs (35)
     case 'txt-add': if(d){ const b=capDosBlocDeRef(null,''), l=f&&f.b.k==='chap'?f.b.blocs:d.blocs; l.push(b); capHomeSave(); capHomeRender(); capDosFocus(b.id); } return true;
     case 'sub-add': if(f&&f.b.k==='chap'){ const c=capDosChapDe(null,''); f.b.blocs.push(c); u.plies.delete(f.b.id); capHomeSave(); capHomeRender(); capDosFocus(c.id); } return true;
     case 'eo': capDosEoOuvrir(d, f, a, W); return true;   // 🔲 réglages des éléments représentés (102)
@@ -731,6 +732,7 @@ function capDosBout(v){
 function capDosListeLignes(b){
   if(b.cols==='req') return capDosReqLignes(b.ids||[]);   // tableau d'exigences (66)
   if(b.cols==='presence') return capDosPresenceLignes(b);   // présence des éléments sur les diagrammes (102)
+  if(b.cols==='indic') return capDashDosLignes(b);   // 📊 indicateurs d'une page du tableau de bord (35)
   const gen=capRapLignes(b); if(gen) return gen;   // tableaux des modèles génériques : colonnes au choix, liens, connexions, propriétés, ports (100)
   const nom=e=>e?e.attrs.name||'':'—', noms=v=>capParseAttrRefs_(String(v||'')).map(capGetElementById_).filter(Boolean).map(x=>x.attrs.name||'').filter(Boolean).join(', ');
   const els=(b.ids||[]).map(id=>capLoaded&&capGetElementById_(id)).filter(Boolean);

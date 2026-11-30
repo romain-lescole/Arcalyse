@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Modèle de variante d'essai pour Arcalyse -->
+<cm:consulmodel xmlns:cm="http://www.pure-systems.com/consul/model" id="vdm-ce" name="Citadine essence">
+  <cm:selections>
+    <cm:selection type="user" element="f-vehicule"/>
+    <cm:selection type="user" element="f-essence"/>
+  </cm:selections>
+</cm:consulmodel>

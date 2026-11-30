@@ -123,10 +123,10 @@ function capFexChecks(layer){
  */
 function capFexDashCatalog(add, LC){
   const X=()=>capComputeFunctionalExchanges();
-  add(_L('Functional Exchange'),'fex.n',_L('Functional Exchanges — nombre'),'n',()=>({n:X().list.length, sub:_L(`${X().fns.filter(f=>f.ins.length||f.outs.length).length} fonction(s) avec ports`)}));
+  add(_L('Functional Exchange'),'fex.n',_L('Functional Exchanges — nombre'),'n',()=>({n:X().list.length, ids:X().list.map(x=>x.id), sub:_L(`${X().fns.filter(f=>f.ins.length||f.outs.length).length} fonction(s) avec ports`)}));
   add(_L('Functional Exchange'),'fex.layer',_L('Functional Exchanges — par couche'),'series',()=>({order:'natural',cats:CAP_ANA_LAYERS.map(k=>({l:k,v:X().list.filter(x=>x.layer===k).length,c:LC(k)})).filter(c=>c.v)}));
   add(_L('Functional Exchange'),'fex.items',_L('Functional Exchanges — avec Exchange Item'),'pct',()=>capDashPct(X().list,x=>x.items.length));
-  add(_L('Functional Exchange'),'fex.chk',_L('Functional Exchanges — contrôles'),'series',()=>({cats:capFexChecks().map(s=>({l:s.title,v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(_L('Functional Exchange'),'fex.chk',_L('Functional Exchanges — contrôles'),'series',()=>({cats:capFexChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
 }
 
 /** Rend la vue ƒ⇆ Functional Exchange (barre, filtres, contenu paginé, exports). */

@@ -232,14 +232,14 @@ function capRenderCompExchange(){
    */
   async function exportHtml(all){
     const f=getFiltered();
-    const VIEWS=[['block',_L('◧ Vue Blocs')],['line',_L('≡ Vue Ligne')],['card',_L('▣ Vue Composant')],['matrix',_L('▦ Matrice')],['diag',_L('🩺 Contrôles')]];
+    const VIEWS=[['block',_L('◧ Vue Blocs')],['focus',_L('◎ Voisinage')],['line',_L('≡ Vue Ligne')],['card',_L('▣ Vue Composant')],['matrix',_L('▦ Matrice')],['diag',_L('🩺 Contrôles')]];
     const keys=all?await capHtmlVuesChoix(VIEWS):[st.view]; if(!keys) return;   // vues choisies (26), 🩺 Contrôles décoché par défaut
-    const blocs=()=>{ if(!container._cbBlocsHtml) capRenderComponentBlocks('PB', document.createElement('div'), container);   // ◧ Vue Blocs (47), même si elle n'a pas été ouverte
-      return container._cbBlocsHtml?container._cbBlocsHtml():''; };
+    const blocs=(k='block')=>{ if(!container._cbBlocsHtml) capRenderComponentBlocks('PB', document.createElement('div'), container);   // ◧ Vue Blocs / ◎ Voisinage (47), même si la Vue Blocs n'a pas été ouverte
+      const r=k==='focus'?container._cbFocusHtml:container._cbBlocsHtml; return r?r():''; };
     // Vue Ligne : une ligne par exchange marquée data-lid (utilisée par la matrice du rapport)
     const lineHtml=f.length?f.map(l=>`<div data-lid="${capEsc(l.linkId)}">${buildContent([l],'line')}</div>`).join(''):buildContent(f,'line');
     const tabs=VIEWS.filter(v=>keys.includes(v[0])||(v[0]==='line'&&keys.includes('matrix'))).map(([k,label])=>({key:k,label,
-      html:k==='block'?blocs():k==='line'?lineHtml:k==='card'?buildContent(f,'card').replace(/class="phl-comp-(hdr|body|toggle)"/g,'class="phl-comp-$1 open"'):buildContent(f,k)}));
+      html:k==='block'||k==='focus'?blocs(k):k==='line'?lineHtml:k==='card'?buildContent(f,'card').replace(/class="phl-comp-(hdr|body|toggle)"/g,'class="phl-comp-$1 open"'):buildContent(f,k)}));
     const cells={}; Object.entries(container._cexCells||{}).forEach(([k,ls])=>cells[k]=ls.map(l=>l.linkId));
     const fi=[st.nodeFilter&&_L(`composant « ${st.nodeFilter} »`),st.nameFilter&&_L(`exchange « ${st.nameFilter} »`),st.dirFilter!=='all'&&`sens ${st.dirFilter}`,st.kindFilter!=='all'&&`kind ${st.kindFilter}`].filter(Boolean).join(', ');
     capHtmlReport({title:_L('🔀 Behavior Exchanges (PA)'), subtitle:`${f.length}/${allLinks.length} exchanges${fi?_L(' · filtres : ')+fi:''}`, tabs, active:st.view, cells,

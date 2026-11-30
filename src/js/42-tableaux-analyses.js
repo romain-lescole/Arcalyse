@@ -13,11 +13,11 @@ var _capTfState={};   // clé (sous-vue + en-têtes) → {f:[filtres], w:[largeu
  */
 function capTfNorm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
 
-/** Équipe les tableaux pas encore traités d'un conteneur.
+/** Équipe les tableaux pas encore traités d'un conteneur (sauf ceux marqués `cap-tf-non` : tableaux courts à lignes cliquables).
  * @param {HTMLElement} root - Conteneur (zone des sous-vues de 🔬 Analyses)
  */
 function capTfEnhanceAll(root){
-  root.querySelectorAll('table.ana-t:not(.ana-kv):not(.dr-det), table.cap-chain-xtable').forEach(t=>{ if(!t._tf) capTfEnhance(t); });
+  root.querySelectorAll('table.ana-t:not(.ana-kv):not(.dr-det):not(.cap-tf-non), table.cap-chain-xtable').forEach(t=>{ if(!t._tf) capTfEnhance(t); });
 }
 
 /** Ajoute la ligne de filtres et les poignées de redimensionnement à un tableau.
