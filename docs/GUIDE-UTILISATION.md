@@ -7,6 +7,8 @@ Chaque chapitre est un fichier à part (dossier [`guide/`](guide/)) ; un lien **
 
 Les captures ont été faites dans le thème **Clair**, avec le modèle d'exemple public *In-Flight Entertainment System* (IFE) livré avec Capella et ses diagrammes (`.aird`) ; d'autres modèles d'essai servent là où IFE n'a pas de données : *AIDA* (🧾 Exigences, 🎛 Propriétés), `Vehicule-150.capella` (🎚 Variantes), `ExigencesImages.reqifz` (📑 ReqIF), `VehiculeDemo.sysml` (familles de l'Explorateur) et `Satellite-sysml1.xmi` (rapports SysML). Elles sont régénérées par `node tools/guide-captures.js` (voir [Annexe C](guide/annexe-c-captures.md)). Sur les captures annotées, les **pastilles rouges numérotées** renvoient aux tableaux qui les suivent.
 
+> **Pour aller vite** : beaucoup de vues proposent des **📚 préréglages** — matrices toutes prêtes, vues de Relation Map par point de vue, niveaux du rapport de comparaison, check-lists et plans de rapport. Leur liste est au [§ 3.8](guide/03-interface.md#38--préréglages--partir-dune-vue-toute-prête).
+
 ---
 
 ## Sommaire
@@ -15,7 +17,7 @@ Les captures ont été faites dans le thème **Clair**, avec le modèle d'exempl
 2. [Démarrer : écran d'accueil et ouverture d'un modèle](guide/02-demarrer.md)
    <br><sub>[Les quatre façons d'ouvrir un modèle](guide/02-demarrer.md#les-quatre-façons-douvrir-un-modèle)</sub>
 3. [L'interface : barre principale et menus](guide/03-interface.md)
-   <br><sub>[La barre principale](guide/03-interface.md#31-la-barre-principale) · [Menus des vues, épingles et Ctrl+K](guide/03-interface.md#32-menus-des-vues-épingles-et-ctrlk) · [📁 Fichier](guide/03-interface.md#33--fichier) · [⚙ Préférences](guide/03-interface.md#34--préférences) · [⬇ Exports Excel](guide/03-interface.md#35--exports-excel) · [🩺 Profil de contrôles](guide/03-interface.md#36--profil-de-contrôles) · [◀ ▶ Historique de navigation](guide/03-interface.md#37---historique-de-navigation)</sub>
+   <br><sub>[La barre principale](guide/03-interface.md#31-la-barre-principale) · [Menus des vues, épingles et Ctrl+K](guide/03-interface.md#32-menus-des-vues-épingles-et-ctrlk) · [📁 Fichier](guide/03-interface.md#33--fichier) · [⚙ Préférences](guide/03-interface.md#34--préférences) · [⬇ Exports Excel](guide/03-interface.md#35--exports-excel) · [🩺 Profil de contrôles](guide/03-interface.md#36--profil-de-contrôles) · [◀ ▶ Historique de navigation](guide/03-interface.md#37---historique-de-navigation) · [📚 Préréglages : partir d'une vue toute prête](guide/03-interface.md#38--préréglages--partir-dune-vue-toute-prête)</sub>
 4. [🏠 Accueil du projet](guide/04-accueil.md)
    <br><sub>[🏠 Projet](guide/04-accueil.md#41--projet) · [☑ Check-lists & plans de revue](guide/04-accueil.md#42--check-lists--plans-de-revue) · [⧉ Fenêtres séparées et glisser-déposer depuis les vues](guide/04-accueil.md#43--fenêtres-séparées-et-glisser-déposer-depuis-les-vues) · [📑 Dossiers de relecture et 📘 Rapports](guide/04-accueil.md#44--dossiers-de-relecture-et--rapports)</sub>
 5. [🗺 Relation Map](guide/05-relation-map.md)
@@ -52,7 +54,7 @@ Les captures ont été faites dans le thème **Clair**, avec le modèle d'exempl
 24. [🧩 SysML v2, 🧬 UML / SysML v1 et 📑 ReqIF](guide/24-sysml-uml.md)
    <br><sub>[Ouvrir](guide/24-sysml-uml.md#241-ouvrir) · [Ce qui fonctionne comme pour Capella](guide/24-sysml-uml.md#242-ce-qui-fonctionne-comme-pour-capella) · [🧩 SysML v2](guide/24-sysml-uml.md#243--sysml-v2) · [🧬 UML / SysML v1](guide/24-sysml-uml.md#244--uml--sysml-v1) · [📑 ReqIF](guide/24-sysml-uml.md#245--reqif) · [Limites](guide/24-sysml-uml.md#246-limites)</sub>
 25. [▦ Matrice](guide/25-matrice.md)
-   <br><sub>[Critères (zone repliable ▾ Critères)](guide/25-matrice.md#251-critères-zone-repliable--critères) · [Grille](guide/25-matrice.md#252-grille) · [Onglets, préréglages, exports](guide/25-matrice.md#253-onglets-préréglages-exports)</sub>
+   <br><sub>[Vue d'ensemble](guide/25-matrice.md#251-vue-densemble) · [📚 Préréglages : des matrices toutes prêtes](guide/25-matrice.md#252--préréglages--des-matrices-toutes-prêtes) · [Critères (zone repliable ▾ Critères)](guide/25-matrice.md#253-critères-zone-repliable--critères) · [Grille](guide/25-matrice.md#254-grille) · [✨ Relation par chemin](guide/25-matrice.md#255--relation-par-chemin) · [Onglets, enregistrement, exports](guide/25-matrice.md#256-onglets-enregistrement-exports)</sub>
 
 **Annexes**
 

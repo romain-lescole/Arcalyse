@@ -6,7 +6,7 @@
 |---|---|
 | **Tab** / **Maj+Tab** | Passe de commande en commande (boutons, menus, onglets, liens du détail, lignes de tableau) avec un contour visible. |
 | **Entrée** / **Espace** | Active la commande qui a le focus ; dans une boîte de dialogue, Entrée = OK et Échap = annuler. |
-| **Ctrl+K** | Champ 🔍 de la barre : vue, élément du modèle ou diagramme (↑ ↓ pour choisir, Entrée pour ouvrir). |
+| **Ctrl+K** | Champ 🔍 de la barre : vue, élément du modèle, diagramme ou 📐 indicateur du tableau de bord (↑ ↓ pour choisir, Entrée pour ouvrir). |
 | **Alt+←** / **Alt+→** | Étape précédente / suivante de l'historique ◀ ▶ (vues, éléments du détail, diagrammes) ; aussi les boutons latéraux de la souris. |
 | **Alt+4** | Ouvre ou ferme la console 📜 Scripts ; dans l'éditeur, **Ctrl+Entrée** exécute le script. |
 | **Ctrl+S** / **Ctrl+Maj+S** | Enregistrer / enregistrer sous. |

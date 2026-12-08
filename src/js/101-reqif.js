@@ -504,9 +504,9 @@ function capReqifTaches(){
  * @param {Function} add - Ajout d'un indicateur (groupe, clé, libellé, forme, calcul, info-bulle)
  */
 function capReqifDashCatalog(add){
-  const G=_L('ReqIF'), Q=()=>capReqifLec()?capReqifObjets():{list:[], specs:[], rels:[]};
-  add(G,'rq.n',_L('ReqIF — exigences'),'n',()=>({n:Q().list.filter(o=>!o.titre).length, sub:_L(`${Q().specs.length} spécification(s)`)}));
-  add(G,'rq.spec',_L('ReqIF — exigences par spécification'),'series',()=>({cats:Q().specs.map(s=>({l:s.nom, v:Q().list.filter(o=>o.spec===s.id&&!o.titre).length}))}));
-  add(G,'rq.rel',_L('ReqIF — relations par type'),'series',()=>{ const m={}; Q().rels.forEach(r=>{ m[r.rel]=(m[r.rel]||0)+1; }); return {cats:Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l, v}))}; });
-  add(G,'rq.diag',_L('ReqIF — diagnostics du lecteur'),'series',()=>{ const D=capReqifLec()?capSysmlDiagnostics():{erreurs:0, avertissements:0}; return {cats:[{l:_L('Erreurs'), v:D.erreurs, c:'#f85149'},{l:_L('Avertissements'), v:D.avertissements, c:'#e3b341'}].filter(c=>c.v)}; },_L('Erreurs et avertissements du lecteur ReqIF d\'Arcature'));
+  const G=_L('ReqIF'), F={fmt:'reqif'}, Q=()=>capReqifLec()?capReqifObjets():{list:[], specs:[], rels:[]};
+  add(G,'rq.n',_L('ReqIF — exigences'),'n',()=>({n:Q().list.filter(o=>!o.titre).length, sub:_L(`${Q().specs.length} spécification(s)`)}),'',F);
+  add(G,'rq.spec',_L('ReqIF — exigences par spécification'),'series',()=>({cats:Q().specs.map(s=>({l:s.nom, v:Q().list.filter(o=>o.spec===s.id&&!o.titre).length}))}),'',F);
+  add(G,'rq.rel',_L('ReqIF — relations par type'),'series',()=>{ const m={}; Q().rels.forEach(r=>{ m[r.rel]=(m[r.rel]||0)+1; }); return {cats:Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l, v}))}; },'',F);
+  add(G,'rq.diag',_L('ReqIF — diagnostics du lecteur'),'series',()=>{ const D=capReqifLec()?capSysmlDiagnostics():{erreurs:0, avertissements:0}; return {cats:[{l:_L('Erreurs'), v:D.erreurs, c:'#f85149'},{l:_L('Avertissements'), v:D.avertissements, c:'#e3b341'}].filter(c=>c.v)}; },_L('Erreurs et avertissements du lecteur ReqIF d\'Arcature'),F);
 }

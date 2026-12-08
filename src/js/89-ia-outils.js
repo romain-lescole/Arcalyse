@@ -503,6 +503,17 @@ function capIaTraceLecture(lec, a){
 }
 
 /**
+ * Indicateurs du 📐 tableau de bord (outil metrics) : liste filtrée et paginée (clé, groupe, libellé, résumé), ou valeur
+ * détaillée d'un indicateur (capDashScr, 35).
+ * @param {{query?:string, key?:string, with_data_only?:boolean, limit?:number, offset?:number}} a - Arguments
+ * @returns {object} Liste paginée ou indicateur
+ */
+function capIaMetriques(a){
+  if(a.key) return capDashScr(String(a.key));
+  const l=(a.query?capDashScr({search:String(a.query)}):capDashScr()).indicators.filter(x=>a.with_data_only===false||x.hasData);
+  return capIaPaginer(l.map(x=>({key:x.key, group:x.group, label:x.label, summary:x.summary||(x.hasData?'':_L('sans données'))})), a, 40);
+}
+/**
  * Contrôles 🩺 (profil appliqué) : synthèse des contrôles en défaut, ou lignes d'une vue. Modèle SysML ou UML : seulement la validation
  * du lecteur d'Arcature (vue ana:sysml ou ana:uml), les contrôles de Capella étant sans objet.
  * @param {{view?:string, title?:string, limit?:number, offset?:number}} a - Vue (clé de CAP_CHK_VIEWS) et filtre de titre
@@ -630,6 +641,9 @@ const CAP_IA_OUTILS=[
   {name:'checks', description:_L('Contrôles de qualité du modèle (🩺, profil de l\'utilisateur appliqué). Sans view : liste des contrôles en défaut avec leur nombre de lignes. Avec view (clé rendue par la synthèse ou model_summary) : lignes en défaut, éléments notés « nom [E12] » ; title filtre les contrôles. Paginé par contrôle. SysML et UML : seulement la validation du lecteur d\'Arcature (vue ana:sysml ou ana:uml : contraintes d\'UML 2.5.1, de SysML 1.7 et d\'UAF 1.2, syntaxe SysML v2), les contrôles de Capella étant sans objet.'),
     schema:{view:{type:'string', description:_L('Clé de la vue de contrôles')}, title:{type:'string', description:_L('Partie du titre du contrôle')}, limit:{type:'integer'}, offset:{type:'integer'}},
     faire:a=>capIaControles(a)},
+  {name:'metrics', description:_L('Indicateurs (métriques) du 📐 tableau de bord calculés sur le modèle chargé : complétude (descriptions, présence sur les diagrammes), fonctions, chaînes, échanges, traçabilité, exigences, variantes 150 %, santé, revue… Sans key : liste des indicateurs qui ont un sens pour ce format (clé, groupe, libellé, résumé de la valeur), filtrée par query (mots-clés compris : « 150% », « traçabilité », « requirements »…) ; avec key : valeur détaillée (une ligne par catégorie).'),
+    schema:{query:{type:'string', description:_L('Recherche (mots dans n\'importe quel ordre, sans accents)')}, key:{type:'string', description:_L('Clé d\'un indicateur (rendue par la liste)')}, with_data_only:{type:'boolean', description:_L('Seulement les indicateurs qui ont des données (vrai par défaut)')}, limit:{type:'integer'}, offset:{type:'integer'}},
+    faire:a=>capIaMetriques(a)},
   {name:'run_script', description:_L('Exécute un script JavaScript de l\'API de scripts d\'Arcalyse (lecture seule, sans réseau) : objets model, metamodel, analysis (avec await), out. Rend la sortie texte (out.print, out.table en colonnes séparées par des tabulations ; éléments notés « nom [E12] »). Pour toute question que les autres outils ne couvrent pas. Les identifiants courts E12 ne sont pas connus des scripts : utiliser uid (get_element) ou chercher par nom. Contrat : outil script_api_reference. Modèle SysML ou UML : await analysis.sysml() rend la lecture complète (format sysml2, uml ou sysml1 ; elements, liaisons, diagnostics, vues), les analyses propres à Capella y sont vides.'),
     schema:{code:{type:'string', description:_L('Texte du script')}, timeout_s:{type:'integer', description:_L('Délai maximal en secondes (60 par défaut)')}}, requis:['code'],
     faire:a=>capIaScript(a)}

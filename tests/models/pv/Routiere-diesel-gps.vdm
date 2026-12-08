@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Modèle de variante d'essai pour Arcalyse -->
+<cm:consulmodel xmlns:cm="http://www.pure-systems.com/consul/model" id="vdm-rd" name="Routière diesel GPS">
+  <cm:selections>
+    <cm:selection type="user" element="f-vehicule"/>
+    <cm:selection type="user" element="f-diesel"/>
+    <cm:selection type="user" element="f-gps"/>
+    <cm:selection type="user" element="f-attelage"/>
+  </cm:selections>
+</cm:consulmodel>

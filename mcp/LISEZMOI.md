@@ -63,6 +63,7 @@ dis-moi quelles exigences ne sont satisfaites par aucun bloc ».
 | `diagrams` | Liste des diagrammes (paginée, filtrée), ou un diagramme et les éléments qu'il montre ; rendu textuel d'une vue SysML ou UML (`text`) |
 | `traceability` | Capella : chaîne de réalisation d'un élément, couverture par couche, éléments non couverts. SysML et UML : liens `satisfy`, `verify`, `deriveReqt`, `refine`, `trace`, `copy`, `allocate` d'un élément, couverture des exigences |
 | `checks` | Contrôles 🩺 en défaut (profil appliqué), puis leurs lignes ; SysML et UML : validation du lecteur seulement |
+| `metrics` | Indicateurs du 📐 tableau de bord calculés sur le modèle : liste (clé, groupe, libellé, résumé de la valeur) filtrée par `query` (mots-clés compris : « 150% », « traçabilité »…), ou valeur détaillée d'un indicateur (`key`) ; seulement ceux qui ont un sens pour le format du modèle |
 | `run_script` | Script de l'API de scripts (lecture seule, worker isolé, délai maximal) ; SysML et UML : `await analysis.sysml()` rend la lecture complète |
 | `script_api_reference` | Contrat de l'API (`docs/api/arcalyse.d.ts`) |
 

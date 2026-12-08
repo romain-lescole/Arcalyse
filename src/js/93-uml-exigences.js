@@ -180,5 +180,5 @@ function capUmlReqDashCatalog(add){
   add(G,'uml.req.n',_L('Exigences SysML — nombre'),'n',()=>({n:Q().list.length, sub:_L(`${F().length} feuille(s)`)}));
   add(G,'uml.req.sat',_L('Exigences SysML — feuilles satisfaites'),'pct',()=>capDashPct(F(),r=>!!r.sat),_L('«satisfy» direct ou exigences dérivées toutes satisfaites'));
   add(G,'uml.req.ver',_L('Exigences SysML — feuilles vérifiées'),'pct',()=>capDashPct(F(),r=>!!r.ver),_L('«verify» depuis un cas de test'));
-  add(G,'uml.req.chk',_L('Exigences SysML — contrôles'),'series',()=>({cats:capUmlReqChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.req.chk',_L('Exigences SysML — contrôles'),'series',()=>({cats:capUmlReqChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
 }

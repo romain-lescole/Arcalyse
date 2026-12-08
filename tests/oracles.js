@@ -5,7 +5,7 @@
  * Ouvre dist/arcalyse-fr.html dans Chromium HORS LIGNE, charge chaque modèle de test, relève les
  * résultats des moteurs (éléments par couche et par type, relations, chaînes, fonctions, qualité des
  * noms, listes de contrôles de toutes les vues, traçabilité, ports, scénarios, exigences, PVMT,
- * données, préréglages de la ▦ Matrice, blocs / activités / exigences UML / SysML v1, et la valeur de tous les indicateurs du tableau de bord), puis compare ce relevé à
+ * données, préréglages de la ▦ Matrice, blocs / activités / exigences UML / SysML v1, 🎚 variantes et ligne de produits MBPLE, et la valeur de tous les indicateurs du tableau de bord), puis compare ce relevé à
  * l'oracle enregistré dans tests/oracles/<modèle>.json. Toute différence est listée chemin par chemin.
  *
  * Installation (une seule fois) :  npm install --save-dev playwright  puis  npx playwright install chromium
@@ -172,6 +172,23 @@ function releve() {
       cyclesPaquetages: SO.cyclesP.length, cyclesHeritage: SO.cyclesH.length, noeuds: SO.noeuds.length, artefacts: SO.artefacts.length };
     R.umlBudgets = Object.fromEntries(BU.grandeurs.map(g => [g.cle, { blocs: g.blocs.size, unites: [...g.unites].sort(), limites: g.limites,
       totaux: Object.fromEntries(capUmlBudgetRacines(g.cle).map(r => { const a = capUmlBudgetArbre(g.cle, r.id); return [r.name, Math.round((a.total || 0) * 1000) / 1000]; })) }]));
+  }
+  // 🎚 Variantes (modèle 150 %) : source, critères, présence de chaque élément par variante ; ligne de produits MBPLE (108) : caractéristiques,
+  // configurations, valeur de chaque point de variation et de chaque contrainte du modèle de caractéristiques par configuration
+  if (capVarExiste()) {
+    const V = capVarCompute(), nomDe = i => capXName(V.nodes[i]) || capXId(V.nodes[i]);
+    const absents = v => { const l = []; for (let i = 0; i < V.nodes.length; i++) if (V.elig[i] && !v.a[i]) l.push(nomDe(i)); return l.sort(); };
+    let variables = 0; for (let i = 0; i < V.nodes.length; i++) if (V.elig[i] && V.varie[i]) variables++;
+    R.variantes = { source: V.src, sources: V.dispo.slice().sort(), criteres: V.crit.map(c => c.nom).sort(), marques: V.S[V.src].marks.size, elements: V.tout.n, variables,
+      variantes: Object.fromEntries(V.vars.map(v => [v.nom, { presents: v.n, propres: v.propres, absents: absents(v) }])), controles: sections(capVarChecks()) };
+    const M = capMbModele();
+    if (M) R.variantes.mbple = {
+      caracteristiques: Object.fromEntries(M.features.map(f => [f.groupeNom + '.' + f.nom, f.genre + (f.lits.length ? ' : ' + f.lits.map(l => l.nom).join(' | ') : '')])),
+      configurations: Object.fromEntries(M.confs.map(c => [c.nom, { racine: c.racineNom, choix: c.sel.map(id => (M.crit.find(k => k.id === id) || {}).nom || id).sort() }])),
+      points: Object.fromEntries(M.vps.map(v => [v.nom, { genre: v.st, elements: v.elems.length, impacts: v.impacts.map(f => f.nom).sort(),
+        condition: v.st === 'ExistenceVariationPoint' ? capMbPresence(v, M).texte : undefined,
+        valeurs: Object.fromEntries(M.confs.map(c => [c.nom, capMbVpValeur(v, M, c).v])) }])),
+      contraintes: Object.fromEntries(M.contraintes.map(k => [k.nom, Object.fromEntries(M.confs.map(c => { const r = capMbOcl(k, M, c); return [c.nom, r === undefined ? '—' : r == null ? '?' : r]; }))])) };
   }
   const SA = capSanteCompute();
   R.sante = { score: SA.score, points: SA.points, bloquants: SA.bloquants, info: SA.info, pop: SA.pop, nChecks: SA.nChecks, nOk: SA.nOk, couches: Object.fromEntries(Object.entries(SA.couches).map(([k, v]) => [k, v.score])) };

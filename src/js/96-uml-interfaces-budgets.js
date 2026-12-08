@@ -268,7 +268,7 @@ function capRenderUmlBudgets(box){
 function capUmlIbDashCatalog(add){
   const G=_L('UML / SysML v1'), I=()=>capUmlInterfaces(), B=()=>capUmlBudgets();
   add(G,'uml.icd.n',_L('UML / SysML v1 — interfaces'),'n',()=>({n:I().list.length, sub:_L(`${I().icd.length} connecteur(s) entre ports`)}));
-  add(G,'uml.icd.chk',_L('UML / SysML v1 — contrôles des interfaces'),'series',()=>({cats:capUmlIcdChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.icd.chk',_L('UML / SysML v1 — contrôles des interfaces'),'series',()=>({cats:capUmlIcdChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
   add(G,'uml.bud.n',_L('UML / SysML v1 — grandeurs de budget'),'n',()=>({n:B().grandeurs.length, sub:B().grandeurs.slice(0,3).map(g=>g.nom).join(', ')}));
-  add(G,'uml.bud.chk',_L('UML / SysML v1 — contrôles des budgets'),'series',()=>({cats:capUmlBudgetChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.bud.chk',_L('UML / SysML v1 — contrôles des budgets'),'series',()=>({cats:capUmlBudgetChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
 }

@@ -242,9 +242,9 @@ function capSanteDashCatalog(add, LC){
   add(G,'sante.score',_L('Santé du modèle — score'),'pct',()=>{ const S=capSanteCompute(); return {v:S.score, num:S.score, den:100}; },_L('100 × e^(−Σ poids × lignes des contrôles ÷ éléments nommés)'));
   add(G,'sante.pts',_L('Santé du modèle — points à vérifier'),'n',()=>({n:capSanteCompute().points}));
   add(G,'sante.err',_L('Santé du modèle — points bloquants'),'n',()=>({n:capSanteCompute().bloquants}));
-  add(G,'sante.layer',_L('Santé du modèle — score par couche'),'series',()=>({cats:CAP_ANA_LAYERS.filter(l=>capSanteCompute().couches[l]).map(l=>({l, v:capSanteCompute().couches[l].score, c:LC(l)})), order:'natural'}));
+  add(G,'sante.layer',_L('Santé du modèle — score par couche'),'series',()=>({cats:CAP_ANA_LAYERS.filter(l=>capSanteCompute().couches[l]).map(l=>({l, v:capSanteCompute().couches[l].score, c:LC(l)})), order:'natural'}),'',{resume:'plage'});
   add(G,'sante.vue',_L('Santé du modèle — points à vérifier par vue'),'series',()=>({cats:Object.entries(capSanteCompute().parVue).map(([k,v])=>({l:(CAP_NAV_ITEMS.find(i=>i.k===k)||{}).l||k, v:v.points})).filter(c=>c.v)}));
-  add(G,'sante.hist',_L('Santé du modèle — historique des scores'),'series',()=>({cats:capSanteRecord().slice(-12).map(e=>({l:capSanteDate(e.date), v:e.score, c:capSanteNiveau(e.score).h})), order:'natural'}));
+  add(G,'sante.hist',_L('Santé du modèle — historique des scores'),'series',()=>({cats:capSanteRecord().slice(-12).map(e=>({l:capSanteDate(e.date), v:e.score, c:capSanteNiveau(e.score).h})), order:'natural'}),'',{resume:'dernier'});
 }
 
 // « Ouvrir ↗ » d'un contrôle (délégué : les lignes du tableau sont paginées)

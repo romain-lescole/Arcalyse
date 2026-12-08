@@ -265,10 +265,22 @@ interface Analysis {
    * of a path relation). Relation keys: Capella `CAP_LINK_SECTIONS` keys (`sc_sf`, `fe_fn`…), `req:el`, `req:req`,
    * `sy:<relation>` (SysML v2, UML / SysML v1), `own` (containment), `ref:<attribute>`, `ch:<id>` (path relations of the page). */
   matrix(definition?: string | MatrixDefinition): Promise<MatrixResult | { tabs: string[]; relations: Array<{ key: string; label: string; group: string; count: number }> }>;
+  /** 📐 Dashboard indicators: without argument, every indicator meaningful for the open model (key, group, label, kind,
+   * summary) and the dashboard pages; with a search text (`{ search: '150%' }`, hidden keywords included), the matching
+   * indicators; with an indicator key (`'mdl.desc'`), its value and detailed rows; with a page name, the values of its items. */
+  dashboard(arg?: string | { search: string }): Promise<DashboardList | DashboardIndicator | DashboardPage>;
   /** Names of the available analyses. */
   names(): string[];
 }
 
+/** One row of an indicator value: category (empty for a single number), value, percentage or not, detail (num / den…). */
+interface DashboardRow { category: string; value: number | string; percent: boolean; detail: string; }
+/** 📐 Indicator of the dashboard catalogue (`analysis.dashboard()`). */
+interface DashboardIndicator { key: string; group: string; label: string; kind: 'n' | 'pct' | 'series' | 'multi' | 'table'; summary: string; hasData?: boolean; rows?: DashboardRow[]; }
+/** 📐 Catalogue of indicators and dashboard pages. */
+interface DashboardList { indicators: DashboardIndicator[]; pages: string[]; }
+/** 📐 Dashboard page: one row per value of each item (title, indicator, category, value, unit, detail, target, level). */
+interface DashboardPage { page: string; columns: string[]; rows: Array<Array<string | number>>; }
 /** One axis of a ▦ matrix definition: element types, layers (Capella) or families (SysML / UML), scope (ids of containers). */
 interface MatrixAxis { types: string[]; layers?: string[]; scope?: string[]; directScope?: boolean; }
 /** ▦ Matrix definition given to `analysis.matrix()`. */

@@ -107,7 +107,8 @@ function capPalHtml(q){
     if(R.nDiags>R.diags.length) diags+=_L(`<div class="cap-nav-hint">… et ${R.nDiags-R.diags.length} autre(s) diagramme(s)</div>`);
   }
   const mx=typeof capMxPalHtml==='function'?capMxPalHtml(capPalNorm(q).trim()):'';   // onglets de ▦ Matrice (91)
-  return mx+(R.diagsFirst?diags+els:els+diags);
+  const dash=typeof capDashPalHtml==='function'?capDashPalHtml(q):'';   // 📐 indicateurs du tableau de bord (35)
+  return mx+(R.diagsFirst?diags+els:els+diags)+dash;
 }
 
 /** 🕘 Derniers éléments et diagrammes ouverts par la palette (menu ☰ sans requête ; '' si aucun).
@@ -127,6 +128,7 @@ function capPalRecentHtml(){
 function capPalOpen(kind, id){
   capNavClose();
   if(kind==='mx'){ capMxOuvrirOnglet(id); return; }   // onglet de ▦ Matrice (91)
+  if(kind==='dash'){ capDashOuvrirIndicateur(id); return; }   // 📐 indicateur du tableau de bord (35)
   _capPalRecent=[{kind,id}, ..._capPalRecent.filter(r=>!(r.kind===kind&&r.id===id))].slice(0,CAP_PAL_RECENT);
   if(kind==='diag'){ capDiagOpen(id); return; }
   if(typeof currentMode!=='undefined'&&currentMode!=='capella') capShowView(capCurrentView&&capCurrentView!=='home'?capCurrentView:'tree');   // depuis la Relation Map : vues Capella (panneau de détail)

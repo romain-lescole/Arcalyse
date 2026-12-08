@@ -273,7 +273,7 @@ function capUmlUcDetail(id){
 function capUmlUcDashCatalog(add){
   const G=_L('UML / SysML v1'), R=()=>capUmlCas(), T=()=>capUmlTracabilite();
   add(G,'uml.uc.n',_L('UML / SysML v1 — cas d\'utilisation'),'n',()=>({n:R().list.length, sub:_L(`${R().acteurs.length} acteur(s)`)}));
-  add(G,'uml.uc.chk',_L('UML / SysML v1 — contrôles des cas d\'utilisation'),'series',()=>({cats:capUmlUcChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.uc.chk',_L('UML / SysML v1 — contrôles des cas d\'utilisation'),'series',()=>({cats:capUmlUcChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
   add(G,'uml.tr.niv',_L('UML / SysML v1 — éléments tracés par niveau'),'series',()=>({order:'natural', cats:T().niveaux.map(n=>({l:n.l, v:n.n, c:n.c}))}));
-  add(G,'uml.tr.chk',_L('UML / SysML v1 — contrôles de la traçabilité par niveaux'),'series',()=>({cats:capUmlTrChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.tr.chk',_L('UML / SysML v1 — contrôles de la traçabilité par niveaux'),'series',()=>({cats:capUmlTrChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
 }

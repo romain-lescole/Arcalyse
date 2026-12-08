@@ -372,7 +372,7 @@ function capRenderUmlInteractions(box){
 function capUmlEiDashCatalog(add){
   const G=_L('UML / SysML v1'), R=()=>capUmlEtats(), Q=()=>capUmlInteractions();
   add(G,'uml.stm.n',_L('UML / SysML v1 — machines à états'),'n',()=>({n:R().machines.length, sub:_L(`${Object.values(R().etats).filter(s=>!s.pseudo).length} état(s) · ${R().transitions.length} transition(s)`)}));
-  add(G,'uml.stm.chk',_L('UML / SysML v1 — contrôles des machines à états'),'series',()=>({cats:capUmlStmChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.stm.chk',_L('UML / SysML v1 — contrôles des machines à états'),'series',()=>({cats:capUmlStmChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
   add(G,'uml.seq.n',_L('UML / SysML v1 — interactions'),'n',()=>({n:Q().list.length, sub:_L(`${Q().list.reduce((s,x)=>s+x.messages.length,0)} message(s)`)}));
-  add(G,'uml.seq.chk',_L('UML / SysML v1 — contrôles des interactions'),'series',()=>({cats:capUmlSeqChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.seq.chk',_L('UML / SysML v1 — contrôles des interactions'),'series',()=>({cats:capUmlSeqChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
 }

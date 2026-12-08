@@ -131,7 +131,8 @@ const CAP_SCR_ANALYSES={
   sysml:()=>typeof _capSysml!=='undefined'&&_capSysml.lecture?capScrNettoyer(Object.assign(_capSysml.lecture.json(), {vues:capSyVuesListe()})):null,   // 🧩 SysML v2 (87) : null pour un modèle Capella
   checks:vue=>capScrControles(vue==null?'':String(vue)),
   nameQuality:nom=>capScrNettoyer(capNameQuality(String(nom==null?'':nom))),
-  matrix:arg=>capScrNettoyer(capMxScr(arg)),   // ▦ Matrice (91) : onglet par son nom, ou définition {rows, columns, relations, direction, show}
+  matrix:arg=>capScrNettoyer(capMxScr(arg)),
+  dashboard:arg=>capScrNettoyer(capDashScr(arg)),   // 📐 indicateurs du tableau de bord (35) : liste, un indicateur par sa clé, ou une page par son nom   // ▦ Matrice (91) : onglet par son nom, ou définition {rows, columns, relations, direction, show}
   diagramsOf:el=>{ const id=el&&el.$id||String(el||''); return capScrDiagrammes().parElement[id]||[]; }
 };
 

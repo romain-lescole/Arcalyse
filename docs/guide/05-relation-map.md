@@ -63,6 +63,15 @@ Sous la 2ᵉ barre, une rangée d'onglets **Vue 1 · Vue 2 · ＋ ▾**. Chaque 
 
 <br clear="right">
 
+**Les préréglages en images** (modèle IFE). Un préréglage garde le **contexte** de la vue affichée : choisissez un élément qui porte ce genre de relations — un composant *découpé* pour 🧱 Structure, un composant qui a des **fonctions allouées** pour ƒ Fonctionnel, un composant **câblé** pour 🔌 Interfaces, une **capacité** ou une fonction réalisée pour 🧬 Traçabilité. Sur un contexte sans de telles relations, la vue ne montre que lui (la légende indique « Aucune relation affichée ») : changez de contexte ou passez à ⚡ Tout.
+
+<table>
+<tr><td width="50%"><b>🧱 Structure</b> — sous-fonctions de <i>Manage Audio and Video Diffusion</i> (LA)<br><img src="img/10-rm-preset-struct.png" alt="Préréglage Structure"></td>
+<td width="50%"><b>ƒ Fonctionnel</b> — fonctions réalisées par <i>Remote Control SW</i> (PA) et leurs échanges<br><img src="img/10-rm-preset-func.png" alt="Préréglage Fonctionnel"></td></tr>
+<tr><td><b>🔌 Interfaces</b> — <i>Private Video Display Unit</i> (PA) : déploiement, échanges de composants, liens physiques<br><img src="img/10-rm-preset-itf.png" alt="Préréglage Interfaces"></td>
+<td><b>🧬 Traçabilité</b> — capacité <i>Provide Access Management Control</i> : fonctions impliquées et fonctions qu'elles réalisent<br><img src="img/10-rm-preset-trace.png" alt="Préréglage Traçabilité"></td></tr>
+</table>
+
 **Gérer les onglets** : **clic** = afficher la vue · **double-clic** = renommer (un nom vidé redevient automatique : nom du contexte et couche, ex. « Cabin Terminal (LA) ») · **✕** = fermer · **glisser** un onglet = le déplacer. Un **⚠** signale que l'élément de contexte n'existe pas dans le modèle chargé.
 
 Les vues sont enregistrées dans la 💾 page HTML et dans le fichier ⚙ Interface et vues (partie « 🗺 Relation Map ») ; elles sont gardées quand on charge un autre modèle.

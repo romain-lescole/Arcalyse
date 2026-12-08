@@ -1447,6 +1447,8 @@
    "Catégories d'échanges": 2
   },
   "chk.var": null,
+  "cl.doc": null,
+  "cl.pct": null,
   "ct.chk": {
    "Contraintes sans expression": 121,
    "Contraintes sans élément contraint explicite": 25,
@@ -1512,6 +1514,10 @@
   "dg.layer": null,
   "dg.n": null,
   "dg.orph": null,
+  "diff.cat": null,
+  "diff.fam": null,
+  "diff.layer": null,
+  "diff.n": null,
   "dm.chk": {
    "Functional Exchanges sans Exchange Item": 111,
    "Exchange Items portés par aucun échange ni interface": 8
@@ -2127,6 +2133,23 @@
   "lib.by": null,
   "lib.n": 0,
   "lib.refs": 0,
+  "mdl.desc": {
+   "Fonctions": 53,
+   "Composants & acteurs": 16,
+   "Échanges": 1,
+   "Chaînes & scénarios": 0,
+   "Capacités & missions": 20,
+   "Modes & états": 0,
+   "Exigences": 1,
+   "Données & interfaces": 0
+  },
+  "mdl.descpct": {
+   "pct": 10,
+   "num": 156,
+   "den": 1522
+  },
+  "mdl.diag": null,
+  "mdl.horsdiag": null,
   "mdl.layer": {
    "OA": 33,
    "SA": 255,
@@ -2430,6 +2453,14 @@
    "den": 13
   },
   "rec.rpl": 13,
+  "rev.cat": null,
+  "rev.chk": null,
+  "rev.clos": null,
+  "rev.crit": null,
+  "rev.late": null,
+  "rev.n": null,
+  "rev.st": null,
+  "rev.who": null,
   "rq.at.Conformity": {
    "(non renseigné)": 147,
    "COMPLIANT": 1
@@ -2469,7 +2500,6 @@
    "num": 134,
    "den": 148
   },
-  "rq.diag": null,
   "rq.kind": {
    "AIDA requirements for RV&V": 117,
    "SystemFunctionalRequirement": 17,
@@ -2483,8 +2513,6 @@
    "PA": 116
   },
   "rq.n": 148,
-  "rq.rel": null,
-  "rq.spec": null,
   "sante.err": 46,
   "sante.layer": {
    "OA": 100,
@@ -2584,12 +2612,6 @@
    "den": 4608
   },
   "st.rev": 2,
-  "sy.diag": null,
-  "sy.fam": null,
-  "sy.n": 0,
-  "sy.rel": null,
-  "sy.type": null,
-  "sy.vues": null,
   "tr.dn.cap": {
    "OA→SA": 100,
    "SA→LA": 75
@@ -2749,40 +2771,6 @@
   "tr.up.state": {
    "SA→LA": 8
   },
-  "uml.act.chk": null,
-  "uml.act.n": 0,
-  "uml.act.porte": null,
-  "uml.blk.chk": null,
-  "uml.blk.flux": null,
-  "uml.blk.n": 0,
-  "uml.blk.ports": null,
-  "uml.bud.chk": null,
-  "uml.bud.n": 0,
-  "uml.diag": null,
-  "uml.ext": null,
-  "uml.fam": null,
-  "uml.icd.chk": null,
-  "uml.icd.n": 0,
-  "uml.n": 0,
-  "uml.par.chk": null,
-  "uml.par.n": 0,
-  "uml.rel": null,
-  "uml.req.chk": null,
-  "uml.req.n": 0,
-  "uml.req.sat": null,
-  "uml.req.ver": null,
-  "uml.seq.chk": null,
-  "uml.seq.n": 0,
-  "uml.soft.chk": null,
-  "uml.soft.n": 0,
-  "uml.stm.chk": null,
-  "uml.stm.n": 0,
-  "uml.tr.chk": null,
-  "uml.tr.niv": null,
-  "uml.type": null,
-  "uml.uc.chk": null,
-  "uml.uc.n": 0,
-  "uml.vues": null,
   "var.alloc": null,
   "var.els": null,
   "var.fe": null,

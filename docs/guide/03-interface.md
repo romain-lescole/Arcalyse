@@ -59,6 +59,7 @@ Dans chaque menu, l'icône **📌** à droite d'une vue l'**épingle** : elle de
 **🔍 Recherche** (champ de la barre, ou **Ctrl+K**) :
 
 - tapez quelques lettres, flèches ↑ ↓ pour choisir, **Entrée** pour ouvrir. La recherche trouve les **vues**, les **éléments du modèle** (nom, type, couche, identifiant ; le type et le chemin de l'élément sont rappelés, Entrée l'affiche dans le panneau de détail) et les **diagrammes** (du `.aird` chargé, du fichier UML / SysML v1, ou vues calculées SysML v2 : nom, sigle, couche ou famille ; Entrée l'ouvre dans 🔲 Diagrammes). Chaque vue trouvée rappelle son menu ; une vue sans données porte « (absent de ce modèle) ». La section la plus pertinente vient en tête ; 8 éléments et 5 diagrammes au plus sont proposés, précisez la recherche au besoin ;
+- elle trouve aussi les **📐 Indicateurs** du tableau de bord (6 au plus, les autres dans le catalogue), avec leur **valeur** sur le modèle ouvert ; ceux sans données passent en dernier, grisés et tient compte de **mots-clés cachés** (synonymes français et anglais, sigles, outils) : « 150% », « product line » ou « pure::variants » trouvent la vue 🎚 Variantes et ses indicateurs, « commentaires retard » l'indicateur des commentaires en retard. **Entrée** sur un indicateur ouvre le 📐 Tableau de bord en modification, l'indicateur placé en fin de page et choisi dans le panneau de gauche : **✔ Ajouter dans la grille** pour le garder ([§ 13.2](13-tableau-de-bord.md#132-catalogue-des-indicateurs)) ;
 - sans texte : **🕘 Derniers ouverts** (éléments et diagrammes ouverts par la recherche), puis **toutes les vues**, y compris celles du mode Complet, avec leurs **📌** : les **boutons directs** d'abord, puis chaque menu (🏗 Architecture, ✅ Vérifier, 💬 Revue & documents), familles et vues membres comprises ; la vue affichée est marquée ● ;
 - **↺ Rétablir la barre par défaut** (en bas de la liste) ; **Échap** referme la liste.
 
@@ -155,6 +156,28 @@ Le profil est enregistré avec la 💾 page, repris par 📄 Ouvrir un projet et
 <img src="img/01-historique-liste.png" alt="Historique de navigation (clic droit sur ◀)" width="300" align="right">
 
 Les boutons **◀ ▶** à droite de 🏠 Accueil (**Alt+←** / **Alt+→**, boutons latéraux de la souris) reviennent sur les étapes précédentes, comme dans un navigateur : vues ouvertes (analyses des menus 🏗 et ✅ comprises), éléments ouverts dans le panneau de détail, diagrammes ouverts. L'infobulle nomme l'étape visée. **Clic droit** sur ◀ ou ▶ : liste des étapes (la plus récente en haut, l'étape courante marquée ●), clic pour y aller directement. Ouvrir une nouvelle vue après un retour oublie les étapes « suivantes », comme dans un navigateur. L'historique est vidé à l'ouverture d'un autre modèle (une mise à jour 🔄 du même modèle le conserve).
+
+<br clear="right">
+
+## 3.8 📚 Préréglages : partir d'une vue toute prête
+
+Plusieurs vues proposent des **réglages tout prêts** : un clic suffit pour obtenir une matrice, un graphe, un rapport ou une check-list utile, que l'on ajuste ensuite si besoin. C'est souvent le chemin le plus court pour une première réponse.
+
+<img src="img/25-matrice-menu-prereglages.png" alt="📚 Préréglages de la ▦ Matrice" width="280" align="right">
+
+| Où | Préréglages | Pour quoi faire |
+|---|---|---|
+| **▦ Matrice › 📚 Préréglages ▾** | 26 pour Capella (allocations, déploiement, échanges, liens physiques, capacités, missions, chaînes, réalisations entre couches, exigences, ✨ composants via fonctions), 7 pour SysML v2, 7 pour UML / SysML v1, 1 pour ReqIF ; le premier qui a des données s'affiche à la première ouverture | Croiser deux familles d'éléments : qui réalise quoi, qui échange avec qui, ce qui n'est pas alloué ou pas tracé ([§ 25.2](25-matrice.md#252--préréglages--des-matrices-toutes-prêtes)). |
+| **🗺 Relation Map › ＋ ▾** (nouvel onglet) | 🧱 Structure · ƒ Fonctionnel · 🔌 Interfaces · 🧬 Traçabilité · ⚡ Tout | Ne garder dans le graphe que les relations d'un point de vue ([§ 5.2](05-relation-map.md#52-onglets-de-vues--créer-une-nouvelle-page-relation-map)). |
+| **⚖ Comparaison de versions › Préréglage** | 📰 Notes de version · 🔍 Revue · 🛠 Audit | Mettre le rapport des changements au bon niveau de détail ([§ 12.4](12-analyses.md#124--comparaison-de-versions), pas à pas [§ 21.2](21-pas-a-pas.md#212-préparer-les-notes-de-version-entre-deux-livraisons)). |
+| **☑ Check-lists & plans de revue › ☑ Nouvelle check-list** | ✔ Qualité du modèle · 🟦 Revue OA · 🟩 Revue SA · 🟨 Revue LA · 🟧 Revue PA (ou ☐ vide) | Démarrer une revue avec des points de contrôle déjà écrits ([§ 4.2](04-accueil.md#42--check-lists--plans-de-revue)). |
+| **📘 Rapports automatiques** | 📘 STS (deux plans) · 📗 DCS · 📘 SSS · 📗 SSDD ; pour SysML : SSS / SSDD à adapter | Produire un dossier structuré, rempli depuis le modèle ([§ 4.4](04-accueil.md#44--dossiers-de-relecture-et--rapports)). |
+| **📐 Tableau de bord** | Un tableau de bord d'exemple, créé au premier affichage | Voir d'emblée les indicateurs principaux ([chapitre 13](13-tableau-de-bord.md)). |
+| **📜 Scripts › exemples** | Fonctions sans description, non allouées, matrice d'allocation, statistiques, santé, traçabilité… | Partir d'un script qui marche ([§ 23.1](23-scripts.md#231-lancer-un-script)). |
+| **⚙ Préférences › niveau des menus** | Essentiel · Complet | Montrer les vues les plus utilisées ou toutes ([§ 3.4](#34--préférences)). |
+| **🎨 Thème** | Sombre · Clair · Office 2007 · Contraste | Choisir l'apparence ([chapitre 18](18-themes.md)). |
+
+Tous ces réglages se modifient ensuite librement, et ce que vous en faites (onglets de matrice ou de Relation Map, check-lists, dossiers) s'enregistre avec la 💾 page.
 
 <br clear="right">
 

@@ -298,7 +298,7 @@ function capRenderUmlLogiciel(box){
 function capUmlPlDashCatalog(add){
   const G=_L('UML / SysML v1'), P=()=>capUmlParametrique(), S=()=>capUmlLogiciel();
   add(G,'uml.par.n',_L('UML / SysML v1 — blocs de contrainte'),'n',()=>({n:P().blocs.length, sub:_L(`${P().usages.length} usage(s) · ${P().contraintes.length} contrainte(s)`)}));
-  add(G,'uml.par.chk',_L('UML / SysML v1 — contrôles de la paramétrique et des contraintes'),'series',()=>({cats:capUmlParChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.par.chk',_L('UML / SysML v1 — contrôles de la paramétrique et des contraintes'),'series',()=>({cats:capUmlParChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
   add(G,'uml.soft.n',_L('UML / SysML v1 — classes et interfaces UML'),'n',()=>({n:S().classes.length, sub:_L(`${S().paquetages.length} paquetage(s) · ${S().cyclesP.length} cycle(s)`)}));
-  add(G,'uml.soft.chk',_L('UML / SysML v1 — contrôles des paquetages et classes'),'series',()=>({cats:capUmlSoftChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.soft.chk',_L('UML / SysML v1 — contrôles des paquetages et classes'),'series',()=>({cats:capUmlSoftChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
 }

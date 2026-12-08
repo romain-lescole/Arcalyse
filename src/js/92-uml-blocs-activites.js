@@ -1032,8 +1032,8 @@ function capUmlBlkDashCatalog(add){
   add(G,'uml.blk.n',_L('UML / SysML v1 — blocs à ports'),'n',()=>({n:S().nodes.length, sub:_L(`${Object.keys(S().ports).length} port(s) · ${S().links.length} connecteur(s)`)}));
   add(G,'uml.blk.ports',_L('UML / SysML v1 — ports reliés à un connecteur'),'pct',()=>capDashPct(S().nodes.flatMap(n=>n.ports),p=>(S().portLinks[p.id]||[]).length),_L('Ports des blocs reliés par au moins un connecteur'));
   add(G,'uml.blk.flux',_L('UML / SysML v1 — connecteurs portant un ItemFlow'),'pct',()=>S().flows.length?capDashPct(S().links,l=>l.flows.length):null);
-  add(G,'uml.blk.chk',_L('UML / SysML v1 — contrôles des blocs'),'series',()=>({cats:capUmlBlkChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.blk.chk',_L('UML / SysML v1 — contrôles des blocs'),'series',()=>({cats:capUmlBlkChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
   add(G,'uml.act.n',_L('UML / SysML v1 — actions des activités'),'n',()=>({n:A().nodes.filter(n=>n.kind!=='bord').length, sub:_L(`${A().groups.length} activité(s) · ${A().links.length} flux`)}));
   add(G,'uml.act.porte',_L('UML / SysML v1 — actions portées par un bloc'),'pct',()=>capDashPct(A().nodes.filter(n=>n.kind!=='bord'),n=>n.att.length||n.ctxB),_L('Partition, «allocate» ou bloc dont l\'activité est le comportement'));
-  add(G,'uml.act.chk',_L('UML / SysML v1 — contrôles des activités'),'series',()=>({cats:capUmlActChecks().map(s=>({l:s.title, v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(G,'uml.act.chk',_L('UML / SysML v1 — contrôles des activités'),'series',()=>({cats:capUmlActChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
 }

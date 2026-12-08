@@ -1,0 +1,1160 @@
+{
+ "modele": {
+  "elements": 189,
+  "parCouche": {
+   "Shared": 189
+  },
+  "parType": {
+   "Block": 11,
+   "Connector": 1,
+   "ConnectorEnd": 2,
+   "Constraint": 4,
+   "ElementPropertyVariationPoint": 1,
+   "ElementValueSpecification": 2,
+   "Enumeration": 3,
+   "EnumerationLiteral": 8,
+   "ExistenceVariationPoint": 9,
+   "FeatureGroup": 2,
+   "FeatureImpact": 12,
+   "Generalization": 2,
+   "InstanceSpecification": 13,
+   "InstanceValue": 18,
+   "LiteralBoolean": 13,
+   "LiteralInteger": 5,
+   "Model": 1,
+   "OpaqueExpression": 17,
+   "Package": 4,
+   "PartProperty": 10,
+   "PrimitivePropertyVariationPoint": 3,
+   "RootFeatureGroup": 2,
+   "Slot": 34,
+   "ValueProperty": 11,
+   "XMI": 1
+  }
+ },
+ "relations": {},
+ "chaines": {
+  "nombre": 0,
+  "parType": {},
+  "parCouche": {},
+  "noeuds": 0,
+  "aretes": 0,
+  "vides": 0
+ },
+ "fonctions": {
+  "nombre": 0,
+  "parCouche": {},
+  "feuilles": 0,
+  "allouees": 0,
+  "parAllocation": {},
+  "realisees": 0,
+  "avecDescription": 0
+ },
+ "qualiteNoms": {
+  "langues": {},
+  "defauts": {}
+ },
+ "tracabilite": [],
+ "functionalExchange": {
+  "echanges": 0,
+  "parCouche": {},
+  "fonctions": 0
+ },
+ "composants": {
+  "composants": 0,
+  "parCouche": {},
+  "acteurs": 0,
+  "ports": 0,
+  "liens": 0
+ },
+ "componentExchange": {
+  "nombre": 0,
+  "parCouche": {},
+  "parSens": {},
+  "incoherents": 0,
+  "avecFe": 0,
+  "avecPl": 0
+ },
+ "behaviorExchange": {
+  "nombre": 0
+ },
+ "physicalLink": {
+  "nombre": 0,
+  "avecCe": 0,
+  "ces": 0
+ },
+ "ports": {
+  "fp": 0,
+  "cp": 0,
+  "pp": 0,
+  "fe": 0,
+  "ce": 0,
+  "pl": 0,
+  "feVersCe": 0,
+  "ceVersPl": 0
+ },
+ "scenarios": {
+  "nombre": 0,
+  "parCouche": {},
+  "parType": {},
+  "messages": 0
+ },
+ "capacites": {
+  "nombre": 0,
+  "parCouche": {},
+  "avecFonctions": 0,
+  "avecChaines": 0,
+  "avecScenarios": 0
+ },
+ "etats": {
+  "machines": 0,
+  "etats": 0,
+  "transitions": 0
+ },
+ "exigences": {
+  "nombre": 0,
+  "parSource": {},
+  "parType": {},
+  "elementsLies": 0
+ },
+ "pvmt": {
+  "definitions": 0,
+  "valeurs": 0,
+  "elementsValues": 0
+ },
+ "donnees": {
+  "exchangeItems": 0,
+  "interfaces": 0,
+  "types": 3,
+  "fes": 0,
+  "ces": 0
+ },
+ "liensCouches": {
+  "fn": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "comp": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "fe": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "ce": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "pl": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "port": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "cap": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "chain": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "scen": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "state": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  },
+  "data": {
+   "noeuds": 0,
+   "aretes": 0,
+   "tronque": false
+  }
+ },
+ "statutRevue": {
+  "elements": 0,
+  "avecStatut": 0,
+  "avecCommentaire": 0,
+  "litteraux": [],
+  "parStatut": {},
+  "parClasse": {}
+ },
+ "categoriesEchanges": {
+  "categories": 0,
+  "parNature": {},
+  "parCouche": {},
+  "echangesCategorises": 0,
+  "introuvables": 0
+ },
+ "deploiement": {
+  "noeuds": 0,
+  "comportements": 0,
+  "deployes": 0,
+  "cis": 0,
+  "ciKinds": {},
+  "ceNonRelies": 0
+ },
+ "recRpl": {
+  "recs": 0,
+  "rpls": 0,
+  "elements": 0,
+  "conformes": 0,
+  "ecarts": []
+ },
+ "bibliotheques": {
+  "references": 0,
+  "bibliotheques": 0,
+  "declarees": 0
+ },
+ "sysml": {
+  "elements": 189,
+  "parType": {
+   "Block": 11,
+   "Connector": 1,
+   "ConnectorEnd": 2,
+   "Constraint": 4,
+   "ElementPropertyVariationPoint": 1,
+   "ElementValueSpecification": 2,
+   "Enumeration": 3,
+   "EnumerationLiteral": 8,
+   "ExistenceVariationPoint": 9,
+   "FeatureGroup": 2,
+   "FeatureImpact": 12,
+   "Generalization": 2,
+   "InstanceSpecification": 13,
+   "InstanceValue": 18,
+   "LiteralBoolean": 13,
+   "LiteralInteger": 5,
+   "Model": 1,
+   "OpaqueExpression": 17,
+   "Package": 4,
+   "PartProperty": 10,
+   "PrimitivePropertyVariationPoint": 3,
+   "RootFeatureGroup": 2,
+   "Slot": 34,
+   "ValueProperty": 11,
+   "XMI": 1
+  },
+  "parFamille": {
+   "ORG": 72,
+   "STR": 117
+  },
+  "techniques": 70,
+  "liaisons": {
+   "composition": 10,
+   "connecteur": 1,
+   "contrainte": 15,
+   "dependance": 12,
+   "generalisation": 2,
+   "instance": 13,
+   "typage": 13
+  },
+  "diagnostics": {},
+  "fichiers": 1,
+  "xml": {
+   "elements": 189,
+   "references": 134
+  },
+  "relationMap": {
+   "sysml:composition": 10,
+   "sysml:connecteur": 1,
+   "sysml:contrainte": 15,
+   "sysml:dependance": 12,
+   "sysml:generalisation": 2,
+   "sysml:instance": 13,
+   "sysml:typage": 13
+  },
+  "vuesVides": [
+   "ana:caps",
+   "ana:cats",
+   "ana:cts",
+   "ana:data",
+   "ana:deploy",
+   "ana:libs",
+   "ana:pvmt",
+   "ana:rec",
+   "ana:reqif",
+   "ana:reqs",
+   "ana:states",
+   "ana:status",
+   "ana:sysml",
+   "ana:trace",
+   "ana:umlact",
+   "ana:umlbudget",
+   "ana:umlicd",
+   "ana:umlreq",
+   "ana:umlseq",
+   "ana:umlstm",
+   "ana:umltrace",
+   "ana:umlucs",
+   "ana:xlay",
+   "cblk",
+   "chains",
+   "compex",
+   "csys",
+   "fex",
+   "functions",
+   "oav",
+   "physlink",
+   "ports",
+   "scen"
+  ],
+  "vues": {}
+ },
+ "matrice": {
+  "uml-blk": {
+   "lignes": 11,
+   "colonnes": 11,
+   "cellules": 20,
+   "liens": 10,
+   "lignesSansRelation": 0,
+   "colonnesSansRelation": 0
+  },
+  "uml-typ": {
+   "lignes": 21,
+   "colonnes": 16,
+   "cellules": 13,
+   "liens": 13,
+   "lignesSansRelation": 8,
+   "colonnesSansRelation": 3
+  },
+  "ch-bloc-parts": {
+   "lignes": 11,
+   "colonnes": 11,
+   "cellules": 8,
+   "liens": 8,
+   "lignesSansRelation": 10,
+   "colonnesSansRelation": 3
+  }
+ },
+ "umlBlocs": {
+  "blocs": 11,
+  "parType": {
+   "Block": 11
+  },
+  "ports": 0,
+  "parOrientation": {},
+  "connecteurs": 1,
+  "parStereotype": {
+   "Connector": 1
+  },
+  "parSens": {
+   "unset": 1
+  },
+  "delegations": 0,
+  "itemFlows": 0,
+  "itemFlowsDeduits": 0,
+  "allocations": 0,
+  "contextes": 1,
+  "parts": 8
+ },
+ "umlActivites": {
+  "actions": 0,
+  "parGenre": {},
+  "parPorteur": {},
+  "pins": 0,
+  "liens": 0,
+  "parNature": {},
+  "traversees": 0,
+  "activites": 0,
+  "signaux": {}
+ },
+ "umlExigences": {
+  "exigences": 0,
+  "feuilles": 0,
+  "parStereotype": {},
+  "satisfaites": {},
+  "verifiees": {},
+  "relations": {},
+  "tests": 0,
+  "malOrientees": 0
+ },
+ "umlEtats": {
+  "machines": 0,
+  "etats": 0,
+  "parNature": {},
+  "transitions": 0,
+  "atteints": 0,
+  "declencheurs": {},
+  "gardes": 0,
+  "signauxEmis": 0
+ },
+ "umlInteractions": {
+  "interactions": 0,
+  "lignesDeVie": 0,
+  "messages": 0,
+  "parNature": {},
+  "signatures": {}
+ },
+ "umlCas": {
+  "cas": 0,
+  "acteurs": 0,
+  "associations": 0,
+  "inclusions": 0,
+  "extensions": 0,
+  "avecSujet": 0,
+  "avecComportement": 0
+ },
+ "umlTracabilite": {
+  "elements": 0,
+  "parNiveau": {},
+  "liens": 0,
+  "parRelation": {},
+  "versLeHaut": 0,
+  "versLeBas": 0
+ },
+ "umlInterfaces": {
+  "interfaces": 0,
+  "flux": 0,
+  "operations": 0,
+  "ports": 0,
+  "icd": 0,
+  "incompatibles": 0
+ },
+ "umlParametrique": {
+  "blocs": 0,
+  "equations": 0,
+  "parametres": 0,
+  "usages": 0,
+  "liaisons": 0,
+  "contraintes": 17
+ },
+ "umlLogiciel": {
+  "classes": 3,
+  "parNature": {
+   "Enumeration": 3
+  },
+  "paquetages": {
+   "Ligne de produits": {
+    "ca": 0,
+    "ce": 0,
+    "I": 0,
+    "A": 0
+   }
+  },
+  "cyclesPaquetages": 0,
+  "cyclesHeritage": 0,
+  "noeuds": 0,
+  "artefacts": 0
+ },
+ "umlBudgets": {},
+ "variantes": {
+  "source": "mbple",
+  "sources": [
+   "mbple"
+  ],
+  "criteres": [
+   "Antivol",
+   "Couleur = Bleu",
+   "Couleur = Noir",
+   "Couleur = Rouge",
+   "Eclairage",
+   "Electrique",
+   "Moteur = Moyeu",
+   "Moteur = Pedalier",
+   "PorteBagage",
+   "Taille = L",
+   "Taille = M",
+   "Taille = S"
+  ],
+  "marques": 7,
+  "elements": 29,
+  "variables": 7,
+  "variantes": {
+   "Ville": {
+    "presents": 24,
+    "propres": 2,
+    "absents": [
+     "alimentation",
+     "antivol",
+     "batterie",
+     "bequille",
+     "moteur"
+    ]
+   },
+   "VTT": {
+    "presents": 23,
+    "propres": 1,
+    "absents": [
+     "alimentation",
+     "antivol",
+     "batterie",
+     "moteur",
+     "phare",
+     "porteBagage"
+    ]
+   },
+   "Ville electrique": {
+    "presents": 24,
+    "propres": 2,
+    "absents": [
+     "alimentation",
+     "antivol",
+     "bequille",
+     "phare",
+     "porteBagage"
+    ]
+   },
+   "Cargo": {
+    "presents": 27,
+    "propres": 5,
+    "absents": [
+     "antivol",
+     "porteBagage"
+    ]
+   },
+   "Pack securite": {
+    "presents": 23,
+    "propres": 1,
+    "absents": [
+     "alimentation",
+     "batterie",
+     "bequille",
+     "moteur",
+     "phare",
+     "porteBagage"
+    ]
+   }
+  },
+  "controles": {
+   "Éléments retenus par aucune variante": 0,
+   "Allocation perdue dans une variante": 0,
+   "Réalisation perdue dans une variante": 0,
+   "Référence de variabilité introuvable": 0,
+   "Restriction illisible": 1,
+   "Restriction citant une caractéristique inconnue": 0,
+   "Marque sans effet (conteneur absent)": 0,
+   "Critères sans élément": 0,
+   "Critères retenus par aucune variante": 1,
+   "Variante sans critère": 0,
+   "Variantes identiques": 0,
+   "Identifiants pure::variants hors du modèle": 0,
+   "Point de variation : condition illisible": 1,
+   "Configuration qui viole une contrainte du modèle de caractéristiques": 2,
+   "Choix retenu par aucune configuration": 1,
+   "Point de variation sans élément": 1,
+   "Point de variation sans caractéristique": 1
+  },
+  "mbple": {
+   "caracteristiques": {
+    "Velo PL.Cadre": "groupe",
+    "Velo PL.Equipement": "groupe",
+    "Velo PL.Electrique": "bool",
+    "Velo PL.Vitesses": "num",
+    "Cadre.Taille": "enum : S | M | L",
+    "Cadre.Couleur": "enum : Rouge | Noir | Bleu",
+    "Equipement.Eclairage": "bool",
+    "Equipement.PorteBagage": "bool",
+    "Equipement.Moteur": "enum : Moyeu | Pedalier",
+    "Accessoires PL.Antivol": "bool"
+   },
+   "configurations": {
+    "Ville": {
+     "racine": "Velo PL",
+     "choix": [
+      "Couleur = Rouge",
+      "Eclairage",
+      "PorteBagage",
+      "Taille = M"
+     ]
+    },
+    "VTT": {
+     "racine": "Velo PL",
+     "choix": [
+      "Couleur = Noir",
+      "Taille = L"
+     ]
+    },
+    "Ville electrique": {
+     "racine": "Velo PL",
+     "choix": [
+      "Couleur = Bleu",
+      "Electrique",
+      "Moteur = Moyeu",
+      "PorteBagage",
+      "Taille = M"
+     ]
+    },
+    "Cargo": {
+     "racine": "Velo PL",
+     "choix": [
+      "Couleur = Noir",
+      "Eclairage",
+      "Electrique",
+      "Moteur = Pedalier",
+      "PorteBagage",
+      "Taille = L"
+     ]
+    },
+    "Pack securite": {
+     "racine": "Accessoires PL",
+     "choix": [
+      "Antivol"
+     ]
+    }
+   },
+   "points": {
+    "Existence_moteur": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Electrique"
+     ],
+     "condition": "Electrique",
+     "valeurs": {
+      "Ville": "✖",
+      "VTT": "✖",
+      "Ville electrique": "✔",
+      "Cargo": "✔",
+      "Pack securite": "✖"
+     }
+    },
+    "Existence_batterie": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Electrique"
+     ],
+     "condition": "Electrique",
+     "valeurs": {
+      "Ville": "✖",
+      "VTT": "✖",
+      "Ville electrique": "✔",
+      "Cargo": "✔",
+      "Pack securite": "✖"
+     }
+    },
+    "Existence_phare": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Eclairage"
+     ],
+     "condition": "Eclairage",
+     "valeurs": {
+      "Ville": "✔",
+      "VTT": "✖",
+      "Ville electrique": "✖",
+      "Cargo": "✔",
+      "Pack securite": "✖"
+     }
+    },
+    "Existence_porteBagage": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "PorteBagage"
+     ],
+     "condition": "PorteBagage",
+     "valeurs": {
+      "Ville": "✔",
+      "VTT": "✖",
+      "Ville electrique": "✔",
+      "Cargo": "✔",
+      "Pack securite": "✖"
+     }
+    },
+    "Existence_porteBagage_musculaire": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Electrique"
+     ],
+     "condition": "¬Electrique",
+     "valeurs": {
+      "Ville": "✔",
+      "VTT": "✔",
+      "Ville electrique": "✖",
+      "Cargo": "✖",
+      "Pack securite": "✔"
+     }
+    },
+    "Existence_gardeBoue": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Vitesses"
+     ],
+     "condition": "condition non déduite (caractéristiques non booléennes)",
+     "valeurs": {
+      "Ville": "?",
+      "VTT": "?",
+      "Ville electrique": "?",
+      "Cargo": "?",
+      "Pack securite": "?"
+     }
+    },
+    "Existence_bequille": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Taille"
+     ],
+     "condition": "Taille = L",
+     "valeurs": {
+      "Ville": "✖",
+      "VTT": "✔",
+      "Ville electrique": "✖",
+      "Cargo": "✔",
+      "Pack securite": "✖"
+     }
+    },
+    "Existence_decor_bleu": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 0,
+     "impacts": [
+      "Couleur"
+     ],
+     "condition": "Couleur = Bleu",
+     "valeurs": {
+      "Ville": "✖",
+      "VTT": "✖",
+      "Ville electrique": "✔",
+      "Cargo": "✖",
+      "Pack securite": "✖"
+     }
+    },
+    "Existence_antivol": {
+     "genre": "ExistenceVariationPoint",
+     "elements": 1,
+     "impacts": [],
+     "condition": "Antivol",
+     "valeurs": {
+      "Ville": "✖",
+      "VTT": "✖",
+      "Ville electrique": "✖",
+      "Cargo": "✖",
+      "Pack securite": "✔"
+     }
+    },
+    "PrimitiveProperty_vitesses": {
+     "genre": "PrimitivePropertyVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Vitesses"
+     ],
+     "valeurs": {
+      "Ville": "7",
+      "VTT": "12",
+      "Ville electrique": "8",
+      "Cargo": "—",
+      "Pack securite": "—"
+     }
+    },
+    "PrimitiveProperty_couleur": {
+     "genre": "PrimitivePropertyVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Couleur"
+     ],
+     "valeurs": {
+      "Ville": "Rouge",
+      "VTT": "Noir",
+      "Ville electrique": "Bleu",
+      "Cargo": "Noir",
+      "Pack securite": "—"
+     }
+    },
+    "PrimitiveProperty_categorie": {
+     "genre": "PrimitivePropertyVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Electrique"
+     ],
+     "valeurs": {
+      "Ville": "Musculaire",
+      "VTT": "Musculaire",
+      "Ville electrique": "VAE",
+      "Cargo": "VAE",
+      "Pack securite": "Musculaire"
+     }
+    },
+    "ElementProperty_moteur": {
+     "genre": "ElementPropertyVariationPoint",
+     "elements": 1,
+     "impacts": [
+      "Moteur"
+     ],
+     "valeurs": {
+      "Ville": "—",
+      "VTT": "—",
+      "Ville electrique": "Moyeu",
+      "Cargo": "Pedalier",
+      "Pack securite": "—"
+     }
+    }
+   },
+   "contraintes": {
+    "VitessesMax": {
+     "Ville": true,
+     "VTT": false,
+     "Ville electrique": true,
+     "Cargo": "?",
+     "Pack securite": "—"
+    },
+    "ElectriqueEclaire": {
+     "Ville": true,
+     "VTT": true,
+     "Ville electrique": false,
+     "Cargo": true,
+     "Pack securite": "—"
+    },
+    "BagageRenforce": {
+     "Ville": "?",
+     "VTT": "?",
+     "Ville electrique": "?",
+     "Cargo": "?",
+     "Pack securite": "—"
+    },
+    "AntivolObligatoire": {
+     "Ville": "—",
+     "VTT": "—",
+     "Ville electrique": "—",
+     "Cargo": "—",
+     "Pack securite": true
+    }
+   }
+  }
+ },
+ "sante": {
+  "score": 84,
+  "points": 18,
+  "bloquants": 4,
+  "info": 12,
+  "pop": 152,
+  "nChecks": 41,
+  "nOk": 31,
+  "couches": {}
+ },
+ "controles": {
+  "fonctions": {
+   "Noms ne commençant pas par un verbe": 0,
+   "Verbes peu précis en tête du nom": 0,
+   "Présentation des noms": 0,
+   "Noms trop longs ou d'un seul mot": 0,
+   "Langue minoritaire dans la couche": 0,
+   "Fonctions sans description": 0,
+   "Descriptions trop courtes ou identiques au nom": 0,
+   "Marqueurs de travail en cours (TODO, TBD, NOT DONE…)": 0,
+   "Noms en double dans une même couche": 0,
+   "Fonctions feuilles non allouées": 0,
+   "Fonctions allouées à plusieurs composants": 0,
+   "Fonctions mères allouées": 0,
+   "Fonctions feuilles sans aucun échange": 0,
+   "Échanges portés par des fonctions mères": 0,
+   "Ports de fonction sans échange": 0,
+   "Fonctions feuilles non réalisées à la couche inférieure": 0,
+   "Fonctions feuilles ne réalisant rien à la couche supérieure": 0
+  },
+  "functionalExchange": {
+   "Ports de fonction orphelins (sans échange)": 0,
+   "Échanges sans Exchange Item": 0,
+   "Fonctions feuilles sans aucun échange": 0,
+   "Fonctions mères portant des ports": 0
+  },
+  "composants": {
+   "Ports de composant orphelins (sans Component Exchange)": 0,
+   "Ports connectés sans orientation (UNSET)": 0,
+   "Échanges aux orientations incohérentes": 0,
+   "Composants feuilles sans port": 0,
+   "Composants feuilles sans fonction allouée": 0
+  },
+  "scenarios": {
+   "Scénarios vides (aucun message)": 0,
+   "Messages sans échange": 0,
+   "Lignes de vie sans élément représenté": 0,
+   "Scénarios hors capacité": 0,
+   "Références vers un scénario introuvable": 0
+  },
+  "sysml": {},
+  "uml": {
+   "Incohérences UML / SysML v1": 0,
+   "Points à vérifier UML / SysML v1": 0,
+   "Écarts de forme à la norme UML / SysML v1": 0,
+   "Références vers d'autres fichiers non lus": 0
+  },
+  "exigences": {},
+  "pvmt": {},
+  "donnees": {
+   "Exchange Items portés par aucun échange ni interface": 0,
+   "Exchange Items sans élément (contenu non décrit)": 0,
+   "Functional Exchanges sans Exchange Item": 0,
+   "Interfaces sans Exchange Item alloué": 0,
+   "Interfaces ni fournies, ni requises, ni utilisées": 0,
+   "Exchange Items d'un FE absents des interfaces des ports du CE porteur": 0,
+   "Classes et types de données jamais utilisés": 3
+  },
+  "contraintes": {
+   "Contraintes vides (ni nom ni expression)": 0,
+   "Contraintes sans expression": 4,
+   "Expressions citant un élément introuvable": 0,
+   "Contraintes sans élément contraint explicite": 4,
+   "Contraintes en double sur un même élément": 0
+  },
+  "statutRevue": {
+   "Éléments à retravailler": 0,
+   "Éléments en attente de revue": 0,
+   "Brouillons dans une couche majoritairement validée": 0,
+   "Commentaire de revue Capella sans statut": 0,
+   "À retravailler sans commentaire dans 💬 Revue": 0,
+   "Statut référencé introuvable": 0
+  },
+  "chaines": {
+   "Chaînes vides": 0,
+   "Chaînes discontinues": 0,
+   "Implications vers un élément introuvable": 0,
+   "Échanges dont une extrémité n'est pas dans la chaîne": 0,
+   "Références vers une chaîne introuvable": 0,
+   "Références de chaînes cycliques": 0,
+   "Chaînes non réalisées à la couche inférieure": 0,
+   "Chaînes ne réalisant rien à la couche supérieure": 0,
+   "Chaînes hors capacité": 0,
+   "Chaînes sans description": 0,
+   "Chaînes en double": 0,
+   "Étapes portées par des fonctions non allouées": 0,
+   "Liens d'un chemin physique ne reliant pas ses composants voisins": 0,
+   "Composants isolés dans un chemin physique": 0
+  },
+  "categories": {
+   "Échanges sans catégorie": 0,
+   "Catégories vides": 0,
+   "Catégories référençant un échange introuvable": 0,
+   "Catégories en double": 0,
+   "Échanges dans plusieurs catégories": 0
+  },
+  "bibliotheques": {
+   "Références vers une bibliothèque non chargée": 0,
+   "Références introuvables dans une bibliothèque chargée": 0,
+   "Bibliothèques déclarées sans référence": 0,
+   "Références vers une bibliothèque non déclarée": 0
+  },
+  "recRpl": {
+   "Répliques incomplètes": 0,
+   "Répliques enrichies": 0,
+   "Types différents entre REC et réplique": 0,
+   "Noms de réplique hors règle REC + suffixe": 0,
+   "Liens de catalogue vers un élément introuvable": 0,
+   "Répliques dont le REC est introuvable": 0,
+   "REC sans réplique": 0,
+   "REC en double": 0,
+   "Éléments appartenant à plusieurs répliques": 0
+  },
+  "deploiement": {
+   "Comportements non déployés": 0,
+   "Nœuds sans comportement déployé": 0,
+   "Échanges entre comportements sans lien physique entre leurs nœuds": 0,
+   "Comportements déployés sur plusieurs nœuds": 0,
+   "Nœuds physiques non réalisés par un Configuration Item": 0,
+   "Configuration Items vides": 0,
+   "Réalisations EPBS vers un élément introuvable": 0,
+   "Éléments réalisés par plusieurs Configuration Items": 0,
+   "Configuration Items sans nature": 0
+  },
+  "etats": {
+   "noInit": 0,
+   "unreach": 0,
+   "deadEnd": 0,
+   "noTrig": 0
+  },
+  "umlBlocs": {
+   "Ports sans connecteur": 0,
+   "Ports sans type": 0,
+   "Connecteurs aux sens incompatibles": 0,
+   "Flux (ItemFlow) contraires au sens des ports": 0,
+   "Blocs feuilles sans port": 8
+  },
+  "umlActivites": {},
+  "umlExigences": {},
+  "umlEtats": {},
+  "umlInteractions": {},
+  "umlCas": {},
+  "umlTracabilite": {},
+  "umlInterfaces": {},
+  "umlBudgets": {},
+  "umlParametrique": {
+   "Paramètres non liés": 0,
+   "Liaisons entre types ou unités différents": 0,
+   "Blocs de contrainte sans équation": 0,
+   "Blocs de contrainte inutilisés": 0,
+   "Équations citant un nom qui n'est pas un paramètre": 0,
+   "Contraintes sans texte": 13,
+   "Contraintes sans élément contraint": 1
+  },
+  "umlLogiciel": {
+   "Cycles de dépendances entre paquetages": 0,
+   "Cycles d'héritage": 0,
+   "Interfaces requises que personne ne fournit": 0,
+   "Interfaces inutilisées": 0,
+   "Classes abstraites sans sous-classe": 0,
+   "Opérations abstraites dans une classe concrète": 0,
+   "Héritage profond": 0,
+   "Classes fortement couplées": 0
+  }
+ },
+ "tableauDeBord": {
+  "chk.var": {
+   "Éléments retenus par aucune variante": 0,
+   "Allocation perdue dans une variante": 0,
+   "Réalisation perdue dans une variante": 0,
+   "Référence de variabilité introuvable": 0,
+   "Restriction illisible": 1,
+   "Restriction citant une caractéristique inconnue": 0,
+   "Variante sans critère": 0,
+   "Point de variation : condition illisible": 1,
+   "Configuration qui viole une contrainte du modèle de caractéristiques": 2,
+   "Point de variation sans élément": 1
+  },
+  "cl.doc": null,
+  "cl.pct": null,
+  "diff.cat": null,
+  "diff.fam": null,
+  "diff.layer": null,
+  "diff.n": null,
+  "mdl.desc": {
+   "Structure": 0,
+   "Organisation": 0
+  },
+  "mdl.descpct": {
+   "pct": 0,
+   "num": 0,
+   "den": 73
+  },
+  "mdl.diag": null,
+  "mdl.horsdiag": null,
+  "mdl.n": 189,
+  "mdl.types": {
+   "Slot": 34,
+   "Instance Value": 18,
+   "Opaque Expression": 17,
+   "Instance Specification": 13,
+   "Literal Boolean": 13,
+   "Feature Impact": 12,
+   "Value Property": 11,
+   "Block": 11,
+   "Part Property": 10,
+   "Existence Variation Point": 9,
+   "Enumeration Literal": 8,
+   "Literal Integer": 5,
+   "Package": 4,
+   "Constraint": 4,
+   "Enumeration": 3,
+   "Primitive Property Variation Point": 3,
+   "Root Feature Group": 2,
+   "Feature Group": 2,
+   "Connector End": 2,
+   "Element Value Specification": 2,
+   "Generalization": 2,
+   "XMI": 1,
+   "Model": 1,
+   "Connector": 1,
+   "Element Property Variation Point": 1
+  },
+  "rev.cat": null,
+  "rev.chk": null,
+  "rev.clos": null,
+  "rev.crit": null,
+  "rev.late": null,
+  "rev.n": null,
+  "rev.st": null,
+  "rev.who": null,
+  "sante.err": 4,
+  "sante.layer": null,
+  "sante.pts": 18,
+  "sante.score": {
+   "pct": 84,
+   "num": 84,
+   "den": 100
+  },
+  "sante.vue": {
+   "🎚 Variantes (150 %)": 5,
+   "🔒 Paramétrique & contraintes": 13
+  },
+  "uml.act.chk": null,
+  "uml.act.n": 0,
+  "uml.act.porte": null,
+  "uml.blk.chk": {
+   "Blocs feuilles sans port": 8
+  },
+  "uml.blk.flux": null,
+  "uml.blk.n": 11,
+  "uml.blk.ports": null,
+  "uml.bud.chk": null,
+  "uml.bud.n": 0,
+  "uml.diag": null,
+  "uml.ext": null,
+  "uml.fam": {
+   "Organisation": 71,
+   "Structure": 117
+  },
+  "uml.icd.chk": null,
+  "uml.icd.n": 0,
+  "uml.n": 188,
+  "uml.par.chk": {
+   "Contraintes sans texte": 13,
+   "Contraintes sans élément contraint": 1
+  },
+  "uml.par.n": 0,
+  "uml.rel": {
+   "Contraint": 15,
+   "Typé par": 13,
+   "Instance de": 13,
+   "Dépend de": 12,
+   "Contient (propriété partie)": 10,
+   "Spécialise (généralisation)": 2,
+   "Connecté à": 1
+  },
+  "uml.req.chk": null,
+  "uml.req.n": 0,
+  "uml.req.sat": null,
+  "uml.req.ver": null,
+  "uml.seq.chk": null,
+  "uml.seq.n": 0,
+  "uml.soft.chk": null,
+  "uml.soft.n": 3,
+  "uml.stm.chk": null,
+  "uml.stm.n": 0,
+  "uml.tr.chk": null,
+  "uml.tr.niv": null,
+  "uml.type": {
+   "Slot": 34,
+   "InstanceSpecification": 13,
+   "ValueProperty": 11,
+   "Block": 11,
+   "PartProperty": 10,
+   "ExistenceVariationPoint": 9,
+   "EnumerationLiteral": 8,
+   "Package": 4,
+   "Constraint": 4,
+   "Enumeration": 3,
+   "PrimitivePropertyVariationPoint": 3,
+   "RootFeatureGroup": 2
+  },
+  "uml.uc.chk": null,
+  "uml.uc.n": 0,
+  "uml.vues": null,
+  "var.els": {
+   "Ville": 24,
+   "VTT": 23,
+   "Ville electrique": 24,
+   "Cargo": 27,
+   "Pack securite": 23
+  },
+  "var.marq": 7,
+  "var.n": 5
+ }
+}

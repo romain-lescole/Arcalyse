@@ -629,10 +629,10 @@ function capXtDashCatalog(add, LC){
   Object.entries(numProps).forEach(([k,u])=>add(_L('Propriétés'),'pv.sum.'+k,_L(`Propriétés — Σ « ${k} »${u?' ('+u+')':''}`),'n',()=>{ const ns=PV().filter(v=>v.kind==='num'&&v.num!=null&&v.group+' › '+v.prop===k);
     return {n:+ns.reduce((s,v)=>s+v.num,0).toFixed(3), sub:_L(`${ns.length} élément(s)${u?' · '+u:''}`)}; }));
   const DM=()=>capComputeDataModel();
-  add(_L('Données & interfaces'),'dm.n',_L('Données — Exchange Items'),'n',()=>({n:DM().eis.length, sub:_L(`${DM().itfs.length} interface(s) · ${DM().types.filter(y=>!y.predefined).length} type(s)`)}));
+  add(_L('Données & interfaces'),'dm.n',_L('Données — Exchange Items'),'n',()=>({n:DM().eis.length, ids:DM().eis.map(x=>x.id), sub:_L(`${DM().itfs.length} interface(s) · ${DM().types.filter(y=>!y.predefined).length} type(s)`)}));
   add(_L('Données & interfaces'),'dm.used',_L('Données — Exchange Items portés par un échange'),'pct',()=>capDashPct(DM().eis,e=>e.fes.length||e.ces.length));
   add(_L('Données & interfaces'),'dm.fe',_L('Données — Functional Exchanges avec Exchange Item, par couche'),'series',()=>({pct:true,order:'natural',
-    cats:CAP_ANA_LAYERS.map(k=>{ const r=capDashPct(DM().fes.filter(f=>f.layer===k),f=>f.items.length); return r?{l:k,v:r.v,c:LC(k),tip:`${r.num} / ${r.den}`}:null; }).filter(Boolean)}));
+    cats:CAP_ANA_LAYERS.map(k=>{ const r=capDashPct(DM().fes.filter(f=>f.layer===k),f=>f.items.length); return r?{l:k,v:r.v,c:LC(k),tip:`${r.num} / ${r.den}`, ids:r.ids, non:r.non}:null; }).filter(Boolean)}));
   add(_L('Données & interfaces'),'dm.chk',_L('Données & interfaces — contrôles'),'series',()=>secs(capDmChecks()));
   const CT=()=>capComputeConstraints().list;
   add(_L('Contraintes'),'ct.n',_L('Contraintes — nombre'),'n',()=>({n:CT().length}));

@@ -42,6 +42,8 @@ Même démarche pour un modèle SysML v2, UML / SysML v1 (Cameo, Papyrus, Enterp
 3. Trier, filtrer ; **⬇ CSV**, ou sélectionner les cellules et **Ctrl+C** pour coller dans Excel.
 4. **💾 Sauver vue** pour réutiliser l'onglet.
 
+**En matrice, plus vite** : **▦ Matrice › 📚 Préréglages ▾ › Allocation des fonctions — LA** donne la même information en croisé (fonctions en lignes, composants en colonnes, regroupées par propriétaire) ; **Afficher : Lignes sans relation** liste les fonctions non allouées ; **⬇ Excel** produit les feuilles « Matrice » et « Liens » ([§ 25.2](25-matrice.md#252--préréglages--des-matrices-toutes-prêtes)).
+
 ## 21.5 Explorer le voisinage d'un composant (Relation Map)
 
 1. **🗺 Relation Map** ; **＋ ▾ › 🔌 Interfaces** pour une nouvelle vue centrée sur les interfaces.

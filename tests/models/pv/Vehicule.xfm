@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Modèle de caractéristiques d'essai pour Arcalyse (écrit à la main, format « consulmodel » de pure::variants simplifié) -->
+<cm:consulmodel xmlns:cm="http://www.pure-systems.com/consul/model" id="vehicule-xfm" name="Vehicule">
+  <cm:elements>
+    <cm:element id="f-vehicule" name="Vehicule" type="ps:feature" class="ps:feature"/>
+    <cm:element id="f-diesel" name="Diesel" type="ps:feature" class="ps:feature"/>
+    <cm:element id="f-essence" name="Essence" type="ps:feature" class="ps:feature"/>
+    <cm:element id="f-electrique" name="Electrique" type="ps:feature" class="ps:feature"/>
+    <cm:element id="f-gps" name="GPS" type="ps:feature" class="ps:feature"/>
+    <cm:element id="f-attelage" name="Attelage" type="ps:feature" class="ps:feature"/>
+  </cm:elements>
+</cm:consulmodel>

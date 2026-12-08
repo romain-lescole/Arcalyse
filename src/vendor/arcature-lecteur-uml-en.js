@@ -9342,6 +9342,27 @@ function eaProprietes(f) {
   return res;
 }
 
+/** Adresse d'un hyperlien d'Enterprise Architect vers un diagramme (« $diagram://{GUID} »). */
+const EA_LIEN_DIAGRAMME = /\$diagram:\/\/\{?([0-9A-Fa-f_-]+)\}?/;
+
+/**
+ * Diagramme vers lequel mène un objet d'Enterprise Architect, comme son double-clic dans EA : référence de diagramme
+ * (UMLDiagram), hyperlien et cellule de navigation (Text, NType 19 et 82) ou élément composite (NType 8), d'après PDATA1
+ * (numéro du diagramme) ; hyperlien écrit « $diagram://{GUID} » dans son nom ou sa note.
+ * @param {object} depot (eaDepot) @returns {function(object):(object|null)} objet → ligne du diagramme lié
+ */
+function eaCiblesDiagrammes(depot) {
+  const cle = g => String(g || '').replace(/[{}]/g, '').replace(/_/g, '-').toUpperCase();
+  const parId = new Map(depot.diagrammes.map(d => [String(d.Diagram_ID), d])), parGuid = new Map(depot.diagrammes.map(d => [cle(d.ea_guid), d]));
+  return o => {
+    const m = String(o.Name || '').match(EA_LIEN_DIAGRAMME) || String(o.Note || '').match(EA_LIEN_DIAGRAMME);
+    if (m && parGuid.has(cle(m[1]))) return parGuid.get(cle(m[1]));
+    const n = Number(o.NType) || 0, p = String(o.PDATA1 ?? '').trim();
+    if (/^\d+$/.test(p) && (o.Object_Type === 'UMLDiagram' || (o.Object_Type === 'Text' && (n === 19 || n === 82)) || n === 8)) return parId.get(p) || null;
+    return null;
+  };
+}
+
 /**
  * Diagrammes du dépôt en contenus de même forme que ceux de Cameo (vues <mdElement> imbriquées : élément, géométrie
  * absolue, extrémités des liens) : formes d'après t_diagramobjects (y d'EA vers le haut, retourné), imbriquées par
@@ -9352,7 +9373,7 @@ function eaProprietes(f) {
  */
 function eaDiagrammes(depot, conv) {
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const res = [];
+  const res = [], cible = eaCiblesDiagrammes(depot);
   for (const dg of depot.diagrammes) {
     const uid = eaId(dg.ea_guid), mdg = (String(dg.StyleEx || '').match(/MDGDgm=(?:[^;:]*::)?([^;]+);/) || [])[1];
     const type = EA_DIAGRAMMES[mdg] || EA_DIAGRAMMES[dg.Diagram_Type] || `${dg.Diagram_Type || ''} Diagram`.trim();
@@ -9364,6 +9385,9 @@ function eaDiagrammes(depot, conv) {
       const y = Math.abs(od.RectTop), y2 = Math.abs(od.RectBottom), x = od.RectLeft, x2 = od.RectRight;
       const def = EA_OBJETS[o.Object_Type];
       let cls = def ? def.vue : o.Object_Type === 'Package' ? 'Package' : o.Object_Type === 'Text' ? 'TextBox' : 'DiagramShape';
+      // Lien vers un autre diagramme (référence de diagramme, hyperlien, cellule de navigation, élément composite)
+      const lie = cible(o), lien = lie && lie.ea_guid !== dg.ea_guid ? lie : null;
+      if (lien && o.Object_Type === 'Text') cls = 'DiagramShape';
       if (o.Object_Type === 'StateNode') cls = (EA_NOEUDS_ETAT[o.NType] || [])[2] ? 'PseudoNode' : 'PseudoState';
       // Ligne de vie d'un diagramme de séquence : tête (EA garde dans le rectangle toute la hauteur de la ligne) et trait
       const vie = sequence && !EA_HORS_LIGNES_DE_VIE.test(o.Object_Type);
@@ -9373,7 +9397,8 @@ function eaDiagrammes(depot, conv) {
       const duid = (String(od.ObjectStyle || '').match(/(?:^|;)DUID=([0-9A-Fa-f]+)/) || [])[1];
       const f = { v: `EAV_${dg.Diagram_ID}_${od.Instance_ID || od.Object_ID}`, o, od, cls, sem: conv.ids.get(o.Object_ID) || null, duid,
         x: Math.min(x, x2), y: Math.min(y, y2), w: Math.max(1, Math.abs(x2 - x)), h: Math.max(1, Math.abs(y2 - y)), enfants: [],
-        texte: /^(TextBox|DiagramShape)$/.test(cls) ? (o.Name || o.Alias || o.Note || '') : null };
+        texte: /^(TextBox|DiagramShape)$/.test(cls) ? (lien && (!o.Name || EA_LIEN_DIAGRAMME.test(o.Name)) ? lien.Name || '' : o.Name || o.Alias || o.Note || '') : null,
+        diag: lien ? eaId(lien.ea_guid) : null };
       // Étiquette d'un port (LBL : taille CX × CY, à OX, OY du coin du port, y vers le bas ; HDN : masquée)
       const lbl = String(od.ObjectStyle || '').match(/LBL=([^;]*)/), lv = k => { const m = lbl && lbl[1].match(new RegExp(`(?:^|:)${k}=(-?\\d+)`)); return m ? Number(m[1]) : NaN; };
       if ((cls === 'Port' || cls === 'Pin') && o.Name && lbl && lv('HDN') !== 1 && Number.isFinite(lv('CX')))
@@ -9465,6 +9490,7 @@ function eaDiagrammes(depot, conv) {
       const ind = '\t'.repeat(prof);
       lignes.push(`${ind}<mdElement elementClass="${esc(f.cls)}" xmi:id="${esc(f.v)}">`);
       if (f.sem) lignes.push(`${ind}\t<elementID xmi:idref="${esc(f.sem)}"></elementID>`);
+      if (f.diag) lignes.push(`${ind}\t<arcDiagramme xmi:idref="${esc(f.diag)}"></arcDiagramme>`);
       if (f.de) lignes.push(`${ind}\t<linkFirstEndID xmi:idref="${esc(f.de)}"></linkFirstEndID>`, `${ind}\t<linkSecondEndID xmi:idref="${esc(f.vers)}"></linkSecondEndID>`);
       const props = f.o || f.c ? eaProprietes(f) : [];
       if (props.length) lignes.push(`${ind}\t<properties>`, ...props.map(x => `${ind}\t\t${x}`), `${ind}\t</properties>`);
@@ -10870,7 +10896,9 @@ function s1dScene(doc, d) {
       vue = { v: xtAttr(el, 'xmi:id') || '', cls, geo: enfant(el, 'geometry'), sem: ide ? xtAttr(ide, 'xmi:idref') || s1dRefProjet(doc, xtAttr(ide, 'href')) : null, href: ide ? xtAttr(ide, 'href') || null : null,
         parent: parent ? parent.v : null, prof, texte: val(el, 'text'), cache: val(el, 'visible') === 'false' || (parent && parent.cache),
         nomId: ref(el, 'nameID') || ref(el, 'linkNameID'), stereoId: ref(el, 'linkStereotypeID'), de: ref(el, 'linkFirstEndID'), vers: ref(el, 'linkSecondEndID'),
-        bord: val(el, 'edge'), orientation: val(el, 'type'), props: proprietes(el) };
+        bord: val(el, 'edge'), orientation: val(el, 'type'), props: proprietes(el),
+        // Diagramme lié (contenu des diagrammes d'Enterprise Architect : référence de diagramme, hyperlien, élément composite)
+        diag: ref(el, 'arcDiagramme') };
       // Arbre (Tree : liens de contenance ou généralisations groupés) : barre horizontale de la géométrie, barre verticale depuis
       // la forme du parent (baseShape), à verticalBarX de son bord gauche ; ses liens le désignent par treeID. Image collée :
       // <image> (octets en hexadécimal)
@@ -16669,7 +16697,12 @@ function s1vInitialiser() {
     if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
   });
   zone.addEventListener('drop', e => { if (!UI.glisse || !S1V.d || ARC.fmt !== FMT_SYSML1) return; e.preventDefault(); e.stopPropagation(); s1vDeposer(e); });
-  zone.addEventListener('dblclick', e => { const f = e.target.closest('[data-sem]'), el = f && ARC.doc.parId.get(f.dataset.sem); if (el) uiOuvrirProprietes(el, { x: e.clientX, y: e.clientY }); });
+  zone.addEventListener('dblclick', e => {
+    // Lien vers un autre diagramme (forme de diagramme, hyperlien actif, référence ou composite d'EA) : ouvert, comme dans Cameo
+    const l = e.target.closest('[data-diag]');
+    if (l) { s1vOuvrir(l.dataset.diag, undefined, { nouvelOnglet: true }); return; }
+    const f = e.target.closest('[data-sem]'), el = f && ARC.doc.parId.get(f.dataset.sem); if (el) uiOuvrirProprietes(el, { x: e.clientX, y: e.clientY });
+  });
   // Vue Diagramme revenue au premier plan (onglet, zone restaurée : 58-disposition.js) ou fenêtre redimensionnée
   $('s1d-vue').closest('[data-vue]').addEventListener('vue-affichee', () => { if (S1V.d && !$('s1d-vue').hidden) s1vAppliquerVue(); });
   window.addEventListener('resize', () => { if (S1V.d && !$('s1d-vue').hidden) s1vAppliquerVue(); });
@@ -18033,6 +18066,46 @@ function s1vDessin(doc, d, sc, o) {
 }
 
 /**
+ * Diagramme vers lequel mène une vue, comme son double-clic dans Cameo ou Enterprise Architect : forme de diagramme
+ * (DiagramShape : son élément est le diagramme), diagramme lié écrit dans le contenu (Enterprise Architect : arcDiagramme),
+ * sinon hyperlien actif de l'élément (Cameo : «HyperlinkOwner», hyperlinkModelActive) ; jamais le diagramme lui-même.
+ * @param {object} doc @param {object} d diagramme dessiné @param {object} v vue @param {object|null} el élément de la vue
+ * @returns {object|null} diagramme lié (s1dIndexer)
+ */
+function s1vDiagrammeLie(doc, d, v, el) {
+  const uid = v.diag || (v.cls === 'DiagramShape' ? v.sem : null) || (el ? s1vHyperlienActif(doc, el) : null);
+  if (!uid) return null;
+  s1dIndexer(doc);
+  const c = doc.s1d.parUid.get(uid);
+  return c && c.uid !== d.uid ? c : null;
+}
+
+/**
+ * Cible de l'hyperlien actif d'un élément de Cameo (stéréotype «HyperlinkOwner» du profil de MagicDraw : hyperlinkModelActive,
+ * en attribut ou en élément) ; hyperliens vers un fichier ou une adresse (hyperlinkTextActive) ignorés.
+ * @param {object} doc @param {object} el @returns {string|null} identifiant de la cible
+ */
+function s1vHyperlienActif(doc, el) {
+  if (!doc.s1) return null;
+  for (const s of s1Stereotypes(doc, el)) {
+    if (s.nom !== 'HyperlinkOwner' || !s.app) continue;
+    const a = xtAttr(s.app, 'hyperlinkModelActive');
+    if (a && a.trim()) return a.trim().split(/\s+/)[0];
+    const e = s.app.enfants.find(x => x.tag === 'hyperlinkModelActive');
+    if (e) return xtAttr(e, 'xmi:idref') || s1dRefProjet(doc, xtAttr(e, 'href')) || null;
+  }
+  return null;
+}
+
+/**
+ * Petite marque d'un lien vers un diagramme (page et flèche), 11 × 11, en (x, y).
+ * @param {number} x @param {number} y @returns {string}
+ */
+function s1vMarqueLien(x, y) {
+  return `<g class="s1-marque-lien"><rect class="s1-marque-lien-fond" x="${x - 1}" y="${y - 1}" width="13" height="13" rx="2"/><path class="s1-marque-lien-trait" d="M${x + 5} ${y + 1} H${x + 1} V${y + 10} H${x + 10} V${y + 6} M${x + 6} ${y + 1} H${x + 10} V${y + 5} M${x + 10} ${y + 1} L${x + 5} ${y + 6}"/></g>`;
+}
+
+/**
  * Corps de s1vDessin (mode de dessin déjà posé dans S1V_RENDU).
  * @param {object} doc @param {object} d diagramme @param {object} sc scène @returns {string}
  */
@@ -18080,7 +18153,13 @@ function s1vDessinScene(doc, d, sc) {
     const style = [`--cm-fond:${cm[0]};--cm-trait:${cm[1]}` + (cm[3] ? `;--cm-taille:${cm[3]}px;--cm-graisse:700` : ''),
       teinte ? `--s1-c:${teinte};--s1-dom:color-mix(in srgb,${teinte} 28%,#fff)` : '', vars].filter(Boolean).join(';');
     const corps = s1vHabillageCatia(s.corps, cm[2], !S1V_SANS_OMBRE.test(s.cle));
-    formes.push(`<g class="s1-f ${s.classe || 's1-c-' + fam}" data-symbole="${s.cle}" style="${s1vEsc(style)}"${s.sansSem ? ` data-v="${s1vEsc(v.v)}"` : sem}>${s.sansSem ? '' : bulle}${corps}${s.titre}</g>`);
+    // Lien vers un autre diagramme (forme de diagramme, hyperlien actif de Cameo, référence ou composite d'EA) : data-diag,
+    // infobulle, petite marque en haut à droite (sauf sur la forme de diagramme, déjà une page)
+    const lie = s.sansSem ? null : s1vDiagrammeLie(doc, d, v, el);
+    const bulleLie = lie ? bulle.replace('</title>', s1vEsc('\n' + _Lp('↗ Linked diagram: “{nom}”', { nom: lie.nom })) + '</title>') : bulle;
+    const marque = lie && s.cle !== 'lien-diagramme' && w >= 24 && h >= 16 ? s1vMarqueLien(x + w - 14, y + 3) : '';
+    const attrs = (s.sansSem ? ` data-v="${s1vEsc(v.v)}"` : sem) + (lie ? ` data-diag="${s1vEsc(lie.uid)}"` : '');
+    formes.push(`<g class="s1-f ${s.classe || 's1-c-' + fam}${lie ? ' s1-lie-diagramme' : ''}" data-symbole="${s.cle}" style="${s1vEsc(style)}"${attrs}>${s.sansSem ? '' : bulleLie}${corps}${s.titre}${marque}</g>`);
   }
   return `<defs>
     <marker id="s1-m-fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="s1-m-trait" d="M1 1 L9 5 L1 9"/></marker>
@@ -19019,7 +19098,7 @@ function s1vExporterSvg() {
 }
 
 /** Feuille de styles des dessins SVG (classes uvd-… et s1-…), reprise de src/css/styles.css par le build. */
-const LEU_SVG_CSS = "svg.sombre{--c-bg:#1e1e2e; --c-bg2:#181825; --c-bg3:#313244; --c-bg4:#252536; --c-border:#45475a; --c-sep:#5c6080; --c-text:#cdd6f4; --c-dim:#a6adc8; --c-accent:#89b4fa; --c-warn:#e3b341; --c-ok:#3fb950; --c-err:#f85149; --c-OA:#f9e2af; --c-SA:#a6e3a1; --c-LA:#89dceb; --c-PA:#fab387; --c-EPBS:#cba6f7; --c-STR:#89dceb; --c-BEH:#a6e3a1; --c-REQ:#f5c2e7; --c-ORG:#cba6f7; /* familles SysML v2 */ --c-SPEC:#f5c2e7; --c-REL:#fab387; --c-TYPE:#94e2d5; /* parties d'un fichier ReqIF */;--uvd-toile:#151826;--uvd-fond:#1f2333;--uvd-note:#2c2a1e;--uvd-trait:#9aa4c4;--uvd-texte:#dfe5f7;--uvd-accent:#7aa7ff}svg.clair{--c-bg:#f6f7fb; --c-bg2:#ffffff; --c-bg3:#eceef5; --c-bg4:#e3e7f2; --c-border:#c7ccdb; --c-sep:#9aa1b8; --c-text:#1f2335; --c-dim:#5b6178; --c-accent:#2f5fd0; --c-warn:#9a6700; --c-ok:#1a7f37; --c-err:#cf222e; --c-OA:#c9a227; --c-SA:#3a9a3a; --c-LA:#1f8ca3; --c-PA:#d0672a; --c-EPBS:#8250df; --c-STR:#1f8ca3; --c-BEH:#3a9a3a; --c-REQ:#c2387a; --c-ORG:#8250df; --c-SPEC:#c2387a; --c-REL:#d0672a; --c-TYPE:#17837a;;--uvd-toile:#f6f8fc;--uvd-fond:#ffffff;--uvd-note:#fffbe6;--uvd-trait:#4a5675;--uvd-texte:#1f2335;--uvd-accent:#2f5fd0}.leu-toile{fill:var(--uvd-toile)}.leu-toile-s1{fill:var(--c-bg2)}.leu-toile-blanche{fill:#fff}.uvd-c{fill:var(--uvd-fond);stroke:var(--uvd-trait);stroke-width:1.2}.uvd-f[data-c=\"STR\"]>.uvd-c{fill:color-mix(in srgb,var(--c-STR) 9%,var(--uvd-fond))}.uvd-f[data-c=\"BEH\"]>.uvd-c{fill:color-mix(in srgb,var(--c-BEH) 9%,var(--uvd-fond))}.uvd-f[data-c=\"REQ\"]>.uvd-c{fill:color-mix(in srgb,var(--c-REQ) 9%,var(--uvd-fond))}.uvd-f[data-dom]>.uvd-c{fill:color-mix(in srgb,var(--dom) 14%,var(--uvd-fond));stroke:var(--dom)}.uvd-note{fill:var(--uvd-note) !important}.uvd-cadre{fill:none !important}.uvd-region{fill:none;stroke:var(--uvd-trait);stroke-dasharray:3 3;opacity:.5}.uvd-zone{fill:transparent}.uvd-plein,.uvd-pointe-pleine{fill:var(--uvd-trait)}.uvd-pointe-vide{fill:var(--uvd-fond);stroke:var(--uvd-trait);stroke-width:1.2}.uvd-sep,.uvd-trait,.uvd-trait-l{fill:none;stroke:var(--uvd-trait);stroke-width:1.2}.uvd-vie{stroke:var(--uvd-trait);stroke-dasharray:5 4}.uvd-tirets{stroke-dasharray:6 4}.uvd-zone-l{fill:none;stroke:transparent;stroke-width:10}.uvd-t{font-size:12px;fill:var(--uvd-texte);font-family:-apple-system,'Segoe UI',sans-serif}.uvd-nom{font-weight:700}.uvd-mc{font-size:11px;opacity:.85}.uvd-abstrait{font-style:italic}.uvd-souligne{text-decoration:underline}.uvd-etiquette{font-size:11px;paint-order:stroke;stroke:var(--uvd-toile);stroke-width:3px}[data-sem]{cursor:pointer}.uvd-absent{opacity:.35}.uvd-lien-choix{fill:none;stroke:var(--uvd-accent);stroke-width:5px;stroke-opacity:.35;pointer-events:none}.s1-t{font:11px system-ui,\"Segoe UI\",Arial,sans-serif;fill:var(--c-text)}.s1-titre tspan{font-weight:600} .s1-titre tspan.s1-stereo{font-weight:400}.s1-etiquette,.s1-dim{fill:var(--c-dim)}.s1-cadre{fill:none;stroke:var(--c-border);stroke-width:1.2}.s1-cadre-onglet{fill:var(--c-bg3);stroke:var(--c-border)}.s1-cadre-t{font-weight:600}.s1-f{--s1-c:var(--c-ORG)}.s1-c-STR{--s1-c:var(--c-STR)} .s1-c-BEH{--s1-c:var(--c-BEH)} .s1-c-REQ{--s1-c:var(--c-REQ)} .s1-c-ORG{--s1-c:var(--c-ORG)}.s1-forme{fill:color-mix(in srgb,var(--s1-c) 13%,var(--c-bg2));stroke:var(--s1-c);stroke-width:1.2}.s1-forme.s1-contenant{fill:color-mix(in srgb,var(--s1-c) 6%,var(--c-bg2))}.s1-port{fill:var(--c-bg2);stroke:var(--s1-c);stroke-width:1.2}.s1-plein{fill:var(--c-text);stroke:none}.s1-trait{stroke:var(--c-text);stroke-width:1.4;fill:none}.s1-note{fill:color-mix(in srgb,var(--c-warn) 12%,var(--c-bg2));stroke:var(--c-dim);stroke-width:1}.s1-region{fill:none;stroke:var(--s1-c);stroke-width:1.2;stroke-dasharray:6 4}.s1-couloir{fill:none;stroke:var(--c-dim);stroke-width:1}.s1-couloir.s1-couloir-tete{fill:var(--c-bg3)}.s1-fond-clic{fill:transparent;stroke:none}.s1-icone-page{fill:var(--c-bg2);stroke:var(--c-dim);stroke-width:1}.s1-acteur{fill:none;stroke:var(--s1-c);stroke-width:1.4}.s1-fragment{fill:none;stroke:var(--c-dim);stroke-width:1.1}.s1-operande{fill:none;stroke:var(--c-dim);stroke-width:1;stroke-dasharray:6 4}.s1-separateur{stroke:var(--s1-c);stroke-width:.8;fill:none}.s1-forme.s1-reference{stroke-dasharray:6 3}.s1-compartiment{font-style:italic;fill:var(--c-dim);font-size:10px}.s1-fin{stroke-width:1.2}.s1-fond{fill:transparent;stroke:none}.s1-acteur circle{fill:color-mix(in srgb,var(--s1-c) 13%,var(--c-bg2));stroke:var(--s1-c);stroke-width:1.3}.s1-acteur path{fill:none;stroke:var(--s1-c);stroke-width:1.3}.s1-legende{fill:var(--c-bg3);stroke:var(--c-border);stroke-width:1}.s1-ligne-vie{stroke:var(--c-dim);stroke-width:1;stroke-dasharray:6 4;fill:none}.s1-activation{fill:var(--c-bg3);stroke:var(--c-dim)}.s1-lien{fill:none;stroke:var(--c-dim);stroke-width:1.3}.s1-lien.s1-pointille,.s1-trait.s1-pointille{stroke-dasharray:5 4}.s1-lien-fond{fill:none;stroke:transparent;stroke-width:8}.s1-m-trait{fill:none;stroke:var(--c-dim);stroke-width:1.4}.s1-m-creux{fill:var(--c-bg2);stroke:var(--c-dim);stroke-width:1.2}.s1-m-plein{fill:var(--c-dim)}.s1-contenance{fill:var(--c-bg2);stroke:var(--c-dim);stroke-width:1.2}.s1-voile,.s1-ombre{display:none;pointer-events:none}.s1-voile{stroke:none}.s1-ombre{fill:#b2b2b2;stroke:none}.s1-cameo .s1-voile,.s1-cameo .s1-ombre{display:inline}.s1-cameo{--cm-fond:#ffffcc;--cm-trait:#424242;--cm-lien:#424242;--cm-texte:#000}.s1-cameo .s1-t{font-family:var(--s1-police,Arial,Helvetica,sans-serif);font-size:var(--s1-taille,var(--cm-taille,11px));font-style:var(--s1-italique,normal);fill:var(--s1-texte,var(--cm-texte))}.s1-cameo .s1-titre tspan{font-weight:var(--s1-graisse,700)}.s1-cameo .s1-titre tspan.s1-stereo{font-weight:var(--cm-graisse,400)}.s1-cameo .s1-etiquette,.s1-cameo .s1-dim{fill:var(--s1-texte,var(--cm-texte))}.s1-cameo .s1-compartiment{fill:var(--s1-texte,#7f7f7f)}.s1-cameo .s1-cadre{stroke:#424242;stroke-width:1}.s1-cameo .s1-cadre-onglet{fill:#fff;stroke:#424242}.s1-cameo .s1-forme{fill:var(--s1-fond,var(--s1-dom,var(--cm-fond)));stroke:var(--s1-trait,var(--cm-trait));stroke-width:var(--s1-ep,1)}.s1-cameo .s1-port{fill:var(--s1-fond,var(--cm-fond));stroke:var(--s1-trait,var(--cm-trait));stroke-width:var(--s1-ep,1)}.s1-cameo .s1-plein{fill:var(--s1-trait,#424242)}.s1-cameo .s1-trait{stroke:var(--s1-trait,#424242)}.s1-cameo .s1-note{fill:var(--s1-fond,var(--cm-fond));stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-region{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-couloir{fill:var(--s1-fond,none);stroke:var(--s1-trait,#000);stroke-width:var(--s1-ep,2)}.s1-cameo .s1-couloir.s1-couloir-tete{fill:var(--s1-fond,#fff)}.s1-cameo .s1-icone-page{fill:#fff;stroke:#424242}.s1-cameo .s1-acteur{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-acteur circle{fill:var(--s1-fond,var(--cm-fond));stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-acteur path{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-fragment,.s1-cameo .s1-operande{stroke:var(--s1-trait,#424242)}.s1-cameo .s1-separateur{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-legende{fill:var(--s1-fond,#fff);stroke:#424242}.s1-cameo .s1-ligne-vie{stroke:var(--s1-trait,#424242)}.s1-cameo .s1-activation{fill:var(--s1-fond,#fff);stroke:var(--s1-trait,#424242)}.s1-cameo .s1-lien{stroke:var(--s1-trait,var(--cm-lien));stroke-width:var(--s1-ep,1)}.s1-cameo .s1-lien.s1-controle{stroke-dasharray:6 4}.s1-fleche-port{fill:none;stroke:var(--c-text);stroke-width:1}.s1-cameo .s1-fleche-port{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-m-trait{stroke:var(--s1-trait,var(--cm-lien))}.s1-cameo .s1-m-creux{fill:#fff;stroke:var(--s1-trait,var(--cm-lien))}.s1-cameo .s1-m-plein{fill:var(--s1-trait,var(--cm-lien))}.s1-cameo .s1-contenance{fill:#fff;stroke:var(--s1-trait,var(--cm-lien))}";
+const LEU_SVG_CSS = "svg.sombre{--c-bg:#1e1e2e; --c-bg2:#181825; --c-bg3:#313244; --c-bg4:#252536; --c-border:#45475a; --c-sep:#5c6080; --c-text:#cdd6f4; --c-dim:#a6adc8; --c-accent:#89b4fa; --c-warn:#e3b341; --c-ok:#3fb950; --c-err:#f85149; --c-OA:#f9e2af; --c-SA:#a6e3a1; --c-LA:#89dceb; --c-PA:#fab387; --c-EPBS:#cba6f7; --c-STR:#89dceb; --c-BEH:#a6e3a1; --c-REQ:#f5c2e7; --c-ORG:#cba6f7; /* familles SysML v2 */ --c-SPEC:#f5c2e7; --c-REL:#fab387; --c-TYPE:#94e2d5; /* parties d'un fichier ReqIF */;--uvd-toile:#151826;--uvd-fond:#1f2333;--uvd-note:#2c2a1e;--uvd-trait:#9aa4c4;--uvd-texte:#dfe5f7;--uvd-accent:#7aa7ff}svg.clair{--c-bg:#f6f7fb; --c-bg2:#ffffff; --c-bg3:#eceef5; --c-bg4:#e3e7f2; --c-border:#c7ccdb; --c-sep:#9aa1b8; --c-text:#1f2335; --c-dim:#5b6178; --c-accent:#2f5fd0; --c-warn:#9a6700; --c-ok:#1a7f37; --c-err:#cf222e; --c-OA:#c9a227; --c-SA:#3a9a3a; --c-LA:#1f8ca3; --c-PA:#d0672a; --c-EPBS:#8250df; --c-STR:#1f8ca3; --c-BEH:#3a9a3a; --c-REQ:#c2387a; --c-ORG:#8250df; --c-SPEC:#c2387a; --c-REL:#d0672a; --c-TYPE:#17837a;;--uvd-toile:#f6f8fc;--uvd-fond:#ffffff;--uvd-note:#fffbe6;--uvd-trait:#4a5675;--uvd-texte:#1f2335;--uvd-accent:#2f5fd0}.leu-toile{fill:var(--uvd-toile)}.leu-toile-s1{fill:var(--c-bg2)}.leu-toile-blanche{fill:#fff}.uvd-c{fill:var(--uvd-fond);stroke:var(--uvd-trait);stroke-width:1.2}.uvd-f[data-c=\"STR\"]>.uvd-c{fill:color-mix(in srgb,var(--c-STR) 9%,var(--uvd-fond))}.uvd-f[data-c=\"BEH\"]>.uvd-c{fill:color-mix(in srgb,var(--c-BEH) 9%,var(--uvd-fond))}.uvd-f[data-c=\"REQ\"]>.uvd-c{fill:color-mix(in srgb,var(--c-REQ) 9%,var(--uvd-fond))}.uvd-f[data-dom]>.uvd-c{fill:color-mix(in srgb,var(--dom) 14%,var(--uvd-fond));stroke:var(--dom)}.uvd-note{fill:var(--uvd-note) !important}.uvd-cadre{fill:none !important}.uvd-region{fill:none;stroke:var(--uvd-trait);stroke-dasharray:3 3;opacity:.5}.uvd-zone{fill:transparent}.uvd-plein,.uvd-pointe-pleine{fill:var(--uvd-trait)}.uvd-pointe-vide{fill:var(--uvd-fond);stroke:var(--uvd-trait);stroke-width:1.2}.uvd-sep,.uvd-trait,.uvd-trait-l{fill:none;stroke:var(--uvd-trait);stroke-width:1.2}.uvd-vie{stroke:var(--uvd-trait);stroke-dasharray:5 4}.uvd-tirets{stroke-dasharray:6 4}.uvd-zone-l{fill:none;stroke:transparent;stroke-width:10}.uvd-t{font-size:12px;fill:var(--uvd-texte);font-family:-apple-system,'Segoe UI',sans-serif}.uvd-nom{font-weight:700}.uvd-mc{font-size:11px;opacity:.85}.uvd-abstrait{font-style:italic}.uvd-souligne{text-decoration:underline}.uvd-etiquette{font-size:11px;paint-order:stroke;stroke:var(--uvd-toile);stroke-width:3px}[data-sem]{cursor:pointer}.uvd-absent{opacity:.35}.uvd-lien-choix{fill:none;stroke:var(--uvd-accent);stroke-width:5px;stroke-opacity:.35;pointer-events:none}.s1-t{font:11px system-ui,\"Segoe UI\",Arial,sans-serif;fill:var(--c-text)}.s1-titre tspan{font-weight:600} .s1-titre tspan.s1-stereo{font-weight:400}.s1-etiquette,.s1-dim{fill:var(--c-dim)}.s1-cadre{fill:none;stroke:var(--c-border);stroke-width:1.2}.s1-cadre-onglet{fill:var(--c-bg3);stroke:var(--c-border)}.s1-cadre-t{font-weight:600}.s1-f{--s1-c:var(--c-ORG)}.s1-c-STR{--s1-c:var(--c-STR)} .s1-c-BEH{--s1-c:var(--c-BEH)} .s1-c-REQ{--s1-c:var(--c-REQ)} .s1-c-ORG{--s1-c:var(--c-ORG)}.s1-forme{fill:color-mix(in srgb,var(--s1-c) 13%,var(--c-bg2));stroke:var(--s1-c);stroke-width:1.2}.s1-forme.s1-contenant{fill:color-mix(in srgb,var(--s1-c) 6%,var(--c-bg2))}.s1-port{fill:var(--c-bg2);stroke:var(--s1-c);stroke-width:1.2}.s1-plein{fill:var(--c-text);stroke:none}.s1-trait{stroke:var(--c-text);stroke-width:1.4;fill:none}.s1-note{fill:color-mix(in srgb,var(--c-warn) 12%,var(--c-bg2));stroke:var(--c-dim);stroke-width:1}.s1-region{fill:none;stroke:var(--s1-c);stroke-width:1.2;stroke-dasharray:6 4}.s1-couloir{fill:none;stroke:var(--c-dim);stroke-width:1}.s1-couloir.s1-couloir-tete{fill:var(--c-bg3)}.s1-fond-clic{fill:transparent;stroke:none}.s1-icone-page{fill:var(--c-bg2);stroke:var(--c-dim);stroke-width:1}.s1-lie-diagramme{cursor:pointer}.s1-marque-lien-fond{fill:var(--c-bg2);stroke:var(--c-accent,#4c8dff);stroke-width:.8}.s1-marque-lien-trait{fill:none;stroke:var(--c-accent,#4c8dff);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.s1-acteur{fill:none;stroke:var(--s1-c);stroke-width:1.4}.s1-fragment{fill:none;stroke:var(--c-dim);stroke-width:1.1}.s1-operande{fill:none;stroke:var(--c-dim);stroke-width:1;stroke-dasharray:6 4}.s1-separateur{stroke:var(--s1-c);stroke-width:.8;fill:none}.s1-forme.s1-reference{stroke-dasharray:6 3}.s1-compartiment{font-style:italic;fill:var(--c-dim);font-size:10px}.s1-fin{stroke-width:1.2}.s1-fond{fill:transparent;stroke:none}.s1-acteur circle{fill:color-mix(in srgb,var(--s1-c) 13%,var(--c-bg2));stroke:var(--s1-c);stroke-width:1.3}.s1-acteur path{fill:none;stroke:var(--s1-c);stroke-width:1.3}.s1-legende{fill:var(--c-bg3);stroke:var(--c-border);stroke-width:1}.s1-ligne-vie{stroke:var(--c-dim);stroke-width:1;stroke-dasharray:6 4;fill:none}.s1-activation{fill:var(--c-bg3);stroke:var(--c-dim)}.s1-lien{fill:none;stroke:var(--c-dim);stroke-width:1.3}.s1-lien.s1-pointille,.s1-trait.s1-pointille{stroke-dasharray:5 4}.s1-lien-fond{fill:none;stroke:transparent;stroke-width:8}.s1-m-trait{fill:none;stroke:var(--c-dim);stroke-width:1.4}.s1-m-creux{fill:var(--c-bg2);stroke:var(--c-dim);stroke-width:1.2}.s1-m-plein{fill:var(--c-dim)}.s1-contenance{fill:var(--c-bg2);stroke:var(--c-dim);stroke-width:1.2}.s1-voile,.s1-ombre{display:none;pointer-events:none}.s1-voile{stroke:none}.s1-ombre{fill:#b2b2b2;stroke:none}.s1-cameo .s1-voile,.s1-cameo .s1-ombre{display:inline}.s1-cameo{--cm-fond:#ffffcc;--cm-trait:#424242;--cm-lien:#424242;--cm-texte:#000}.s1-cameo .s1-t{font-family:var(--s1-police,Arial,Helvetica,sans-serif);font-size:var(--s1-taille,var(--cm-taille,11px));font-style:var(--s1-italique,normal);fill:var(--s1-texte,var(--cm-texte))}.s1-cameo .s1-titre tspan{font-weight:var(--s1-graisse,700)}.s1-cameo .s1-titre tspan.s1-stereo{font-weight:var(--cm-graisse,400)}.s1-cameo .s1-etiquette,.s1-cameo .s1-dim{fill:var(--s1-texte,var(--cm-texte))}.s1-cameo .s1-compartiment{fill:var(--s1-texte,#7f7f7f)}.s1-cameo .s1-cadre{stroke:#424242;stroke-width:1}.s1-cameo .s1-cadre-onglet{fill:#fff;stroke:#424242}.s1-cameo .s1-forme{fill:var(--s1-fond,var(--s1-dom,var(--cm-fond)));stroke:var(--s1-trait,var(--cm-trait));stroke-width:var(--s1-ep,1)}.s1-cameo .s1-port{fill:var(--s1-fond,var(--cm-fond));stroke:var(--s1-trait,var(--cm-trait));stroke-width:var(--s1-ep,1)}.s1-cameo .s1-plein{fill:var(--s1-trait,#424242)}.s1-cameo .s1-trait{stroke:var(--s1-trait,#424242)}.s1-cameo .s1-note{fill:var(--s1-fond,var(--cm-fond));stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-region{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-couloir{fill:var(--s1-fond,none);stroke:var(--s1-trait,#000);stroke-width:var(--s1-ep,2)}.s1-cameo .s1-couloir.s1-couloir-tete{fill:var(--s1-fond,#fff)}.s1-cameo .s1-icone-page{fill:#fff;stroke:#424242}.s1-cameo .s1-acteur{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-acteur circle{fill:var(--s1-fond,var(--cm-fond));stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-acteur path{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-fragment,.s1-cameo .s1-operande{stroke:var(--s1-trait,#424242)}.s1-cameo .s1-separateur{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-legende{fill:var(--s1-fond,#fff);stroke:#424242}.s1-cameo .s1-ligne-vie{stroke:var(--s1-trait,#424242)}.s1-cameo .s1-activation{fill:var(--s1-fond,#fff);stroke:var(--s1-trait,#424242)}.s1-cameo .s1-lien{stroke:var(--s1-trait,var(--cm-lien));stroke-width:var(--s1-ep,1)}.s1-cameo .s1-lien.s1-controle{stroke-dasharray:6 4}.s1-fleche-port{fill:none;stroke:var(--c-text);stroke-width:1}.s1-cameo .s1-fleche-port{stroke:var(--s1-trait,var(--cm-trait))}.s1-cameo .s1-m-trait{stroke:var(--s1-trait,var(--cm-lien))}.s1-cameo .s1-m-creux{fill:#fff;stroke:var(--s1-trait,var(--cm-lien))}.s1-cameo .s1-m-plein{fill:var(--s1-trait,var(--cm-lien))}.s1-cameo .s1-contenance{fill:#fff;stroke:var(--s1-trait,var(--cm-lien))}";
 /* ── src/lecteur-uml/socle-fin.js ── */
 /* ═══════════════════════════════════════════════════════════════════════
    LECTEUR UML / SysML v1 — API (après les modules de lecture)
@@ -19345,7 +19424,7 @@ function leuToutesVues(ctx) {
 function leuForme(ctx, f) {
   const sem = f.sem || f.semId || null, el = sem ? ctx.doc.parId.get(sem) : null;
   return { id: String(f.v || f.id), element: el && ctx.expose.has(el) ? sem : null, figure: f.cls || f.figure || '', libelle: el ? ctx.fmt.libelle(el) : (f.texte ? leuTexteBrut(f.texte) : ''),
-    x: Math.round(f.x), y: Math.round(f.y), w: Math.round(f.w), h: Math.round(f.h), parent: f.parent ? String(f.parent.v || f.parent.id) : null };
+    x: Math.round(f.x), y: Math.round(f.y), w: Math.round(f.w), h: Math.round(f.h), parent: f.parent ? String(f.parent.v || f.parent.id) : null, diagramme: null };
 }
 
 /**
@@ -19418,7 +19497,13 @@ function leuVue(ctx, cle) {
     if (!sc) return null;
     const b = sc.bornes, m = 20;
     dessin = { svg: s1vDessin(doc, v.d, sc), vb: [Math.floor(b.x - m), Math.floor(b.y - m), Math.ceil(b.w + 2 * m), Math.ceil(b.h + 2 * m)] };
-    formes = sc.vues.filter(x => !x.pts && !x.cache && x.w).map(x => leuForme(ctx, x));
+    // Diagramme lié d'une forme (forme de diagramme, hyperlien actif de Cameo, référence ou composite d'EA : data-diag du dessin)
+    const cles = new Set(leuToutesVues(ctx).map(w => w.cle));
+    formes = sc.vues.filter(x => !x.pts && !x.cache && x.w).map(x => {
+      const f = leuForme(ctx, x), lie = s1vDiagrammeLie(doc, v.d, x, x.sem ? doc.parId.get(x.sem) || null : null);
+      if (lie && cles.has('cameo:' + lie.uid)) f.diagramme = 'cameo:' + lie.uid;
+      return f;
+    });
     liens = sc.vues.filter(x => x.pts && !x.cache).map(x => leuLien(ctx, x));
   } else {
     const scene = v.rep ? umdScene(ctx.notation, v.rep, doc) : umdVue(doc, v.vue.cle);

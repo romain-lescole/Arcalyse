@@ -155,7 +155,7 @@ function capStDetail(id, secTitle){
  */
 function capStDashCatalog(add, LC){
   const S=()=>capComputeStatus(), G=_L('Statut de revue');
-  add(G,'st.n',_L('Statut de revue — éléments avec un statut'),'n',()=>({n:S().list.filter(e=>e.status).length}));
+  add(G,'st.n',_L('Statut de revue — éléments avec un statut'),'n',()=>{ const l=S().list.filter(e=>e.status); return {n:l.length, ids:l.map(e=>e.id)}; });
   add(G,'st.pct',_L('Statut de revue — taux d\'éléments avec un statut'),'pct',()=>{ const s=S(); return s.nAll?{v:Math.round(100*s.list.filter(e=>e.status).length/s.nAll), num:s.list.filter(e=>e.status).length, den:s.nAll}:null; },_L('Éléments nommés du modèle, hors types techniques'));
   add(G,'st.ko',_L('Statut de revue — éléments à retravailler'),'n',()=>({n:S().list.filter(e=>e.cls==='ko').length}));
   add(G,'st.rev',_L('Statut de revue — éléments avec un commentaire Capella'),'n',()=>({n:S().list.filter(e=>e.review).length}));
@@ -163,5 +163,5 @@ function capStDashCatalog(add, LC){
   add(G,'st.cls',_L('Statut de revue — éléments par classe de statut'),'series',()=>({cats:Object.keys(CAP_ST_CLS).map(k=>({l:CAP_ST_CLS[k].l, v:S().list.filter(e=>e.cls===k).length, c:CAP_ST_CLS[k].h})).filter(c=>c.v), order:'natural'}));
   add(G,'st.layer',_L('Statut de revue — classes de statut par couche'),'multi',()=>{ const s=S(), L=CAP_ANA_LAYERS.filter(k=>s.list.some(e=>e.layer===k&&e.status));
     return {cats:L, series:Object.keys(CAP_ST_CLS).map(k=>({l:CAP_ST_CLS[k].l, c:CAP_ST_CLS[k].h, vals:L.map(x=>s.list.filter(e=>e.layer===x&&e.cls===k).length)})).filter(x=>x.vals.some(Boolean))}; });
-  add(_L('Contrôles'),'chk.st',_L('Statut de revue — contrôles'),'series',()=>({cats:capChkFilter(capStChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length}))}));
+  add(_L('Contrôles'),'chk.st',_L('Statut de revue — contrôles'),'series',()=>({cats:capChkFilter(capStChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length, ids:capDashIdsItems(x.items)}))}));
 }

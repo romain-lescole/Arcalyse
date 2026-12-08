@@ -10,7 +10,7 @@
 | Passer à une nouvelle version d'Arcalyse | **📄 Ouvrir une page de projet…** (accueil) ou **📁 Fichier › 📄 Ouvrir un projet de travail** | Reprend les données d'une page enregistrée (≥ 2.1) dans la nouvelle version ; Ctrl+S réécrit ensuite le même fichier. |
 | Ne rien perdre en cours de travail | **⚙ › 💾 Enregistrement automatique** (désactivé par défaut) | La page dans son fichier, toutes les 2 à 30 min si elle a changé ; version précédente dans un fichier de secours `….backup.html` (option), [§ 3.4](03-interface.md#34--préférences). |
 | Une vue de la Relation Map ou du ▤ Tableau | **💾 Sauver vue / 📂 Charger vue** | Fichier `.json` de la vue. |
-| Une matrice | **💾 Enregistrer / 📂 Ouvrir** (▦ Matrice, [§ 25.3](25-matrice.md#253-onglets-préréglages-exports)) | La définition de l'onglet (`.json`). |
+| Une matrice | **💾 Enregistrer / 📂 Ouvrir** (▦ Matrice, [§ 25.6](25-matrice.md#256-onglets-enregistrement-exports)) | La définition de l'onglet (`.json`). |
 | Une check-list ou un plan de revue | **💾 .json / 📂 Importer…** (🏠 Accueil) | Le document. |
 | Les commentaires de revue | **💾 Revue ▾ › ⬇ Exporter les commentaires (.json) / 📂 Importer / fusionner une revue** | Les commentaires et leurs réponses. |
 | Un tableau de bord | **⬇ JSON / ⬆ JSON** (📐) | La disposition et les indicateurs. |

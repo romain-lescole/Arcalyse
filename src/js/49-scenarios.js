@@ -305,10 +305,10 @@ function capScChecks(){
  * @param {Function} add - Ajout d'un indicateur @param {Function} LC - Couleur d'une couche */
 function capScDashCatalog(add, LC){
   const S=()=>capComputeScenarios().list;
-  add(_L('Scénarios'),'sc.n',_L('Scénarios — nombre'),'n',()=>({n:S().length, sub:_L(`${S().reduce((t,s)=>t+s.nMsg,0)} message(s)`)}));
+  add(_L('Scénarios'),'sc.n',_L('Scénarios — nombre'),'n',()=>({n:S().length, ids:S().map(s=>s.id), sub:_L(`${S().reduce((t,s)=>t+s.nMsg,0)} message(s)`)}));
   add(_L('Scénarios'),'sc.layer',_L('Scénarios — par couche'),'series',()=>({order:'natural',cats:CAP_ANA_LAYERS.map(k=>({l:k,v:S().filter(s=>s.layer===k).length,c:LC(k)})).filter(c=>c.v)}));
   add(_L('Scénarios'),'sc.kind',_L('Scénarios — par type'),'series',()=>{ const m={}; S().forEach(s=>m[s.ks]=(m[s.ks]||0)+1); return {cats:Object.entries(m).map(([l,v])=>({l,v})).sort((a,b)=>b.v-a.v)}; });
-  add(_L('Scénarios'),'sc.chk',_L('Scénarios — contrôles'),'series',()=>({cats:capScChecks().map(s=>({l:s.title,v:s.items.length})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
+  add(_L('Scénarios'),'sc.chk',_L('Scénarios — contrôles'),'series',()=>({cats:capScChecks().map(s=>({l:s.title, v:s.items.length, ids:capDashIdsItems(s.items)})).filter(c=>c.v).sort((a,b)=>b.v-a.v)}));
 }
 
 /** Ouvre un scénario dans la vue 🎬 Scénarios. @param {string} id */

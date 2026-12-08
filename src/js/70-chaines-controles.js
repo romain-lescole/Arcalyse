@@ -78,5 +78,5 @@ function capChChecks(layer){
  * @param {Function} add - Ajout d'un indicateur
  */
 function capChDashCatalog(add){
-  add(_L('Contrôles'),'chk.ch',_L('Contrôles des chaînes'),'series',()=>({cats:capChkFilter(capChChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length})).filter(x=>x.v).sort((a,b)=>b.v-a.v)}));
+  add(_L('Contrôles'),'chk.ch',_L('Contrôles des chaînes'),'series',()=>({cats:capChkFilter(capChChecks()).filter(x=>x.sev!=='info').map(x=>({l:x.title, v:x.items.length, ids:capDashIdsItems(x.items)})).filter(x=>x.v).sort((a,b)=>b.v-a.v)}));
 }

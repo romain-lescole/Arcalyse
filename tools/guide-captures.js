@@ -212,6 +212,23 @@ PARTS.rm = async () => {
   if (pre.length > 3) { await pre[pre.length - 2].click(); await wait(1200); }
   await shot('10-rm-onglets', { sel: '#rm-tabs', pad: 0 });
   await p.evaluate(() => document.querySelector('#b-lay-dd [data-lay="radial"], #b-lay-dd [data-v="radial"]')?.click()); await wait(1000);
+  // Galerie des préréglages de vue (menu ＋ ▾) : un onglet de départ et celui du préréglage ; contexte = élément dont l'arbre,
+  // avec les seules relations du préréglage, compte le plus près de 16 nœuds (graphe lisible et assez fourni)
+  for (const k of ['struct', 'func', 'itf', 'trace']) {
+    await p.evaluate(k => {
+      rmViews.tabs = rmViews.tabs.slice(0, 1); rmViews.idx = 0; rmViewsRender(); rmViewApply(rmViews.tabs[0].v);
+      const rels = new Set(RM_VIEW_PRESETS.find(x => x.key === k).rels), src = new Set();
+      MODEL.relations.forEach(r => { if (rels.has(r.type)) src.add(r.src); });
+      const relF0 = S.relF, ctx0 = S.ctx, taille = n => n ? 1 + n.children.reduce((a, c) => a + taille(c), 0) : 0;
+      S.relF = Object.fromEntries(Object.keys(relF0).map(t => [t, rels.has(t)]));
+      let ctx = ctx0, ecart = 1e9;
+      for (const id of src) { S.ctx = id; const e = Math.abs(taille(buildTreeData()) - 16); if (e < ecart) { ecart = e; ctx = id; } }
+      S.relF = relF0; S.ctx = ctx0;
+      setCtx(ctx); rmViewAdd(k);
+    }, k); await wait(1200);
+    await p.evaluate(() => fitView(false)); await wait(600);
+    await shot('10-rm-preset-' + k, { sel: ['#rm-tabs', '#graph'], pad: 0 });
+  }
   // Vue chaîne
   await p.evaluate(() => { const c = capComputeChains().find(c => c.graph && c.graph.nodes.length > 4); capShowChainInMap(c); }); await wait(1500);
   await shot('10-rm-vue-chaine');
@@ -272,6 +289,111 @@ PARTS.tableau = async () => {
   await shot('20-tableau-onglets', { sel: '#cap-table-tabs', pad: 2 });
   await p.click('#cap-table-tabs .cap-ttab');
 };
+
+/** Ouvre la ▦ Matrice avec des onglets tirés de préréglages (remplacent les onglets existants), le premier affiché.
+ * @param {string[]} ids - Identifiants des préréglages (capMxPresetsDef)
+ * @param {object} [vue] - Affichage imposé au premier onglet (grouper, cellule, taille…)
+ * @param {boolean} [crit] - Zone ▾ Critères dépliée (par défaut oui)
+ */
+async function matrice(ids, vue, crit = true) {
+  await view('matrix');
+  await p.evaluate(([ids, vue, crit]) => {
+    const P = capMxPresets();
+    _capMx.tabs = ids.map(id => P.find(x => x.id === id)).filter(Boolean).map(capMxTabDePreset);
+    if (vue && _capMx.tabs[0]) Object.assign(_capMx.tabs[0].vue, vue);
+    _capMx.idx = 0; _capMx.critOuvert = crit; _capMx.legende = true; _capMxUi.sel = null; _capMxUi.act = null;
+    capMxFerme(); capMxTabsChanged(); capRenderMatrix();
+    const d = document.getElementById('cap-detail'); if (d) d.style.display = 'none';
+  }, [ids, vue || null, crit]);
+  await wait(900);
+}
+/** Centre (coordonnées de la fenêtre) d'une cellule visible qui porte un lien dans la matrice affichée.
+ * @returns {Promise<?{x:number,y:number}>} Point, ou null si aucune cellule visible n'a de lien
+ */
+const celluleLiee = () => p.evaluate(() => {
+  const X = _capMxX, b = document.getElementById('cmx-body').getBoundingClientRect(), S = X.S;
+  for (let r = 2; r < X.rows.length; r++) for (let c = 2; c < X.cols.length; c++) {
+    const v = X.rows[r].k === 'e' && X.cols[c].k === 'e' && capMxVal(X, X.rows[r], X.cols[c]);
+    if (v && !v.agg && v.x && (v.x.o.length + v.x.i.length) > 0) {
+      const x = b.left + c * S + S / 2, y = b.top + r * S + S / 2;
+      if (x < b.right - 4 && y < b.bottom - 4) return { x, y };
+    }
+  }
+  return null;
+});
+/** Ferme les fenêtres flottantes et menus de la matrice. */
+const mxFerme = () => p.evaluate(() => capMxFerme());
+
+/** ▦ Matrice (IFE) : vue annotée, critères, fenêtres et menus, puis une galerie des 📚 préréglages Capella. */
+PARTS.matrice = async () => {
+  await matrice(['alloc-la', 'fe-la', 'real-fn-la']);
+  await shot('25-matrice-vue');
+  await marks(['#cmx-tabs .cap-ttab.active', '[data-mx="presets"]', '#cmx-crit', '[data-mx="swap"]', '#cmx-bar', '#cmx-corner', '#cmx-ch', '#cmx-rh', '#cmx-body', '#cmx-legend', '#cmx-status']);
+  await shot('25-matrice-reperes'); await unmark();
+  await shot('25-matrice-criteres', { sel: '#cmx-crit', pad: 2 });
+  await shot('25-matrice-barre', { sel: ['#cmx-tabs', '#cmx-bar'], pad: 2 });
+  // 📚 Préréglages ▾
+  await tall(async () => {
+    await p.click('[data-mx="presets"]'); await wait(300);
+    await shot('25-matrice-menu-prereglages', { sel: ['[data-mx="presets"]', '.cmx-menu'], pad: 6 });
+    await mxFerme();
+  }, 1300);
+  // ＋ Types… et ＋ Relations…
+  await p.click('[data-mxtypes="lignes"]'); await wait(300); await shot('25-matrice-types', { sel: '.cmx-pop', pad: 4 }); await mxFerme();
+  await p.click('[data-mx="rels"]'); await wait(300); await shot('25-matrice-relations', { sel: '.cmx-pop', pad: 4 }); await mxFerme();
+  // Survol et clic sur une cellule : info-bulle, puis fenêtre des liens
+  const pt = await celluleLiee();
+  if (pt) {
+    await p.mouse.move(pt.x, pt.y); await wait(700);
+    await shot('25-matrice-survol', { clip: { x: Math.max(0, pt.x - 520), y: Math.max(0, pt.y - 260), width: 900, height: 420 } });
+    await p.mouse.click(pt.x, pt.y); await wait(500);
+    await p.evaluate(() => { const d = document.getElementById('cap-detail'); if (d) d.style.display = 'none'; });
+    await shot('25-matrice-liens', { sel: '.cmx-pop', pad: 4 });
+    await mxFerme(); await p.mouse.move(5, 5);
+  } else errs.push('matrice : aucune cellule liée visible');
+  // Clic droit sur un nom de ligne
+  const rh = await p.$$('#cmx-rh .cmx-r.e');
+  if (rh[2]) { await rh[2].click({ button: 'right' }); await wait(300); await shot('25-matrice-menu-entete', { sel: '.cmx-menu', pad: 30 }); await mxFerme(); }
+  // 🎨 Marques et ⇅ Tri
+  await p.click('[data-mx="styles"]'); await wait(300); await shot('25-matrice-marques', { sel: '.cmx-pop', pad: 4 }); await mxFerme();
+  await p.click('[data-mx="tri"]'); await wait(300); await shot('25-matrice-tri', { sel: '.cmx-pop', pad: 4 }); await mxFerme();
+  // Cellules en nombre, groupes par propriétaire
+  await matrice(['fe-pa'], { cellule: 'nombre', grouper: 'proprietaire' }, false);
+  await shot('25-matrice-nombre-groupes', { sel: ['#cmx-grid', '#cmx-legend', '#cmx-status'], pad: 0 });
+  // ✨ Relation par chemin : éditeur, ouvert sur celle du préréglage « Composants PA × LA »
+  await matrice(['ch-pc-lc']);
+  await p.evaluate(() => capMxCheminDialog(_capMx.chemins.find(c => c.id === 'pc_lc'))); await wait(1200);
+  await shot('25-matrice-chemin', { sel: '#cap-mx-ov .cw-d-box', pad: 4 });
+  await p.evaluate(() => { document.getElementById('cap-mx-ov').style.display = 'none'; });
+  // Galerie des préréglages Capella (critères repliés)
+  for (const id of ['alloc-sa', 'deploy-pa', 'ce-la', 'pl-pa', 'real-fn-la', 'cap-fn', 'fc-fn', 'ch-pc-lc']) {
+    await matrice([id], null, false);
+    await prereglage(id);
+  }
+  // Onglets rendus à l'état de départ (les parties suivantes, 📐 Tableau de bord compris, ne voient pas la galerie)
+  await p.evaluate(() => { _capMx.tabs = null; _capMx.idx = 0; _capMx.chemins = []; _capMx.critOuvert = true; capMxTabsChanged(); });
+};
+/** Capture d'un préréglage de la ▦ Matrice déjà affiché : onglet, critères repliés, grille recadrée sur ce qu'elle contient
+ * (barre d'affichage masquée le temps de la capture).
+ * @param {string} id - Identifiant du préréglage (nom du fichier : 25-preset-<id>)
+ */
+async function prereglage(id) {
+  await p.evaluate(() => { document.getElementById('cmx-bar').style.display = 'none'; capMxPaint(); }); await wait(300);   // barre d'affichage masquée : la grille seule
+  await shot('25-preset-' + id, { sel: ['#cmx-tabs .cap-ttab', '#cmx-crit .cmx-crit-h *', '#cmx-corner', '#cmx-ch-in .cmx-vh', '#cmx-rh-in .cmx-r'], pad: 4, maxH: 640 });
+  await p.evaluate(() => { document.getElementById('cmx-bar').style.display = ''; });
+}
+/** 📚 Préréglages de la ▦ Matrice d'un modèle autre que Capella (déjà chargé) : menu du format, puis chaque préréglage demandé.
+ * @param {?string} fmt - Suffixe du fichier du menu (25-matrice-menu-<fmt>), ou null pour ne pas capturer le menu
+ * @param {string[]} ids - Préréglages à capturer
+ */
+async function matricesFormat(fmt, ids) {
+  if (fmt) {
+    await matrice([ids[0]], null, false);
+    await p.click('[data-mx="presets"]'); await wait(300);
+    await shot('25-matrice-menu-' + fmt, { sel: ['[data-mx="presets"]', '.cmx-menu'], pad: 6 }); await mxFerme();
+  }
+  for (const id of ids) { await matrice([id], null, false); await prereglage(id); }
+}
 
 /** 🧭 Explorateur et 🔗 Liens. */
 PARTS.explorateur = async () => {
@@ -529,6 +651,11 @@ PARTS.scripts = async () => {
   await p.waitForFunction(() => !_capScr.enCours, null, { timeout: 60000 }); await wait(400);
   await p.evaluate(() => { const c = document.getElementById('scr-code'); c.scrollTop = 0; c.scrollLeft = 0; c.blur(); });
   await shot('99-scripts', { sel: '#cap-scripts', pad: 0 });
+  // Sortie en tableau (exemple « statistiques ») : tableau triable, ⬇ CSV
+  await p.evaluate(() => { document.getElementById('scr-code').value = capScrApi().exemples().find(x => x.cle === 'statistiques').code; _capScr.choix = 'ex:statistiques'; capScrListe(); capScrExecuter(); });
+  await p.waitForFunction(() => !_capScr.enCours, null, { timeout: 60000 }); await wait(400);
+  await p.evaluate(() => { const c = document.getElementById('scr-code'); c.scrollTop = 0; c.scrollLeft = 0; c.blur(); });
+  await top(); await shot('99-scripts-tableau', { sel: '#cap-scripts', pad: 0 });
   await p.evaluate(() => capScrToggle(false));
 };
 
@@ -632,6 +759,17 @@ PARTS.sysml = async () => {
     await p.evaluate(() => { const h = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].find(x => /Fonctions allouées/.test(x.textContent)); if (h) h.scrollIntoView({ block: 'start' }); window.scrollBy(0, -60); });
     await wait(300); await shot('05-rapport-sysml-genere');
   } finally { await p.close(); p = app; }
+  // 🧬 UML / SysML v1 (chapitre 24) : vues de la famille 🏗 et de ✅ Vérifier
+  // [clé de la vue, nom du fichier, présentation à afficher (libellé du bouton), recadrage : true = sur les tableaux, nombre = hauteur gardée]
+  for (const [k, nom, pres, recadre] of [['ana:uml', 'modele', 'Diagnostics', false], ['ana:umlblk', 'blocs', '', false], ['ana:umlstm', 'etats', 'Diagramme calculé', 380],
+    ['ana:umlseq', 'interactions', 'Diagramme calculé', 500], ['ana:umlreq', 'exigences', '', true], ['ana:umltrace', 'tracabilite', 'Graphe', 400], ['ana:umlbudget', 'budgets', '', true]]) {
+    await view(k); await top(); await wait(1200);
+    if (pres) { const b = p.locator('#cap-view-analyses button:visible', { hasText: pres }).first(); if (await b.count()) { await b.click(); await wait(1500); } else errs.push('24-uml-' + nom + ' : présentation « ' + pres + ' » introuvable'); }
+    await calme(); await top();
+    if (recadre === true) await shot('24-uml-' + nom, { sel: ['#cap-flux-tabs', '#cap-view-analyses .tb-grp', '#cap-view-analyses table'], pad: 8 });
+    else await shot('24-uml-' + nom, recadre ? { clip: { x: 0, y: 0, width: W, height: recadre } } : {});
+  }
+  await matricesFormat('uml', ['uml-req', 'uml-blk', 'ch-bloc-parts']);
 };
 
 /** .aird d'« avant » fabriqué à partir de celui d'IFE (comme tests/avant-apres.js) : sur [SAB] High Level System Overview,
@@ -744,6 +882,7 @@ PARTS.reqif = async () => {
   if (!(await riche.evaluate(e => e.classList.contains('active')))) { await riche.click(); await wait(900); }
   await wait(3000); await p.evaluate(() => document.querySelectorAll('#cap-watch-flash, .cap-toast, #cap-toast').forEach(n => { n.style.display = 'none'; }));
   await top(); await shot('20-tableau-texte-riche');
+  await matricesFormat(null, ['rq-rel']);   // un seul préréglage ReqIF : menu sans intérêt
 };
 
 /** 🃏 Cartes d'un modèle SysML v2 (VehiculeDemo) : familles au lieu des couches ARCADIA. */
@@ -751,6 +890,12 @@ PARTS.familles = async () => {
   await autreModele(path.join(ROOT, 'tests', 'models', 'VehiculeDemo.sysml'));
   await view('cards'); await top(); await wait(800);
   await shot('30-explorateur-cartes-sysml');
+  // 🧩 SysML v2 (chapitre 24) : vue du lecteur, puis une vue calculée d'interconnexion dans 🔲 Diagrammes
+  await view('ana:sysml'); await top(); await wait(800); await shot('24-sysml-elements');
+  await view('diag'); await wait(600);
+  await p.evaluate(() => { const V = capSyVuesListe(), v = V.find(x => x.sigle === 'IV') || V.find(x => /interconnexion/i.test(x.genre || '')) || V[0]; if (v) capSyVueOuvrir(v.cle); });
+  await wait(2000); await shot('24-sysml-vue-calculee');
+  await matricesFormat('sysml2', ['sy-typ', 'sy-req', 'ch-def-port']);
 };
 
 { for (const k of ['aida', 'variantes', 'reqif', 'familles', 'sysml']) { const f = PARTS[k]; delete PARTS[k]; PARTS[k] = f; } }   // modèles autres que l'exemple en dernier (ils le remplacent)
@@ -773,8 +918,10 @@ function capturesRanger(forcer) {
     let pareil = false;
     if (!forcer && fs.existsSync(dst)) {
       if (fs.readFileSync(src).equals(fs.readFileSync(dst))) pareil = true;
-      else if (im) {   // compare écrit le nombre de pixels différents sur stderr ; tailles différentes : erreur, donc changée
-        const r = spawnSync('compare', ['-metric', 'AE', '-fuzz', '15%', src, dst, 'null:'], { encoding: 'utf8' });
+      else if (im) {   // compare écrit le nombre de pixels différents sur stderr ; tailles différentes : changée (sinon compare
+        // chercherait la plus petite image comme sous-image de l'autre, et une capture recadrée passerait pour inchangée)
+        const taille = x => spawnSync('identify', ['-format', '%wx%h', x], { encoding: 'utf8' }).stdout;
+        const r = taille(src) !== taille(dst) ? { status: 2, stderr: '' } : spawnSync('compare', ['-metric', 'AE', '-fuzz', '15%', src, dst, 'null:'], { encoding: 'utf8' });
         const ae = parseFloat(r.stderr); pareil = r.status !== 2 && isFinite(ae) && ae <= CAPT_SEUIL;
       }
     }

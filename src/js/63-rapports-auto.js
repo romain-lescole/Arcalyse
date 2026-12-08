@@ -258,7 +258,8 @@ const CAP_RAP_AUTO=[
   {k:'liste', l:_L('Tableau d\'éléments (type, portée, colonnes)')},
   {k:'diagtype', l:_L('Diagrammes par couche et par type')}, {k:'fein', l:_L('Échanges fonctionnels entrants'), cap:true}, {k:'feout', l:_L('Échanges fonctionnels sortants'), cap:true},
   {k:'alloc', l:_L('Fonctions allouées (et déployées)'), cap:true}, {k:'pl', l:_L('Liens physiques'), cap:true}, {k:'chaines', l:_L('Chaînes qui impliquent la fonction'), cap:true},
-  {k:'xlay', l:_L('⇶ Liens entre couches'), cap:true}, {k:'presence', l:_L('Présence des éléments sur les diagrammes (tableau croisé)')}];
+  {k:'xlay', l:_L('⇶ Liens entre couches'), cap:true}, {k:'presence', l:_L('Présence des éléments sur les diagrammes (tableau croisé)')},
+  {k:'indic', l:_L('📊 Indicateurs du tableau de bord (une page)')}];
 
 /**
  * Options d'une liste déroulante.
@@ -315,8 +316,9 @@ function capRapAutoHtml(b){
     `<button class="cap-lf-btn dos-eo-b" data-da="eo" data-eo="ba" title="${_L('Types d\'éléments retenus dans le tableau')}">⚙ ${capEsc(capDosEoResume(capDosEo(b)).split(' · ')[0])}</button>`+vide;
   if(b.quoi==='liste') h+=`<select data-ba="type">${capRapOpts(CAP_RAP_TYPES.filter(t=>t.k!=='diag'&&(!sy||t.k==='gen'||t.k===b.type)), b.type)}</select><select data-ba="couche">${capRapOpts(capRapCouches(), b.couche)}</select>`+
     `<select data-ba="filtre">${capRapOpts(CAP_RAP_FILTRES, b.filtre)}</select><input data-ba="nom" value="${capEsc(b.nom||'')}" placeholder="${_L('nom contient…')}" style="width:110px">`;
+  if(b.quoi==='indic') h+=capDashDosChoix(b, 'ba');   // page du 📐 tableau de bord (35)
   if(b.quoi==='fein'||b.quoi==='feout') h+=`<label class="dos-opt"><input type="checkbox" data-ba="ext"${b.ext?' checked':''}> ${_L('avec l\'extérieur seulement')}</label>`;
-  if(['diagtype','liste','fein','feout','alloc','pl','chaines','props','rel','ports','cnx','chemin','presence'].includes(b.quoi)) h+=`<input data-ba="titre" value="${capEsc(b.titre||'')}" placeholder="${_L('titre (facultatif, {nom}…)')}" style="width:150px">`;
+  if(['diagtype','liste','fein','feout','alloc','pl','chaines','props','rel','ports','cnx','chemin','presence','indic'].includes(b.quoi)) h+=`<input data-ba="titre" value="${capEsc(b.titre||'')}" placeholder="${_L('titre (facultatif, {nom}…)')}" style="width:150px">`;
   return h;
 }
 /** Libellé d'un bloc « contenu automatique ». @param {object} b @returns {string} */
@@ -440,6 +442,7 @@ function capRapEval(blocs, ctx, o){
         const l=capRapSelect({type:b.type||'fn', couche:b.couche, filtre:b.filtre, nom:b.nom}, ctx, o);
         out.push(Lst(tit((CAP_RAP_TYPES.find(t=>t.k===(b.type||'fn'))||{}).l+(b.couche?' '+b.couche:'')), l, ['fe','ce','pl'].includes(b.type)?'ech':'desc')); break; }
       case 'xlay': if(c) out.push(X({seed:c.id})); break;
+      case 'indic': out.push({id:id(), k:'liste', titre:tit(_L('Indicateurs')), cols:'indic', dash:b.dash||'', ids:[]}); break;   // 📊 relu à chaque export (35)
     }
   });
   return out;
