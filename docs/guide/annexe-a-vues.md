@@ -2,14 +2,25 @@
 
 # Annexe A — Index des vues et de leurs clés
 
-La **clé** est le nom interne de la vue (réglage de la barre, épingles, 🔍 Ctrl+K) : `ana:…` pour une sous-vue d'analyse, `home:…` pour un onglet de 🏠 Accueil ou de 💬 Revue & documents, `grp:…` pour une **famille** (une entrée de menu, puis une barre de famille sous la barre principale), `@…` pour une commande. *Complet* : vue proposée dans les menus en mode Complet seulement (toujours trouvable par 🔍). Les vues sans données dans le modèle ouvert sont retirées des menus en Essentiel et grisées en Complet ([§ 3.2](03-interface.md#32-menus-des-vues-épingles-et-ctrlk)).
+La **clé** est le nom interne de la vue. Elle sert au réglage de la barre, aux épingles et à 🔍 Ctrl+K.
+
+| Préfixe | Pour |
+|---|---|
+| `ana:…` | une sous-vue d'analyse |
+| `home:…` | un onglet de 🏠 Accueil ou de 💬 Revue & documents |
+| `grp:…` | une **famille** : une entrée de menu, puis une barre de famille sous la barre principale |
+| `@…` | une commande |
+
+*Complet* : vue proposée dans les menus en mode Complet seulement. Elle reste toujours trouvable par 🔍.
+
+Les vues sans données dans le modèle ouvert sont retirées des menus en Essentiel et grisées en Complet ([§ 3.2](03-interface.md#32-menus-des-vues-épingles-et-ctrlk)).
 
 ## Boutons directs (par défaut)
 
 | Vue | Clé | Sous-vues |
 |---|---|---|
-| 🏠 Accueil | `home` | 🏠 Projet (en-tête, « Que voulez-vous faire ? », cartes : 📝 fiche projet, 🧩 contenu du modèle, 💚 santé… ; ⚙ Disposer les cartes) |
-| 🔲 Diagrammes | `diag` | explorateur (classements, 🌳 arborescence), diagramme ou vue, ▣ carte, ℹ Infos, ⧉ Comparer, ⇄ Avant / après, ⬇ Exporter… ; diagrammes et tableaux du fichier (UML / SysML v1), vues calculées (SysML v2), tableaux, matrices et Relation Map de Cameo |
+| 🏠 Accueil | `home` | 🏠 Projet : en-tête, « Que voulez-vous faire ? », cartes (📝 fiche projet, 🧩 contenu du modèle, 💚 santé…).<br>⚙ Disposer les cartes. |
+| 🔲 Diagrammes | `diag` | Explorateur (classements, 🌳 arborescence), diagramme ou vue, ▣ carte, ℹ Infos, ⧉ Comparer, ⇄ Avant / après, ⬇ Exporter…<br>Selon le format : diagrammes et tableaux du fichier (UML / SysML v1), vues calculées (SysML v2), tableaux, matrices et Relation Map de Cameo. |
 | ▤ Tableau | `table` | onglets, ☰ Lignes / 🌳 Arbre, ⊞ Colonnes (attributs, relations, ✨ par chemin), 🖼 Texte riche |
 | ▦ Matrice | `matrix` | onglets, 📚 préréglages, critères, 🎨 marques, ✨ relations par chemin, exports CSV · Excel · .json |
 
@@ -75,7 +86,11 @@ La **clé** est le nom interne de la vue (réglage de la barre, épingles, 🔍 
 | 📐 Tableau de bord | `dashboard` | 💬 | pages, édition, catalogue des indicateurs |
 | 📜 Scripts | `@scripts` | 💬 (*Complet*) | console (Alt+4), exemples, bibliothèque |
 
-> Vues retirées ou renommées depuis la 3.0 : les menus 🧭 Explorateur, 📡 Flux & interfaces et 🔬 Analyses sont remplacés par 🏗 Architecture, ✅ Vérifier et 💬 Revue & documents ; 🔀 Component Exchange s'appelle 🔀 Behavior Exchange ; les vues 🔗 Liens et 📊 Table View n'existent plus (relations dans les colonnes du ▤ Tableau et la ▦ Matrice).
+> Vues retirées ou renommées depuis la 3.0 :
+>
+> - les menus 🧭 Explorateur, 📡 Flux & interfaces et 🔬 Analyses sont remplacés par 🏗 Architecture, ✅ Vérifier et 💬 Revue & documents ;
+> - 🔀 Component Exchange s'appelle 🔀 Behavior Exchange ;
+> - les vues 🔗 Liens et 📊 Table View n'existent plus : les relations sont dans les colonnes du ▤ Tableau et la ▦ Matrice.
 
 ---
 

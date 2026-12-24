@@ -345,11 +345,9 @@ function capUmlDgExport(fmt, D, base){
   if(!D) return;
   const nom=String(base||'diagramme').replace(/[^\w\-]+/g,'_').slice(0,80);
   if(fmt==='svg'){ capDownloadBlob(new Blob([D.svg],{type:'image/svg+xml'}), nom+'.svg'); return; }
-  capSvgToCanvas(D.svg, D.w, D.h, 2).then(c=>capCanvasBlob(c,'image/png')).then(b=>{
-    if(fmt==='png') capDownloadBlob(b, nom+'.png');
-    else if(navigator.clipboard&&window.ClipboardItem) navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>capToast(_L('✔ Diagramme copié')),()=>capAlert(_L('Copie impossible dans ce navigateur.')));
-    else capAlert(_L('Copie d\'image non disponible dans ce navigateur.'));
-  }).catch(err=>capAlert(_L('Export impossible : ')+err.message,{level:'err'}));
+  const png=capSvgToCanvas(D.svg, D.w, D.h, 2).then(c=>capCanvasBlob(c,'image/png'));
+  if(fmt==='clip'){ capClipEcrire({'image/png':png}).then(()=>capToast(_L('✔ Diagramme copié')),()=>capAlert(_L('Copie impossible dans ce navigateur.'))); return; }   // demandée pendant le clic (52)
+  png.then(b=>capDownloadBlob(b, nom+'.png')).catch(err=>capAlert(_L('Export impossible : ')+err.message,{level:'err'}));
 }
 
 /* ── 4. Aperçu dépliable dans les listes 📋 Machines / 📋 Interactions ── */

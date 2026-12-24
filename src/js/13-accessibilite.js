@@ -56,6 +56,7 @@ function capA11yFix(root){
   root.querySelectorAll('div,span,tr,td,li').forEach(el=>{ if(el.onclick||el.ondblclick) capA11yEquip(el); });
   root.querySelectorAll('svg:not([aria-hidden]):not([role])').forEach(s=>{ if(!s.querySelector('title')) s.setAttribute('aria-hidden','true'); });
   root.querySelectorAll('img:not([alt])').forEach(i=>i.setAttribute('alt',''));
+  if(typeof capExportLibeller==='function') capExportLibeller(root);   // « ⬇ CSV » / « ⬇ Excel » selon ⚙ Préférences › Exports (75)
   root.querySelectorAll('button.phl-toggle-btn,button.tbtn').forEach(b=>{ capA11yPressed(b); if(!b.hasAttribute('aria-label')&&b.title&&capA11yPicto(b.textContent)) b.setAttribute('aria-label', capA11yName(b.title)); });
 }
 

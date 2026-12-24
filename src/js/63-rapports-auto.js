@@ -247,7 +247,9 @@ const CAP_RAP_FILTRES=[
   {k:'', l:_L('tous')}, {k:'sys', l:_L('alloués au système')}, {k:'act', l:_L('alloués à un acteur')}, {k:'leaf', l:_L('feuilles seulement')},
   {k:'ctx', l:_L('liés à l\'élément de la boucle englobante')},
   {k:'dg', l:_L('montrés sur le diagramme de la boucle englobante (ou sur les diagrammes de son élément)')},
-  {k:'surdiag', l:_L('montrés sur au moins un diagramme')}, {k:'horsdiag', l:_L('montrés sur aucun diagramme')}];
+  {k:'surdiag', l:_L('montrés sur au moins un diagramme')}, {k:'horsdiag', l:_L('montrés sur aucun diagramme')},
+  {k:'dgvis', l:_L('visibles sur le diagramme de la boucle englobante (masqués exclus)')},
+  {k:'surdiagvis', l:_L('visibles sur au moins un diagramme (masqués exclus)')}, {k:'horsdiagvis', l:_L('visibles sur aucun diagramme (absents ou masqués partout)')}];
 /** Filtres d'une boucle sur des diagrammes (selon l'élément de la boucle englobante). */
 const CAP_RAP_DFILTRES=[{k:'', l:_L('tous ces diagrammes')}, {k:'ctx', l:_L('qui montrent l\'élément de la boucle englobante')}, {k:'cible', l:_L('dont il est l\'élément représenté')}];
 /** Contenus automatiques proposés. */
@@ -367,7 +369,7 @@ function capRapSelect(r, ctx, o){
   if((r.filtre==='sys'||r.filtre==='act')&&t!=='fn') l=l.filter(e=>t==='actor'?r.filtre==='act':r.filtre==='sys');
   if(r.nom) l=l.filter(e=>String(e.attrs.name||'').toLowerCase().includes(r.nom.toLowerCase()));
   if(r.filtre==='ctx'&&ctx&&ctx.id) l=l.filter(e=>capRapLie(e, t, ctx, o));
-  if(['dg','surdiag','horsdiag'].includes(r.filtre)) l=capDosEoFiltre(l, r.filtre, ctx);   // présence sur les diagrammes (102)
+  if(['dg','surdiag','horsdiag','dgvis','surdiagvis','horsdiagvis'].includes(r.filtre)) l=capDosEoFiltre(l, r.filtre, ctx);   // présence sur les diagrammes (102)
   return l;
 }
 /**

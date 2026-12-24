@@ -385,7 +385,7 @@ async function capWatchApply(){
   const prev=cap_xmlDoc, prevName=capCurrentFileName, mode=currentMode, prevLec=typeof _capSysml!=='undefined'&&_capSysml.lecture||null, prevMtime=_capWatch.shownMtime;
   const name=_capWatch.name||capCurrentFileName;
   if(p.lu&&p.lu.lecture){ if(!capWatchAppliquerLecture(p, name)) return; }
-  else try{ capApplyXmlDoc(p.doc, name); }
+  else try{ if(typeof capFnGarder==='function'&&name===capCurrentFileName) capFnGarder(); capApplyXmlDoc(p.doc, name); }   // ƒ Fonctions : vue gardée (34)
   catch(e){
     capAlert(_L('Mise à jour impossible : ')+e.message+_L('\nLe modèle précédent est conservé.'),{level:'err'});
     try{ capApplyXmlDoc(prev, prevName); }catch(_){}

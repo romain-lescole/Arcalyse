@@ -630,11 +630,9 @@ function capRenderFunctions(box){
     capHtmlReport({title:_L('📊 Métriques des fonctions'), subtitle:_L(`couches : ${kept.join(', ')}`), tabs:[{key:'m',label:_L('Indicateurs'),
       html:metrics(true,true)+_L('<p class="ana-help" style="margin-top:8px">n/a : la couche voisine ne contient aucun lien de réalisation · vert ≥ 90 %, orange ≥ 50 %, rouge &lt; 50 %.</p>')}], filename:_L('fonctions-metriques.html')}); });
   box.querySelector('#ana-met-png')?.addEventListener('click',()=>metricsCanvas().toBlob(b=>capDownloadBlob(b,_L('fonctions-metriques.png')),'image/png'));
-  box.querySelector('#ana-met-clip')?.addEventListener('click',()=>metricsCanvas().toBlob(async b=>{
-    const btn=box.querySelector('#ana-met-clip');
-    try{ await navigator.clipboard.write([new ClipboardItem({'image/png':b})]); btn.textContent=_L('✔ Image copiée'); }
-    catch(e){ btn.textContent=_L('⚠ Copie refusée — utilisez PNG'); }
-    setTimeout(()=>{ btn.textContent=_L('📋 Copier l\'image'); },2500); },'image/png'));
+  box.querySelector('#ana-met-clip')?.addEventListener('click',()=>{   // copie demandée pendant le clic (capClipEcrire, 52)
+    const btn=box.querySelector('#ana-met-clip'), fin=()=>setTimeout(()=>{ btn.textContent=_L('📋 Copier l\'image'); },2500);
+    capClipEcrire({'image/png':capCanvasBlob(metricsCanvas(),'image/png')}).then(()=>{ btn.textContent=_L('✔ Image copiée'); fin(); },()=>{ btn.textContent=_L('⚠ Copie refusée — utilisez PNG'); fin(); }); });
   box.querySelectorAll('[data-mcol]').forEach(b=>b.onclick=()=>{ const k=b.dataset.mcol; if(st.mcol.has(k)) st.mcol.delete(k); else st.mcol.add(k); rerender(); });
   box.querySelector('#ana-fn-csv').onclick=()=>{
     if(st.view==='trace'&&box._fnTrace){ const {rows,cols}=box._fnTrace;
@@ -726,7 +724,21 @@ function capRenderFunctionsView(){
     c.innerHTML='<div data-hold="fns"></div>';
     c._built=true;
   }
-  capRenderFunctions(c.querySelector('[data-hold="fns"]'));
+  const h=c.querySelector('[data-hold="fns"]');
+  if(_capFnGarde){ if(_capFnGarde.modele===capCurrentFileName&&!h._fn) h._fn=_capFnGarde.st; _capFnGarde=null; }   // état gardé par capFnGarder (🔄 mise à jour)
+  capRenderFunctions(h);
+}
+
+/** État de la vue ƒ Fonctions gardé pendant une 🔄 mise à jour du modèle ({modele, st}), repris au rendu suivant de la vue. */
+let _capFnGarde=null;
+/**
+ * Garde l'état de la vue ƒ Fonctions (onglet, couche, filtres, recherche, colonnes, fonction choisie…) avant une 🔄 mise à jour
+ * du même modèle : le rechargement vide la vue (`capAnaReset`), qui revenait sinon à 🌳 Hiérarchie sur la couche SA.
+ */
+function capFnGarder(){
+  const h=document.querySelector('#cap-view-functions [data-hold="fns"]');
+  _capFnGarde=h&&h._fn?{modele:capCurrentFileName, st:Object.assign(h._fn,{selC:new Set()})}
+    :(_capFnGarde&&_capFnGarde.modele===capCurrentFileName?_capFnGarde:null);   // vue pas encore redessinée depuis la mise à jour précédente : état déjà gardé
 }
 
 /** Point d'entrée de la vue 🔬 Analyses : routage vers la sous-vue `capAnaSub` (choisie dans les menus ☰ ; ↻ Recalculer posé par `capAnaRecalcPose`). */

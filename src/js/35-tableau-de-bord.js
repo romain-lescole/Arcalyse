@@ -60,7 +60,8 @@ const CAP_DASH_MOTS={
   diff:'comparaison comparison versions version diff différences differences écarts changements changes évolution delta',
   // clés complètes : mots propres à un indicateur
   'mdl.desc':'non documentés undocumented sans description fonctions composants échanges', 'mdl.descpct':'non documentés undocumented sans description',
-  'mdl.diag':'aird présence presence représentés shown non dessinés', 'mdl.horsdiag':'aird présence presence orphelins absents manquants missing non dessinés',
+  'mdl.diag':'aird présence presence représentés shown non dessinés', 'mdl.diagvis':'aird visibles visible masqués hidden hide filtrés filtered dessin drawing',
+  'mdl.masques':'aird masqués hidden hide filtrés filtered invisibles invisible cachés présence presence', 'mdl.horsdiag':'aird présence presence orphelins absents manquants missing non dessinés',
   'rev.late':'échéance due date délai deadline'
 };
 /** Normalise un texte de recherche du catalogue : sans accents ni casse, « 150 % » = « 150% », espaces réduites.

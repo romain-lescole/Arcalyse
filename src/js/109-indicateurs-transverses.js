@@ -50,6 +50,9 @@ function capIndDecrit(e){ return !!capHtmlToText(e.attrs.description||'').trim()
  * @returns {?Set<string>} identifiants
  */
 function capIndSurDiagramme(){ return capHomeReps().length?capDosEoSurDiag():null; }
+/** Éléments visibles sur au moins un diagramme Capella (masqués ou filtrés exclus, 102) ; null sans .aird ou hors Capella.
+ * @returns {?Set<string>} */
+function capIndVisibleDiagramme(){ return capHomeReps().length&&capRapFormat()==='capella'?capDosEoSurDiagVisible():null; }
 
 /**
  * Commentaires de 💬 Revue du projet ouvert (ceux d'un autre projet sont écartés).
@@ -92,6 +95,15 @@ function capIndDashCatalog(add){
   add(G,'mdl.diag',_L('Modèle — éléments représentés sur un diagramme, par catégorie'),'series',()=>{ const s=capIndSurDiagramme(); if(!s) return null;
     return {pct:true, order:'natural', cats:cats().map(c=>{ const r=capDashPct(c.els, e=>s.has(e.id)); return r&&{l:c.l, v:r.v, c:c.c, tip:`${r.num} / ${r.den}`, ids:r.ids, non:r.non}; }).filter(Boolean)}; },
     _L('Éléments montrés sur au moins un diagramme (.aird chargé, ou diagrammes du fichier)'));
+  add(G,'mdl.diagvis',_L('Modèle — éléments visibles sur un diagramme, par catégorie'),'series',()=>{ const s=capIndVisibleDiagramme(); if(!s) return null;
+    return {pct:true, order:'natural', cats:cats().map(c=>{ const r=capDashPct(c.els, e=>s.has(e.id)); return r&&{l:c.l, v:r.v, c:c.c, tip:`${r.num} / ${r.den}`, ids:r.ids, non:r.non}; }).filter(Boolean)}; },
+    _L('Comme « représentés sur un diagramme », sans compter les diagrammes où l\'élément est masqué ou filtré dans Capella (présent dans le .aird, invisible sur le dessin)'), {fmt:'capella'});
+  add(G,'mdl.masques',_L('Modèle — éléments masqués sur tous leurs diagrammes'),'table',()=>{ const s=capIndSurDiagramme(), v=capIndVisibleDiagramme(); if(!s||!v) return null;
+    const M=capDiagMasques(), reps=capHomeReps(), dg=id=>reps.filter(r=>{ const m=M.get(r.uid); return m&&m.has(id); }).map(r=>r.nom), rows=[], ids=[];
+    cats().forEach(c=>c.els.filter(e=>s.has(e.id)&&!v.has(e.id)).sort((a,b)=>String(a.attrs.name).localeCompare(String(b.attrs.name)))
+      .forEach(e=>{ ids.push(e.id); rows.push([c.l, e.layer||'', capAnaHuman(e.typeName), e.attrs.name, dg(e.id).join(', ')]); }));
+    return {cols:[_L('Catégorie'), _L('Couche'), _L('Type'), _L('Élément'), _L('Diagrammes où il est masqué')], rows, ids}; },
+    _L('Éléments présents dans des diagrammes (Capella les y compte) mais masqués ou filtrés dans chacun : aucun lecteur ne les voit'), {fmt:'capella'});
   add(G,'mdl.horsdiag',_L('Modèle — éléments représentés sur aucun diagramme'),'table',()=>{ const s=capIndSurDiagramme(); if(!s) return null;
     const cap=capRapFormat()==='capella', rows=[];
     cats().forEach(c=>c.els.filter(e=>!s.has(e.id)).sort((a,b)=>String(a.attrs.name).localeCompare(String(b.attrs.name)))

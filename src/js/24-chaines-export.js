@@ -148,14 +148,13 @@ async function capChainExportOne(chain, fmt){
   if(fmt==='csv'){ capDownloadBlob(new Blob([capChainCsvText(chain)],{type:'text/csv'}), base+'.csv'); return; }
   const f=capChainFramedSvg(chain);
   if(fmt==='svg'){ capDownloadBlob(new Blob([f.svg],{type:'image/svg+xml'}), base+'.svg'); return; }
-  const c=await capSvgToCanvas(f.svg, f.w, f.h, capChainExportOpts.scale);
-  const blob=await capCanvasBlob(c,'image/png');
-  if(fmt==='clip'){
-    try{ await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]); capChainExportStatus(_L('📋 Image copiée dans le presse-papiers')); }
-    catch(e){ capChainExportStatus(_L('⚠ Copie refusée par le navigateur — utilisez PNG')); }
+  if(fmt==='clip'){   // copie demandée pendant le clic, image dessinée ensuite (capClipEcrire, 52)
+    capClipEcrire({'image/png':capSvgToCanvas(f.svg, f.w, f.h, capChainExportOpts.scale).then(c=>capCanvasBlob(c,'image/png'))})
+      .then(()=>capChainExportStatus(_L('📋 Image copiée dans le presse-papiers')), ()=>capChainExportStatus(_L('⚠ Copie refusée par le navigateur — utilisez PNG')));
     return;
   }
-  capDownloadBlob(blob, base+'.png');
+  const c=await capSvgToCanvas(f.svg, f.w, f.h, capChainExportOpts.scale);
+  capDownloadBlob(await capCanvasBlob(c,'image/png'), base+'.png');
 }
 
 /** Affiche un message d'état dans la barre d'export des chaînes.

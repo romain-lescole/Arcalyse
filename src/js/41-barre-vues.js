@@ -201,27 +201,76 @@ function capNavTogglePin(k){
 }
 
 /**
- * Bouton de la barre : icône, puis libellé masqué en mode ⚙ « icônes seules » (nom complet en infobulle).
+ * Bouton de la barre : icône, puis libellé masqué en mode ⚙ « icônes seules » (nom complet en infobulle),
+ * raccourci par « … » au niveau intermédiaire (voir capNavFit).
  * @param {string} l - Libellé (icône, espace, texte)
  * @param {string} [ico] - Icône propre au mode icônes seules (sinon : début du libellé)
  * @returns {string} HTML
  */
 function capNavLbl(l, ico){
   const i=l.indexOf(' '), a=i<0?l:l.slice(0,i), b=i<0?'':l.slice(i);
-  return (_capNav.icons&&ico?ico:a)+(b?`<span class="tb-lbl">${b}</span>`:'');
+  return (_capNav.icons===true&&ico?ico:a)+(b?`<span class="tb-lbl">${b}</span>`:'');
+}
+
+/** Niveaux de la barre, du plus large au plus compact : icônes et textes, textes raccourcis (« … »), icônes seules. */
+const CAP_NAV_NIVEAUX=['texte','court','icones'];
+/** Délai avant de rendre ses textes à une barre réduite (ms) : un débordement passager (badge, bouton affiché un instant
+ * pendant le changement de vue, retour sur la page) ne fait plus alterner icônes et textes. */
+const CAP_NAV_FIT_DELAI=700;
+let _capNavFitT=0;
+
+/** Niveau choisi dans ⚙ Préférences : le plus large que la barre peut prendre.
+ * @returns {'texte'|'court'|'icones'} niveau */
+function capNavNivPref(){ return _capNav.icons===true?'icones':_capNav.icons==='court'?'court':'texte'; }
+
+/** Niveau affiché de la barre (attribut data-niv de #toolbar).
+ * @returns {'texte'|'court'|'icones'} niveau */
+function capNavNiv(){ const tb=document.getElementById('toolbar'); return (tb&&tb.dataset.niv)||capNavNivPref(); }
+
+/**
+ * La barre déborde-t-elle au niveau affiché ? Boutons, recherche ou niveau des menus renvoyés à la ligne, ou boutons des vues
+ * (#cap-tb-views, sans retour à la ligne) qui ne tiennent plus dans leur place.
+ * @param {HTMLElement} tb - #toolbar
+ * @returns {boolean} vrai si elle ne tient pas sur une ligne
+ */
+function capNavDeborde(tb){
+  const t=[...tb.querySelectorAll('.tbtn,.cap-nav-search,.cap-nav-lvl')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect().top);
+  const v=document.getElementById('cap-tb-views');
+  return (t.length>1&&Math.max(...t)>Math.min(...t)+4)||(!!v&&v.offsetParent!==null&&v.scrollWidth>v.clientWidth+1);
+}
+
+/** Pose le niveau de la barre (#toolbar[data-niv]) et les attributs repris par le CSS et ⚙ (data-tbicons, data-tbauto sur <html>).
+ * @param {HTMLElement} tb - #toolbar
+ * @param {'texte'|'court'|'icones'} niv - Niveau
+ */
+function capNavNivPoser(tb, niv){
+  const H=document.documentElement;
+  if(tb.dataset.niv!==niv) tb.dataset.niv=niv;
+  H.toggleAttribute('data-tbicons', niv==='icones');
+  H.toggleAttribute('data-tbauto', niv!==capNavNivPref());
 }
 
 /**
- * Icônes seules dans la barre : toujours si l'utilisateur les a choisies (⚙), sinon automatiquement
- * tant que la barre ne tient pas sur une ligne (attribut data-tbauto sur <html>).
+ * Ajuste la barre à sa largeur : le niveau le plus large qui tient sur une ligne, sans dépasser celui choisi dans ⚙
+ * (icônes et textes → textes raccourcis « … » → icônes seules). La mesure se fait sur la barre seule, transitions coupées,
+ * et la barre retrouve son niveau avant d'être affichée : rien ne clignote. Réduire est immédiat ; rendre les textes attend
+ * que la place soit libre depuis CAP_NAV_FIT_DELAI (sinon le clic sur un bouton, un badge ou le retour sur la page faisait
+ * passer la barre des icônes aux textes puis la ramenait aux icônes). Barre masquée : niveau gardé.
+ * @param {boolean} [differe] - Appel différé (après le délai) : rendre les textes est alors permis
  */
-function capNavFit(){
-  const H=document.documentElement, tb=document.getElementById('toolbar');
-  if(_capNav.icons||!tb){ H.toggleAttribute('data-tbicons', !!_capNav.icons); H.removeAttribute('data-tbauto'); return; }
-  H.removeAttribute('data-tbicons');   // mesure avec les libellés
-  const b=[...tb.querySelectorAll('.tbtn')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect().top);
-  const deborde=b.length>1&&Math.max(...b)>Math.min(...b)+4;
-  H.toggleAttribute('data-tbicons', deborde); H.toggleAttribute('data-tbauto', deborde);
+function capNavFit(differe){
+  const tb=document.getElementById('toolbar'); if(!tb) return;
+  const pref=capNavNivPref(), cur=tb.dataset.niv||pref;
+  if(pref==='icones'){ clearTimeout(_capNavFitT); capNavNivPoser(tb, 'icones'); return; }
+  if(!tb.offsetWidth||![...tb.querySelectorAll('.tbtn')].some(e=>e.offsetParent)) return;   // barre masquée (accueil sans modèle, page cachée…)
+  tb.setAttribute('data-mesure','');
+  let niv='icones';
+  for(const n of CAP_NAV_NIVEAUX.slice(CAP_NAV_NIVEAUX.indexOf(pref))){ tb.dataset.niv=n; if(n==='icones'||!capNavDeborde(tb)){ niv=n; break; } }
+  tb.dataset.niv=cur; void tb.offsetWidth;   // niveau affiché rétabli avant de rendre les transitions
+  tb.removeAttribute('data-mesure');
+  const i=CAP_NAV_NIVEAUX.indexOf(niv), j=CAP_NAV_NIVEAUX.indexOf(cur);
+  if(i>=j||differe){ clearTimeout(_capNavFitT); _capNavFitT=0; capNavNivPoser(tb, niv); return; }   // plus compact (ou même niveau) : tout de suite
+  if(!_capNavFitT) _capNavFitT=setTimeout(()=>{ _capNavFitT=0; capNavFit(true); }, CAP_NAV_FIT_DELAI);   // plus large : plus tard, si la place reste libre
 }
 
 /** Enregistre le réglage de la barre dans la page (bloc JSON repris par la 💾 Page HTML). */
@@ -372,7 +421,7 @@ function capNavRender(){
   if(qv||qf){ const q=document.getElementById('cap-nav-q'); q.value=qv; if(qf) q.focus(); }
   const lv=document.getElementById('cap-nav-lvl');
   if(lv) lv.innerHTML=_L(`<button type="button" data-lvl="essentiel" class="${E.mode==='essentiel'?'active':''}" title="Les vues les plus utilisées ; les vues avancées restent accessibles par la recherche">Essentiel</button><button type="button" data-lvl="complet" class="${E.mode==='complet'?'active':''}" title="Toutes les vues, dont REC / RPL, catégories d'échanges, bibliothèques et scripts">Complet</button>`);
-  capNavFit();   // ⚙ icônes seules (choisies, ou automatiques si la barre déborde) : libellés .tb-lbl masqués (CSS)
+  capNavFit();   // ⚙ niveau de la barre (choisi, ou réduit si elle déborde : textes raccourcis, puis icônes seules)
   if(typeof _capRev!=='undefined'&&_capRev) capRevBadge();   // badge des commentaires sur 💬 Revue & documents (55, chargé après ce module)
   capNavSync();
 }
@@ -388,7 +437,7 @@ function capNavSync(force){
     const on=!!it&&it.g===b.dataset.g&&!E.pins.includes(cur)&&!(it.m&&E.pins.includes(it.m));
     b.classList.toggle('active',on);
     const G=CAP_NAV_GROUPS.find(x=>x.g===b.dataset.g);
-    b.title=(it&&it.g===b.dataset.g?_L('Vue affichée : ')+it.l+'\n':'')+(_capNav.icons?G.l+' — ':'')+G.t;
+    b.title=(it&&it.g===b.dataset.g?_L('Vue affichée : ')+it.l+'\n':'')+(capNavNiv()!=='texte'?G.l+' — ':'')+G.t;
   });
   capNavFluxTabs(cur);
 }
@@ -424,7 +473,7 @@ function capNavMenu(g, anchor){
       const p=e.target.closest('[data-pin]');
       if(p){ e.stopPropagation(); capNavTogglePin(p.dataset.pin); capNavMenuFill(); return; }
       const pi=e.target.closest('[data-picons]');
-      if(pi){ capNavClose(); capPrefSetIcons(pi.dataset.picons==='1'); return; }
+      if(pi){ capNavClose(); capPrefSetIcons(pi.dataset.picons); return; }
       const lv=e.target.closest('[data-lvl]');
       if(lv){ capNavSetMode(lv.dataset.lvl); capNavMenuFill(); return; }
       const pal=e.target.closest('[data-pal]'); if(pal){ capPalOpen(pal.dataset.pal, pal.dataset.id); return; }   // élément ou diagramme (67)
@@ -581,12 +630,12 @@ function capNavSections(its, sub){
     else if(e.key==='Escape') capNavClose();
   });
   window.addEventListener('resize',capNavClose);
-  // La barre change de largeur (fenêtre, boutons affichés au chargement d'un modèle…) : icônes seules si elle déborde
-  { let f=0; const tb=document.getElementById('toolbar');
-    if(tb&&window.ResizeObserver) new ResizeObserver(()=>{ cancelAnimationFrame(f); f=requestAnimationFrame(capNavFit); }).observe(tb);
-    window.addEventListener('resize',()=>{ cancelAnimationFrame(f); f=requestAnimationFrame(capNavFit); });
-    // Contenu changé sans changement de taille (badge du suivi, compteur de revue…) : une barre passée en icônes seules
-    // lors d'un débordement passager doit retrouver ses libellés
-    if(tb&&window.MutationObserver) new MutationObserver(()=>{ cancelAnimationFrame(f); f=requestAnimationFrame(capNavFit); }).observe(tb, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['style','class']}); }
+  // La barre change de largeur (fenêtre, boutons affichés au chargement d'un modèle…) : textes raccourcis, puis icônes seules si elle déborde
+  { let f=0, g=0; const tb=document.getElementById('toolbar');
+    if(tb&&window.ResizeObserver) new ResizeObserver(()=>{ cancelAnimationFrame(f); f=requestAnimationFrame(()=>capNavFit()); }).observe(tb);
+    window.addEventListener('resize',()=>{ cancelAnimationFrame(g); g=requestAnimationFrame(()=>capNavFit(true)); });   // fenêtre agrandie à la main : textes rendus sans attendre
+    // Contenu changé sans changement de taille (badge du suivi, compteur de revue…) : une barre réduite lors d'un débordement
+    // passager retrouve ses libellés (après CAP_NAV_FIT_DELAI)
+    if(tb&&window.MutationObserver) new MutationObserver(()=>{ cancelAnimationFrame(f); f=requestAnimationFrame(()=>capNavFit()); }).observe(tb, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['style','class']}); }
   capNavRender();
 })();

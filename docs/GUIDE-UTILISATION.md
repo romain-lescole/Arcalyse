@@ -3,13 +3,35 @@
 > **Arcalyse** — votre modèle (Capella, SysML v2, UML ou SysML v1, exigences ReqIF), sous toutes ses coutures.
 > Ce guide passe en revue **tous les menus, sous-menus, vues et fenêtres** de l'application, explique ce que fait chaque commande et **comment s'en servir** (clics, glisser-déposer, raccourcis), avec des captures d'écran.
 
-Chaque chapitre est un fichier à part (dossier [`guide/`](guide/)) ; un lien **◀ ▶** en haut et en bas de chaque page mène au chapitre précédent ou suivant.
+Chaque chapitre est un fichier à part (dossier [`guide/`](guide/)). Un lien **◀ ▶** en haut et en bas de chaque page mène au chapitre précédent ou suivant.
 
-Les captures ont été faites dans le thème **Clair**, avec le modèle d'exemple public *In-Flight Entertainment System* (IFE) livré avec Capella et ses diagrammes (`.aird`) ; d'autres modèles d'essai servent là où IFE n'a pas de données : *AIDA* (🧾 Exigences, 🎛 Propriétés), `Vehicule-150.capella` (🎚 Variantes), `ExigencesImages.reqifz` (📑 ReqIF), `VehiculeDemo.sysml` (familles de l'Explorateur) et `Satellite-sysml1.xmi` (rapports SysML). Elles sont régénérées par `node tools/guide-captures.js` (voir [Annexe C](guide/annexe-c-captures.md)). Sur les captures annotées, les **pastilles rouges numérotées** renvoient aux tableaux qui les suivent.
+**À propos des captures d'écran** :
 
-> **Pour aller vite** : beaucoup de vues proposent des **📚 préréglages** — matrices toutes prêtes, vues de Relation Map par point de vue, niveaux du rapport de comparaison, check-lists et plans de rapport. Leur liste est au [§ 3.8](guide/03-interface.md#38--préréglages--partir-dune-vue-toute-prête).
+- elles ont été faites dans le thème **Clair** ;
+- le modèle utilisé est l'exemple public *In-Flight Entertainment System* (IFE) livré avec Capella, avec ses diagrammes (`.aird`) ;
+- là où IFE n'a pas de données, d'autres modèles d'essai servent :
+  - *AIDA* : 🧾 Exigences, 🎛 Propriétés ;
+  - `Vehicule-150.capella` : 🎚 Variantes ;
+  - `ExigencesImages.reqifz` : 📑 ReqIF ;
+  - `VehiculeDemo.sysml` : familles de l'Explorateur ;
+  - `Satellite-sysml1.xmi` : rapports SysML ;
+- elles sont régénérées par `node tools/guide-captures.js` (voir [Annexe C](guide/annexe-c-captures.md)) ;
+- sur les captures annotées, les **pastilles rouges numérotées** renvoient aux tableaux qui les suivent.
+
+> **Pour aller vite** : beaucoup de vues proposent des **📚 préréglages** :
+> - matrices toutes prêtes ;
+> - vues de Relation Map par point de vue ;
+> - niveaux du rapport de comparaison ;
+> - check-lists et plans de rapport.
+>
+> Leur liste est au [§ 3.8](guide/03-interface.md#38--préréglages--partir-dune-vue-toute-prête).
 
 ---
+
+## 🧵 Commencer ici
+
+**[Fil rouge : une revue d'IFE de A à Z](guide/fil-rouge-ife.md)** — une histoire du début à la fin sur le modèle d'exemple IFE : ouvrir, comprendre, vérifier, commenter, partager, puis suivre la version suivante. Avec captures et images animées.
+<br><sub>[Acte 1 — Ouvrir et s'orienter](guide/fil-rouge-ife.md#acte-1--ouvrir-et-sorienter) · [Acte 2 — Comprendre l'architecture](guide/fil-rouge-ife.md#acte-2--comprendre-larchitecture) · [Acte 3 — Vérifier le modèle](guide/fil-rouge-ife.md#acte-3--vérifier-le-modèle) · [Acte 4 — Commenter et partager](guide/fil-rouge-ife.md#acte-4--commenter-et-partager) · [Acte 5 — Une semaine plus tard](guide/fil-rouge-ife.md#acte-5--une-semaine-plus-tard) · [Épilogue — Aller plus loin](guide/fil-rouge-ife.md#épilogue--aller-plus-loin)</sub>
 
 ## Sommaire
 

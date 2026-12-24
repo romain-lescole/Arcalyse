@@ -91,7 +91,17 @@ main{padding:14px 22px}.rpanel{display:none}.rpanel.on{display:block}
 .fex-go,.fex-att-go,[data-fnl]{cursor:pointer}.fex-go:hover,.fex-att-go:hover{text-decoration:underline}.r-absent{opacity:.55;cursor:not-allowed!important}
 .fex-blk.r-flash{animation:rflash 1.4s}@keyframes rflash{0%,60%{outline:3px solid var(--c-accent);outline-offset:3px}100%{outline:3px solid transparent}}
 details summary{cursor:pointer}
-@media print{header{position:static}.rsearch{display:none}.rpanel{display:block!important;page-break-after:always}.rtabs{display:none}}
+svg text.rq-hit{fill:#c0102a!important;text-decoration:underline;text-decoration-color:#f5a000;text-decoration-thickness:2px}
+.r-tab-w{max-height:calc(100vh - 150px);overflow:auto;border:1px solid var(--c-border);border-radius:6px}
+table.r-tri{border-collapse:collapse;width:100%}table.r-tri td{vertical-align:top}
+table.r-tri thead th{position:sticky;top:0;z-index:2;background:var(--c-bg3);cursor:pointer;user-select:none;white-space:nowrap}
+table.r-tri th[data-tri=asc]::after{content:' ▲';font-size:9px}table.r-tri th[data-tri=desc]::after{content:' ▼';font-size:9px}
+table.r-tri .r-res{position:absolute;top:0;right:0;bottom:0;width:9px;cursor:col-resize;z-index:3}table.r-tri .r-res::after{content:'';position:absolute;top:3px;bottom:3px;right:0;width:2px;border-radius:1px;background:var(--c-dim);opacity:.45}
+table.r-tri .r-res:hover::after{background:var(--c-accent);opacity:1}
+table.r-tri th,table.r-tri td{border-right:1px solid var(--c-border)}table.r-tri th:last-child,table.r-tri td:last-child{border-right:0}
+table.r-tri[style*=fixed] td{overflow-wrap:anywhere}.r-ico svg{vertical-align:-3px;margin-right:5px}
+table.r-tri img{max-width:100%;height:auto}
+@media print{header{position:static}.rsearch{display:none}.rpanel{display:block!important;page-break-after:always}.rtabs{display:none}.r-tab-w{max-height:none;overflow:visible;border:0}table.r-tri thead{display:table-header-group}}
 ${capReportCss()}
 </style></head><body>
 <header><h1>${capEsc(o.title)} — ${capEsc(project)}</h1>
@@ -108,13 +118,53 @@ ${capReportCss()}
     document.querySelectorAll('.rpanel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.t);}); }; });
   // Recherche : masque les lignes, cartes et lignes de tableau qui ne contiennent pas le texte
   var SEL='.phl-line,.phl-comp-card,.phl-link-row,.cap-chain-card,.cap-diag-t tr,.prt-t tbody tr,.ana-t tr,.cap-chain-xtable tr,.fex-blk';
+  // Espaces ignorés à la comparaison : un libellé coupé sur plusieurs lignes dans un diagramme SVG reste trouvé
+  var norm=function(s){ return String(s).toLowerCase().replace(/\\s+/g,''); };
   document.getElementById('rq').oninput=function(){
-    var q=this.value.trim().toLowerCase();
+    var q=this.value.trim().toLowerCase(), nq=norm(q);
     document.querySelectorAll(SEL).forEach(function(el){
       if(el.tagName==='TR'&&el.querySelector('th')) return; // lignes d'en-tête toujours visibles
-      el.style.display=(!q||el.textContent.toLowerCase().indexOf(q)>=0)?'':'none';
+      el.style.display=(!q||norm(el.textContent).indexOf(nq)>=0)?'':'none';
     });
+    rqSvg(nq);
   };
+  // Diagrammes intégrés en SVG : libellés trouvés surlignés (par élément dessiné), diagrammes qui les contiennent dépliés
+  function rqSvg(nq){
+    document.querySelectorAll('.rq-hit').forEach(function(t){ t.classList.remove('rq-hit'); });
+    if(nq.length<2) return;
+    var groupes=[], cles=[];
+    document.querySelectorAll('svg text').forEach(function(t){ var g=t.closest('[data-sem]')||t, i=cles.indexOf(g); if(i<0){ cles.push(g); groupes.push([t]); } else groupes[i].push(t); });
+    groupes.forEach(function(ts){
+      if(norm(ts.map(function(t){ return t.textContent; }).join('')).indexOf(nq)<0) return;
+      ts.forEach(function(t){ t.classList.add('rq-hit'); });
+      var d=ts[0].closest('details'); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest('details'); }
+    });
+  }
+  // ▤ Tableaux exportés (capHtmlTableDownload, 27) : tri par clic sur l'en-tête (nombres et dates dans l'ordre naturel), 2ᵉ clic : sens inverse
+  document.querySelectorAll('table.r-tri').forEach(function(t){
+    var ths=[].slice.call(t.querySelectorAll('thead th'));
+    ths.forEach(function(th,i){ th.title=${JSON.stringify(_L('Trier (clic : croissant, 2ᵉ clic : décroissant)'))}; th.onclick=function(){
+      var asc=th.getAttribute('data-tri')!=='asc'; ths.forEach(function(x){ x.removeAttribute('data-tri'); }); th.setAttribute('data-tri',asc?'asc':'desc');
+      var tb=t.tBodies[0], rs=[].slice.call(tb.rows), v=function(r){ return r.cells[i]?r.cells[i].textContent.trim():''; };
+      rs.sort(function(a,b){ var x=v(a), y=v(b); if(!x!==!y) return x?-1:1; var c=x.localeCompare(y,'fr',{numeric:true,sensitivity:'base'}); return asc?c:-c; });
+      rs.forEach(function(r){ tb.appendChild(r); }); }; });
+    // Largeur des colonnes : poignée au bord droit de chaque en-tête (le tableau passe en disposition fixe au premier réglage)
+    var cg=t.querySelector('colgroup');
+    // Premier réglage : largeurs affichées (proportions de la page ou disposition automatique) figées en pixels
+    var fige=function(){ if(t.style.tableLayout==='fixed'&&cg&&!t.hasAttribute('data-pct')) return; t.removeAttribute('data-pct');
+      var ws=ths.map(function(th){ return th.getBoundingClientRect().width; });
+      if(!cg){ cg=document.createElement('colgroup'); ths.forEach(function(){ cg.appendChild(document.createElement('col')); }); t.insertBefore(cg, t.firstChild); }
+      [].slice.call(cg.children).forEach(function(c,i){ c.style.width=ws[i]+'px'; }); t.style.width=ws.reduce(function(a,b){ return a+b; },0)+'px'; t.style.tableLayout='fixed'; };
+    ths.forEach(function(th,i){ var h=document.createElement('span'); h.className='r-res'; h.title=${JSON.stringify(_L('Glisser pour régler la largeur de la colonne'))}; th.appendChild(h);
+      h.onclick=function(e){ e.stopPropagation(); };
+      h.onmousedown=function(e){ e.preventDefault(); e.stopPropagation(); fige(); var col=cg.children[i], x0=e.clientX, w0=parseFloat(col.style.width)||th.offsetWidth, tw0=parseFloat(t.style.width)||t.offsetWidth;
+        var mv=function(ev){ var w=Math.max(40,w0+ev.clientX-x0); col.style.width=w+'px'; t.style.width=(tw0+w-w0)+'px'; };
+        var fin=function(){ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',fin); };
+        document.addEventListener('mousemove',mv); document.addEventListener('mouseup',fin); }; });
+  });
+  // Impression / PDF : sections repliées (annexes, diagrammes) dépliées le temps de l'impression
+  window.addEventListener('beforeprint',function(){ [].forEach.call(document.querySelectorAll('details:not([open])'),function(d){ d.setAttribute('open',''); d.setAttribute('data-impr',''); }); });
+  window.addEventListener('afterprint',function(){ [].forEach.call(document.querySelectorAll('details[data-impr]'),function(d){ d.removeAttribute('open'); d.removeAttribute('data-impr'); }); });
   // ◧ Vue Blocs : « aller au bloc » (composant distant, fonction voisine, fonction mère) → défile jusqu'au bloc et le fait clignoter
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-go]'); if(!a) return;

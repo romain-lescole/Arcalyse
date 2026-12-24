@@ -228,7 +228,7 @@ function capScrTableau(m){
   const lignes=m.cellules.slice(0,CAP_SCR_MAX_LIGNES).map(l=>'<tr>'+l.map(c=>{ const num=c.length===1&&typeof c[0]==='string'&&/^-?\d+(\.\d+)?$/.test(c[0]); return `<td${num?' class="num"':''}>${c.map(capScrMorceau).join('')}</td>`; }).join('')+'</tr>').join('');
   const reste=m.cellules.length-CAP_SCR_MAX_LIGNES, d=document.createElement('div'); d.className='scr-tableau';
   d.innerHTML=`<div class="scr-t-titre">${m.titre?`<strong>${capEsc(m.titre)}</strong> `:''}<span class="scr-dim">${capEsc(_L(`${m.cellules.length} ligne(s)`))}</span>`+
-    ` <button class="cap-lf-btn" data-csv="${i}" title="${capEsc(_L('Télécharger le tableau complet en CSV'))}">⬇ CSV</button></div>`+
+    ` <button class="cap-lf-btn" data-csv="${i}" data-csv-seul title="${capEsc(_L('Télécharger le tableau complet en CSV'))}">⬇ CSV</button></div>`+
     `<table><thead><tr>${m.colonnes.map(c=>`<th>${capEsc(c)}</th>`).join('')}</tr></thead><tbody>${lignes}</tbody></table>`+
     (reste>0?`<div class="scr-dim">${capEsc(_L(`… et ${reste} ligne(s) de plus (voir le CSV)`))}</div>`:'');
   capScrAjouter(d);

@@ -29,10 +29,49 @@ function capBuildIdMap(allNodes){
  * @param {Array<Array>} rows - Lignes de valeurs
  */
 function capCsvDownload(name, header, rows){
-  if(typeof capExportFormat==='function'&&capExportFormat()==='xlsx'){ capXlsxDownload(name, [{name:_L('Données'), header, rows}]); return; }   // ⚙ exports en Excel (75)
+  capTableauTelecharger(typeof capExportFormat==='function'?capExportFormat():'csv', name, header, rows);   // format de ⚙ Préférences › Exports (75)
+}
+
+/**
+ * Télécharge un tableau dans le format demandé : CSV (point-virgule, UTF-8 avec BOM), classeur Excel, page HTML ou document Word.
+ * Une cellule {html} (texte riche) est gardée en HTML et en Word, réduite à son texte en CSV et en Excel.
+ * @param {'csv'|'xlsx'|'html'|'docx'} fmt - Format
+ * @param {string} name - Nom du fichier (extension remplacée selon le format)
+ * @param {string[]} header - En-têtes
+ * @param {Array<Array>} rows - Lignes
+ * @param {{titre?:string, sous?:string, largeurs?:number[]}} [o] - Titre, sous-titre, largeurs des colonnes (HTML, Word)
+ */
+function capTableauTelecharger(fmt, name, header, rows, o){
+  const brut=()=>rows.map(r=>r.map(v=>v&&typeof v==='object'&&v.html!=null?capHtmlToText(v.html):v));
+  if(fmt==='xlsx'){ capXlsxDownload(name, [{name:_L('Données'), header, rows:brut()}]); return; }   // Excel (75)
+  if(fmt==='html'){ capHtmlTableDownload(name, header, rows, o); return; }   // page HTML
+  if(fmt==='docx'){ capDocxTableDownload(name, header, rows, o); return; }   // document Word (75)
   const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const csv=[header,...rows].map(r=>r.map(esc).join(';')).join('\n');
-  capDownloadBlob(new Blob(['\uFEFF'+csv],{type:'text/csv'}), name);
+  const csv=[header,...brut()].map(r=>r.map(esc).join(';')).join('\n');
+  capDownloadBlob(new Blob(['\uFEFF'+csv],{type:'text/csv'}), String(name).replace(/\.(xlsx|html?|docx)$/i,'.csv'));
+}
+
+/**
+ * ⬇ Tableau exporté en page HTML autonome (rapport de 26, sans ressource externe) : en-tête collant, tri par clic sur une colonne,
+ * champ 🔍 qui filtre les lignes, impression. Cellule : texte (retours à la ligne gardés) ou objet {html} déjà nettoyé (texte riche du
+ * ▤ Tableau, capSafeHtml).
+ * @param {string} name - Nom du fichier (extension .csv / .xlsx remplacée par .html)
+ * @param {string[]} header - En-têtes
+ * @param {Array<Array<string|number|{html:string}>>} rows - Lignes
+ * Largeur des colonnes réglable dans la page (poignée au bord droit de chaque en-tête) ; quand `o.largeurs` est donné, les colonnes
+ * gardent les proportions de l'écran en occupant toute la largeur de la page.
+ * @param {{titre?:string, sous?:string, largeurs?:number[]}} [o] - Titre et sous-titre de la page (défaut : nom du fichier, nombre de lignes), largeurs en pixels
+ */
+function capHtmlTableDownload(name, header, rows, o){
+  o=o||{};
+  const cell=v=>v&&typeof v==='object'&&v.html!=null?v.html:capEsc(String(v??'')).replace(/\r?\n/g,'<br>');
+  const base=String(name||'tableau').replace(/\.(csv|xlsx|html?|docx)$/i,'');
+  const lg=o.largeurs&&o.largeurs.length===header.length?o.largeurs.map(v=>Math.max(40, Math.round(+v||120))):null;
+  const tot=lg?lg.reduce((a,b)=>a+b,0):0;   // proportions de l'écran, sur toute la largeur de la page (pixels au premier réglage)
+  const table=`<div class="r-tab-w"><table class="ana-t r-tri"${lg?` data-pct style="table-layout:fixed;width:100%"`:''}>`+
+    (lg?`<colgroup>${lg.map(w=>`<col style="width:${(100*w/tot).toFixed(2)}%">`).join('')}</colgroup>`:'')+`<thead><tr>${header.map(h=>`<th>${capEsc(h)}</th>`).join('')}</tr></thead>`+
+    `<tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  capHtmlReport({title:'▤ '+(o.titre||base), subtitle:o.sous||_L(`${rows.length} ligne(s), ${header.length} colonne(s)`), tabs:[{key:'t', label:o.titre||base, html:table}], filename:base+'.html'});
 }
 
 /** Construit une matrice composant × composant (N² des interfaces).

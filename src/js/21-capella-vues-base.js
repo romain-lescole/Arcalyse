@@ -35,11 +35,12 @@ function capGroupesBoutons(){
 /** Rend la sidebar : liste des types par couche (Capella) ou par famille (SysML, UML, ReqIF), avec cases à cocher.
  * @param {string} [filterStr] - Filtre texte sur les noms de types (par défaut : le texte saisi dans « Filtrer les types… »,
  *   pour que le filtre ne saute pas quand la liste est redessinée, par exemple après avoir coché un type)
+ * @param {HTMLElement} [cible] - Autre conteneur de la liste (menu 🏷 ▾ du ▤ Tableau, 51) ; par défaut le panneau de gauche
  */
-function capRenderSidebar(filterStr){
+function capRenderSidebar(filterStr, cible){
   if(filterStr==null) filterStr=(document.getElementById('cap-type-search')||{}).value||'';
   const q=String(filterStr).toLowerCase();
-  const list=document.getElementById('cap-type-list'); if(!list) return;
+  const list=cible||document.getElementById('cap-type-list'); if(!list) return;
   list.innerHTML='';
   const byLayer={}, cap=capMxFormat()==='capella';
   for(const[type,info]of Object.entries(capTypeRegistry)){
@@ -86,6 +87,9 @@ function capRenderSidebar(filterStr){
       const hdrEl=grpEl?.previousElementSibling;
       if(hdrEl){const total=grpEl.querySelectorAll('input').length,checked=grpEl.querySelectorAll('input:checked').length;const cnt=hdrEl.querySelector('span:nth-child(4)');if(cnt)cnt.textContent=`${checked}/${total}`;}
       capRenderCurrentView();
+      // ▤ Tableau : panneau de gauche et menu 🏷 ▾ de la barre tenus à jour ensemble (51)
+      if(cible) capRenderSidebar();
+      if(typeof capTableTypesMenuMaj==='function') capTableTypesMenuMaj();
     });
   });
 }
@@ -179,10 +183,32 @@ let _capColPickerSearch = '';     // texte de recherche dans le menu ⊞ Colonne
 let capTableColWidths = {};       // { colKey: largeurPx }
 let capTableColFilters = {};      // { colKey: texte de filtre }
 let capTableMultiValDisplay = 'inline'; // 'inline' (en ligne, virgules) | 'stacked' (empilé verticalement)
-/** Colonne Description du ▤ Tableau en texte riche (mise en forme, tableaux, images) : null = selon le format (ReqIF : oui), true / false = choix de l'utilisateur. */
+/** Colonne Description du ▤ Tableau en texte riche (mise en forme, tableaux, images) : null = oui (par défaut), true / false = choix de l'utilisateur. */
 let capTableRiche = null;
 /** Vrai si la colonne Description s'affiche en texte riche. @returns {boolean} */
-function capTableRicheOn(){ return capTableRiche==null ? (typeof capSyReqif==='function'&&capSyReqif()) : !!capTableRiche; }
+function capTableRicheOn(){ return capTableRiche==null ? true : !!capTableRiche; }   // texte riche par défaut
+/**
+ * Cellules en texte riche du ▤ Tableau : celles dont le contenu dépasse la hauteur de la cellule (9 lignes) reçoivent un fondu et un
+ * bouton ▾ Tout voir / ▴ Réduire, au lieu de barres de défilement dans la cellule. Appelée après le rendu des lignes (images
+ * chargées ensuite : mesure refaite à leur chargement).
+ * @param {HTMLElement} tbody - Corps du tableau
+ */
+function capTableRicheReplis(tbody){
+  const mesurer=c=>{ if(c.classList.contains('cap-rich-ouvert')) return; const plus=c.scrollHeight>c.clientHeight+4;
+    c.classList.toggle('cap-rich-plus', plus); let b=c.nextElementSibling; if(b&&!b.classList.contains('cap-rich-tog')) b=null;
+    if(plus&&!b){ b=document.createElement('button'); b.type='button'; b.className='cap-rich-tog'; b.textContent=_L('▾ Tout voir'); b.title=_L('Afficher toute la description (▴ pour réduire)');
+      b.addEventListener('mousedown', e=>e.stopPropagation()); b.addEventListener('dblclick', e=>e.stopPropagation());
+      b.addEventListener('click', e=>{ e.stopPropagation(); const o=c.classList.toggle('cap-rich-ouvert'); b.textContent=o?_L('▴ Réduire'):_L('▾ Tout voir'); });
+      c.after(b); }   // sous la cellule (hors de la zone rognée) : ne cache aucun texte
+    else if(!plus&&b) b.remove(); };
+  tbody.querySelectorAll('.cap-rich-cell').forEach(c=>{ mesurer(c); c.querySelectorAll('img').forEach(i=>{ if(!i.complete) i.addEventListener('load', ()=>mesurer(c), {once:true}); }); });
+}
+/** Icônes des éléments devant leur nom (colonne Name) du ▤ Tableau : null = oui (par défaut), true / false = choix de l'utilisateur. */
+let capTableIcones = null;
+/** Vrai si la colonne Name montre l'icône de chaque élément (reprise dans la page HTML exportée). @returns {boolean} */
+function capTableIconesOn(){ return capTableIcones==null ? true : !!capTableIcones; }
+/** Icône d'un élément pour une cellule du ▤ Tableau (vide si 🔣 Icônes est désactivé ou l'icône inconnue). @param {object} el @returns {string} HTML */
+function capTableIcoHtml(el){ if(!capTableIconesOn()) return ''; const i=capIco(el.id, 14); return i?`<span class="cap-tico">${i}</span>`:''; }
 let capTableCustomCols = [];      // [{key, label, steps:[{kind, relKey?, direction?, filterType?}]}]
 let capTableSort = {col:null, dir:1}; // tri de l'onglet actif (dir : 1 croissant, -1 décroissant)
 let capTableScope = {ids:[], direct:false}; // 🎯 portée de l'onglet actif : contenu des éléments choisis (vide = tout le modèle)
@@ -748,8 +774,10 @@ function capBuildTableToolbar(){
   customBtn.onclick=()=>capOpenCustomColPanel();
   tb.appendChild(customBtn);
 
-  // 🎯 Portée de l'onglet (51-tableau.js)
+  // 🏷 Types de l'onglet en menu, 🎯 Portée de l'onglet (51-tableau.js) ; volet 🎯 du panneau de gauche tenu à jour
+  tb.appendChild(capTableTypesBouton());
   tb.appendChild(capTableScopeButton());
+  capTableScopePanelMaj();
   // 📋 Lignes données d'un onglet ouvert depuis un tableau de Cameo (51-tableau.js, 90)
   const lignesFixes=capTableLignesButton(); if (lignesFixes) tb.appendChild(lignesFixes);
   // ☰ Lignes / 🌳 Arbre (+ conteneurs, déplier, niveaux)
@@ -772,16 +800,22 @@ function capBuildTableToolbar(){
   riche.textContent=_L('🖼 Texte riche');
   riche.onclick=()=>{ capTableRiche=!capTableRicheOn(); capRenderTable(); };
   tb.appendChild(riche);
+  // Icônes des éléments dans la colonne Name (reprises par la page HTML exportée)
+  const icones=document.createElement('div'); icones.className='tbtn'+(capTableIconesOn()?' active':'');
+  icones.title=_L('Icône de chaque élément devant son nom (colonne Name), reprise dans l\'export en page HTML');
+  icones.textContent=_L('🔣 Icônes');
+  icones.onclick=()=>{ capTableIcones=!capTableIconesOn(); capRenderTable(); };
+  tb.appendChild(icones);
 
   // 📋 Sélection de cellules et copie (51-tableau.js)
   tb.appendChild(capTSelControls());
 
-  // Export CSV des colonnes affichées (toutes les lignes filtrées, dans l'ordre du tri)
-  const csvBtn=document.createElement('div'); csvBtn.className='tbtn';
-  csvBtn.title=_L('Exporter en CSV les colonnes affichées, pour toutes les lignes filtrées (ordre du tri)');
-  csvBtn.textContent=_L('⬇ CSV');
-  csvBtn.onclick=()=>capTableCsv();
-  tb.appendChild(csvBtn);
+  // ⬇ Exporter ▾ : colonnes affichées, toutes les lignes filtrées (ordre du tri) — CSV, Excel, page HTML, Word, copie (51-tableau.js)
+  const expBtn=document.createElement('div'); expBtn.className='tbtn'; expBtn.id='cap-table-export'; expBtn.setAttribute('data-fmt-fixe','');
+  expBtn.title=_L('Exporter les colonnes affichées, pour toutes les lignes filtrées (ordre du tri) : CSV, Excel, page HTML, Word, ou copie du tableau');
+  expBtn.textContent=_L('⬇ Exporter ▾');
+  expBtn.onclick=ev=>{ ev.stopPropagation(); capTableExportMenu(expBtn); };
+  tb.appendChild(expBtn);
 
   // Bouton sauvegarder/charger la vue tableau (colonnes + metachains + filtres + largeurs)
   const saveBtn=document.createElement('div'); saveBtn.className='tbtn'; saveBtn.title=_L('Sauvegarder la vue de cet onglet (colonnes, colonnes par chemin, filtres, largeurs, tri) dans un fichier');
@@ -1410,7 +1444,8 @@ function capRenderTableBodyOnly(){
         td.appendChild(ind); td.appendChild(tg);
         const txt=document.createElement('span'); txt.className='cap-ttree-txt';
         const v=it.row ? capTableGetValArray(el,colKey).filter(x=>x!=='').join(', ') : (el.attrs.name||el.typeName);
-        txt.textContent=v; td.title=it.row?v:_L(`${el.attrs.name||''} — ${(CAP_HUMAN_NAMES[el.typeName]||{}).h||el.typeName} (conteneur)`);
+        txt.textContent=v;
+        if (colKey==='name'||!it.row) { const ic=capTableIcoHtml(el); if (ic) txt.insertAdjacentHTML('afterbegin', ic); }   // 🔣 icône devant le nom td.title=it.row?v:_L(`${el.attrs.name||''} — ${(CAP_HUMAN_NAMES[el.typeName]||{}).h||el.typeName} (conteneur)`);
         if (!it.row) { const ty=document.createElement('span'); ty.className='cap-ttree-ty'; ty.textContent=(CAP_HUMAN_NAMES[el.typeName]||{}).h||el.typeName; txt.appendChild(ty); }
         td.appendChild(txt); tr.appendChild(td); return;
       }
@@ -1433,6 +1468,7 @@ function capRenderTableBodyOnly(){
         valArr.forEach(v=>{ const item=document.createElement('div'); item.className='cap-rel-item'; item.textContent=v; cell.appendChild(item); });
         td.appendChild(cell);
       }
+      else if (colKey==='name') { td.innerHTML=capTableIcoHtml(el)+capEsc(val); }   // 🔣 icône devant le nom
       else { td.textContent=val; }
       td.title=val;
       tr.appendChild(td);
@@ -1441,6 +1477,7 @@ function capRenderTableBodyOnly(){
   });
 
   capTSelWire(tbody, slice);   // 📋 sélection de cellules et copie
+  capTableRicheReplis(tbody);   // 🖼 texte riche : ▾ Tout voir au lieu de barres de défilement
   const pg=document.getElementById('cap-pagination'); if(pg) pg.style.display='flex';
   const pi=document.getElementById('cap-page-info'); if(pi)pi.textContent=_L(`${start+1}–${end} sur ${total}`);
   const pb=document.getElementById('cap-btn-prev'); if(pb)pb.disabled=capPage===0;

@@ -298,6 +298,5 @@ document.getElementById('cap-exp-json')?.addEventListener('click',()=>{
 document.getElementById('cap-exp-csv')?.addEventListener('click',()=>{
   const cap=capMxFormat()==='capella', cols=[cap?'layer':'famille','typeName','id',...CAP_ATTR_KEYS];   // famille d'un modèle SysML, UML ou ReqIF (21)
   const filtered=capAllElements.filter(e=>capEnabledTypes.has(e.typeName));
-  const rows=filtered.map(el=>cols.map((k,i)=>{const v=i===0?capGroupeExplo(el,cap):k==='typeName'?el.typeName:k==='id'?el.id:(el.attrs[k]||'');return'"'+String(v).replace(/"/g,'""')+'"';}).join(';')).join('\n');
-  const blob=new Blob(['\uFEFF'+cols.join(';')+'\n'+rows],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='capella-export.csv';a.click();URL.revokeObjectURL(a.href);
+  capCsvDownload('capella-export.csv', cols, filtered.map(el=>cols.map((k,i)=>i===0?capGroupeExplo(el,cap):k==='typeName'?el.typeName:k==='id'?el.id:(el.attrs[k]||''))));   // CSV ou Excel selon ⚙ Préférences (75)
 });

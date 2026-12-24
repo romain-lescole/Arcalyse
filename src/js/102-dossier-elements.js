@@ -31,13 +31,14 @@ const CAP_DOS_EO_CATS=[
   {k:'seq', l:_L('🎬 Scénarios'), e:e=>/^(Scenario|InstanceRole|SequenceMessage|CombinedFragment|InteractionOperand|StateFragment)$/.test(e.typeName)},
   {k:'req', l:_L('🧾 Exigences'), e:e=>/Requirement$/.test(e.typeName)},
   {k:'autre', l:_L('Autres'), e:()=>true}];
-/** Informations proposées pour chaque élément représenté. */
+/** Informations proposées pour chaque élément représenté ; `c` : catégories Capella (CAP_DOS_EO_CATS) où l'information a un sens
+ * (absente : toutes) — une information hors de sa catégorie n'est ni proposée ni affichée, et une colonne vide est retirée. */
 const CAP_DOS_EO_COLS=[
   {k:'type', l:'Type'}, {k:'couche', l:_L('Couche')}, {k:'desc', l:'Description'},
-  {k:'ports', l:_L('Ports montrés'), t:_L('Fonctions, composants, blocs : leurs ports dessinés sur le diagramme, avec leur sens (IN, OUT…)')},
-  {k:'ech', l:_L('Source → cible'), t:_L('Échanges et liens : élément de départ et d\'arrivée (un port est remplacé par son propriétaire)')},
-  {k:'items', l:_L('Éléments échangés'), t:_L('Échanges : Exchange Items transportés')},
-  {k:'alloc', l:_L('Allocation'), t:_L('Fonction : composants qui la réalisent ; composant : ses fonctions allouées montrées sur le diagramme')},
+  {k:'ports', l:_L('Ports montrés'), t:_L('Fonctions, composants, blocs : leurs ports dessinés sur le diagramme, avec leur sens (IN, OUT…)'), c:['fn','comp']},
+  {k:'ech', l:_L('Source → cible'), t:_L('Échanges et liens : élément de départ et d\'arrivée (un port est remplacé par son propriétaire)'), c:['fe','ce','pl','seq']},
+  {k:'items', l:_L('Éléments échangés'), t:_L('Échanges : Exchange Items transportés'), c:['fe','ce','pl','seq']},
+  {k:'alloc', l:_L('Allocation'), t:_L('Fonction : composants qui la réalisent ; composant : ses fonctions allouées montrées sur le diagramme'), c:['fn','comp']},
   {k:'owner', l:_L('Propriétaire')}, {k:'id', l:'ID'}];
 /** Présentations des éléments représentés. */
 const CAP_DOS_EO_VUES=[
@@ -45,8 +46,27 @@ const CAP_DOS_EO_VUES=[
   {k:'cat', l:_L('§ Un sous-chapitre par catégorie'), t:_L('chaque catégorie présente devient un sous-chapitre avec son tableau')},
   {k:'el', l:_L('§ Un sous-chapitre par élément'), t:_L('titre = nom de l\'élément, puis sa description et les informations choisies ; sous des chapitres de catégorie si les éléments sont regroupés')}];
 
-/** @returns {object} options par défaut (tableau Élément, Type, Couche de toutes les catégories) */
-function capDosEoDef(){ return {hors:[], sauf:[], cols:['type','couche'], attrs:[], grp:false, vue:'tab', une:false, foc:false}; }
+/** @returns {object} options par défaut (tableau Élément, Description de toutes les catégories ; `parCat` / `colsCat` : informations
+ * choisies catégorie par catégorie) */
+function capDosEoDef(){ return {hors:[], sauf:[], cols:['desc'], attrs:[], grp:false, vue:'tab', une:false, foc:false, parCat:false, colsCat:{}}; }
+/**
+ * Une information a-t-elle un sens pour une catégorie ? (catégories de Capella seulement ; familles des autres formats : toujours)
+ * @param {string} k - Information (CAP_DOS_EO_COLS)
+ * @param {string} cat - Catégorie
+ * @returns {boolean}
+ */
+function capDosEoPertinent(k, cat){ const c=CAP_DOS_EO_COLS.find(x=>x.k===k); return !c||!c.c||capRapFormat()!=='capella'||c.c.includes(cat); }
+/**
+ * Informations retenues pour une catégorie : celles choisies pour elle (réglage catégorie par catégorie) ou pour toutes, limitées à
+ * celles qui ont un sens pour la catégorie, puis les attributs du modèle choisis.
+ * @param {object} o - Options (capDosEo)
+ * @param {string} cat - Catégorie
+ * @returns {string[]} clés des informations
+ */
+function capDosEoColsCat(o, cat){
+  const base=o.parCat&&o.colsCat&&o.colsCat[cat]?o.colsCat[cat]:o.cols;
+  return [...CAP_DOS_EO_COLS.map(c=>c.k).filter(k=>base.includes(k)&&capDosEoPertinent(k, cat)), ...o.attrs.map(a=>'a:'+a)];
+}
 /** @param {?object} src - Bloc (ou boucle) portant `eo` @returns {object} options complétées */
 function capDosEo(src){ return Object.assign(capDosEoDef(), src&&src.eo||{}); }
 /**
@@ -86,7 +106,7 @@ function capDosDiagIdx(){
     if(Date.now()-t0>4000) break;
     (capDiagDe(e.id).presences||[]).forEach(r=>{ if(!map.has(r.uid)) map.set(r.uid, new Set()); map.get(r.uid).add(e.id); });
   }
-  _capAnaCache.dosDiagIdx={cle, map}; _capAnaCache.dosDiagEls=new Map(); delete _capAnaCache.dosSurDiag;
+  _capAnaCache.dosDiagIdx={cle, map}; _capAnaCache.dosDiagEls=new Map(); _capAnaCache.dosDiagVis=new Map(); delete _capAnaCache.dosSurDiag; delete _capAnaCache.dosSurDiagVis;
   return map;
 }
 /**
@@ -158,11 +178,13 @@ function capDosEoVal(e, k, vus){
 /** @param {string} k - Information @returns {string} libellé de colonne */
 function capDosEoColLib(k){ return k.startsWith('a:')?k.slice(2):(CAP_DOS_EO_COLS.find(c=>c.k===k)||{}).l||k; }
 /**
- * Tableau des éléments représentés d'un diagramme selon les réglages du bloc.
+ * Tableau des éléments représentés d'un diagramme selon les réglages du bloc. Chaque catégorie a ses informations (capDosEoColsCat :
+ * pertinentes pour elle, ou choisies pour elle) ; regroupés, chaque groupe a ses colonnes, sinon le tableau unique a leur réunion (case vide
+ * pour un élément d'une catégorie sans cette information) ; une colonne sans aucune valeur est retirée.
  * @param {object} b - Bloc diagramme {ref, eo}
  * @param {string} uid - Diagramme
  * @param {string} [svg] - SVG exporté (sinon index des présences)
- * @returns {{o:object, cols:string[], head:string[], rows:{i:number, id:string, cat:string, e:object, c:string[]}[], groupes:{k:string, l:string, rows:object[]}[], grp:boolean, total:number}}
+ * @returns {{o:object, cols:string[], head:string[], rows:{i:number, id:string, cat:string, e:object, k:string[], c:string[]}[], groupes:{k:string, l:string, cols:string[], head:string[], rows:object[]}[], grp:boolean, total:number}}
  */
 function capDosEoTable(b, uid, svg){
   const o=capDosEo(b), D=capDosDiagEls(uid, svg), cats=capDosEoCats(), rang=new Map(cats.map((c,i)=>[c.k,i]));
@@ -170,10 +192,19 @@ function capDosEoTable(b, uid, svg){
   if(o.focus){ const g=capDosEoFocus(o.focus, D.els); l=l.filter(x=>g.has(x.e.id)); }
   const grp=!!(o.grp||o.vue==='cat'), ty=e=>capAnaHuman(e.typeName);
   l.sort((a,b)=>(grp?rang.get(a.cat.k)-rang.get(b.cat.k):0)||capDiagRang(a.e.layer||'')-capDiagRang(b.e.layer||'')||ty(a.e).localeCompare(ty(b.e))||String(a.e.attrs.name).localeCompare(String(b.e.attrs.name)));
-  const cols=[...CAP_DOS_EO_COLS.map(c=>c.k).filter(k=>o.cols.includes(k)), ...o.attrs.map(a=>'a:'+a)];
-  const rows=l.map((x,i)=>({i, id:x.e.id, cat:x.cat.k, e:x.e, c:[x.e.attrs.name||'', ...cols.map(k=>capDosEoVal(x.e, k, D.vus))],
-    h:capDosHtmlCellules(x.e, ['', ...cols])}));   // description : mise en forme d'origine
-  const groupes=grp?cats.map(c=>({k:c.k, l:c.l, rows:rows.filter(r=>r.cat===c.k)})).filter(g=>g.rows.length):[{k:'', l:'', rows}];
+  const ordre=[...CAP_DOS_EO_COLS.map(c=>c.k), ...o.attrs.map(a=>'a:'+a)], pc=new Map(), val=new Map();
+  const colsDe=cat=>{ if(!pc.has(cat)) pc.set(cat, capDosEoColsCat(o, cat)); return pc.get(cat); };
+  const v=(x,k)=>{ const c=x.e.id+'|'+k; if(!val.has(c)) val.set(c, colsDe(x.cat.k).includes(k)?capDosEoVal(x.e, k, D.vus):''); return val.get(c); };
+  // Colonnes d'un ensemble de lignes : informations retenues pour leurs catégories, sans celles qui n'ont aucune valeur
+  const colonnes=xs=>ordre.filter(k=>xs.some(x=>colsDe(x.cat.k).includes(k))&&xs.some(x=>v(x,k)!==''));
+  const ligne=(x,i,cols)=>({i, id:x.e.id, cat:x.cat.k, e:x.e, k:cols, c:[x.e.attrs.name||'', ...cols.map(k=>v(x,k))],
+    h:capDosHtmlCellules(x.e, ['', ...cols.map(k=>colsDe(x.cat.k).includes(k)?k:'')])});   // description : mise en forme d'origine
+  let groupes;
+  if(grp){ groupes=cats.map(c=>({k:c.k, l:c.l, xs:l.filter(x=>x.cat.k===c.k)})).filter(g=>g.xs.length).map(g=>Object.assign(g, {cols:colonnes(g.xs)})); }
+  else groupes=[{k:'', l:'', xs:l, cols:colonnes(l)}];
+  const rows=[]; let i=0;
+  groupes.forEach(g=>{ g.rows=g.xs.map(x=>{ const r=ligne(x, i++, g.cols); rows.push(r); return r; }); g.head=[_L('Élément'), ...g.cols.map(capDosEoColLib)]; delete g.xs; });
+  const cols=ordre.filter(k=>groupes.some(g=>g.cols.includes(k)));
   return {o, cols, head:[_L('Élément'), ...cols.map(capDosEoColLib)], rows, groupes, grp, total:D.els.length};
 }
 /** Lignes d'un tableau prêtes à exporter (sans les objets du modèle). @param {object[]} rows @returns {{i:number, id:string, c:string[]}[]} */
@@ -200,15 +231,15 @@ function capDosHtmlCellules(e, cols){
 function capDosEoNoeuds(b, t, num, niv, deja){
   const o=t.o, vide={ref:null, desc:'', html:'', avecDesc:false, enfants:[]};
   if(!t.rows.length) return {rep:null, chaps:[]};
-  if(o.vue!=='cat'&&o.vue!=='el') return {rep:{head:t.head, n:t.rows.length, groupes:t.groupes.map(g=>({l:g.l, rows:capDosEoLignes(g.rows)}))}, chaps:[]};
+  if(o.vue!=='cat'&&o.vue!=='el') return {rep:{head:t.head, n:t.rows.length, groupes:t.groupes.map(g=>({l:g.l, head:g.head, rows:capDosEoLignes(g.rows)}))}, chaps:[]};
   const catChap=(g, nu, en)=>Object.assign({}, vide, {id:b.id+'~c:'+g.k, bm:b.id+'_c'+g.k, k:'chap', num:nu, niv, titre:`${g.l} (${g.rows.length})`, enfants:en||[]});
-  if(o.vue==='cat') return {rep:null, chaps:t.groupes.map(g=>Object.assign(catChap(g, num()), {table:{base:b.id, head:t.head, rows:capDosEoLignes(g.rows)}}))};
-  const elChap=(r, nu, nv)=>{ const e=r.e, ty=[o.cols.includes('type')?capAnaHuman(e.typeName):'', o.cols.includes('couche')?e.layer||'':''].filter(Boolean).join(' · ');
+  if(o.vue==='cat') return {rep:null, chaps:t.groupes.map(g=>Object.assign(catChap(g, num()), {table:{base:b.id, head:g.head, rows:capDosEoLignes(g.rows)}}))};
+  const elChap=(r, nu, nv)=>{ const e=r.e, ck=capDosEoColsCat(o, r.cat), ty=[ck.includes('type')?capAnaHuman(e.typeName):'', ck.includes('couche')?e.layer||'':''].filter(Boolean).join(' · ');
     const n=Object.assign({}, vide, {id:b.id+'~'+e.id, bm:b.id+'_e'+r.i, k:'chap', num:nu, niv:nv, titre:e.attrs.name||'', ref:ty?{nom:e.attrs.name||'', type:ty, couche:''}:null});
     if(o.une&&deja.has(e.id)){ n.voir=deja.get(e.id); return n; }
     if(o.une) deja.set(e.id, nu);
-    if(o.cols.includes('desc')) Object.assign(n, {avecDesc:true, desc:capHtmlToText(e.attrs.description||''), html:capDosRiche(e.attrs.description)});
-    n.props=t.cols.map((k,j)=>[t.head[j+1], r.c[j+1], k]).filter(p=>!['type','couche','desc'].includes(p[2])&&p[1]).map(p=>[p[0], p[1]]);
+    if(ck.includes('desc')) Object.assign(n, {avecDesc:true, desc:capHtmlToText(e.attrs.description||''), html:capDosRiche(e.attrs.description)});
+    n.props=r.k.map((k,j)=>[capDosEoColLib(k), r.c[j+1], k]).filter(p=>!['type','couche','desc'].includes(p[2])&&p[1]).map(p=>[p[0], p[1]]);
     return n; };
   if(t.grp) return {rep:null, chaps:t.groupes.map(g=>{ const nu=num(); let m=0; return catChap(g, nu, g.rows.map(r=>elChap(r, nu+'.'+(++m), niv+1))); })};
   return {rep:null, chaps:t.rows.map(r=>elChap(r, num(), niv))};
@@ -221,7 +252,7 @@ function capDosEoNoeuds(b, t, num, niv, deja){
 function capDosEoResume(o){
   const n=o.hors.length+o.sauf.length, cols=[...o.cols.map(capDosEoColLib), ...o.attrs];
   const vue=o.vue==='cat'?_L('sous-chapitres par catégorie'):o.vue==='el'?_L('sous-chapitres par élément'):o.grp?_L('tableaux par catégorie'):_L('tableau');
-  return [n?_L(`${n} type(s) écarté(s)`):_L('tous les types'), cols.length>3?cols.slice(0,3).join(', ')+'…':cols.join(', ')||_L('nom seul'), vue, o.foc||o.focus?_L('centré'):''].filter(Boolean).join(' · ');
+  return [n?_L(`${n} type(s) écarté(s)`):_L('tous les types'), o.parCat?_L('informations par catégorie'):cols.length>3?cols.slice(0,3).join(', ')+'…':cols.join(', ')||_L('nom seul'), vue, o.foc||o.focus?_L('centré'):''].filter(Boolean).join(' · ');
 }
 /**
  * Bouton ⚙ des réglages des éléments représentés (bloc diagramme, boucle sur des diagrammes, contenu automatique).
@@ -258,17 +289,71 @@ function capDosEoOuvrir(d, f, a, W){
   if(capLoaded&&f.b.k==='diag'&&f.b.ref){ els=capDosDiagEls(f.b.ref.id).els; titre=capHomeRefNom(f.b.ref); nd=1; }
   else if(capLoaded){ const reps=capDosEoRepsDe(src).slice(0,80), m=new Map(); nd=reps.length;
     reps.forEach(r=>capDosDiagEls(r.uid).els.forEach(e=>m.set(e.id, e))); els=reps.length?[...m.values()]:null; titre=d.modele?_L('diagrammes produits par ce bloc'):''; }
-  const tous=!d.modele&&f.b.k==='diag'?()=>{ let n=0; capDosParcours(d.blocs,b=>{ if(b.k==='diag'&&b!==f.b){ b.elems=true; b.eo=JSON.parse(JSON.stringify(f.b.eo||{})); n++; } }); return n; }:null;
-  capDosEoDialog(W, capDosEo(src), {els, titre, nd, modele:!!d.modele, tous:!!tous, typesSeuls:src.quoi==='presence', focusNom:src.eo&&src.eo.focus?capHomeRefNom(capHomeRefEl(src.eo.focus)||{k:'el', id:src.eo.focus, nom:src.eo.focus}):''},
-    (o, appliquerTous)=>{ src.eo=o; src.elems=true; let n=0; if(appliquerTous&&tous) n=tous(); capHomeSave(); capHomeRender(); if(n) capToast(_L(`✔ Réglages appliqués aux ${n} autre(s) diagramme(s) du dossier`)); });
+  const cibles=!d.modele&&f.b.k==='diag'?capDosEoCibles(d, f.b):[];
+  capDosEoDialog(W, capDosEo(src), {els, titre, nd, modele:!!d.modele, cibles, typesSeuls:src.quoi==='presence', focusNom:src.eo&&src.eo.focus?capHomeRefNom(capHomeRefEl(src.eo.focus)||{k:'el', id:src.eo.focus, nom:src.eo.focus}):''},
+    (o, choix)=>{ src.eo=o; src.elems=true;
+      const annul=choix&&choix.ids.length?capDosEoAppliquer(d, o, choix.ids, choix.parts):null;
+      capHomeSave(); capHomeRender();
+      if(annul) capToast(_L(`✔ Réglages appliqués à ${annul.length} autre(s) diagramme(s) du dossier`), {win:W, ms:15000, action:{label:_L('↶ Annuler'), fn:()=>{ capDosEoRestaurer(d, annul); capToast(_L('↶ Réglages précédents rétablis'), {win:W}); }}}); });
+}
+/** Parties des réglages des éléments représentés qui peuvent être recopiées sur d'autres diagrammes : [clé, libellé, champs]. Le centrage
+ * (propre à chaque diagramme) n'est jamais recopié. */
+const CAP_DOS_EO_PARTS=[
+  ['types', _L('Types d\'éléments retenus'), ['hors','sauf']],
+  ['infos', _L('Informations affichées et attributs'), ['cols','attrs','parCat','colsCat']],
+  ['pres', _L('Présentation (regroupement, tableau ou sous-chapitres, renvois)'), ['grp','vue','une']]];
+/**
+ * Autres diagrammes du dossier auxquels les réglages d'un bloc diagramme peuvent être recopiés, dans l'ordre du document.
+ * @param {object} d - Dossier
+ * @param {object} b0 - Bloc diagramme dont on règle les éléments représentés
+ * @returns {{id:string, nom:string, sigle:string, chap:string, perso:boolean, joints:boolean, resume:string, meme:boolean}[]} cibles
+ */
+function capDosEoCibles(d, b0){
+  const reps=capHomeReps(), sig=b=>{ const r=b.ref&&reps.find(x=>x.uid===b.ref.id); return r?String(r.sigle||''):((String(b.ref&&b.ref.nom||'').match(/^\[([^\]]+)\]/)||[])[1]||''); };
+  const titres=new Map(), s0=sig(b0), out=[];
+  capDosParcours(d.blocs, (b, num)=>{
+    if(b.k==='chap'){ titres.set(num, (typeof capDosTitre==='function'?capDosTitre(b):b.titre)||''); return; }
+    if(b.k!=='diag'||b===b0||!b.ref) return;
+    const s=sig(b);
+    out.push({id:b.id, nom:capDosNomDiag(b.ref.nom), sigle:s, chap:num?num+' '+(titres.get(num)||''):'', perso:!!(b.eo&&Object.keys(b.eo).length), joints:!!b.elems, resume:capDosEoResume(capDosEo(b)), meme:!!s0&&s===s0});
+  });
+  return out;
+}
+/**
+ * Recopie les réglages choisis sur d'autres blocs diagramme du dossier (leurs éléments représentés sont alors joints) et rend de quoi
+ * les rétablir.
+ * @param {object} d - Dossier
+ * @param {object} o - Réglages (capDosEo)
+ * @param {string[]} ids - Blocs visés
+ * @param {string[]} parts - Parties recopiées (clés de CAP_DOS_EO_PARTS)
+ * @returns {{id:string, elems:boolean, eo:?object}[]} état précédent de chaque bloc modifié (capDosEoRestaurer)
+ */
+function capDosEoAppliquer(d, o, ids, parts){
+  const champs=CAP_DOS_EO_PARTS.filter(p=>parts.includes(p[0])).flatMap(p=>p[2]), avant=[];
+  ids.forEach(id=>{ const f=capDosTrouve(d.blocs, id); if(!f||f.b.k!=='diag') return; const b=f.b;
+    avant.push({id, elems:!!b.elems, eo:b.eo?JSON.parse(JSON.stringify(b.eo)):null});
+    const n=capDosEo(b); champs.forEach(k=>{ n[k]=JSON.parse(JSON.stringify(o[k])); }); if(n.vue==='cat') n.grp=true;
+    b.eo=n; b.elems=true; });
+  return avant;
+}
+/**
+ * ↶ Rétablit les réglages des blocs diagramme d'avant une recopie (capDosEoAppliquer).
+ * @param {object} d - Dossier
+ * @param {{id:string, elems:boolean, eo:?object}[]} avant - États précédents
+ */
+function capDosEoRestaurer(d, avant){
+  avant.forEach(a=>{ const f=capDosTrouve(d.blocs, a.id); if(!f) return; f.b.elems=a.elems; if(a.eo) f.b.eo=a.eo; else delete f.b.eo; });
+  capHomeSave(); capHomeRender();
 }
 /**
  * Fenêtre des réglages : types d'éléments (catégories et types présents, avec leur nombre), informations affichées,
  * attributs du modèle, regroupement par catégorie, présentation (tableau, sous-chapitres), renvois, centrage (modèles).
  * @param {Window} W - Fenêtre (page ou fenêtre séparée)
  * @param {object} o0 - Options actuelles
- * @param {{els:?object[], titre:string, nd:number, modele:boolean, tous:boolean, typesSeuls:boolean, focusNom:string}} info - Éléments relevés (null : aucun diagramme lu)
- * @param {function(object, boolean):void} cb - Reçoit les options (et « appliquer à tous les diagrammes du dossier »)
+ * Recopie sur d'autres diagrammes (étape 2, « Appliquer aussi à d'autres diagrammes… ») : diagrammes du dossier à cocher (ceux du même
+ * type d'abord cochés, réglages propres signalés), parties recopiées au choix ; ↶ Annuler dans la notification qui suit.
+ * @param {{els:?object[], titre:string, nd:number, modele:boolean, cibles:object[], typesSeuls:boolean, focusNom:string}} info - Éléments relevés (null : aucun diagramme lu), autres diagrammes du dossier (capDosEoCibles)
+ * @param {function(object, ?{ids:string[], parts:string[]}):void} cb - Reçoit les options, et les diagrammes et parties à recopier
  */
 function capDosEoDialog(W, o0, info, cb){
   W=W||window; const D=W.document, esc=capEsc, o=JSON.parse(JSON.stringify(o0)), cats=capDosEoCats(), els=info.els||[];
@@ -280,6 +365,24 @@ function capDosEoDialog(W, o0, info, cb){
   let ov=D.getElementById('dos-eo-ov');
   if(!ov){ ov=D.createElement('div'); ov.id='dos-eo-ov'; D.body.appendChild(ov); ov.addEventListener('mousedown',e=>{ if(e.target===ov) ov.style.display='none'; }); }
   const retenus=()=>els.filter(e=>!o.hors.includes(capDosEoCat(e, cats).k)&&!o.sauf.includes(e.typeName)).length;
+  const cibles=info.cibles||[], sel=new Set(cibles.filter(c=>c.meme).map(c=>c.id)), parts=new Set(CAP_DOS_EO_PARTS.map(p=>p[0]));
+  let etape='reglages';
+  // Étape 2 : diagrammes du dossier qui recevront ces réglages, groupés par chapitre
+  const corpsCibles=()=>{
+    const ck=(c, attr, lib, tip)=>`<label class="dos-opt dos-eo-l"${tip?` title="${esc(tip)}"`:''}><input type="checkbox" ${attr}${c?' checked':''}> ${lib}</label>`;
+    const nMeme=cibles.filter(c=>c.meme).length, nVierge=cibles.filter(c=>!c.perso).length;
+    let h=`<div class="cw-d-sub">${_L('Cochez les diagrammes du dossier qui recevront ces réglages. Leurs éléments représentés seront joints ; ⚙ signale un diagramme qui a déjà ses propres réglages (ils seront remplacés pour les parties cochées). La notification qui suit propose ↶ Annuler.')}</div>`;
+    h+=`<div class="cmx-ps">${_L('Réglages recopiés')}</div><div class="dos-eo-cols">`+CAP_DOS_EO_PARTS.map(p=>ck(parts.has(p[0]), `data-part="${p[0]}"`, esc(p[1]))).join('')+`</div>`;
+    h+=`<div class="cmx-ps">${_L('Diagrammes visés')} <span class="ana-dim">(${sel.size} / ${cibles.length})</span></div><div class="dos-eo-btns">`+
+      `<button class="cap-lf-btn" data-c="c-tous">${_L('☑ Tous')}</button><button class="cap-lf-btn" data-c="c-aucun">${_L('☐ Aucun')}</button>`+
+      (nMeme?`<button class="cap-lf-btn" data-c="c-meme" title="${_L('Diagrammes du même type (même sigle) que celui-ci')}">${_L(`Même type (${nMeme})`)}</button>`:'')+
+      (nVierge?`<button class="cap-lf-btn" data-c="c-vierge" title="${_L('Diagrammes qui n\'ont pas encore de réglages propres : aucun réglage existant n\'est remplacé')}">${_L(`Sans réglages propres (${nVierge})`)}</button>`:'')+`</div><div class="dos-eo-cibles">`;
+    let chap=null;
+    cibles.forEach(c=>{ if(c.chap!==chap){ chap=c.chap; h+=`<div class="dos-eo-chap">${esc(chap||_L('(hors chapitre)'))}</div>`; }
+      h+=`<label class="dos-eo-l dos-eo-cible" title="${esc(c.resume)}"><input type="checkbox" data-cible="${esc(c.id)}"${sel.has(c.id)?' checked':''}> `+
+        `${c.sigle?`<span class="cdg-sigle">${esc(c.sigle)}</span> `:''}${esc(c.nom)}${c.perso?` <span class="ana-dim" title="${_L('Réglages propres')} : ${esc(c.resume)}">⚙</span>`:''}</label>`; });
+    return h+`</div>`;
+  };
   const corps=()=>{
     const ck=(c, attr, lib, tip, dis)=>`<label class="dos-opt dos-eo-l"${tip?` title="${esc(tip)}"`:''}><input type="checkbox" ${attr}${c?' checked':''}${dis?' disabled':''}> ${lib}</label>`;
     let h=`<div class="cw-d-sub">${info.els?(info.modele?_L(`Réglages appliqués à chaque diagramme produit ; types relevés sur ${info.nd} diagramme(s) du .aird (une catégorie absente aujourd'hui peut apparaître sur d'autres diagrammes).`)
@@ -291,7 +394,17 @@ function capDosEoDialog(W, o0, info, cb){
     if((info.focusNom||info.modele)&&!info.typesSeuls) h+=`<div class="cmx-ps">${_L('Centrage')}</div>`+(info.modele?ck(o.foc, 'data-o="foc"', _L('Centré sur l\'élément de la boucle : lui, ses ports, ses échanges et leurs extrémités, ses allocations (diagrammes produits dans une boucle sur des éléments)')):'')+
       (info.focusNom?ck(!!o.focus, 'data-o="focus"', _L(`Centré sur « ${info.focusNom} » (décochez pour garder tous les éléments du diagramme)`)):'');
     if(!info.typesSeuls){
-      h+=`<div class="cmx-ps">${_L('Informations affichées')}</div><div class="dos-eo-cols">${ck(true, 'disabled', _L('Nom'))}`+CAP_DOS_EO_COLS.map(c=>ck(o.cols.includes(c.k), `data-col="${c.k}"`, esc(c.l), c.t||'')).join('')+`</div>`;
+      // Informations : pour toutes les catégories, ou catégorie par catégorie (grille ; seules les informations qui ont un sens pour la
+      // catégorie sont proposées, une colonne vide est retirée à l'export)
+      const pres=visibles.filter(c=>!info.els||parCat.has(c.k)).filter(c=>!o.hors.includes(c.k));
+      h+=`<div class="cmx-ps">${_L('Informations affichées')}</div>`+ck(o.parCat, 'data-o="parCat"', _L('Choisir catégorie par catégorie'), _L('Une ligne par catégorie d\'éléments : par exemple Description et Allocation pour les fonctions, Source → cible et Éléments échangés pour les échanges'));
+      if(o.parCat&&pres.length){
+        h+=`<div class="dos-eo-grille"><table><tr><th></th><th>${_L('Nom')}</th>${CAP_DOS_EO_COLS.map(c=>`<th title="${esc(c.t||'')}">${esc(c.l)}</th>`).join('')}</tr>`+
+          pres.map(c=>{ const sel=o.colsCat&&o.colsCat[c.k]?o.colsCat[c.k]:o.cols;
+            return `<tr><th>${esc(c.l)}</th><td>✔</td>${CAP_DOS_EO_COLS.map(x=>capDosEoPertinent(x.k, c.k)?`<td><input type="checkbox" data-cc="${esc(c.k)}|${x.k}"${sel.includes(x.k)?' checked':''}></td>`:'<td class="ana-dim">·</td>').join('')}</tr>`; }).join('')+
+          `</table></div><div class="ana-dim" style="font-size:11px">${_L('Les catégories absentes de ce diagramme suivent le réglage commun ci-dessous.')}</div>`;
+      }
+      h+=`<div class="dos-eo-cols">${o.parCat?`<span class="ana-dim">${_L('Commun :')}</span>`:''}${ck(true, 'disabled', _L('Nom'))}`+CAP_DOS_EO_COLS.map(c=>ck(o.cols.includes(c.k), `data-col="${c.k}"`, esc(c.l), (c.t||'')+(c.c&&capRapFormat()==='capella'?' — '+_L('affichée seulement pour les catégories où elle a un sens'):''))).join('')+`</div>`;
       h+=`<div class="cmx-ps">${_L('Attributs du modèle')}</div><div class="dos-eo-cols">`+(attrs.length?attrs.map(k=>ck(o.attrs.includes(k), `data-attr="${esc(k)}"`, esc(k)+(nAttr.has(k)?` <span class="ana-dim">(${nAttr.get(k)})</span>`:''))).join(''):`<span class="ana-dim">${_L('aucun attribut relevé')}</span>`)+
         `<span class="dos-eo-add"><input data-attr-new placeholder="${_L('autre attribut…')}" style="width:130px"><button class="cap-lf-btn" data-c="attr" title="${_L('Ajouter cet attribut')}">＋</button></span></div>`;
       h+=`<div class="cmx-ps">${_L('Présentation')}</div>`+ck(o.grp||o.vue==='cat', 'data-o="grp"', _L('Regrouper par catégorie (fonctions, échanges, ports…)'), '', o.vue==='cat')+
@@ -302,15 +415,22 @@ function capDosEoDialog(W, o0, info, cb){
     return h;
   };
   const rendu=()=>{
-    ov.innerHTML=`<div class="cw-d-box dos-eo-box"><div class="cw-d-hdr"><b>${_L('🔲 Éléments représentés')}${info.titre?` <span class="ana-dim">— ${esc(info.titre)}</span>`:''}</b><button class="cap-lf-btn" data-c="x" title="${_L('Fermer')}">✕</button></div>`+
-      `<div class="cw-d-body">${corps()}</div><div class="cw-d-ftr"><span class="ana-dim">${info.els?_L(`${retenus()} / ${els.length} élément(s) retenu(s)`):''}</span><span style="flex:1"></span>`+
-      (info.tous?`<button class="cap-lf-btn" data-c="tous" title="${_L('Mêmes réglages pour tous les diagrammes de ce dossier (leurs éléments représentés sont alors joints)')}">${_L('Appliquer à tous les diagrammes du dossier')}</button>`:'')+
-      `<button class="cap-lf-btn" data-c="x">${_L('Annuler')}</button><button class="phl-export-btn" data-c="ok">${_L('💾 Enregistrer')}</button></div></div>`;
+    const pied=etape==='cibles'
+      ?`<button class="cap-lf-btn" data-c="retour">${_L('← Réglages')}</button><span style="flex:1"></span><button class="cap-lf-btn" data-c="x">${_L('Annuler')}</button>`+
+        `<button class="phl-export-btn" data-c="tous"${sel.size&&parts.size?'':' disabled'}>${_L(`💾 Enregistrer et appliquer à ${sel.size} diagramme(s)`)}</button>`
+      :`<span class="ana-dim">${info.els?_L(`${retenus()} / ${els.length} élément(s) retenu(s)`):''}</span><span style="flex:1"></span>`+
+        (cibles.length?`<button class="cap-lf-btn" data-c="cibles" title="${_L('Choisir les diagrammes du dossier (et les parties des réglages) qui recevront aussi ces réglages ; ↶ Annuler possible ensuite')}">${_L('Appliquer aussi à d\'autres diagrammes…')}</button>`:'')+
+        `<button class="cap-lf-btn" data-c="x">${_L('Annuler')}</button><button class="phl-export-btn" data-c="ok">${_L('💾 Enregistrer')}</button>`;
+    ov.innerHTML=`<div class="cw-d-box dos-eo-box"><div class="cw-d-hdr"><b>${_L('🔲 Éléments représentés')}${info.titre?` <span class="ana-dim">— ${esc(info.titre)}</span>`:''}${etape==='cibles'?` <span class="ana-dim">› ${_L('autres diagrammes')}</span>`:''}</b><button class="cap-lf-btn" data-c="x" title="${_L('Fermer')}">✕</button></div>`+
+      `<div class="cw-d-body">${etape==='cibles'?corpsCibles():corps()}</div><div class="cw-d-ftr">${pied}</div></div>`;
   };
   ov.onchange=e=>{ const t=e.target, bas=(l,v,on)=>{ const s=new Set(l); if(on) s.add(v); else s.delete(v); return [...s]; };
-    if(t.dataset.cat) o.hors=bas(o.hors, t.dataset.cat, !t.checked);
+    if(t.dataset.cible){ if(t.checked) sel.add(t.dataset.cible); else sel.delete(t.dataset.cible); }
+    else if(t.dataset.part){ if(t.checked) parts.add(t.dataset.part); else parts.delete(t.dataset.part); }
+    else if(t.dataset.cat) o.hors=bas(o.hors, t.dataset.cat, !t.checked);
     else if(t.dataset.ty) o.sauf=bas(o.sauf, t.dataset.ty, !t.checked);
     else if(t.dataset.col) o.cols=bas(o.cols, t.dataset.col, t.checked);
+    else if(t.dataset.cc){ const [c,k]=t.dataset.cc.split('|'); o.colsCat=Object.assign({}, o.colsCat); o.colsCat[c]=bas(o.colsCat[c]||o.cols, k, t.checked); }
     else if(t.dataset.attr) o.attrs=bas(o.attrs, t.dataset.attr, t.checked);
     else if(t.name==='dos-eo-vue') o.vue=t.value;
     else if(t.dataset.o==='focus'){ if(!t.checked) delete o.focus; else o.focus=o0.focus; }
@@ -322,7 +442,12 @@ function capDosEoDialog(W, o0, info, cb){
     if(c==='tout'){ o.hors=[]; o.sauf=[]; }
     else if(c==='rien'){ o.hors=visibles.map(x=>x.k); o.sauf=[]; }
     else if(c==='attr'){ const v=String(ov.querySelector('[data-attr-new]').value||'').trim(); if(!v) return; if(!attrs.includes(v)) attrs.push(v); if(!o.attrs.includes(v)) o.attrs.push(v); }
-    else if(c==='ok'||c==='tous'){ ov.style.display='none'; if(o.vue==='cat') o.grp=true; cb(o, c==='tous'); return; }
+    else if(c==='cibles'){ etape='cibles'; rendu(); return; }
+    else if(c==='retour'){ etape='reglages'; rendu(); return; }
+    else if(c==='c-tous') cibles.forEach(x=>sel.add(x.id));
+    else if(c==='c-aucun') sel.clear();
+    else if(c==='c-meme'||c==='c-vierge'){ sel.clear(); cibles.filter(x=>c==='c-meme'?x.meme:!x.perso).forEach(x=>sel.add(x.id)); }
+    else if(c==='ok'||c==='tous'){ ov.style.display='none'; if(o.vue==='cat') o.grp=true; cb(o, c==='tous'?{ids:[...sel], parts:[...parts]}:null); return; }
     rendu(); ov.querySelector('.cw-d-body').scrollTop=y; };
   rendu(); ov.style.display='flex';
 }
@@ -334,28 +459,49 @@ function capDosEoDialog(W, o0, info, cb){
  * @param {?object} ctx - Élément de la boucle englobante {id, el, diag}
  * @returns {Set<string>} identifiants
  */
-function capDosEoDgSet(ctx){
+function capDosEoDgSet(ctx, vis){
   const s=new Set(); if(!ctx||!ctx.id) return s;
   const uids=ctx.diag?[ctx.id]:capDosDiagsDe(ctx.id).map(r=>r.uid);
-  uids.forEach(u=>capDosDiagEls(u).ids.forEach(i=>s.add(i)));
+  uids.forEach(u=>(vis?capDosDiagVisibles(u):capDosDiagEls(u).ids).forEach(i=>s.add(i)));
   return s;
 }
-/** @returns {Set<string>} éléments montrés sur au moins un diagramme du .aird (index des présences) */
+/**
+ * Éléments visibles d'un diagramme : ceux de l'index des présences, sans les éléments masqués ou filtrés dans Capella
+ * (`capDiagMasques`, 54), ramenés à l'élément réel (Part → composant…) ; mêmes éléments que `capDosDiagEls` pour un autre format.
+ * @param {string} uid - Diagramme
+ * @returns {Set<string>} identifiants
+ */
+function capDosDiagVisibles(uid){
+  const c=_capAnaCache.dosDiagVis||(_capAnaCache.dosDiagVis=new Map()); if(c.has(uid)) return c.get(uid);
+  const mq=capDiagMasques().get(uid), s=new Set();
+  if(!mq) capDosDiagEls(uid).ids.forEach(i=>s.add(i));
+  else (capDosDiagIdx().get(uid)||[]).forEach(id=>{ if(mq.has(id)) return; const e=capDosEoReel(id); if(e) s.add(e.id); });
+  c.set(uid, s); return s;
+}
+/** @returns {Set<string>} éléments montrés sur au moins un diagramme du .aird (index des présences : masqués compris, comme Capella) */
 function capDosEoSurDiag(){
   if(_capAnaCache.dosSurDiag) return _capAnaCache.dosSurDiag;
   const s=new Set(); capHomeReps().forEach(r=>capDosDiagEls(r.uid).ids.forEach(i=>s.add(i)));
   return (_capAnaCache.dosSurDiag=s);
 }
+/** @returns {Set<string>} éléments visibles sur au moins un diagramme (masqués ou filtrés dans Capella exclus : `capDosDiagVisibles`) */
+function capDosEoSurDiagVisible(){
+  if(_capAnaCache.dosSurDiagVis) return _capAnaCache.dosSurDiagVis;
+  const s=new Set(); capHomeReps().forEach(r=>capDosDiagVisibles(r.uid).forEach(i=>s.add(i)));
+  return (_capAnaCache.dosSurDiagVis=s);
+}
 /**
  * Filtre d'une boucle ou d'un tableau automatique sur la présence dans les diagrammes.
  * @param {object[]} l - Éléments
- * @param {string} f - 'dg' (diagramme de la boucle englobante) | 'surdiag' | 'horsdiag'
+ * @param {string} f - 'dg' (diagramme de la boucle englobante) | 'surdiag' | 'horsdiag' ; suffixe 'vis' : visibles seulement (masqués ou
+ *   filtrés dans Capella comptés comme absents)
  * @param {?object} ctx - Élément de la boucle englobante
  * @returns {object[]}
  */
 function capDosEoFiltre(l, f, ctx){
-  if(f==='dg'){ const s=capDosEoDgSet(ctx); return l.filter(e=>s.has(e.id)); }
-  const s=capDosEoSurDiag(); return l.filter(e=>f==='surdiag'?s.has(e.id):!s.has(e.id));
+  const vis=/vis$/.test(f), k=f.replace(/vis$/,'');
+  if(k==='dg'){ const s=capDosEoDgSet(ctx, vis); return l.filter(e=>s.has(e.id)); }
+  const s=vis?capDosEoSurDiagVisible():capDosEoSurDiag(); return l.filter(e=>k==='surdiag'?s.has(e.id):!s.has(e.id));
 }
 /**
  * Vrai si un diagramme est gardé par le filtre d'une boucle sur des diagrammes.

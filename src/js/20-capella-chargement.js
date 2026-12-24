@@ -645,7 +645,7 @@ function capUpdateWelcome(){ capFormatsPoser(); capShowWelcome(!capLoaded); }
     if(tous.length>1&&typeof capReqifReconnait==='function'&&tous.some(x=>capReqifReconnait(x.name))&&!tous.some(x=>/\.(capella|melodymodeller|sysml|uml|xmi|mdzip|qea)$/i.test(x.name))){ capReqifOuvrirFichiers(tous); return; }   // 📑 .reqif et ses images (101)
     if(tous.length>1&&typeof capUmlReconnait==='function'&&tous.some(x=>capUmlReconnait(x.name))&&!tous.some(x=>/\.(capella|melodymodeller)$/i.test(x.name))){ capUmlOuvrirFichiers(tous); return; }   // 🧬 modèle UML et son .notation (88)
     const aird=tous.find(x=>/\.aird$/i.test(x.name)), mod=tous.find(x=>/\.(capella|melodymodeller|xml)$/i.test(x.name));
-    if(aird && mod && tous.length>1){ const go=()=>{ capLoadFile(mod, null, true); capDiagLoadAird(aird, null, true); };
+    if(aird && mod && tous.length>1){ const go=async()=>{ await capDiagLireAvecModele(aird); capLoadFile(mod, null, true); };   // .aird lu d'abord (comme le 📁 dossier du projet) : prêt quand le modèle s'affiche
       if(!capLoaded){ go(); return; }
       capReplaceConfirm(mod.name).then(ok=>{ if(!ok){ capShowWelcome(false); return; } go(); }); return; }
     const f=ev.dataTransfer.files&&ev.dataTransfer.files[0];

@@ -231,10 +231,14 @@ function capDosHtml(d){
       `<button class="cap-lf-btn" data-da="rap-json" title="${_L('Enregistrer ce modèle en .json pour le réutiliser dans un autre projet')}">${_L('💾 .json')}</button>`
     :`<span class="tb-grp">`+`<button class="cap-lf-btn" data-da="visu" title="${_L('Voir le rendu du rapport tel que l\'exporte la page HTML, sans rien télécharger')}">${_L('👁 Aperçu')}</button>`+`<button class="phl-export-btn" data-da="html" style="margin-left:0" title="${_L('Page HTML autonome (hors ligne) : les relecteurs commentent chaque chapitre, description, diagramme ou texte, puis vous renvoient la page enregistrée')}">${_L('📤 Page HTML à commenter')}</button>`+
     `<button class="cap-lf-btn" data-da="docx" title="${_L('Document Word (.docx) : les relecteurs le commentent avec les commentaires de Word (Révision › Nouveau commentaire) ; le .docx commenté se réimporte ici')}">${_L('📝 Word (.docx)')}</button>`+
+    `<button class="cap-lf-btn" data-da="pdf" title="${_L('PDF : le rapport à lire (sans 💬) s\'ouvre dans une fenêtre d\'impression ; choisissez « Enregistrer au format PDF ». Le texte des diagrammes reste cherchable dans le PDF.')}">${_L('📄 PDF')}</button>`+
     `<button class="cap-lf-btn" data-da="import" title="${_L('Réimporter les retours des relecteurs : page HTML enregistrée, .json ou document Word commenté (.docx)')}">${_L('📥 Réimporter…')}</button>`)+
     `<button class="cap-lf-btn" data-da="dup" title="${_L('Dupliquer (sans les retours)')}">${_L('⎘ Dupliquer')}</button><button class="cap-lf-btn" data-da="del" title="${_L('Supprimer')}">🗑</button>`+
     (capHomePopWin('dos',d.id)?'':`<button class="cap-lf-btn" data-a="pop" data-kind="dos" data-id="${d.id}" title="${_L('Ouvrir dans une fenêtre séparée (par exemple sur un autre écran)')}">⧉</button>`)+`</span>`+
-    (d.modele?'':`<label class="dos-opt dos-com" title="${_L('Décoché : la page HTML exportée est un rapport à lire et imprimer, sans 💬 ni nom de relecteur (le Word reste commentable avec Word)')}"><input type="checkbox" data-dsf="commentaires"${com?' checked':''}> ${_L('💬 Commentaires dans la page HTML')}</label>`)+`</div>`;
+    (d.modele?'':`<label class="dos-opt dos-com" title="${_L('Décoché : la page HTML exportée est un rapport à lire et imprimer, sans 💬 ni nom de relecteur (le Word reste commentable avec Word)')}"><input type="checkbox" data-dsf="commentaires"${com?' checked':''}> ${_L('💬 Commentaires dans la page HTML')}</label>`+
+      // 📝 Options du document Word : images des diagrammes (PNG ou SVG vectoriel), calque de texte cherchable (capDosDocx)
+      `<label class="dos-opt" title="${_L('Images des diagrammes dans le document Word : PNG (tous les lecteurs) ou SVG vectoriel, net à tout zoom et à l\'impression (Word 2016 / Microsoft 365 ; image PNG de secours pour les autres lecteurs). La page HTML intègre toujours les diagrammes en SVG (texte cherchable).')}">${_L('📝 Images Word')} <select data-dsf="wordImg"><option value="png"${d.wordImg==='svg'?'':' selected'}>PNG</option><option value="svg"${d.wordImg==='svg'?' selected':''}>${_L('SVG vectoriel')}</option></select></label>`+
+      `<label class="dos-opt" title="${_L('Calque de texte transparent posé sur chaque diagramme du document Word, chaque libellé à sa place : la recherche de Word (Ctrl+F) le trouve et le surligne sur le diagramme. Word 2010 ou plus récent ; LibreOffice affiche ce texte par-dessus l\'image (option à réserver à Word).')}"><input type="checkbox" data-dsf="wordTexte"${d.wordTexte?' checked':''}> ${_L('🔍 Texte des diagrammes cherchable dans Word')}</label>`)+`</div>`;
   if(d.modele) h+=capRapSujetHtml(d);   // 🎯 sujet du modèle (100)
   h+=`<div class="hm-plan"><label class="hm-f hm-f-w"><span>${_L('Consignes aux relecteurs')}</span><textarea data-dsf="consignes" rows="2" placeholder="${_L('Ce qu\'il faut regarder, comment répondre…')}">${esc(d.consignes)}</textarea></label>`+
     `<div class="hm-f4"><label class="hm-f"><span>${_L('Retour attendu le')}</span><input type="date" data-dsf="echeance" value="${esc(d.echeance)}"></label>`+
@@ -246,7 +250,7 @@ function capDosHtml(d){
   const gen=d.retours.filter(r=>!r.bloc);
   if(gen.length) h+=`<div class="dos-gen"><b>${_L('Commentaires généraux')}</b>${gen.map(r=>capDosRetourHtml(r)).join('')}</div>`;
   h+=`<div class="dos-plan">${capDosListeHtml(d, d.blocs, '', 0)}</div>`;
-  h+=`<div class="dos-add dos-add-root" data-drop="dos-new"><button class="cap-lf-btn" data-da="chap-add">${_L('✚ Chapitre')}</button><button class="cap-lf-btn" data-da="txt-add">${_L('✚ Texte')}</button><button class="cap-lf-btn" data-da="indic-add" title="${_L('Tableau des indicateurs d\'une page du 📐 tableau de bord, relu sur le modèle à chaque export')}">${_L('✚ 📊 Indicateurs')}</button>${d.modele?capDosModeleBoutons():''}`+
+  h+=`<div class="dos-add dos-add-root" data-drop="dos-new"><button class="cap-lf-btn" data-da="chap-add">${_L('✚ Chapitre')}</button><button class="cap-lf-btn" data-da="txt-add">${_L('✚ Texte')}</button><button class="cap-lf-btn" data-da="indic-add" title="${_L('Tableau des indicateurs d\'une page du 📐 tableau de bord, relu sur le modèle à chaque export')}">${_L('✚ 📊 Indicateurs')}</button><button class="cap-lf-btn" data-da="ref-add" title="${_L('Choisir un diagramme ou un élément du modèle (recherche par nom) : nouveau chapitre — comme un glisser-déposer ici')}">${_L('✚ 🔲 Diagramme / élément…')}</button>${d.modele?capDosModeleBoutons():''}`+
     `<span class="hm-drop-hint">${_L('ou glissez ici un élément (capacité, chaîne fonctionnelle…) ou un diagramme : nouveau chapitre')}</span></div>`;
   if(!d.blocs.length) h+=`<div class="hm-empty">${_L('Commencez par un chapitre : ✚ Chapitre (titre libre), ou glissez depuis la palette 📎 une capacité, une chaîne fonctionnelle ou tout autre élément : le chapitre reprend son nom, sa description et les diagrammes dont il est l\'élément représenté.<br>Dans un chapitre, glissez des diagrammes et des éléments (bloc), ou sur « sous-chapitre » pour les mettre dans un sous-chapitre.')}</div>`;
   return h;
@@ -359,7 +363,7 @@ function capDosChapHtml(d, c, num, niv){
   if(pli){ let n=0; capDosParcours(c.blocs,()=>n++); return h+`<div class="dos-plie">${_L(`${n} bloc(s) replié(s)`)}</div></div>`; }
   if(c.ref&&c.desc) h+=capDosApercu(c.ref);
   h+=`<div class="dos-chap-c">${capDosListeHtml(d, c.blocs, num, niv+1)}`+
-    `<div class="dos-add"><span class="dos-drop" data-drop="dos-in"><button class="cap-lf-btn" data-da="txt-add">${_L('✚ Texte')}</button><button class="cap-lf-btn" data-da="indic-add" title="${_L('Tableau des indicateurs d\'une page du 📐 tableau de bord, relu sur le modèle à chaque export')}">${_L('✚ 📊 Indicateurs')}</button><span class="hm-drop-hint">${_L('glissez un diagramme ou un élément')}</span></span>`+
+    `<div class="dos-add"><span class="dos-drop" data-drop="dos-in"><button class="cap-lf-btn" data-da="txt-add">${_L('✚ Texte')}</button><button class="cap-lf-btn" data-da="indic-add" title="${_L('Tableau des indicateurs d\'une page du 📐 tableau de bord, relu sur le modèle à chaque export')}">${_L('✚ 📊 Indicateurs')}</button><button class="cap-lf-btn" data-da="ref-add" title="${_L('Choisir un diagramme ou un élément du modèle (recherche par nom) : bloc ajouté à ce chapitre — comme un glisser-déposer ici')}">${_L('✚ 🔲 Diagramme / élément…')}</button><span class="hm-drop-hint">${_L('ou glissez un diagramme ou un élément')}</span></span>`+
     `<span class="dos-drop" data-drop="dos-sub"><button class="cap-lf-btn" data-da="sub-add">${_L('✚ Sous-chapitre')}</button><span class="hm-drop-hint">${_L('ou glissez-le ici')}</span></span>`+
     (d.modele?capDosModeleBoutons():'')+`</div></div></div>`;
   return h;
@@ -383,7 +387,12 @@ function capDosBlocHtml(d, b){
   else if(b.k==='auto') h+=capRapAutoHtml(b);
   else if(b.k==='xlay') h+=`<span class="dos-ico">⇶</span><span class="dos-blk-l">${esc(capXlTitre(b.opts||{}))}</span><button class="cap-lf-btn" data-da="xl-open" title="${_L('Ouvrir dans 🔬 Analyses › ⇶ Liens entre couches')}">${_L('⇶ Ouvrir')}</button>`;
   else { const ok=capHomeRefOk(b.ref);
-    h+=`<span class="dos-ico">🔲</span>${capHomeChip(b.ref,'')}<label class="dos-opt" title="${_L('Description du diagramme (documentation dans Capella)')}"><input type="checkbox" data-bf="desc"${b.desc?' checked':''}> ${_L('Description')}</label>`+
+    const ap=!!_capHomeUi.carte&&_capHomeUi.carte.id===b.ref.id;
+    h+=`<span class="dos-ico">🔲</span>${capHomeChip(b.ref,'')}`+
+      (ok?`<span class="tb-grp dos-dg-bts"><button class="cap-lf-btn${ap?' active':''}" data-da="dg-apercu" data-dg="${esc(b.ref.id)}" title="${_L('Aperçu du diagramme en bas de la palette 📎, sans quitter le dossier (clic sur son nom aussi)')}">▣</button>`+
+        `<button class="cap-lf-btn" data-da="dg-fen" title="${_L('Afficher dans la fenêtre de comparaison, séparée (double-clic sur son nom aussi)')}">⧉</button>`+
+        `<button class="cap-lf-btn" data-da="dg-ouvrir" title="${_L('Ouvrir dans 🔲 Diagrammes')}">🔲</button></span>`:'')+
+      `<label class="dos-opt" title="${_L('Description du diagramme (documentation dans Capella)')}"><input type="checkbox" data-bf="desc"${b.desc?' checked':''}> ${_L('Description')}</label>`+
       capDosEoBouton(b)+   // ⚙ types, informations, regroupement, présentation (102)
       (ok?'':`<span class="ana-dim" title="${_L('Ouvrez le .aird du projet pour joindre ce diagramme aux exports')}">⚠ ${_L('.aird non chargé')}</span>`); }
   h+=capDosBadge(d, b.id)+capDosActs(false)+`</div>`;
@@ -446,10 +455,16 @@ function capDosClick(e){
     case 'import': capDosImporter(W); return true;
     case 'html': if(d) capDosExport(d,'html',a); return true;
     case 'docx': if(d) capDosExport(d,'docx',a); return true;
+    case 'pdf': if(d) capDosPdf(d, a, W); return true;
+    case 'dg-apercu': if(f&&f.b.ref) capHomeCarte(f.b.ref); return true;   // ▣ aperçu en bas de la palette 📎 (56)
+    case 'dg-fen': if(f&&f.b.ref) capDgwOuvrir(f.b.ref.id); return true;   // ⧉ fenêtre de comparaison (83)
+    case 'dg-ouvrir': if(f&&f.b.ref) capHomeRefOpen(f.b.ref); return true;
     case 'dup': if(d){ const c=JSON.parse(JSON.stringify(d)); c.id=capHomeUid(); c.titre=d.titre+_L(' (copie)'); c.retours=[]; c.relus={};
       capDosParcours(c.blocs,b=>{ b.id=capHomeUid(); }); _capHome.dossiers.push(c); u.cur=c.id; } break;
     case 'del': if(d) capConfirm(_L(`Supprimer le dossier « ${d.titre||_L('(sans titre)')} » et ses ${d.retours.length} retour(s) ?`),{win:W, danger:true}).then(ok=>{ if(!ok) return; capHomePopClose('dos',d.id); _capHome.dossiers=_capHome.dossiers.filter(x=>x!==d); capHomeSave(); capHomeRender(); }); return true;
     case 'chap-add': if(d){ const c=capDosChapDe(null,''); d.blocs.push(c); capHomeSave(); capHomeRender(); capDosFocus(c.id); } return true;
+    case 'ref-add': if(d){ const r=a.getBoundingClientRect(), chap=f&&f.b.k==='chap'?f.b:null;   // 🔲 diagramme / élément choisi par son nom (65), comme un dépôt
+      capDosChoisir(W, r.left, r.bottom+4, null, ref=>{ if(chap){ chap.blocs.push(capDosBlocDeRef(ref,'')); _capDosUi.plies.delete(chap.id); } else d.blocs.push(capDosChapDe(ref,'')); capHomeSave(); capHomeRender(); }); } return true;
     case 'indic-add': if(d){ const l=f&&f.b.k==='chap'?f.b.blocs:d.blocs; l.push({id:capHomeUid(), k:'liste', titre:_L('Indicateurs'), cols:'indic', dash:'', ids:[]}); capHomeSave(); capHomeRender(); } return true;   // 📊 indicateurs (35)
     case 'txt-add': if(d){ const b=capDosBlocDeRef(null,''), l=f&&f.b.k==='chap'?f.b.blocs:d.blocs; l.push(b); capHomeSave(); capHomeRender(); capDosFocus(b.id); } return true;
     case 'sub-add': if(f&&f.b.k==='chap'){ const c=capDosChapDe(null,''); f.b.blocs.push(c); u.plies.delete(f.b.id); capHomeSave(); capHomeRender(); capDosFocus(c.id); } return true;
@@ -537,19 +552,28 @@ function capDosDrop(z, ref, txt){
 /* ── Contenu exporté ───────────────────────────────────────────────────── */
 
 /**
- * SVG des diagrammes d'une liste (la vue 🔲 Diagrammes Capella est ouverte le temps de l'export, puis la vue précédente rétablie).
+ * SVG des diagrammes d'une liste, sans changer de vue (dessin direct de la visionneuse ou du lecteur : marche aussi onglet en
+ * arrière-plan) ; pour ceux qui ne s'obtiennent qu'en les ouvrant, la vue 🔲 Diagrammes est ouverte le temps de l'export, puis la
+ * vue précédente rétablie.
  * @param {string[]} uids - Représentations
  * @param {function(string):void} [st] - Avancement
  * @returns {Promise<Object<string,string>>} uid → SVG
  */
 async function capDosDiagSvgs(uids, st){
   const out={}, reps=capHomeReps().filter(r=>uids.includes(r.uid)); if(!reps.length) return out;
+  const reste=[];
+  reps.forEach((r,i)=>{ if(st) st(_L(`⏳ Diagramme ${i+1}/${reps.length} — ${r.nom}`));
+    const svg=String(r.uid).startsWith('sy:')?'':capDiagSvgVite(r.uid);
+    if(svg) out[r.uid]=svg.replace(/^\s*<\?xml[^>]*>\s*/, ''); else reste.push(r); });
+  const lecteur=reste.filter(r=>String(r.uid).startsWith('sy:')), visio=reste.filter(r=>!String(r.uid).startsWith('sy:'));
+  for(const r of lecteur){ try{ out[r.uid]=await capDiagSvg(r.uid); }catch(e){ console.warn('Diagramme non exporté :', r.nom, e); } }
+  if(!visio.length) return out;
   const avant=capNavCurKey(true)||'home', mode=currentMode;
   capNavOpen('diag');
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   try{
-    for(let i=0;i<reps.length;i++){ if(st) st(_L(`⏳ Diagramme ${i+1}/${reps.length} — ${reps[i].nom}`));
-      try{ out[reps[i].uid]=await capDiagSvg(reps[i].uid); }catch(e){ console.warn('Diagramme non exporté :', reps[i].nom, e); } }
+    for(let i=0;i<visio.length;i++){ if(st) st(_L(`⏳ Diagramme ${i+1}/${visio.length} — ${visio[i].nom}`));
+      try{ out[visio[i].uid]=await capDiagSvg(visio[i].uid); }catch(e){ console.warn('Diagramme non exporté :', visio[i].nom, e); } }
   } finally {
     if(mode!=='capella') document.getElementById('mode-rm')?.click(); else capNavOpen(avant);
   }
@@ -704,9 +728,33 @@ async function capDosExport(d, fmt, btn){
     const envoi=await capDosEnvoi(d, st); capHomeSave();   // elemsExp : éléments représentés exportés (réimport Word)
     const base=(d.titre||_L('dossier')).replace(/[^\p{L}\p{N}\-]+/gu,'_').slice(0,60)||'dossier';
     if(d.modele) throw new Error(_L('un modèle de rapport ne s\'exporte pas : ▶ Générer le rapport, puis exportez le rapport'));
-    if(fmt==='docx'){ capDownloadBlob(await capDosDocx(envoi, st), base+'.docx'); st(_L('✔ Document Word créé : les relecteurs le commentent (Révision › Nouveau commentaire), puis 📥 Réimporter le .docx commenté')); }
+    if(fmt==='docx'){ capDownloadBlob(await capDosDocx(envoi, st, {img:d.wordImg==='svg'?'svg':'png', calque:!!d.wordTexte}), base+'.docx'); st(_L('✔ Document Word créé : les relecteurs le commentent (Révision › Nouveau commentaire), puis 📥 Réimporter le .docx commenté')); }
     else { capDownloadBlob(new Blob([capDosPage(envoi)],{type:'text/html'}), base+'.html'); st(_L('✔ Page de relecture créée : envoyez-la aux relecteurs, puis 📥 Réimporter la page qu\'ils ont enregistrée')); }
   }catch(e){ console.error(e); capAlert(_L('Export impossible : ')+(e&&e.message||e),{win:capHomeWin(btn), level:'err'}); }
+  finally{ if(btn) btn.disabled=false; }
+}
+/**
+ * 📄 PDF du dossier : la page HTML en lecture (sans 💬, diagrammes en SVG) s'ouvre dans une fenêtre et la fenêtre d'impression du
+ * navigateur suit — « Enregistrer au format PDF » produit un PDF dont le texte, celui des diagrammes compris, reste cherchable.
+ * La fenêtre est ouverte pendant le clic (sinon bloquée), puis remplie une fois les diagrammes préparés.
+ * @param {object} d - Dossier
+ * @param {HTMLElement} [btn] - Bouton (désactivé pendant la préparation)
+ * @param {Window} [W] - Fenêtre d'origine
+ */
+async function capDosPdf(d, btn, W){
+  W=W||window;
+  if(!d.blocs.length){ capAlert(_L('Le dossier est vide : ajoutez au moins un chapitre.'),{win:W}); return; }
+  const w=W.open('', '_blank');
+  if(!w){ capAlert(_L('Le navigateur a bloqué la fenêtre : autorisez les fenêtres surgissantes pour cette page, puis recommencez.'),{win:W, level:'warn'}); return; }
+  w.document.write(`<!DOCTYPE html><meta charset="UTF-8"><title>${capEsc(d.titre||'')}</title><p style="font:14px Segoe UI,Arial,sans-serif;margin:30px">${capEsc(_L('⏳ Préparation du PDF…'))}</p>`);
+  if(btn) btn.disabled=true;
+  try{
+    let src=d;
+    if(d.modele){ const o=capDosOutils(); src=Object.assign({}, d, {id:'apercu', modele:false, blocs:capRapEval(d.blocs, capRapSujetCtx(d, o), o)}); }
+    const envoi=await capDosEnvoi(src, m=>capWatchFlash(m)); envoi.commentaires=false;
+    w.document.open(); w.document.write(capDosPage(envoi)); w.document.close();
+    setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){ console.error(e); } }, 600);
+  }catch(e){ console.error(e); w.close(); capAlert(_L('PDF impossible : ')+(e&&e.message||e),{win:W, level:'err'}); }
   finally{ if(btn) btn.disabled=false; }
 }
 /**
@@ -769,7 +817,8 @@ function capDosPage(data){
   const types=capDosTypes().filter(x=>x.k!=='modif'), crits=capRevCrits().filter(c=>['','minor','major','blocking'].includes(c.k)).map(c=>c.k?c:Object.assign({},c,{l:_L('— Criticité —')}));
   const json=o=>JSON.stringify(o).replace(/</g,'\\u003c');
   const d=JSON.parse(JSON.stringify(data));
-  (function b64(l){ l.forEach(n=>{ if(n.k==='diag'&&n.svg){ n.svg64=capDosB64(n.svg); delete n.svg; } if(n.enfants) b64(n.enfants); }); })(d.contenu);
+  // Diagrammes intégrés en SVG dans la page : texte cherchable (Ctrl+F), net à tout zoom ; identifiants propres à chaque figure
+  (function svgs(l){ l.forEach(n=>{ if(n.k==='diag'&&n.svg){ n.svgIn=capSvgEnLigne(n.svg, 'fig'+n.fig); delete n.svg; } if(n.enfants) svgs(n.enfants); }); })(d.contenu);
   return `<!DOCTYPE html><html lang="${CAP_LANG==='en'?'en':'fr'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${capEsc(d.titre)}</title><style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 'Segoe UI',Arial,sans-serif;color:#1f2328;background:#f6f8fa}
 #bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:#fff;border-bottom:1px solid #d0d7de;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -787,7 +836,7 @@ section.chap{margin-top:18px}h2,h3,h4,h5{margin:16px 0 6px;scroll-margin-top:60p
 .relu{position:absolute;right:34px;top:4px;font-size:12px;font-weight:400;color:#57606a;cursor:pointer}.relu input{vertical-align:middle}
 .desc,.txt{white-space:pre-wrap;margin:6px 0}.desc{border-left:3px solid #d0d7de;padding-left:10px;color:#24292f}.nodesc{color:#8c959f;font-style:italic}
 .el{border:1px solid #d0d7de;border-radius:6px;padding:6px 10px;margin:8px 0}.el .h{font-weight:600}.el .h span{font-weight:400;color:#57606a;font-size:12px;margin-left:6px}.el .d{white-space:pre-wrap;margin-top:4px}
-figure{margin:12px 0;border:1px solid #d0d7de;border-radius:6px;padding:8px}figure .img{overflow:auto;text-align:center;cursor:zoom-in}figure img{max-width:100%;height:auto}figure .img.z{cursor:zoom-out}figure .img.z img{max-width:none}
+figure{margin:12px 0;border:1px solid #d0d7de;border-radius:6px;padding:8px}figure .img{overflow:auto;text-align:center;cursor:zoom-in}figure img,figure .img svg{max-width:100%;height:auto}figure .img.z{cursor:zoom-out}figure .img.z img,figure .img.z svg{max-width:none!important}
 figcaption{text-align:center;font-size:13px;color:#24292f;margin-top:6px}figcaption b{color:#0969da}.fd{white-space:pre-wrap;font-size:13px;color:#24292f;margin-top:6px}.fc{font-size:12px;color:#57606a;text-align:center}
 .rh,.el .d.rh{white-space:normal}.rh p{margin:0 0 6px}.rh ul,.rh ol{margin:2px 0 6px;padding-left:22px}.rh table{width:auto}.rh img{max-width:100%}.rh .hl{color:#0969da}.rh>:last-child{margin-bottom:0}
 table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:6px}.ec{width:34px;text-align:center}.cbe{padding:0 5px;font-size:12px;opacity:.6}tr:hover .cbe{opacity:1}tr.cz td{border:0;padding:0}.lst .lt{font-weight:600;margin-top:10px}table.lstt td{vertical-align:top}table.lstt .ld{white-space:pre-wrap;font-size:12px;color:#24292f}tr.cz .coms:empty{display:none}details.els summary{font-weight:600}details.els td{vertical-align:top}tr.grp td{background:#eef2f6;font-weight:600;color:#24292f}table.kv{width:auto;min-width:50%;margin:4px 0 8px}table.kv th{width:1%;white-space:nowrap;font-weight:600}table.kv td{white-space:pre-wrap}th,td{border:1px solid #d0d7de;padding:3px 6px;text-align:left}th{background:#f6f8fa}details{margin-top:6px}summary{cursor:pointer;color:#0969da;font-size:12.5px}
@@ -835,7 +884,8 @@ function upd(b){var z=document.querySelector('.coms[data-c="'+b+'"]');if(!z)retu
   z.innerHTML=D.retours.filter(function(r){return r.bloc===b;}).map(com).join('')+(form&&form.b===b?formHtml():'');
   if(form&&form.b===b){var t=$('f-t');if(t)t.focus();}}
 function updAll(){var z=document.querySelectorAll('.coms[data-c]');for(var i=0;i<z.length;i++)upd(z[i].getAttribute('data-c'));counts();}
-function tbl(base,head,groupes,cl){var nc=head.length+1;return '<table'+(cl?' class="'+cl+'"':'')+'><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'<th></th></tr>'+
+function tbl(base,head,groupes,cl){if(groupes.length>1&&groupes.some(function(g){return g.head;}))return groupes.map(function(g){return tbl(base,g.head||head,[{l:g.l,rows:g.rows}],cl);}).join('');
+  if(groupes.length===1&&groupes[0].head)head=groupes[0].head;var nc=head.length+1;return '<table'+(cl?' class="'+cl+'"':'')+'><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'<th></th></tr>'+
   groupes.map(function(g){return (g.l?'<tr class="grp"><td colspan="'+nc+'">'+esc(g.l)+' ('+g.rows.length+')</td></tr>':'')+g.rows.map(function(r){var b=base+'~'+r.id;
     return '<tr>'+r.c.map(function(x,i){var hh=r.h&&r.h[i];return '<td'+(hh?' class="rh"':'')+'>'+(hh||esc(x))+'</td>';}).join('')+'<td class="ec"><button class="cbe" data-new="'+esc(b)+'" title="'+esc(T.comment)+'">💬</button></td></tr><tr class="cz"><td colspan="'+nc+'">'+zone(b)+'</td></tr>';}).join('');}).join('')+'</table>';}
 function para(s,cl){return s?'<div class="blk '+cl+'" data-b="">'+esc(s)+'</div>':'';}
@@ -855,7 +905,7 @@ function node(n){
   if(n.k==='txt')return '<div class="blk txt'+(n.html?' rh':'')+'">'+(n.html||esc(n.txt))+btn(n.id)+'</div>'+zone(n.id);
   if(n.k==='el')return '<div class="blk el"><div class="h">◆ '+esc(n.nom)+'<span>'+esc(n.type)+(n.couche?' · '+esc(n.couche):'')+(n.absent?' · '+esc(T.absent):'')+'</span></div>'+
     (n.avecDesc?'<div class="d'+(n.html?' rh':'')+'">'+(n.html?n.html:n.desc?esc(n.desc):'<span class="nodesc">'+esc(T.nodesc)+'</span>')+'</div>':'')+btn(n.id)+'</div>'+zone(n.id);
-  var f='<figure class="blk">'+(n.svg64?'<div class="img" title="'+esc(T.zoom)+'"><img alt="'+esc(n.nom)+'" src="data:image/svg+xml;base64,'+n.svg64+'"></div>':'<div class="fc">'+esc(T.nodiag)+'</div>')+
+  var f='<figure class="blk">'+(n.svgIn?'<div class="img" role="img" aria-label="'+esc(n.nom)+'" title="'+esc(T.zoom)+'">'+n.svgIn+'</div>':n.svg64?'<div class="img" title="'+esc(T.zoom)+'"><img alt="'+esc(n.nom)+'" src="data:image/svg+xml;base64,'+n.svg64+'"></div>':'<div class="fc">'+esc(T.nodiag)+'</div>')+
     '<figcaption><b>'+esc(T.figure)+' '+n.fig+'</b> — '+esc(n.nom)+' <span style="color:#57606a">('+esc(n.type)+')</span></figcaption>'+
     (n.cible?'<div class="fc">'+esc(T.cible)+' : '+esc(n.cible)+'</div>':'')+(n.html?'<div class="fd rh">'+n.html+'</div>':n.desc?'<div class="fd">'+esc(n.desc)+'</div>':'');
   if(n.rep&&n.rep.n){var ouvert=D.retours.some(function(r){return String(r.bloc).indexOf(n.id+'~')===0;});
@@ -887,7 +937,7 @@ document.addEventListener('click',function(e){var t=e.target,b;
     var pv=form&&form.b;form={b:r2.bloc,x:r2.extrait,r:r2};if(pv!=null&&pv!==r2.bloc)upd(pv);upd(r2.bloc);return;}
   if((b=t.closest('[data-del]'))){if(!confirm(T.confirmDel))return;var id2=b.getAttribute('data-del'),bl='';
     D.retours=D.retours.filter(function(x){if(x.id===id2){bl=x.bloc;return false;}return true;});upd(bl);mark();return;}
-  if((b=t.closest('figure .img'))){b.classList.toggle('z');return;}
+  if((b=t.closest('figure .img'))){if(String(window.getSelection&&window.getSelection()||''))return;b.classList.toggle('z');return;}   // texte du diagramme sélectionné (pour un commentaire) : pas de zoom
 });
 document.addEventListener('change',function(e){var t=e.target,id=t.getAttribute('data-relu');if(!id)return;if(!needMe()){t.checked=false;return;}
   var l=D.relus[id]=(D.relus[id]||[]).filter(function(n){return n!==me();});if(t.checked)l.push(me());mark();});
@@ -900,6 +950,9 @@ $('b-save').onclick=function(){if(!needMe())return;el.textContent=JSON.stringify
   dl('<!DOCTYPE html>\\n'+c.outerHTML,'text/html',base()+'.html');dirty=false;$('st').innerHTML='<span class="msg">'+esc(T.saved)+'</span>';};
 $('b-json').onclick=function(){if(!needMe())return;dl(JSON.stringify({type:'arcalyse-dossier-retours',version:1,id:D.id,envoi:D.envoi,titre:D.titre,relecteur:me(),retours:D.retours,relus:D.relus},null,1),'application/json',base()+'.json');};
 $('b-print').onclick=function(){window.print();};
+// Impression / PDF : sections repliées (éléments représentés) dépliées le temps de l'impression
+window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details:not([open])'),function(d){d.setAttribute('open','');d.setAttribute('data-impr','');});});
+window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details[data-impr]'),function(d){d.removeAttribute('open');d.removeAttribute('data-impr');});});
 window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
 render();
 })();
@@ -955,7 +1008,9 @@ function capDocxHtml(html, style){
       if(tag==='TABLE'){ const lignes=[...c.querySelectorAll('tr')].filter(tr=>tr.closest('table')===c);
         if(!lignes.length) return;
         const B='<w:top w:val="single" w:sz="4" w:color="D0D7DE"/><w:left w:val="single" w:sz="4" w:color="D0D7DE"/><w:bottom w:val="single" w:sz="4" w:color="D0D7DE"/><w:right w:val="single" w:sz="4" w:color="D0D7DE"/><w:insideH w:val="single" w:sz="4" w:color="D0D7DE"/><w:insideV w:val="single" w:sz="4" w:color="D0D7DE"/>';
-        out.push(`<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>${style?'<w:tblInd w:w="240" w:type="dxa"/>':''}<w:tblBorders>${B}</w:tblBorders></w:tblPr>`+lignes.map(tr=>'<w:tr>'+[...tr.children].filter(td=>/^T[DH]$/.test(td.tagName)).map(td=>{
+        // Lignes d'en-tête (cellules th en tête du tableau, ou section thead) : répétées en haut de chaque page
+        let ent=true; const estEnt=tr=>{ const c=[...tr.children].filter(td=>/^T[DH]$/.test(td.tagName)); ent=ent&&(tr.parentElement.tagName==='THEAD'||(c.length>0&&c.every(td=>td.tagName==='TH'))); return ent; };
+        out.push(`<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>${style?'<w:tblInd w:w="240" w:type="dxa"/>':''}<w:tblBorders>${B}</w:tblBorders></w:tblPr>`+lignes.map(tr=>'<w:tr>'+(estEnt(tr)?'<w:trPr><w:tblHeader/></w:trPr>':'')+[...tr.children].filter(td=>/^T[DH]$/.test(td.tagName)).map(td=>{
           const sp=+td.getAttribute('colspan')||1, th=td.tagName==='TH', cont=capDocxHtml((th?'<b>':'')+td.innerHTML+(th?'</b>':''), '');
           return `<w:tc><w:tcPr>${sp>1?`<w:gridSpan w:val="${sp}"/>`:''}${th?'<w:shd w:val="clear" w:color="auto" w:fill="F2F4F7"/>':''}</w:tcPr>${cont||'<w:p/>'}</w:tc>`; }).join('')+'</w:tr>').join('')+'</w:tbl>');
         out.push('<w:p><w:pPr><w:spacing w:after="0"/></w:pPr></w:p>'); return; }   // un tableau est suivi d'un paragraphe
@@ -978,14 +1033,91 @@ function capDocxHtml(html, style){
   return out.join('');
 }
 /**
+ * Calque de texte d'un diagramme pour Word : chaque ligne de texte du SVG (élément text, ou ses tspan placés), mesurée sur le dessin
+ * rendu hors écran dans une racine fantôme (seule la feuille de style du dessin s'applique) — position, taille et corps en pixels du
+ * dessin. Les textes d'un caractère (lettres des icônes) sont écartés.
+ * @param {string} svg - SVG autonome du diagramme
+ * @returns {{w:number, h:number, lignes:{t:string, x:number, y:number, w:number, h:number, fs:number}[]}} dessin et lignes
+ */
+function capDocxCalque(svg){
+  const z=capSvgTaille(svg), hote=document.createElement('div');
+  hote.style.cssText=`all:initial;position:fixed;left:-200000px;top:0;width:${Math.ceil(z.w)+20}px;opacity:0;pointer-events:none`;
+  const ombre=hote.attachShadow({mode:'open'}); ombre.innerHTML=capAvIds(String(svg).replace(/^\s*<\?xml[^>]*>\s*/,''), 'calq');
+  document.body.appendChild(hote);
+  try{
+    const root=ombre.querySelector('svg'); if(!root) return {w:z.w, h:z.h, lignes:[]};
+    const R=root.getBoundingClientRect(), vb=root.viewBox&&root.viewBox.baseVal, ech=vb&&vb.width?R.width/vb.width:1, lignes=[];
+    root.querySelectorAll('text').forEach(t=>{
+      const places=[...t.querySelectorAll('tspan')].filter(s=>s.hasAttribute('x')||s.hasAttribute('y')||s.hasAttribute('dy'));
+      const fs=(parseFloat(getComputedStyle(t).fontSize)||10)*ech;
+      (places.length?places:[t]).forEach(u=>{ const tx=u.textContent.replace(/\s+/g,' ').trim(); if(tx.length<2) return;
+        const r=u.getBoundingClientRect(); if(!r.width||!r.height) return;
+        lignes.push({t:tx, x:r.left-R.left, y:r.top-R.top, w:r.width, h:r.height, fs}); });
+    });
+    return {w:R.width||z.w, h:R.height||z.h, lignes};
+  } finally { hote.remove(); }
+}
+/**
+ * SVG d'un diagramme pour Word (image SVG du document) : les règles CSS de la feuille de style du dessin sont recopiées en attributs
+ * sur chaque forme (le moteur SVG de Word, comme celui de LibreOffice, lit mal les feuilles de style et les variables CSS : traits
+ * pointillés pleins, formes noires), puis la feuille est retirée ; fond blanc posé sous le dessin, comme l'image PNG de secours.
+ * Le dessin est rendu hors écran, dans une racine fantôme (shadow DOM) : seule sa propre feuille de style s'applique, comme dans l'image
+ * PNG (les règles de la visionneuse dans la page, détourage des libellés…, restent dehors) ; une propriété héritée n'est écrite que si
+ * elle diffère de celle du parent (fichier plus léger). Couleurs écrites en #rrggbb (rgba : opacité à part, transparent : none) ;
+ * libellé détouré (contour blanc peint sous le texte, paint-order) : contour recopié dans un texte placé dessous.
+ * @param {string} svg - SVG autonome
+ * @returns {string} SVG autonome pour Word, sans déclaration XML
+ */
+function capDocxSvg(svg){
+  const t=String(svg||'').replace(/^\s*<\?xml[^>]*>\s*/,''), z=capSvgTaille(t), hote=document.createElement('div');
+  hote.style.cssText=`all:initial;position:fixed;left:-200000px;top:0;width:${Math.ceil(z.w)+20}px;opacity:0;pointer-events:none`;
+  const ombre=hote.attachShadow({mode:'open'}); ombre.innerHTML=capAvIds(t, 'wsvg'); document.body.appendChild(hote);
+  try{
+    const root=ombre.querySelector('svg'); if(!root) return t;
+    const H=['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-dasharray','stroke-linecap','stroke-linejoin','font-family','font-size','font-weight','font-style','text-anchor','visibility'];   // héritées
+    const val=(c,k)=>{ const v=c.getPropertyValue(k); return v&&!/var\(/.test(v)?v.replace(/"/g,"'"):''; };
+    const coul=v=>{ const r=/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+%?))?\s*\)$/.exec(v); if(!r) return {v, a:1};
+      const a=r[4]==null?1:/%$/.test(r[4])?parseFloat(r[4])/100:+r[4];
+      return {v:a===0?'none':'#'+[1,2,3].map(i=>Math.round(+r[i]).toString(16).padStart(2,'0')).join(''), a}; };
+    const vals=new Map();   // élément → valeurs calculées (comparaison avec le parent)
+    const poser=e=>{ const c=getComputedStyle(e), m={}; H.forEach(k=>{ m[k]=val(c,k); });
+      ['fill','stroke'].forEach(k=>{ const q=coul(m[k]); m[k]=q.v; if(q.a>0&&q.a<1) m[k+'-opacity']=String(+(parseFloat(m[k+'-opacity'])||1)*q.a); });
+      vals.set(e, m); return c; };
+    const cr=poser(root); H.forEach(k=>{ const v=vals.get(root)[k]; if(v) root.setAttribute(k, v); }); void cr;
+    root.querySelectorAll('*').forEach(e=>{ if(/^(style|defs|title|desc|metadata)$/i.test(e.localName)||e.closest('defs')) return;
+      const c=poser(e), pm=vals.get(e.parentElement)||{}, m=vals.get(e);
+      if(c.display==='none'){ e.setAttribute('display','none'); return; }
+      const op=val(c,'opacity'), ordre=c.paintOrder||'';   // lus avant de retirer la classe (style calculé vivant)
+      H.forEach(k=>{ if(m[k]&&m[k]!==pm[k]) e.setAttribute(k, m[k]); });
+      if(op&&op!=='1') e.setAttribute('opacity', op);
+      e.removeAttribute('class'); e.removeAttribute('style');
+      if(e.localName==='text'&&/^stroke/.test(ordre)&&m.stroke&&m.stroke!=='none'){   // détourage : contour dessous, texte sans contour dessus
+        const dessous=e.cloneNode(true); dessous.removeAttribute('id'); dessous.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+        e.parentNode.insertBefore(dessous, e); e.setAttribute('stroke','none'); } });
+    root.querySelectorAll('style').forEach(s=>s.remove());
+    root.removeAttribute('style'); root.removeAttribute('class');
+    const vb=(root.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number), v=vb.length===4&&vb.every(isFinite)?vb:[0,0,z.w,z.h];
+    const fond=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    ['x','y','width','height'].forEach((k,i)=>fond.setAttribute(k, v[i])); fond.setAttribute('fill','#ffffff'); root.insertBefore(fond, root.firstChild);
+    if(!root.getAttribute('xmlns')) root.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    return new XMLSerializer().serializeToString(root);
+  } finally { hote.remove(); }
+}
+/**
  * Document Word du dossier : page de titre (projet, auteur, consignes, mode d'emploi), sommaire, chapitres en styles
- * Titre 1 à 4, descriptions, éléments, diagrammes en images PNG avec légende, tableaux des éléments représentés.
+ * Titre 1 à 4, descriptions, éléments, diagrammes avec légende, tableaux des éléments représentés (ligne d'en-tête répétée en haut de
+ * chaque page). Diagrammes : image PNG, ou SVG vectorielle (Word 2016 / Microsoft 365, PNG de secours pour les autres lecteurs) ;
+ * en option, texte cherchable : calque de zones de texte transparentes posé sur l'image, chaque libellé à sa place (groupe de Word 2010 :
+ * image + zones de texte, police sans remplissage w14:textFill) — Ctrl+F de Word le trouve et le surligne sur le diagramme ; un lecteur
+ * qui ne connaît pas ces groupes affiche l'image seule (mc:AlternateContent) ; LibreOffice affiche ce texte par-dessus l'image.
  * Chaque bloc porte un signet « arc_<bloc> » : les commentaires de Word y sont rattachés au réimport.
  * @param {object} data - Envoi (type « arcalyse-dossier-relecture »)
  * @param {function(string):void} [st] - Avancement
+ * @param {{img?:'png'|'svg', calque?:boolean}} [o] - Images des diagrammes (défaut PNG), texte des diagrammes cherchable
  * @returns {Promise<Blob>} fichier .docx
  */
-async function capDosDocx(data, st){
+async function capDosDocx(data, st, o){
+  o=o||{};
   const x=s=>String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const run=(t, rp)=>`<w:r>${rp?`<w:rPr>${rp}</w:rPr>`:''}${String(t).split('\n').map((l,i)=>(i?'<w:br/>':'')+`<w:t xml:space="preserve">${x(l)}</w:t>`).join('')}</w:r>`;
   const para=(runs, style, extra)=>`<w:p>${style||extra?`<w:pPr>${style?`<w:pStyle w:val="${style}"/>`:''}${extra||''}</w:pPr>`:''}${runs}</w:p>`;
@@ -994,7 +1126,7 @@ async function capDosDocx(data, st){
   const texte=(t, style)=>String(t||'').split(/\n\s*\n/).map(p=>para(run(p.trim()), style)).join('');
   const riche=(n, style)=>(n.html&&capDocxHtml(n.html, style))||texte(n.desc, style);   // mise en forme d'origine, sinon texte
   const GRIS='<w:color w:val="57606A"/><w:sz w:val="18"/>';
-  const images=[]; let corps='';
+  const images=[]; let corps='', nid=0;   // images : {ext, data} ; nid : identifiants des dessins (wp:docPr, cNvPr), uniques dans le document
   // Page de titre
   const meta=[[_L('Projet'), data.projectName], [_L('Modèle'), data.model], [_L('Auteur'), data.auteur], [_L('Envoyé le'), capRevDate(data.date)], [_L('Retour attendu le'), capRevDate(data.echeance)]].filter(m=>m[1]);
   corps+=`<w:p><w:pPr><w:pStyle w:val="Title"/></w:pPr><w:bookmarkStart w:id="0" w:name="arc_dossier_${x(data.id)}"/>${run(data.titre)}<w:bookmarkEnd w:id="0"/></w:p>`;
@@ -1012,9 +1144,37 @@ async function capDosDocx(data, st){
   // Cellule mise en forme (description d'origine) : paragraphes Word, la cellule finit toujours par un paragraphe
   const celluleHtml=h=>{ let c=capDocxHtml(h, 'ArcCell'); if(!/<\/w:p>$/.test(c)) c+=para(''); return `<w:tc><w:tcPr/>${c}</w:tc>`; };
   // Tableau d'éléments représentés (sous une figure ou dans un sous-chapitre de catégorie) : signet « bloc_e<n> » sur chaque ligne (réimport)
-  const tableau=(base, head, groupes)=>`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${BORD}</w:tblBorders></w:tblPr>`+
-    `<w:tr>${head.map(h=>cellule(h,1)).join('')}</w:tr>`+groupes.map(g=>(g.l?`<w:tr>${cellule(g.l+` (${g.rows.length})`, 2, null, head.length)}</w:tr>`:'')+
+  const ENTETE='<w:trPr><w:tblHeader/></w:trPr>';   // ligne d'en-tête répétée en haut de chaque page
+  const tableau=(base, head, groupes)=>groupes.length>1&&groupes.some(g=>g.head)?groupes.map(g=>tableau(base, g.head||head, [{l:g.l, rows:g.rows}])).join(''):   // colonnes propres à chaque catégorie : un tableau par catégorie
+    `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${BORD}</w:tblBorders></w:tblPr>`+
+    `<w:tr>${ENTETE}${head.map(h=>cellule(h,1)).join('')}</w:tr>`+groupes.map(g=>(g.l?`<w:tr>${cellule(g.l+` (${g.rows.length})`, 2, null, head.length)}</w:tr>`:'')+
       g.rows.map(r=>`<w:tr>${r.c.map((t,j)=>r.h&&r.h[j]?celluleHtml(r.h[j]):cellule(t, 0, j?null:base+'_e'+r.i)).join('')}</w:tr>`).join('')).join('')+`</w:tbl>`+para('');
+  // Diagramme : image PNG, ou SVG avec la même image PNG en secours (extension svgBlip de Word 2016) ; avec le calque de texte : groupe
+  // image + zones de texte transparentes posées sur chaque libellé, dans mc:AlternateContent (repli : l'image seule)
+  const A='http://schemas.openxmlformats.org/drawingml/2006/main';
+  const ajouterImage=(ext, data)=>{ images.push({ext, data}); return 'rIdImg'+images.length; };
+  const figure=async n=>{
+    const c=await capSvgToCanvas(n.svg, n.w, n.h, 1.5), png=new Uint8Array(await (await capCanvasBlob(c,'image/png')).arrayBuffer());
+    const rPng=ajouterImage('png', png), rSvg=o.img==='svg'?ajouterImage('svg', new TextEncoder().encode('<?xml version="1.0" encoding="UTF-8"?>'+capDocxSvg(n.svg))):'';
+    let cx=W, cy=Math.round(W*n.h/n.w); if(cy>HMAX){ cy=HMAX; cx=Math.round(HMAX*n.w/n.h); }
+    const blip=`<a:blip r:embed="${rPng}">${rSvg?`<a:extLst><a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}"><asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" r:embed="${rSvg}"/></a:ext></a:extLst>`:''}</a:blip>`;
+    const nom=`${x(_L('Figure'))} ${n.fig}`;
+    const pic=()=>{ const pid=++nid; return `<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${pid}" name="image${pid}.png"/><pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr></pic:nvPicPr>`+
+      `<pic:blipFill>${blip}<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>`; };
+    const dessin=(uri, contenu, verrou)=>`<w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="${++nid}" name="${nom}" descr="${x(n.nom)}"/>`+
+      `<wp:cNvGraphicFramePr>${verrou?`<a:graphicFrameLocks xmlns:a="${A}" noChangeAspect="1"/>`:''}</wp:cNvGraphicFramePr><a:graphic xmlns:a="${A}"><a:graphicData uri="${uri}">${contenu}</a:graphicData></a:graphic></wp:inline></w:drawing>`;
+    const image=()=>dessin('http://schemas.openxmlformats.org/drawingml/2006/picture', pic(), true);
+    if(!o.calque) return image();
+    const cal=capDocxCalque(n.svg); if(!cal.lignes.length) return image();
+    const k=cx/(cal.w||1), E=v=>Math.max(0, Math.round(v*k));
+    const zones=cal.lignes.map(l=>{ const id=++nid, sz=Math.max(2, Math.round(l.fs*k/12700*2));
+      return `<wps:wsp><wps:cNvPr id="${id}" name="${x(_L('Texte'))} ${id}"/><wps:cNvSpPr txBox="1"/><wps:spPr><a:xfrm><a:off x="${E(l.x)}" y="${E(l.y)}"/><a:ext cx="${Math.max(1, E(l.w))}" cy="${Math.max(1, E(l.h))}"/></a:xfrm>`+
+        `<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></wps:spPr><wps:txbx><w:txbxContent><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>`+
+        `<w:r><w:rPr><w:noProof/><w:color w:val="FFFFFF"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w14:textFill><w14:noFill/></w14:textFill></w:rPr><w:t xml:space="preserve">${x(l.t)}</w:t></w:r></w:p></w:txbxContent></wps:txbx>`+
+        `<wps:bodyPr rot="0" vert="horz" wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0" upright="1"><a:noAutofit/></wps:bodyPr></wps:wsp>`; }).join('');
+    const groupe=`<wpg:wgp><wpg:cNvGrpSpPr/><wpg:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/><a:chOff x="0" y="0"/><a:chExt cx="${cx}" cy="${cy}"/></a:xfrm></wpg:grpSpPr>${pic()}${zones}</wpg:wgp>`;   // zones sur l'image
+    return `<mc:AlternateContent><mc:Choice Requires="wpg">${dessin('http://schemas.microsoft.com/office/word/2010/wordprocessingGroup', groupe)}</mc:Choice><mc:Fallback>${image()}</mc:Fallback></mc:AlternateContent>`;
+  };
   const noeud=async n=>{
     if(n.k==='chap'){
       const sg=n.bm||n.id;   // sous-chapitres d'éléments représentés : signet court (102)
@@ -1032,22 +1192,14 @@ async function capDosDocx(data, st){
       const B='<w:top w:val="single" w:sz="4" w:color="D0D7DE"/><w:left w:val="single" w:sz="4" w:color="D0D7DE"/><w:bottom w:val="single" w:sz="4" w:color="D0D7DE"/><w:right w:val="single" w:sz="4" w:color="D0D7DE"/><w:insideH w:val="single" w:sz="4" w:color="D0D7DE"/><w:insideV w:val="single" w:sz="4" w:color="D0D7DE"/>';
       const cell=(t,h,b)=>`<w:tc><w:tcPr>${h?'<w:shd w:val="clear" w:color="auto" w:fill="F2F4F7"/>':''}</w:tcPr>${para(b?bm(b, run(t, (h?'<w:b/>':'')+'<w:sz w:val="18"/>')):run(t, (h?'<w:b/>':'')+'<w:sz w:val="18"/>'), '', '<w:spacing w:after="0"/>')}</w:tc>`;
       return bm(n.id, para(run('▤ '+n.titre, '<w:b/>'), '', '<w:keepNext/>'))+(n.rows.length?`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${B}</w:tblBorders></w:tblPr>`+
-        `<w:tr>${n.head.map(h=>cell(h,1)).join('')}</w:tr>`+n.rows.map((r,i)=>`<w:tr>${r.c.map((x,j)=>r.h&&r.h[j]?celluleHtml(r.h[j]):cell(x,0,j?null:n.id+'_e'+i)).join('')}</w:tr>`).join('')+`</w:tbl>`+para(''):para(run(_L('(aucun élément)'), '<w:i/>'+GRIS)));
+        `<w:tr>${ENTETE}${n.head.map(h=>cell(h,1)).join('')}</w:tr>`+n.rows.map((r,i)=>`<w:tr>${r.c.map((x,j)=>r.h&&r.h[j]?celluleHtml(r.h[j]):cell(x,0,j?null:n.id+'_e'+i)).join('')}</w:tr>`).join('')+`</w:tbl>`+para(''):para(run(_L('(aucun élément)'), '<w:i/>'+GRIS)));
     }
     if(n.k==='el') return bm(n.id, para(run('◆ '+n.nom, '<w:b/>')+run('   '+n.type+(n.couche?' · '+n.couche:''), GRIS), '', '<w:keepNext/>')+
       (n.avecDesc?(n.desc?riche(n, 'ArcDesc'):para(run(_L('(pas de description)'), '<w:i/>'+GRIS), 'ArcDesc')):''));
     let s='';
     if(n.svg){
       if(st) st(_L(`⏳ Image ${n.fig} — ${n.nom}`));
-      const c=await capSvgToCanvas(n.svg, n.w, n.h, 1.5), png=new Uint8Array(await (await capCanvasBlob(c,'image/png')).arrayBuffer());
-      images.push(png); const rid='rIdImg'+images.length, k=images.length;
-      let cx=W, cy=Math.round(W*n.h/n.w); if(cy>HMAX){ cy=HMAX; cx=Math.round(HMAX*n.w/n.h); }
-      s+=para(`<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${k}" name="${x(_L('Figure'))} ${n.fig}"/>`+
-        `<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>`+
-        `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">`+
-        `<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${k}" name="image${k}.png"/><pic:cNvPicPr/></pic:nvPicPr>`+
-        `<pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>`+
-        `<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`, '', '<w:keepNext/><w:jc w:val="center"/>');
+      s+=para(`<w:r><w:rPr><w:noProof/></w:rPr>${await figure(n)}</w:r>`, '', '<w:keepNext/><w:jc w:val="center"/>');
     } else s+=para(run(_L('Diagramme non joint (.aird non chargé lors de l\'export)'), '<w:i/>'+GRIS));
     s+=para(run(_L('Figure')+' '+n.fig, '<w:b/>')+run(' — '+n.nom+' ('+n.type+')'), 'Caption');
     if(n.cible) s+=para(run(_L('Élément représenté')+' : '+n.cible, GRIS), '', '<w:jc w:val="center"/>');
@@ -1056,7 +1208,9 @@ async function capDosDocx(data, st){
     return bm(n.id, s);
   };
   for(const n of data.contenu) corps+=await noeud(n);
-  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'+
+    ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"'+
+    ' xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14"';   // calque de texte : groupes et zones de texte de Word 2010
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${corps}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const sty=(id, nom, ppr, rpr, extra)=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${nom}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>${extra||''}<w:pPr>${ppr}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`;
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">`+
@@ -1073,11 +1227,11 @@ async function capDosDocx(data, st){
     `</w:styles>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`+
     `<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`+
-    images.map((_,i)=>`<Relationship Id="rIdImg${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image${i+1}.png"/>`).join('')+`</Relationships>`;
+    images.map((im,i)=>`<Relationship Id="rIdImg${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image${i+1}.${im.ext}"/>`).join('')+`</Relationships>`;
   const enc=new TextEncoder(), now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
   const files=[
     {name:'[Content_Types].xml', data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">`+
-      `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>`+
+      `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="svg" ContentType="image/svg+xml"/>`+
       `<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>`+
       `<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>`+
       `<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`)},
@@ -1090,7 +1244,7 @@ async function capDosDocx(data, st){
     {name:'word/_rels/document.xml.rels', data:enc.encode(rels)},
     {name:'word/document.xml', data:enc.encode(doc)},
     {name:'word/styles.xml', data:enc.encode(styles)},
-    ...images.map((b,i)=>({name:`word/media/image${i+1}.png`, data:b}))];
+    ...images.map((im,i)=>({name:`word/media/image${i+1}.${im.ext}`, data:im.data}))];
   return new Blob([capZipBuild(files)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
 }
 
