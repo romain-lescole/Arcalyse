@@ -717,8 +717,8 @@ function capSyVuesRender(box){
       (visuel?`<button class="cap-lf-btn${st.grille?' active':''}" id="sy-grille" title="${_L('Grille : quadrillage sous le dessin (G)')}">#</button>`:'')+
       (capSyCameoPossible(vue)?`<button class="cap-lf-btn${capSyCameoActif(vue)?' active':''}" id="sy-cameo" title="${_L('Style Cameo : le diagramme dessiné comme dans Cameo (CATIA Magic) ou Enterprise Architect — couleurs, polices et symboles de l\'outil, pour toutes les vues de Cameo et d\'EA ; sinon, le dessin d\'Arcalyse')}">${_L('🎨 Style Cameo')}</button>`:'')+
       `<select id="sy-theme" class="cap-lf-btn" title="${_L('Thème du dessin : celui d\'Arcalyse (Auto), clair ou sombre')}">${opt('auto',_L('◐ Auto'))}${opt('clair',_L('◐ Clair'))}${opt('sombre',_L('◐ Sombre'))}</select>`+
-      `<span class="sy-menu-w"><button class="cap-lf-btn" id="sy-export-bt" title="${_L('Exporter : SVG, PNG, impression ou PDF, texte')}">⬇ ▾</button><div class="sy-menu" id="sy-export" hidden>`+
-        `<button data-syexp="svg">${_L('SVG (vectoriel)')}</button><button data-syexp="png">${_L('PNG, taille réelle')}</button><button data-syexp="png2">${_L('PNG, haute définition (×2)')}</button><button data-syexp="imprimer">${_L('Imprimer / PDF…')}</button><button data-syexp="txt">${_L('Texte')}</button></div></span>`+
+      `<span class="sy-menu-w"><button class="cap-lf-btn" id="sy-export-bt" title="${capEsc(CAP_DIAG_UN_TITRE)}">${CAP_DIAG_UN_BOUTON} ▾</button><div class="sy-menu" id="sy-export" hidden>`+   // copies d'abord, puis téléchargements (54)
+        `${capDiagUnHtml('data-syexp')}<button data-syexp="svg">${_L('SVG (vectoriel)')}</button><button data-syexp="png">${_L('PNG, taille réelle')}</button><button data-syexp="png2">${_L('PNG, haute définition (×2)')}</button>${capDiagUnBouton('jpg', 'data-syexp')}<button data-syexp="imprimer">${_L('Imprimer / PDF…')}</button><button data-syexp="txt">${_L('Texte')}</button></div></span>`+
       `<button class="cap-lf-btn" id="sy-fermer" title="${_L('Fermer la vue')}">✕</button></div>`;
     // Ligne 2 : notes · filtres · zoom · carte · mode
     h+=`<div class="sy-l2">`+
@@ -890,12 +890,17 @@ function capSyFiltresBadge(box){
 }
 
 /** ⬇ Export de la vue affichée : SVG (document autonome du lecteur, au thème affiché), PNG ×1 / ×2 (fond clair), impression (fenêtre
- * d'impression du navigateur, PDF par l'imprimante virtuelle), texte.
+ * d'impression du navigateur, PDF par l'imprimante virtuelle), texte ; JPEG et 📋 copies dans le presse-papiers (capDiagExporterUn, 54).
  * @param {object} vue - Vue du lecteur
- * @param {string} fmt - `svg` | `png` | `png2` | `imprimer` | `txt`
+ * @param {string} fmt - `svg` | `png` | `png2` | `imprimer` | `txt`, ou commande de CAP_DIAG_UN (54) : `jpg`, `clip-png`, `clip-jpg`, `clip-svg`, `clip-code`, `clip-txt`
  */
 async function capSyExporter(vue, fmt){
   if(!vue) return;
+  if(fmt==='jpg'||String(fmt).startsWith('clip-')){   // ⬇ JPEG, 📋 copies : communs avec la visionneuse Capella (54), demandés pendant le clic
+    if(typeof vue.svgDocument!=='function') return;
+    const doc=capSyDocument(vue, 'clair');
+    capDiagExporterUn(doc, vue.nom||_L('vue'), fmt, fmt==='clip-txt'?(doc.match(/data-sem="[^"]+"/g)||[]).map(a=>a.slice(10,-1)):null); return;
+  }
   const nom=capSafeFileName(vue.nom||'vue');
   if(fmt==='txt'){ capDownloadBlob(new Blob([vue.texte||''],{type:'text/plain'}), nom+'.txt'); return; }
   if(typeof vue.svgDocument!=='function') return;   // tableau de Cameo (90) : texte seulement

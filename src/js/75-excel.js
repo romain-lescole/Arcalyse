@@ -1,16 +1,90 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    ⬇ Excel natif (.xlsx) sans bibliothèque : classeur = ZIP (capZipBuild, 24) de feuilles XML
    (chaînes en ligne, nombres typés, en-tête en gras figé, filtre automatique, largeurs de colonnes).
-   - Format des exports de tableaux : ⚙ Préférences › « Exports des tableaux : CSV / Excel »
-     (`_capNav.xport`, bloc `cap-toolbar`) ; `capCsvDownload` (27) produit alors un .xlsx d'une feuille.
+   - Format des exports de tableaux : ⚙ Préférences › « Exports des tableaux : CSV / Excel / HTML »
+     (`_capNav.xport`, bloc `cap-toolbar`) ; `capCsvDownload` (27) produit alors un .xlsx d'une feuille ou une page HTML
+     autonome (`capHtmlTableDownload` : tri, recherche, impression).
    - 📁 Fichier › ⬇ Classeur Excel des analyses : un classeur, une feuille par analyse (`capXlsxClasseur`).
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/** Format courant des exports de tableaux. @returns {'csv'|'xlsx'} */
-function capExportFormat(){ return typeof _capNav!=='undefined'&&_capNav&&_capNav.xport==='xlsx'?'xlsx':'csv'; }
+/** Formats des exports de tableaux : [clé, libellé, description] (⚙ Préférences, fenêtre « Colonnes de l'export »). */
+const CAP_EXPORT_FORMATS=[
+  ['csv','CSV',_L('Point-virgule, UTF-8 : s\'ouvre dans Excel ou tout tableur.')],
+  ['xlsx',_L('Excel (.xlsx)'),_L('Classeur d\'une feuille : en-tête en gras figé, filtres automatiques, largeurs de colonnes, nombres typés.')],
+  ['html','HTML',_L('Page autonome à ouvrir dans un navigateur ou à joindre : tri par clic sur une colonne, largeur des colonnes réglable, champ de recherche, impression ; texte riche gardé (▤ Tableau).')],
+  ['docx',_L('Word (.docx)'),_L('Document Word : tableau à bordures, ligne d\'en-tête répétée sur chaque page, page en paysage au-delà de 5 colonnes ; texte riche gardé (▤ Tableau).')]];
+/** Formats reconnus (clés de CAP_EXPORT_FORMATS). */
+const CAP_EXPORT_CLES=CAP_EXPORT_FORMATS.map(e=>e[0]);
 
-/** Bascule CSV ↔ Excel pour les exports de tableaux (⚙ Préférences). */
-function capExportToggle(){ _capNav.xport=capExportFormat()==='xlsx'?'csv':'xlsx'; capNavSave(); capToast(capExportFormat()==='xlsx'?_L('✔ Exports des tableaux en Excel (.xlsx)'):_L('✔ Exports des tableaux en CSV')); }
+/** Format courant des exports de tableaux. @returns {'csv'|'xlsx'|'html'|'docx'} */
+function capExportFormat(){ const x=typeof _capNav!=='undefined'&&_capNav&&_capNav.xport; return CAP_EXPORT_CLES.includes(x)?x:'csv'; }
+
+/** Libellé court d'un format d'export (« CSV », « Excel (.xlsx) », « HTML »). @param {string} [f] - Format (défaut : courant) @returns {string} */
+function capExportFormatNom(f){ const x=CAP_EXPORT_FORMATS.find(e=>e[0]===(f||capExportFormat())); return x?x[1]:'CSV'; }
+
+/** Choisit le format des exports de tableaux et met à jour les boutons affichés. @param {string} f - 'csv' | 'xlsx' | 'html' | 'docx' */
+function capExportPoser(f){ _capNav.xport=CAP_EXPORT_CLES.includes(f)?f:'csv'; capNavSave(); capExportLibeller(document.body); }
+
+/** Change de format pour les exports de tableaux (⚙ › menu : CSV → Excel → HTML → Word → CSV). */
+function capExportToggle(){ const k=CAP_EXPORT_FORMATS.map(e=>e[0]); capExportPoser(k[(k.indexOf(capExportFormat())+1)%k.length]);
+  capToast(_L('✔ Exports des tableaux en ')+capExportFormatNom()); }
+
+/** Libellé d'un bouton d'export de tableau pour un format. @param {string} f - Format @returns {string} libellé */
+function capExportLibelle(f){ return f==='xlsx'?_L('⬇ Excel'):f==='html'?_L('⬇ Tableau HTML'):f==='docx'?_L('⬇ Tableau Word'):_L('⬇ CSV'); }
+
+/**
+ * Libellés des boutons d'export selon le format choisi (⚙ Préférences › Exports, ou ▾ du bouton) : « ⬇ Excel », « ⬇ Tableau HTML »,
+ * « ⬇ Tableau Word » ou « ⬇ CSV ». Boutons visés : ceux dont tout le texte est « ⬇ CSV » ou « ⬇ Excel », et ceux déjà renommés ici
+ * (attribut data-xlbl : un bouton « ⬇ HTML » de rapport n'est jamais touché), sauf ceux marqués `data-csv-seul` (export toujours en CSV :
+ * chaînes, console de scripts) ou `data-fmt-fixe` (format propre au bouton). Chacun reçoit à sa droite un petit ▾ qui choisit le format
+ * sur place (capExportChoix). Appelée sur chaque rendu par l'observateur de 13 et par capExportPoser.
+ * @param {Element} root - Zone à parcourir
+ */
+function capExportLibeller(root){
+  if(!root||!root.querySelectorAll) return;
+  let f; try{ f=capExportFormat(); }catch(e){ return; }
+  const csv=_L('⬇ CSV'), xl=_L('⬇ Excel'), lbl=capExportLibelle(f), connus=new Set(CAP_EXPORT_CLES.map(capExportLibelle));
+  const l=root.matches&&root.matches('button,.tbtn')?[root]:[]; l.push(...root.querySelectorAll('button,.tbtn'));
+  l.forEach(b=>{ if(b.childElementCount||b.hasAttribute('data-csv-seul')||b.hasAttribute('data-fmt-fixe')||b.classList.contains('cap-xfmt')) return; const t=b.textContent.trim();
+    const vise=t===csv||t===xl||(connus.has(t)&&b.hasAttribute('data-xlbl')); if(!vise) return;
+    if(t!==lbl) b.textContent=lbl;
+    if(!b.hasAttribute('data-xlbl')) b.setAttribute('data-xlbl','');
+    const n=b.nextElementSibling; if(!(n&&n.classList.contains('cap-xfmt'))) capExportChoixBouton(b); });
+}
+
+/**
+ * Petit bouton ▾ posé à droite d'un bouton d'export de tableau : choix du format sur place (sans passer par ⚙ Préférences).
+ * @param {HTMLElement} b - Bouton d'export
+ */
+function capExportChoixBouton(b){
+  const D=b.ownerDocument, x=D.createElement(b.tagName==='BUTTON'?'button':'div');
+  x.className=(b.className||'cap-lf-btn')+' cap-xfmt'; if(x.tagName==='BUTTON') x.type='button';
+  x.textContent='▾'; x.title=_L('Format de l\'export : CSV, Excel, page HTML ou Word (retenu pour tous les tableaux)');
+  x.addEventListener('click', e=>{ e.stopPropagation(); capExportChoix(x, b); });
+  b.after(x);
+}
+
+/**
+ * Menu des formats d'export ouvert sous un ▾ : un clic choisit le format (retenu pour tous les exports de tableaux) et lance aussitôt
+ * l'export du bouton.
+ * @param {HTMLElement} ancre - Bouton ▾
+ * @param {HTMLElement} b - Bouton d'export qu'il accompagne
+ */
+function capExportChoix(ancre, b){
+  const D=ancre.ownerDocument, W=D.defaultView||window;
+  D.getElementById('cap-xfmt-menu')?.remove();
+  const m=D.createElement('div'); m.id='cap-xfmt-menu'; m.className='cap-xfmt-menu';
+  const f=capExportFormat();
+  m.innerHTML=`<div class="cdg-vdx-t">${_L('⬇ Exporter ce tableau en…')}</div>`+CAP_EXPORT_FORMATS.map(([k,l,t])=>`<button type="button" data-xf="${k}" title="${capEsc(t)}"${k===f?' class="cur"':''}>${k===f?'● ':'○ '}${capEsc(l)}</button>`).join('')+
+    `<div class="cap-xfmt-n">${_L('Le format choisi est retenu pour tous les tableaux (⚙ Préférences › Exports).')}</div>`;
+  D.body.appendChild(m);
+  const r=ancre.getBoundingClientRect(), w=m.offsetWidth;
+  m.style.left=Math.max(4, Math.min(r.right-w, W.innerWidth-w-4))+'px'; m.style.top=(r.bottom+3)+'px';
+  const fermer=()=>{ m.remove(); D.removeEventListener('mousedown', dehors, true); };
+  const dehors=e=>{ if(!m.contains(e.target)) fermer(); };
+  D.addEventListener('mousedown', dehors, true);
+  m.addEventListener('click', e=>{ const o=e.target.closest('[data-xf]'); if(!o) return; fermer(); capExportPoser(o.dataset.xf); b.click(); });
+}
 
 /** Lettre(s) de colonne Excel (0 → A, 25 → Z, 26 → AA). @param {number} i - Indice @returns {string} */
 function capXlsxCol(i){ let s=''; i++; while(i>0){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26); } return s; }
@@ -51,6 +125,60 @@ function capXlsxBuild(sheets){
 
 /** Télécharge un classeur .xlsx. @param {string} name - Nom de fichier @param {Array} sheets - Feuilles (voir capXlsxBuild) */
 function capXlsxDownload(name, sheets){ capDownloadBlob(new Blob([capXlsxBuild(sheets)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), name.replace(/\.csv$/i,'')+(/\.xlsx$/i.test(name)?'':'.xlsx')); }
+
+/**
+ * ⬇ Tableau exporté en document Word (.docx), écrit sans bibliothèque : titre et sous-titre, tableau à bordures dont la ligne d'en-tête
+ * se répète en haut de chaque page, largeurs de colonnes proportionnelles à celles de l'écran (ou égales), page en paysage au-delà de
+ * 5 colonnes. Cellule : texte (retours à la ligne gardés) ou objet {html} (texte riche du ▤ Tableau, converti par capDocxHtml, 61).
+ * @param {string} name - Nom du fichier (extension remplacée par .docx)
+ * @param {string[]} header - En-têtes
+ * @param {Array<Array<string|number|{html:string}>>} rows - Lignes
+ * @param {{titre?:string, sous?:string, largeurs?:number[]}} [o] - Titre, sous-titre (défaut : nombre de lignes), largeurs relatives
+ */
+function capDocxTableDownload(name, header, rows, o){
+  o=o||{};
+  const x=s=>String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const run=(t, rp)=>`<w:r>${rp?`<w:rPr>${rp}</w:rPr>`:''}${String(t).split('\n').map((l,i)=>(i?'<w:br/>':'')+`<w:t xml:space="preserve">${x(l)}</w:t>`).join('')}</w:r>`;
+  const par=(r, ppr)=>`<w:p>${ppr?`<w:pPr>${ppr}</w:pPr>`:''}${r}</w:p>`;
+  const base=String(name||'tableau').replace(/\.(csv|xlsx|html?|docx)$/i,''), titre=o.titre||base;
+  const pays=header.length>5, PW=pays?16838:11906, PH=pays?11906:16838, M=850, utile=PW-2*M;
+  const lg=(o.largeurs&&o.largeurs.length===header.length?o.largeurs:header.map(()=>1)).map(v=>Math.max(1, +v||1)), tot=lg.reduce((a,b)=>a+b,0);
+  const tw=lg.map(v=>Math.max(500, Math.round(utile*v/tot)));
+  const L='w:val="single" w:sz="4" w:color="D0D7DE"', B=`<w:top ${L}/><w:left ${L}/><w:bottom ${L}/><w:right ${L}/><w:insideH ${L}/><w:insideV ${L}/>`;
+  const cell=(v, i, ent)=>{ let c;
+    if(v&&typeof v==='object'&&v.html!=null){ c=capDocxHtml(v.html, ''); if(!/<\/w:p>$/.test(c)) c+=par(''); }
+    else c=par(run(v==null?'':v, ent?'<w:b/>':''), '<w:spacing w:after="0"/>');
+    return `<w:tc><w:tcPr><w:tcW w:w="${tw[i]}" w:type="dxa"/>${ent?'<w:shd w:val="clear" w:color="auto" w:fill="F2F4F7"/>':''}</w:tcPr>${c}</w:tc>`; };
+  const tbl=`<w:tbl><w:tblPr><w:tblW w:w="${tw.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>${B}</w:tblBorders>`+
+    `<w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${tw.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`+
+    `<w:tr><w:trPr><w:tblHeader/></w:trPr>${header.map((h,i)=>cell(h, i, true)).join('')}</w:tr>`+
+    rows.map(r=>`<w:tr>${header.map((_,i)=>cell(r[i], i, false)).join('')}</w:tr>`).join('')+`</w:tbl>`;
+  const projet=(typeof cap_xmlDoc!=='undefined'&&cap_xmlDoc&&cap_xmlDoc.documentElement&&cap_xmlDoc.documentElement.getAttribute('name'))||'';
+  const sous=[o.sous||_L(`${rows.length} ligne(s), ${header.length} colonne(s)`), projet, typeof capCurrentFileName!=='undefined'?capCurrentFileName:'', new Date().toLocaleDateString('fr-FR')].filter(Boolean).join(' · ');
+  const corps=par(run(titre, '<w:b/><w:sz w:val="32"/>'), '<w:spacing w:after="60"/>')+par(run(sous, '<w:color w:val="57606A"/>'), '<w:spacing w:after="160"/>')+tbl+par('');
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${corps}`+
+    `<w:sectPr><w:pgSz w:w="${PW}" w:h="${PH}"${pays?' w:orient="landscape"':''}/><w:pgMar w:top="${M}" w:right="${M}" w:bottom="${M}" w:left="${M}" w:header="425" w:footer="425" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">`+
+    `<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="18"/><w:szCs w:val="18"/><w:lang w:val="${CAP_LANG==='en'?'en-GB':'fr-FR'}"/></w:rPr></w:rPrDefault>`+
+    `<w:pPrDefault><w:pPr><w:spacing w:after="40" w:line="252" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`;
+  const enc=new TextEncoder(), now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+  const files=[
+    {name:'[Content_Types].xml', data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">`+
+      `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>`+
+      `<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>`+
+      `<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>`+
+      `<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`)},
+    {name:'_rels/.rels', data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`+
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>`+
+      `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`)},
+    {name:'docProps/core.xml', data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">`+
+      `<dc:title>${x(titre)}</dc:title><dc:creator>Arcalyse</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created></cp:coreProperties>`)},
+    {name:'word/_rels/document.xml.rels', data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`+
+      `<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`)},
+    {name:'word/document.xml', data:enc.encode(doc)},
+    {name:'word/styles.xml', data:enc.encode(styles)}];
+  capDownloadBlob(new Blob([capZipBuild(files)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}), base+'.docx');
+}
 
 /** Classeur Excel de toutes les analyses : une feuille par sujet (éléments, fonctions, échanges, composants, liens, chaînes, exigences, statuts, contrôles). */
 function capXlsxClasseur(){

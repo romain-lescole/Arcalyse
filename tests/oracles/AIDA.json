@@ -2149,6 +2149,7 @@
    "den": 1522
   },
   "mdl.diag": null,
+  "mdl.diagvis": null,
   "mdl.horsdiag": null,
   "mdl.layer": {
    "OA": 33,
@@ -2158,6 +2159,7 @@
    "EPBS": 5,
    "Transverse": 17182
   },
+  "mdl.masques": null,
   "mdl.n": 18502,
   "mdl.rels": {
    "Échange fonctionnel (fonction → fonction)": 427,

@@ -144,6 +144,19 @@ function capDiagLoadAird(f, h, attente) {
 }
 
 /**
+ * Lit un .aird déposé avec son modèle, AVANT le chargement de celui-ci (comme le 📁 dossier du projet, `capProjectFromFiles`) :
+ * les diagrammes sont prêts quand le modèle s'affiche, et l'en-tête de 🏠 Accueil les montre. Lus en parallèle, le .aird pouvait
+ * arriver après le premier dessin de l'accueil, qui affichait alors « Pas de .aird ».
+ * @param {File} f - fichier .aird
+ * @returns {Promise<void>} Résolue une fois le .aird gardé (ou sa lecture échouée)
+ */
+async function capDiagLireAvecModele(f) {
+  capDgwFermer();   // ⧉ la fenêtre de comparaison montrait l'ancien .aird (83)
+  try { capDiagSetAird(await f.text(), f.name, null, f.lastModified); _capDiag.attente = true; }   // diagrammes du modèle qui va être chargé
+  catch (e) { capWelcomeStatus(_L(`Impossible de lire « ${f.name} ».`), 'err'); }
+}
+
+/**
  * Mémorise le texte d'un .aird (les diagrammes seront relus par la visionneuse à la prochaine synchronisation).
  * @param {string} texte - Contenu du .aird ('' : aucun)
  * @param {string} nom - Nom du fichier
@@ -605,12 +618,11 @@ document.addEventListener('mousedown', e => { if (e.target.closest && e.target.c
 /** ▣ Carte selon le format : celle de la visionneuse (Capella) ou celle des lecteurs (`capSyCarteRender`, 87). */
 function capDiagCarteMaj() { if (capDiagSy()) { if (typeof capSyVuesRender === 'function') capSyVuesRender(); } else capDiagCarte(); }   // lecteurs : partie droite rendue de nouveau (carte dans le dessin ou sous l'explorateur)
 
-/** Barre du haut, commune aux formats : 📂 Ouvrir le .aird… (Capella), ℹ Infos, ⧉ Comparer, ⬇ Exporter…, ☐ Sélectionner…, fichier chargé, statut. */
+/** Barre du haut, commune aux formats : 📂 Ouvrir le .aird… (Capella), ℹ Infos, ⧉ Comparer, ⬇ Exporter… (choix des diagrammes dans sa fenêtre), fichier chargé, statut. */
 function capDiagBarre() {
   const b = document.getElementById('cdg-barre'); if (!b) return;
   const n = _capDiag.sel.size, sy = capDiagSy(), charge = capDiagCharge(), reps = charge ? capDiagReps() : [];
-  const exp = charge ? `<span class="tb-grp"><button class="tbtn" id="cdg-export" title="${_L('Exporter plusieurs diagrammes en planches (en-tête, description, cartouche, annexe) : PDF, ZIP PNG / SVG, rapport HTML')}">${_L('⬇ Exporter…')}${n ? ` <span class="cdg-nb">${n}</span>` : ''}</button>` +
-    `<button class="tbtn${_capDiag.choix ? ' active' : ''}" id="cdg-choix" title="${_L('Choisir les diagrammes à exporter : cases à cocher dans l\'explorateur')}">${_capDiag.choix ? _L('☑ Terminer la sélection') : _L('☐ Sélectionner…')}</button></span>` : '';
+  const exp = charge ? `<span class="tb-grp"><button class="tbtn" id="cdg-export" title="${_L('Exporter un ou plusieurs diagrammes en planches (en-tête, description, cartouche, annexe) : PDF, ZIP PNG / SVG, rapport HTML ; les diagrammes se choisissent dans la fenêtre')}">${_L('⬇ Exporter…')}${n ? ` <span class="cdg-nb">${n}</span>` : ''}</button></span>` : '';
   const infos = charge ? `<button class="tbtn" id="cdg-infos" title="${_L('Informations du diagramme ouvert dans le panneau de détail : type, couche, description, élément représenté, éléments affichés (nouveau clic : refermer)')}">${_L('ℹ Infos')}</button>` +
     `<button class="tbtn" id="cdg-comparer" title="${_L('Afficher le diagramme ouvert dans la fenêtre de comparaison (fenêtre séparée, par exemple sur un autre écran) ; clic droit sur un diagramme de la liste pour en choisir un autre')}">${_L('⧉ Comparer')}</button>` +
     (sy ? '' : `<button class="tbtn" id="cdg-liens" title="${_L('Liens entre les composants affichés dans le diagramme ouvert, avec leurs ports, dans la vue de la couche (PA : 🔌 Physical Links ou 🔀 Component Exchanges entre Behavior ; SA, LA : 🧱 Component Exchanges) ; export CSV de la liste')}">${_L('⇄ Liens')}</button>`) + (typeof capAvBouton === 'function' ? capAvBouton() : '') : '';   // ⇄ avant / après (104)
@@ -643,7 +655,9 @@ function capDiagSync() {
     else if (_capDiag.airdCharge) { _capDiag.airdCharge = false; try { v.fermer(); } catch (e) {} }   // nouveau modèle sans .aird
   }
   if (_capDiag.projetVis !== _capDiag.projet && typeof v.ressources === 'function') { v.ressources(_capDiag.projet); _capDiag.projetVis = _capDiag.projet; }   // 🖼 images du projet
+  let rouvrir = '';   // diagramme ouvert avant une relecture du .aird (🔄 mise à jour du modèle ou du .aird) : rouvert s'il existe encore
   if (_capDiag.texteAird && !_capDiag.airdCharge) {
+    rouvrir = _capDiag.actif && !String(_capDiag.actif).startsWith('sy:') ? _capDiag.actif : '';
     _capDiag.nbReps = v.chargerAird(_capDiag.texteAird, _capDiag.nomAird);
     _capDiag.airdCharge = true; _capDiag.contenus = null; _capDiag.icones = null; _capDiag.meta = null; _capDiag.parCible = null; _capDiag.sel.clear(); _capDiag.actif = '';
   }
@@ -651,6 +665,26 @@ function capDiagSync() {
   capDiagListe();
   capDiagCarte();
   capDiagBarreVd();
+  if (rouvrir && capDiagReps().some(r => r.uid === rouvrir)) capDiagOuvrirUid(rouvrir);
+}
+
+/** Fenêtre « Souris et clavier dans le dessin » (bouton ? de la barre du diagramme) : aide de la visionneuse, une commande par ligne. */
+function capDiagAideSouris() {
+  const z = document.getElementById('vd-zone'), t = (z && (z.getAttribute('aria-description') || z.getAttribute('title'))) || '';
+  const lignes = t.split(/\s+·\s+/).filter(Boolean).filter(l => !/^\?\s*:/.test(l.trim()));   // « ? : aide » : raccourci de la visionneuse, sans effet ici
+  capAlert(lignes.length ? '• ' + lignes.join('\n• ') : _L('Clic : choisir un élément · molette : défiler · Ctrl + molette : zoom · double-clic : détail'), { title: _L('🖱 Souris et clavier dans le dessin') });
+}
+
+/**
+ * Zone du dessin de la visionneuse (#vd-zone) sans infobulle du navigateur : son aide (« Clic : choisir · glisser sur le fond… »)
+ * s'affichait par-dessus la fiche de survol des éléments. Le texte reste lisible par les lecteurs d'écran (aria-description) et le
+ * bouton ? de la barre l'affiche (`capDiagAideSouris`). Un observateur retire l'attribut si la visionneuse le repose.
+ */
+function capDiagZoneSansBulle() {
+  const z = document.getElementById('vd-zone'); if (!z) return;
+  const retirer = () => { const t = z.getAttribute('title'); if (t) { z.setAttribute('aria-description', t); z.removeAttribute('title'); } };
+  retirer();
+  if (!z._capSansBulle) { z._capSansBulle = new MutationObserver(retirer); z._capSansBulle.observe(z, { attributes: true, attributeFilter: ['title'] }); }
 }
 
 /**
@@ -661,6 +695,7 @@ function capDiagSync() {
  * Appelée à chaque synchronisation ; sans effet après la première fois.
  */
 function capDiagBarreVd() {
+  capDiagZoneSansBulle();
   const l1 = document.querySelector('#vue-diagramme > .vd-barre:not(#vd-outils)');
   if (!l1 || document.getElementById('cdg-vd-l2')) { capDiagRevSlot(); return; }
   const l2 = document.createElement('div'); l2.id = 'cdg-vd-l2'; l2.className = 'vd-barre cdg-vd-l2';
@@ -672,6 +707,9 @@ function capDiagBarreVd() {
   const rev = document.createElement('span'); rev.id = 'cdg-crv'; rev.className = 'cdg-crv'; l2.appendChild(rev);
   sep(); prendre('#vd-chaine'); prendre(document.getElementById('vd-filtres-bt') && document.getElementById('vd-filtres-bt').parentElement);
   sep(); ['#vd-moins', '#vd-zoom', '#vd-plus', '#vd-ajuster', '#vd-reel', '#vd-zoom-choix', '#vd-carte-bt'].forEach(prendre);
+  // ? : aide de la souris et du clavier dans le dessin (autrefois infobulle de la zone du dessin, retirée par capDiagZoneSansBulle)
+  const aide = document.createElement('button'); aide.type = 'button'; aide.id = 'cdg-vd-aide'; aide.className = 'bt bt-petit vd-ico-bt'; aide.textContent = '?';
+  aide.title = _L('Souris et clavier dans le dessin'); aide.addEventListener('click', capDiagAideSouris); l2.appendChild(aide);
   const ressort = document.createElement('span'); ressort.className = 'ressort'; ressort.style.flex = '1'; l2.appendChild(ressort);
   const mode = document.createElement('span'); mode.id = 'cdg-mode'; mode.className = 'cdg-mode'; mode.innerHTML = capDiagModeHtml(); l2.appendChild(mode);   // 🖼 Visuel / ≡ Texte, taille du texte
   // 🎚 Variante surlignée (108) : rempli et réappliqué après chaque dessin par capDiagVarMaj
@@ -682,13 +720,18 @@ function capDiagBarreVd() {
   // Recherche (champ, ▲ ▼, résultats) à droite de la ligne 1, avant le thème : position fixe quel que soit le nom du diagramme
   const fermer = document.getElementById('vd-fermer'), exp = document.getElementById('vd-export-bt');
   [ch, document.getElementById('vd-theme'), exp && exp.parentElement].forEach(e => { if (e && fermer && fermer.parentElement === l1) l1.insertBefore(e, fermer); });
+  // ⬇ : JPEG et 📋 copies d'un diagramme seul ajoutées au menu de la visionneuse (rempli par elle à chaque ouverture)
+  const menuX = document.getElementById('vd-export');
+  if (menuX) { new MutationObserver(capDiagUnMenu).observe(menuX, { childList: true });
+    menuX.addEventListener('click', e => { const ux = e.target.closest('[data-cdgexp]'); if (!ux) return; e.stopPropagation();   // capture : avant la visionneuse
+      capDiagUnCapella(ux.dataset.cdgexp); const b = document.getElementById('vd-export-bt'); if (!menuX.hidden && b) b.click(); }, true); }
   const cible = document.getElementById('vd-cible'); if (cible) cible.style.display = 'none';   // élément représenté : déjà dans ℹ Infos
   const ponts = document.getElementById('vd-ponts'); if (ponts) ponts.style.display = 'none';
   // Chaînes et chemins : seulement ceux dessinés dans le diagramme ouvert (liste remplie par la visionneuse à chaque ouverture)
   let raf = 0;
-  new MutationObserver(ms => { if (ms.every(m => m.target.closest && m.target.closest('.crv-layer,#cdg-texte'))) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { capDiagChainesFiltre(); if (_capDiag.texte) capDiagTexteMaj(); if (!_capDiag.export) capPlanMaj(); capDiagVarMaj(); }); })
+  new MutationObserver(ms => { if (ms.every(m => m.target.closest && m.target.closest('.crv-layer,#cdg-texte'))) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { capDiagChainesFiltre(); if (_capDiag.texte) capDiagTexteMaj(); if (!_capDiag.export) capPlanMaj(); capDiagVarMaj(); capDiagUnLibelle(); }); })
     .observe(document.getElementById('vue-diagramme'), { subtree: true, childList: true });
-  capDiagRevSlot(); capDiagChainesFiltre();
+  capDiagRevSlot(); capDiagChainesFiltre(); capDiagUnLibelle();
 }
 
 /** Boutons 🖼 Visuel / ≡ Texte et taille du texte (A− A+, en mode texte) de la ligne 2 de la visionneuse. @returns {string} HTML */
@@ -983,6 +1026,45 @@ function capDiagDe(id) {
   try { return _capDiag.vis.diagrammesDe(id); } catch (e) { return { cibles: [], presences: [] }; }
 }
 
+/**
+ * Éléments **masqués** de chaque diagramme Capella, lus dans le .aird : présents dans le diagramme mais invisibles sur le dessin —
+ * masqués (*Hide element* : `HideFilter`), filtrés par un filtre du diagramme (`AppliedCompositeFilters`), rendus invisibles par
+ * Sirius (`visible="false"`) ou contenus dans un élément masqué —, et montrés nulle part ailleurs dans ce même diagramme.
+ * Capella les compte toujours comme présents (index des présences) : Arcalyse les signale à part (fiche de l'élément, indicateur
+ * « visibles », filtres « visibles » des rapports). Lecture des balises du .aird par expressions régulières (pas de DOM), une fois
+ * par .aird. Vide pour les autres formats (les vues des lecteurs ne masquent rien).
+ * @returns {Map<string, Set<string>>} uid du diagramme → identifiants des éléments masqués
+ */
+function capDiagMasques() {
+  const t = !capDiagSy() && _capDiag.airdCharge && _capDiag.texteAird; if (!t) return new Map();
+  if (_capDiag.masques && _capDiag.masques.t === t) return _capDiag.masques.m;
+  const m = new Map(), CADRES = /^(ownedDiagramElements|ownedBorderedNodes|ownedElements)$/;
+  let reps; try { reps = capDgAnalyser(t); } catch (e) { reps = new Map(); }   // descripteur → texte de sa représentation (59)
+  reps.forEach((d, uid) => {
+    if (!d.corps) return;
+    const pile = [], masques = new Set(), visibles = new Set(), re = /<(\/?)([\w:.-]+)((?:[^>"]|"[^"]*")*?)(\/?)>/g;
+    let x;
+    while ((x = re.exec(d.corps))) {
+      const fin = x[1] === '/', nom = x[2], at = x[3], vide = x[4] === '/', haut = pile[pile.length - 1];
+      if (fin) { if (haut && haut.nom === nom && haut.profondeur === 0) { pile.pop(); if (haut.cible) (haut.masque || pile.some(f => f.masque) ? masques : visibles).add(haut.cible); }
+        else if (haut && haut.nom === nom) haut.profondeur--; continue; }
+      if (CADRES.test(nom)) { const f = { nom, cible: '', masque: /\svisible="false"/.test(at), profondeur: 0 };
+        if (vide) { continue; } pile.push(f); continue; }
+      if (!haut) continue;
+      if (nom === haut.nom && !vide) { haut.profondeur++; continue; }
+      if (nom === 'target' && !haut.cible) { const h = at.match(/href="[^"#]*#([^"]+)"/); if (h) haut.cible = h[1]; }
+      else if (nom === 'graphicalFilters' && /diagram:(HideFilter|AppliedCompositeFilters)"/.test(at)) haut.masque = true;
+    }
+    const seuls = new Set([...masques].filter(i => !visibles.has(i)));
+    if (seuls.size) m.set(uid, seuls);
+  });
+  _capDiag.masques = { t, m };
+  return m;
+}
+/** Vrai si un élément est masqué dans un diagramme Capella (présent dans le .aird, invisible sur le dessin ; `capDiagMasques`).
+ * @param {string} uid - Diagramme @param {string} id - Élément @returns {boolean} */
+function capDiagMasque(uid, id) { const s = capDiagMasques().get(uid); return !!(s && s.has(id)); }
+
 /** Index des vues des lecteurs : élément porteur → vues, élément dessiné → vues (formes et `data-sem` du SVG). @returns {{lec:object, cibles:Map, presences:Map}} */
 function capDiagSyIdx() {
   const lec = _capSysml.lecture;
@@ -1173,7 +1255,8 @@ function capDiagListe() {
   box.innerHTML = `<div class="cdg-outils">` +
     `<input id="cdg-filtre" type="search" placeholder="${sy ? _L('Filtrer (nom, genre, sigle, origine)…') : _L('Filtrer (nom, type, sigle, couche)…')}" value="${capEsc(_capDiag.filtre)}" autocomplete="off">` +
     `<div class="cdg-ligne"><select id="cdg-classement" title="${_L('Classement de la liste')}">${opts.map(opt).join('')}</select>` +
-    `<button class="cap-lf-btn" data-tout="1" title="${_L('Tout déplier')}">⊞</button><button class="cap-lf-btn" data-tout="0" title="${_L('Tout replier')}">⊟</button></div>` +
+    `<button class="cap-lf-btn" data-tout="1" title="${_L('Tout déplier')}">⊞</button><button class="cap-lf-btn" data-tout="0" title="${_L('Tout replier')}">⊟</button>` +
+    `<button class="cap-lf-btn${_capDiag.choix ? ' active' : ''}" id="cdg-choix" title="${_L('Cases à cocher dans la liste : choisir des diagrammes pour ⬇ Exporter… et les exports du ☷ plan (les mêmes que dans la fenêtre d\'export)')}">☑</button></div>` +
     (!_capDiag.choix ? `<div class="cdg-ligne cdg-tous">${S.size ? _L(`${S.size} sélectionné(s) pour l'export`) : _L(`${reps.length} diagramme(s)`)}</div>` :
     `<label class="cdg-ligne cdg-tous"><input type="checkbox" id="cdg-tous"${nSelVis && nSelVis === reps.length ? ' checked' : ''}${nSelVis && nSelVis < reps.length ? ' data-partiel="1"' : ''}> ` +
     `<span>${S.size ? _L(`${S.size} sélectionné(s) pour l'export`) : _L(`${reps.length} diagramme(s) — cochez pour exporter`)}</span></label>`) + `</div>` +
@@ -1340,17 +1423,20 @@ function capDiagDetail(id, secTitle) {
   const vus = new Set(), liste = [...cibles, ...presences.sort((a, b) => a.nom.localeCompare(b.nom))].filter(r => !vus.has(r.uid) && vus.add(r.uid));
   if (capDiagSy() && typeof capSyVuesPour === 'function') capSyVuesPour(id).forEach(v => { const r = capSyVueRep(v); if (!vus.has(r.uid)) { vus.add(r.uid); liste.push(r); } });
   if (!liste.length) return '';
-  const ico = capDiagIcones();
-  const lien = r => `<div class="cap-det-link cdg-lien" onclick="capDiagOpen('${capEsc(r.uid)}','${capEsc(id)}')" title="${capEsc(r.type)}${r.libelleOrigine ? ' · ' + capEsc(r.libelleOrigine) : ''}">` +
-    `<span class="cdg-ico">${ico.get(r.uid) || (r.kind ? capSyVueIco({ genre: r.kind, sysml: r.sysml }, 14) : '')}</span><span class="cdg-sigle">${capEsc(r.sigle)}</span>${capEsc(r.nom || r.type)}</div>`;
-  return secTitle(_L(`Diagrammes (${liste.length})`), '#58a6ff') + liste.slice(0, 60).map(lien).join('');
+  const ico = capDiagIcones(), masque = r => capDiagMasque(r.uid, id), nM = liste.filter(masque).length;
+  const lien = r => { const mq = masque(r);
+    return `<div class="cap-det-link cdg-lien${mq ? ' cdg-lien-mq' : ''}" onclick="capDiagOpen('${capEsc(r.uid)}','${capEsc(id)}')" title="${capEsc(r.type)}${r.libelleOrigine ? ' · ' + capEsc(r.libelleOrigine) : ''}${mq ? ' — ' + _L('masqué dans ce diagramme (Hide, filtre) : présent pour Capella, invisible sur le dessin') : ''}">` +
+    `<span class="cdg-ico">${ico.get(r.uid) || (r.kind ? capSyVueIco({ genre: r.kind, sysml: r.sysml }, 14) : '')}</span><span class="cdg-sigle">${capEsc(r.sigle)}</span>${capEsc(r.nom || r.type)}` +
+    (mq ? `<span class="cdg-mq">${_L('masqué')}</span>` : '') + `</div>`; };
+  return secTitle(nM ? _L(`Diagrammes (${liste.length}, dont ${nM} où il est masqué)`) : _L(`Diagrammes (${liste.length})`), '#58a6ff') + liste.slice(0, 60).map(lien).join('');
 }
 
 /* ── Export groupé en planches ─────────────────────────────────────────── */
 
 /**
- * SVG autonome d'un diagramme, tel que l'exporte la visionneuse (menu ⬇ Exporter › SVG) :
- * le diagramme est ouvert puis son export est intercepté (aucun téléchargement).
+ * SVG autonome d'un diagramme (planches, ⧉ comparaison, 📑 dossiers, 📤 relecture) : dessin de la visionneuse obtenu sans ouvrir le
+ * diagramme ni attendre l'affichage (`svg(uid)`, comme l'export ⬇ › SVG) — l'export marche donc aussi quand l'onglet du navigateur est
+ * en arrière-plan (📄 PDF des dossiers). Repli : le diagramme est ouvert dans la vue 🔲 affichée et son export intercepté.
  * @param {string} uid - Représentation
  * @returns {Promise<string>} code SVG
  */
@@ -1360,11 +1446,22 @@ async function capDiagSvg(uid) {
     if (!v) throw new Error(_L('vue introuvable'));
     return (typeof capSyDocument === 'function' ? capSyDocument(v, 'clair') : v.svgDocument({ theme: 'clair' })).replace(/^\s*<\?xml[^>]*>\s*/, '');   // style affiché (87 : Arcalyse ou Cameo)
   }
+  const vite = capDiagSvgVite(uid);
+  if (vite) return vite.replace(/^\s*<\?xml[^>]*>\s*/, '');
   _capDiag.export = true;
   _capDiag.vis.ouvrir(uid);
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return capDiagSvgVisionneuse();
+}
+
+/**
+ * SVG autonome du diagramme affiché par la visionneuse : son export ⬇ › SVG est intercepté (aucun téléchargement), sans rouvrir
+ * le diagramme (zoom et sélection gardés). Le contenu est saisi pendant l'appel : il peut servir à une copie dans le presse-papiers.
+ * @returns {Promise<string>} code SVG (sans déclaration XML)
+ */
+function capDiagSvgVisionneuse() {
   const bt = document.getElementById('vd-export-bt'), menu = document.getElementById('vd-export');
-  let blob = null;
+  let blob = null, err = null;
   const oCreer = URL.createObjectURL, oClic = HTMLAnchorElement.prototype.click;
   URL.createObjectURL = b => { blob = b; return 'about:blank'; };
   HTMLAnchorElement.prototype.click = function () {};
@@ -1373,13 +1470,186 @@ async function capDiagSvg(uid) {
     const it = document.querySelector('#cdg-hote [data-export="svg"]');
     if (!it) throw new Error(_L('export SVG de la visionneuse introuvable'));
     it.click();
-  } finally {
+  } catch (e) { err = e; } finally {
     URL.createObjectURL = oCreer; HTMLAnchorElement.prototype.click = oClic;
     setTimeout(() => { _capDiag.export = false; }, 0);
     if (menu && !menu.hidden && bt) bt.click();
   }
-  if (!blob) throw new Error(_L('diagramme vide ou non exportable'));
-  return (await blob.text()).replace(/^\s*<\?xml[^>]*>\s*/, '');
+  if (err) return Promise.reject(err);
+  if (!blob) return Promise.reject(new Error(_L('diagramme vide ou non exportable')));
+  return blob.text().then(t => t.replace(/^\s*<\?xml[^>]*>\s*/, ''));
+}
+
+/**
+ * SVG d'un diagramme sans l'ouvrir ni changer de vue, tout de suite : dessin de la visionneuse (`svg(uid)`) pour Capella, document de la
+ * vue pour les lecteurs (fond clair). Sert aux aperçus et aux éléments représentés (▣ des dossiers, 🎯 portée du ▤ Tableau).
+ * @param {string} uid - Représentation
+ * @returns {string} code SVG, ou '' si le diagramme n'est pas disponible
+ */
+function capDiagSvgVite(uid) {
+  try {
+    if (String(uid).startsWith('sy:')) { const v = typeof capSyVue === 'function' ? capSyVue(String(uid).slice(3)) : null; return v && typeof v.svgDocument === 'function' ? capSyDocument(v, 'clair') : ''; }
+    if (_capDiag.vis && typeof _capDiag.vis.svg === 'function') return _capDiag.vis.svg(uid) || '';
+  } catch (e) { console.warn('🔲', uid, e); }
+  return '';
+}
+
+/**
+ * Taille d'un SVG autonome : attributs width / height de la racine, sinon sa viewBox.
+ * @param {string} svg - Code SVG
+ * @returns {{w:number, h:number}} taille en pixels
+ */
+function capSvgTaille(svg) {
+  const tag = (String(svg).match(/<svg[^>]*>/) || [''])[0];
+  const att = k => { const m = tag.match(new RegExp('\\s' + k + '="([\\d.]+)(px)?"')); return m ? +m[1] : 0; };
+  let w = att('width'), h = att('height');
+  if (!w || !h) { const vb = tag.match(/viewBox="\s*[\d.\-]+[\s,]+[\d.\-]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/); w = vb ? +vb[1] : 800; h = vb ? +vb[2] : 600; }
+  return { w, h };
+}
+
+/**
+ * SVG autonome prêt à être inséré tel quel dans une page HTML (rapports, dossiers) : son texte devient cherchable (Ctrl+F, champ de
+ * recherche du rapport) et reste net à tout zoom. Déclaration XML, DOCTYPE et commentaires retirés, identifiants rendus uniques
+ * (marqueurs, dégradés, découpes : plusieurs diagrammes dans la même page), viewBox ajoutée au besoin, largeur limitée à son cadre.
+ * Libellés détourés de la visionneuse (.vd-halo : contour blanc sous le texte) : le contour devient un filtre (halo blanc) — le
+ * navigateur peint le texte trouvé par Ctrl+F avec son contour, ce qui le rendait gras et illisible.
+ * @param {string} svg - Code SVG
+ * @param {string} prefixe - Préfixe unique des identifiants (ex. « dg12 »)
+ * @returns {string} code SVG à insérer
+ */
+function capSvgEnLigne(svg, prefixe) {
+  let t = String(svg || '').replace(/^\s*<\?xml[^>]*>\s*/, '').replace(/<!DOCTYPE[^>]*>/i, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+  t = capAvIds(t, prefixe);
+  const z = capSvgTaille(t);
+  return t.replace(/^<svg\b([^>]*)>/, (m, a) => {
+    if (!/\sviewBox=/.test(a)) a += ` viewBox="0 0 ${z.w} ${z.h}"`;
+    a = a.replace(/\sstyle="[^"]*"/, '').replace(/\sid="[^"]*"/, '');
+    const id = prefixe + '-svg', h = prefixe + '-halo';
+    return `<svg${a} id="${id}" style="max-width:100%;height:auto">` +
+      `<defs><filter id="${h}" x="-10%" y="-40%" width="120%" height="180%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/>` +
+      `<feFlood flood-color="#ffffff"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
+      `<style>#${id} .vd-halo{stroke:none!important;filter:url(#${h})}</style>`;
+  });
+}
+
+/**
+ * Lit un Blob en adresse data: (image collée dans un contenu HTML).
+ * @param {Blob} b - Contenu
+ * @returns {Promise<string>} adresse data:
+ */
+function capBlobDataUrl(b) {
+  return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => ko(r.error); r.readAsDataURL(b); });
+}
+
+/** Commandes d'un diagramme seul ajoutées aux menus « 📋 Copier / exporter ▾ » de la visionneuse (Capella) et des vues des lecteurs
+ * (87) : [valeur, libellé, infobulle]. Les copies (clip-…) ouvrent le menu, sous « 📋 Copier dans le presse-papiers » ; le JPEG rejoint
+ * les téléchargements de la visionneuse, sous « ⬇ Télécharger ». */
+const CAP_DIAG_UN = [
+  ['jpg', _L('JPEG (×2)'), _L('Image JPEG haute définition (×2), fond blanc : plus légère que le PNG')],
+  ['clip-png', _L('Image PNG'), _L('Image PNG haute définition (×2) : coller dans Word, PowerPoint, Outlook, Teams, un logiciel de dessin…')],
+  ['clip-jpg', _L('Image JPEG'), _L('Image JPEG (plus légère) dans un contenu HTML : Word, Outlook, Teams, messageries ; un logiciel d\'image reçoit la version PNG')],
+  ['clip-svg', _L('Image SVG (vectorielle)'), _L('Image vectorielle, nette à tout zoom : PowerPoint et Word (Microsoft 365), Inkscape, Figma… (navigateur récent ; sinon, PNG copié à la place)')],
+  ['clip-code', _L('Code SVG (texte)'), _L('Code source SVG en texte : page web, wiki, éditeur de code, outil de dessin qui accepte le SVG collé')],
+  ['clip-txt', _L('Éléments représentés (tableau)'), _L('Liste des éléments du modèle présents dans le diagramme (élément, type, couche, ID) : coller dans Excel ou Word')]
+];
+
+/** Libellé du bouton du menu d'export d'un diagramme seul (visionneuse et vues des lecteurs), plus parlant que ⬇▾. */
+const CAP_DIAG_UN_BOUTON = _L('📋 Copier / exporter');
+/** Infobulle de ce bouton. */
+const CAP_DIAG_UN_TITRE = _L('Ce diagramme seul : le copier dans le presse-papiers (image PNG, JPEG ou SVG, code SVG, éléments représentés) ou le télécharger (SVG, PNG, JPEG, impression ou PDF)');
+
+/**
+ * Bouton d'une commande de CAP_DIAG_UN pour un menu d'export.
+ * @param {string} k - Commande
+ * @param {string} attr - Attribut porteur de la commande (data-cdgexp, data-syexp)
+ * @param {string} [cls] - Classe des boutons (style du menu)
+ * @returns {string} HTML
+ */
+function capDiagUnBouton(k, attr, cls) {
+  const c = CAP_DIAG_UN.find(x => x[0] === k); if (!c) return '';
+  return `<button class="${cls || ''} cdg-vdx" ${attr}="${k}" title="${capEsc(c[2])}">${c[1]}</button>`;
+}
+
+/**
+ * Haut du menu d'export d'un diagramme seul : rubrique « 📋 Copier dans le presse-papiers » (commandes clip-…), puis titre de la rubrique
+ * « ⬇ Télécharger » qui précède les téléchargements.
+ * @param {string} attr - Attribut porteur de la commande (data-cdgexp, data-syexp)
+ * @param {string} [cls] - Classe des boutons (style du menu)
+ * @returns {string} HTML
+ */
+function capDiagUnHtml(attr, cls) {
+  return `<div class="cdg-vdx-t cdg-vdx-t1">${_L('📋 Copier dans le presse-papiers')}</div>` +
+    CAP_DIAG_UN.filter(c => c[0].startsWith('clip-')).map(c => capDiagUnBouton(c[0], attr, cls)).join('') +
+    `<div class="cdg-vdx-sep"></div><div class="cdg-vdx-t">${_L('⬇ Télécharger')}</div>`;
+}
+
+/** Complète le menu d'export de la visionneuse (rempli par elle à chaque ouverture) : copies d'abord, puis ses téléchargements sous
+ * « ⬇ Télécharger », le JPEG après les PNG. Tableau Capella (export CSV seulement) : rien n'est ajouté. */
+function capDiagUnMenu() {
+  const m = document.getElementById('vd-export'); if (!m || m.querySelector('.cdg-vdx') || !m.querySelector('[data-export="svg"]')) return;
+  m.insertAdjacentHTML('afterbegin', capDiagUnHtml('data-cdgexp', 'vf-case'));
+  const apres = m.querySelector('[data-export="png2"]') || m.querySelector('[data-export="png"]');
+  if (apres) apres.insertAdjacentHTML('afterend', capDiagUnBouton('jpg', 'data-cdgexp', 'vf-case'));
+  else m.insertAdjacentHTML('beforeend', capDiagUnBouton('jpg', 'data-cdgexp', 'vf-case'));
+}
+
+/** Libellé du bouton d'export de la visionneuse : « 📋 Copier / exporter ▾ » pour un diagramme, « ⬇ CSV ▾ » pour un tableau Capella
+ * (la visionneuse n'en exporte que le CSV). Appelée à chaque changement du dessin. */
+function capDiagUnLibelle() {
+  const b = document.getElementById('vd-export-bt'); if (!b) return;
+  const r = capDiagReps().find(x => x.uid === _capDiag.actif), tab = !!r && r.genre === 'tableau';
+  const l = tab ? _L('⬇ CSV') : CAP_DIAG_UN_BOUTON;
+  if (b.dataset.cdgl === l) return;
+  b.dataset.cdgl = l; b.classList.remove('vd-ico-bt'); b.classList.add('cdg-vdx-bt');
+  b.innerHTML = `${capEsc(l)} <span class="vd-fleche">▾</span>`; b.title = tab ? _L('Exporter le tableau en CSV') : CAP_DIAG_UN_TITRE;
+}
+
+/**
+ * ⬇ / 📋 Export d'un diagramme seul, commun à la visionneuse Capella et aux vues des lecteurs : téléchargement JPEG, ou copie dans le
+ * presse-papiers en image PNG, JPEG (contenu HTML), SVG, code SVG ou liste des éléments représentés. La copie est demandée pendant
+ * le clic (le navigateur l'exige) : les images y sont passées en promesses, dessinées ensuite.
+ * @param {Promise<string>|string} svg - SVG autonome du diagramme (ou sa promesse)
+ * @param {string} nom - Nom du diagramme (fichier, message)
+ * @param {string} fmt - 'jpg' | 'clip-png' | 'clip-jpg' | 'clip-svg' | 'clip-code' | 'clip-txt'
+ * @param {string[]} [ids] - Éléments représentés (clip-txt), lus sur le dessin affiché
+ * @returns {Promise<boolean>} vrai si l'export a abouti
+ */
+function capDiagExporterUn(svg, nom, fmt, ids) {
+  const echec = e => { console.warn(e); capAlert(_L('⚠ Copie impossible : ') + (e && e.message || e) + _L('\n\nUtilisez plutôt le téléchargement ⬇ PNG ou SVG.'), { level: 'err' }); return false; };
+  const fait = t => { capToast(t); return true; };
+  if (fmt === 'clip-txt') {   // texte : copie immédiate (aucune image à dessiner)
+    const l = capDiagElementsIds(ids || []);
+    if (!l.length) { capToast(_L('Aucun élément du modèle dans ce diagramme')); return Promise.resolve(false); }
+    capClipCopy([[nom], [_L('Élément'), 'Type', _L('Couche'), 'ID'], ...l.map(e => [e.nom, e.type, e.couche, e.id])], () => capToast(_L(`✔ ${l.length} élément(s) copié(s)`)));
+    return Promise.resolve(true);
+  }
+  const svgP = Promise.resolve(svg).then(t => String(t || '').replace(/^\s*<\?xml[^>]*>\s*/, ''));
+  const toile = svgP.then(t => { const z = capSvgTaille(t); return capSvgToCanvas(t, z.w, z.h, 2).then(c => ({ c, z })); });
+  const nf = capSafeFileName(nom || 'diagramme');
+  if (fmt === 'jpg') return toile.then(o => capCanvasBlob(o.c, 'image/jpeg', 0.92)).then(b => { capDownloadBlob(b, nf + '.jpg'); return true; }).catch(echec);
+  if (fmt === 'clip-code') return capClipEcrire({ 'text/plain': svgP.then(t => new Blob([t], { type: 'text/plain' })) }).then(() => fait(_L('✔ Code SVG copié'))).catch(echec);
+  const png = () => toile.then(o => capCanvasBlob(o.c, 'image/png'));
+  if (fmt === 'clip-svg') {
+    if (capClipAccepte('image/svg+xml')) return capClipEcrire({ 'image/svg+xml': svgP.then(t => new Blob([t], { type: 'image/svg+xml' })) }).then(() => fait(_L('✔ Diagramme copié (SVG vectoriel)'))).catch(echec);
+    return capClipEcrire({ 'image/png': png() }).then(() => fait(_L('✔ Diagramme copié en PNG (ce navigateur ne copie pas le SVG)'))).catch(echec);
+  }
+  if (fmt === 'clip-jpg') {
+    const html = toile.then(o => capCanvasBlob(o.c, 'image/jpeg', 0.92).then(capBlobDataUrl).then(u =>
+      new Blob([`<img src="${u}" width="${Math.round(o.z.w)}" height="${Math.round(o.z.h)}" alt="${capEsc(nom || '')}">`], { type: 'text/html' })));
+    return capClipEcrire({ 'text/html': html, 'image/png': png() }).then(() => fait(_L('✔ Diagramme copié (JPEG)'))).catch(echec);
+  }
+  return capClipEcrire({ 'image/png': png() }).then(() => fait(_L('✔ Diagramme copié (PNG)'))).catch(echec);
+}
+
+/**
+ * Commande d'export d'un diagramme seul (menu ⬇ de la visionneuse) appliquée au diagramme Capella ouvert.
+ * @param {string} fmt - Commande de CAP_DIAG_UN
+ */
+function capDiagUnCapella(fmt) {
+  const rep = capDiagReps().find(r => r.uid === _capDiag.actif);
+  const ids = [...new Set([...document.querySelectorAll('#vd-svg [data-sem]')].map(e => e.getAttribute('data-sem')))];
+  const svg = fmt === 'clip-txt' ? '' : capDiagSvgVisionneuse();
+  capDiagExporterUn(svg, rep ? rep.nom : _L('diagramme'), fmt, ids);
 }
 
 /**
@@ -1518,8 +1788,16 @@ function capDiagMeta(uid) {
  * @returns {{id:string, nom:string, type:string, couche:string}[]} lignes
  */
 function capDiagElements(svg) {
-  const ids = new Set((svg.match(/data-sem="[^"]+"/g) || []).map(a => a.slice(10, -1)));
-  return [...ids].map(id => { const e = capGetElementById_(id);
+  return capDiagElementsIds((svg.match(/data-sem="[^"]+"/g) || []).map(a => a.slice(10, -1)));
+}
+
+/**
+ * Éléments du modèle d'une liste d'identifiants (sans doublon), triés par couche, type et nom.
+ * @param {string[]} liste - Identifiants
+ * @returns {{id:string, nom:string, type:string, couche:string}[]} lignes
+ */
+function capDiagElementsIds(liste) {
+  return [...new Set(liste)].map(id => { const e = capGetElementById_(id);
     return e ? { id, nom: e.attrs.name || '', type: (CAP_HUMAN_NAMES[e.typeName] || {}).h || e.typeName, couche: e.layer || '' } : null; })
     .filter(Boolean).sort((a, b) => capDiagRang(a.couche) - capDiagRang(b.couche) || a.type.localeCompare(b.type) || a.nom.localeCompare(b.nom));
 }
@@ -1579,30 +1857,76 @@ function capDiagAnnexePages(rep, lignes, etiquettes) {
 
 /**
  * Diagrammes visés par l'export, dans l'ordre de la liste (couche, type, nom).
- * @param {string} portee - 'sel' (cochés), 'vis' (affichés par le filtre) ou 'tous'
+ * @param {string} portee - 'actif' (diagramme ouvert), 'sel' (cochés), 'vis' (affichés par le filtre) ou 'tous'
  * @returns {object[]} représentations
  */
 function capDiagCibles(portee) {
-  const reps = portee === 'tous' ? capDiagReps() : capDiagFiltrees();
+  if (portee === 'actif') return capDiagReps().filter(r => r.uid === _capDiag.actif && r.genre !== 'tableau');
+  const reps = portee === 'vis' ? capDiagFiltrees() : capDiagReps();   // cochés : même hors du filtre de l'explorateur (fenêtre d'export)
   const l = (portee === 'sel' ? reps.filter(r => _capDiag.sel.has(r.uid)) : reps).filter(r => r.genre !== 'tableau');   // tableaux : pas de planche
   return l.slice().sort((a, b) => capDiagRang(a.couche) - capDiagRang(b.couche) || a.sigle.localeCompare(b.sigle) || a.nom.localeCompare(b.nom));
 }
 
-/** Fenêtre « Exporter des diagrammes » : portée, mise en page, aperçu de la planche, formats. */
+/** Recherche dans la liste des diagrammes de la fenêtre d'export. */
+let _capDiagXq = '';
+/** Diagrammes de la liste de la fenêtre d'export (sans les tableaux), filtrés par sa recherche (sans accents, mots dans le désordre). @returns {object[]} */
+function capDiagExportReps() {
+  const nrm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), mots = nrm(_capDiagXq).split(/\s+/).filter(Boolean);
+  return capDiagReps().filter(r => r.genre !== 'tableau' && (!mots.length || (t => mots.every(m => t.includes(m)))(nrm(r.nom + ' ' + r.sigle + ' ' + r.type + ' ' + (r.couche || '')))));
+}
+/**
+ * Liste à cocher des diagrammes de la fenêtre d'export, par couche (ou famille) puis type : cases de groupe (cochées, partielles),
+ * icône, nom ; recherche sur le nom, le sigle, le type et la couche (`capDiagExportReps`). Les cases sont celles de l'explorateur
+ * (`_capDiag.sel`).
+ * @returns {string} HTML
+ */
+function capDiagExportListeHtml() {
+  const S = _capDiag.sel, ico = capDiagIcones(), reps = capDiagExportReps();
+  if (!reps.length) return `<div class="cdg-aide">${capDiagReps().length ? _L('Aucun diagramme ne correspond.') : _L('Aucun diagramme.')}</div>`;
+  const parC = new Map(); reps.forEach(r => { const c = r.couche || ''; if (!parC.has(c)) parC.set(c, new Map()); const m = parC.get(c), t = r.sigle + '|' + r.type; if (!m.has(t)) m.set(t, []); m.get(t).push(r); });
+  const caseG = (c, t, l) => { const n = l.filter(r => S.has(r.uid)).length;
+    return `<input type="checkbox" data-xc="${capEsc(c)}"${t != null ? ` data-xt="${capEsc(t)}"` : ''}${n && n === l.length ? ' checked' : ''}${n && n < l.length ? ' data-partiel="1"' : ''}>`; };
+  let h = '';
+  [...parC.entries()].sort((a, b) => capDiagRang(a[0]) - capDiagRang(b[0])).forEach(([c, m]) => {
+    const lv = capDiagCouche(c), tous = [...m.values()].flat();
+    h += `<label class="cdg-xl-c">${caseG(c, null, tous)}<span class="cdg-badge" style="background:${lv.color};color:${capInk(lv.color)}">${capEsc(c || '—')}</span><span class="cdg-gt">${capEsc(lv.label || c || _L('Autres'))}</span><span class="cdg-cnt">${tous.length}</span></label>`;
+    [...m.entries()].forEach(([t, l]) => {
+      h += `<label class="cdg-xl-t">${caseG(c, t, l)}<span class="cdg-sigle cdg-sigle-g">${capEsc(l[0].sigle || '')}</span><span class="cdg-gt">${capEsc(l[0].type)}</span><span class="cdg-cnt">${l.length}</span></label>` +
+        l.slice().sort((a, b) => a.nom.localeCompare(b.nom)).map(r => `<label class="cdg-xl-r${r.uid === _capDiag.actif ? ' actif' : ''}" title="${capEsc(r.nom)}"><input type="checkbox" data-xu="${capEsc(r.uid)}"${S.has(r.uid) ? ' checked' : ''}>` +
+          `<span class="cdg-ico">${ico.get(r.uid) || ''}</span><span class="cdg-nom">${capEsc(capDosNomDiag(r.nom))}</span></label>`).join('');
+    });
+  });
+  return h;
+}
+
+/** Choix « Diagrammes » de la fenêtre d'export (ouvert, cochés, affichés, tous) avec leur nombre. @returns {string} HTML */
+function capDiagExportPorteeHtml() {
+  const o = _capDiag.exportOpts;
+  const nb = { actif: capDiagCibles('actif').length, sel: capDiagCibles('sel').length, vis: capDiagCibles('vis').length, tous: capDiagReps().filter(r => r.genre !== 'tableau').length };
+  const rad = (v, l, t) => `<label class="cdg-x-opt" title="${t}"><input type="radio" name="cdg-portee" value="${v}"${o.portee === v ? ' checked' : ''}${nb[v] ? '' : ' disabled'}> ${l} <b>${nb[v]}</b></label>`;
+  return rad('actif', _L('Diagramme ouvert'), _L('Le diagramme affiché dans la vue')) + rad('sel', _L('Cochés dans la liste'), _L('Diagrammes cochés dans la liste ci-contre (ou dans l\'explorateur, bouton ☑)')) +
+    rad('vis', _L('Affichés (filtre en cours)'), _L('Diagrammes que montre l\'explorateur avec son filtre')) + rad('tous', _L('Tous'), _L('Tous les diagrammes du projet (sauf les tableaux)'));
+}
+
+/** Fenêtre « Exporter des diagrammes » : diagrammes (liste à cocher et portée), mise en page, formats, aperçu de la planche. */
 function capDiagExportDialog() {
   let ov = document.getElementById('cdg-export-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'cdg-export-ov'; document.body.appendChild(ov);
     ov.addEventListener('click', e => { if (e.target === ov) ov.style.display = 'none'; }); }
   const o = _capDiag.exportOpts;
-  if (o.portee === 'sel' && !_capDiag.sel.size) o.portee = 'vis';
-  const nb = { sel: capDiagCibles('sel').length, vis: capDiagCibles('vis').length, tous: capDiagReps().length };
-  const rad = (v, l) => `<label class="cdg-x-opt"><input type="radio" name="cdg-portee" value="${v}"${o.portee === v ? ' checked' : ''}${nb[v] ? '' : ' disabled'}> ${l} <b>${nb[v]}</b></label>`;
+  if (_capDiag.sel.size) o.portee = 'sel';   // une sélection en cours : c'est elle qu'on exporte
+  else if (o.portee === 'sel' || (o.portee === 'actif' && !capDiagCibles('actif').length)) o.portee = capDiagCibles('actif').length ? 'actif' : 'vis';
   const chk = (k, l, t) => `<label class="cdg-x-opt" title="${t}"><input type="checkbox" data-xo="${k}"${o[k] ? ' checked' : ''}> ${l}</label>`;
-  ov.innerHTML = `<div class="cw-d-box" style="max-width:980px">
+  ov.innerHTML = `<div class="cw-d-box" style="max-width:1220px">
     <div class="cw-d-hdr"><b>${_L('⬇ Exporter des diagrammes')}</b><button class="cap-lf-btn" data-c="x">✕</button></div>
-    <div class="cw-d-body cdg-x-corps"><div class="cdg-x-gauche">
-      <div class="cdg-x-tit">${_L('Diagrammes')}</div>
-      ${rad('sel', _L('Cochés dans la liste'))}${rad('vis', _L('Affichés (filtre en cours)'))}${rad('tous', _L('Tous'))}
+    <div class="cw-d-body cdg-x-corps"><div class="cdg-x-liste">
+      <div class="cdg-x-tit">${_L('Choisir les diagrammes')}</div>
+      <input class="inp" id="cdg-x-q" type="search" placeholder="${_L('🔍 Nom, sigle, type, couche…')}" value="${capEsc(_capDiagXq)}" autocomplete="off">
+      <div class="cdg-ligne"><button class="cap-lf-btn" data-xs="tout" title="${_L('Cocher tous les diagrammes de la liste (recherche comprise)')}">${_L('Tout cocher')}</button><button class="cap-lf-btn" data-xs="aucun" title="${_L('Décocher tous les diagrammes')}">${_L('Aucun')}</button><button class="cap-lf-btn" data-xs="actif" title="${_L('Cocher le diagramme ouvert')}">${_L('+ Ouvert')}</button></div>
+      <div id="cdg-x-l" class="cdg-x-l">${capDiagExportListeHtml()}</div>
+    </div><div class="cdg-x-gauche">
+      <div class="cdg-x-tit">${_L('Diagrammes exportés')}</div>
+      <div id="cdg-x-portee">${capDiagExportPorteeHtml()}</div>
       <div class="cdg-x-tit">${_L('Mise en page')}</div>
       ${chk('cadre', _L('Cadre et en-tête'), _L('Cadre, bandeau de couche, sigle, nom et type du diagramme'))}
       ${chk('cartouche', _L('Cartouche'), _L('Cartouche technique en bas à droite : projet, diagramme, type, couche, contenu, sources, date, planche'))}
@@ -1622,14 +1946,35 @@ function capDiagExportDialog() {
     <div class="cw-d-ftr"><span style="flex:1"></span><button class="cap-lf-btn" data-c="x">${_L('Fermer')}</button>` +
     `<button class="phl-export-btn" id="cdg-x-go" title="${_L('Lancer l\'export dans le format choisi')}">${_L('⬇ Exporter')}</button></div></div>`;
   ov.style.display = 'flex';
+  const L = ov.querySelector('#cdg-x-l'), P = ov.querySelector('#cdg-x-portee');
+  const partiels = () => L.querySelectorAll('input[data-partiel]').forEach(c => { c.indeterminate = true; });
+  /** Liste, portée, explorateur et barre redessinés après un changement de cases (portée passée à « Cochés »). */
+  const maj = (versSel) => {
+    if (versSel) o.portee = _capDiag.sel.size ? 'sel' : (capDiagCibles('actif').length ? 'actif' : 'vis');
+    const d = L.scrollTop; L.innerHTML = capDiagExportListeHtml(); L.scrollTop = d; partiels();
+    P.innerHTML = capDiagExportPorteeHtml(); capDiagListe(); capDiagBarre(); capDiagApercu(); };
+  partiels();
   ov.querySelectorAll('[data-c="x"]').forEach(b => b.onclick = () => { ov.style.display = 'none'; });
-  ov.querySelectorAll('[name="cdg-portee"]').forEach(r => r.onchange = () => { o.portee = r.value; capDiagApercu(); });
+  P.addEventListener('change', e => { if (e.target.name === 'cdg-portee') { o.portee = e.target.value; capDiagApercu(); } });
+  L.addEventListener('change', e => {
+    const t = e.target, S = _capDiag.sel;
+    if (t.dataset.xu) { if (t.checked) S.add(t.dataset.xu); else S.delete(t.dataset.xu); }
+    else if (t.dataset.xc != null) capDiagExportReps().filter(r => (r.couche || '') === t.dataset.xc && (t.dataset.xt == null || r.sigle + '|' + r.type === t.dataset.xt))
+      .forEach(r => { if (t.checked) S.add(r.uid); else S.delete(r.uid); });   // groupe : couche, ou type dans la couche (recherche comprise)
+    else return;
+    maj(true);
+  });
+  ov.querySelector('#cdg-x-q').oninput = e => { _capDiagXq = e.target.value; L.innerHTML = capDiagExportListeHtml(); partiels(); };
+  ov.querySelectorAll('[data-xs]').forEach(b => b.onclick = () => { const S = _capDiag.sel, k = b.dataset.xs;
+    if (k === 'aucun') S.clear(); else if (k === 'actif') { if (_capDiag.actif) S.add(_capDiag.actif); } else L.querySelectorAll('input[data-xu]').forEach(c => S.add(c.dataset.xu));
+    maj(true); });
   ov.querySelectorAll('[data-xo]').forEach(c => c.onchange = () => { o[c.dataset.xo] = c.checked; capDiagApercu(); });
   ov.querySelector('#cdg-x-scale').onchange = e => { o.scale = +e.target.value; };
   ov.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => {
     o.fmt = b.dataset.fmt; ov.querySelectorAll('[data-fmt]').forEach(x => x.classList.toggle('active', x === b));
   });
   ov.querySelector('#cdg-x-go').onclick = () => capDiagExport(o.fmt);
+  const a = L.querySelector('.cdg-xl-r.actif'); if (a) a.scrollIntoView({ block: 'center' });
   capDiagApercu();
 }
 
@@ -1786,13 +2131,14 @@ async function capDiagExport(fmt) {
 
 /**
  * Rapport HTML autonome : onglet Sommaire (tableau avec liens) et onglet Planches
- * (groupes repliables par couche puis type, une carte repliable par diagramme : planche vectorielle, annexe).
+ * (groupes repliables par couche puis type, une carte repliable par diagramme : planche vectorielle intégrée en SVG — son texte est
+ * cherchable par Ctrl+F et par le champ de recherche du rapport, qui surligne les libellés trouvés —, annexe).
  * @param {{r:object, p:{svg:string,w:number,h:number}, el:object[]}[]} items - Diagrammes exportés, dans l'ordre
  * @param {string} racine - Début du nom de fichier
  */
 function capDiagExportHtml(items, racine) {
   const o = _capDiag.exportOpts;
-  const img = p => `<img loading="lazy" alt="" style="max-width:100%;height:auto;background:#fff;border:1px solid var(--c-border);border-radius:4px" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(p.svg).replace(/'/g, '%27')}">`;
+  const img = (p, k) => `<div class="dg-svg" role="img" aria-label="${capEsc(items[k].r.nom)}">${capSvgEnLigne(p.svg, 'dg' + k)}</div>`;   // SVG intégré : texte cherchable
   const badge = c => { const lv = capDiagCouche(c); return `<span style="display:inline-block;min-width:34px;text-align:center;padding:1px 6px;border-radius:4px;font-weight:700;font-size:11px;background:${lv.color};color:${capInk(lv.color)}">${capEsc(c || '—')}</span>`; };
   const sigle = r => { const lv = capDiagCouche(r.couche); return `<span style="font-size:10px;font-weight:700;padding:1px 5px;border-radius:3px;color:${lv.color};background:${lv.bg}">${capEsc(r.sigle)}</span>`; };
   const nbEl = it => new Set((it.p.svg.match(/data-sem="[^"]+"/g) || [])).size;
@@ -1804,6 +2150,7 @@ function capDiagExportHtml(items, racine) {
 .dg-t{margin:4px 0 4px 14px}.dg-t>summary{font-weight:600;padding:5px 4px;color:var(--c-text)}
 .dg-p{margin:6px 0 10px 14px;border:1px solid var(--c-border);border-radius:6px;background:var(--c-bg2)}.dg-p>summary{padding:6px 10px}
 .dg-p>div{padding:8px 10px;text-align:center}.dg-n{color:var(--c-dim);font-weight:400;font-size:12px}
+.dg-svg{display:inline-block;max-width:100%;background:#fff;border:1px solid var(--c-border);border-radius:4px}.dg-svg>svg{display:block}
 .dg-a{text-align:left;margin-top:8px}.dg-a>summary{padding:4px 0;color:var(--c-dim)}.dg-a table{border-collapse:collapse;width:100%;font-size:12px}
 .dg-a td,.dg-a th{border-bottom:1px solid var(--c-border);padding:3px 6px;text-align:left}</style>`;
   const annexe = it => !o.annexe || !it.el.length ? '' :
@@ -1816,7 +2163,7 @@ function capDiagExportHtml(items, racine) {
     corps += `<details class="dg-c" open><summary>${badge(c)} ${capEsc(capDiagCouche(c).label)} <span class="dg-n">${lc.length}</span></summary>`;
     parT.forEach(lt => {
       corps += `<details class="dg-t" open><summary>${sigle(lt[0].r)} ${capEsc(lt[0].r.type)} <span class="dg-n">${lt.length}</span></summary>`;
-      lt.forEach(it => { corps += `<details class="dg-p cap-chain-card" id="dg-${it.k}"${lt.length <= 3 ? ' open' : ''}><summary>${sigle(it.r)} <b>${capEsc(it.r.nom.replace(/^\[[^\]]*\]\s*/, ''))}</b> <span class="dg-n">${it.k + 1}</span></summary><div>${img(it.p)}${annexe(it)}</div></details>`; });
+      lt.forEach(it => { corps += `<details class="dg-p cap-chain-card" id="dg-${it.k}"${lt.length <= 3 ? ' open' : ''}><summary>${sigle(it.r)} <b>${capEsc(it.r.nom.replace(/^\[[^\]]*\]\s*/, ''))}</b> <span class="dg-n">${it.k + 1}</span></summary><div>${img(it.p, it.k)}${annexe(it)}</div></details>`; });
       corps += `</details>`;
     });
     corps += `</details>`;

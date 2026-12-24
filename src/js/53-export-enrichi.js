@@ -116,8 +116,9 @@ function capCsvExport(name, header, rows){
   const draw=()=>{
     const drop=new Set(cfg.drop);
     const nCols=capCsvxBuild(name, header, []).header.length;
+    const fx=capExportFormat(), fmtL=fx==='xlsx'?'Excel':fx==='html'?'HTML':fx==='docx'?'Word':'CSV', nomF=fx==='csv'?name:name.replace(/\.csv$/i,'.'+fx);   // titre selon le format choisi (⚙ Préférences › Exports, ou boutons du pied)
     ov.innerHTML=_L(`<div class="cw-d-box" style="max-width:760px">
-      <div class="cw-d-hdr"><b>⬇ Export CSV — ${capEsc(name)}</b><button class="cap-lf-btn" data-c="x">✕</button></div>
+      <div class="cw-d-hdr"><b>⬇ Export ${fmtL} — ${capEsc(nomF)}</b><button class="cap-lf-btn" data-c="x">✕</button></div>
       <div class="cw-d-body">
         <div class="cw-d-sub">Décochez les colonnes à retirer. Pour une colonne qui désigne des éléments du modèle, ajoutez des informations sur ces éléments : elles seront insérées juste à côté. Vos choix sont retenus pour cet export.</div>
         ${header.map((h,i)=>{ const E=ent[i], sel=new Set(cfg.add[h]||[]);
@@ -132,9 +133,10 @@ function capCsvExport(name, header, rows){
       </div>
       <div class="cw-d-ftr"><button class="cap-lf-btn" data-c="reset" title="Revenir aux colonnes de base, sans information ajoutée">↺ Colonnes de base</button>
         <span class="ana-dim">${nCols} colonne(s), ${rows.length} ligne(s)</span><span style="flex:1"></span>
-        <span class="ana-dim" style="font-size:11px;margin-left:auto">${capExportFormat()==='xlsx'?_L('Format : Excel (.xlsx)'):_L('Format : CSV')} · ${_L('⚙ Préférences pour changer')}</span><button class="cap-lf-btn" data-c="x">Annuler</button><button class="phl-export-btn" data-c="ok">⬇ Télécharger</button></div></div>`);
+        <span class="tb-grp" style="margin-left:auto" title="${_L('Format du fichier, retenu pour tous les exports de tableaux (comme ⚙ Préférences › Exports)')}"><span class="tb-grp-l">${_L('Format')}</span>${CAP_EXPORT_FORMATS.map(([k,l,t])=>`<button class="cap-lf-btn${fx===k?' active':''}" data-fmt="${k}" title="${capEsc(t)}">${capEsc(k==='xlsx'?'Excel':k==='docx'?'Word':l)}</button>`).join('')}</span><button class="cap-lf-btn" data-c="x">Annuler</button><button class="phl-export-btn" data-c="ok">⬇ Télécharger</button></div></div>`);
     ov.querySelectorAll('[data-c="x"]').forEach(b=>b.onclick=()=>{ ov.style.display='none'; });
     ov.querySelector('[data-c="reset"]').onclick=()=>{ cfg.drop=[]; cfg.add={}; draw(); };
+    ov.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{ capExportPoser(b.dataset.fmt); draw(); });   // CSV, Excel ou HTML (75)
     ov.querySelector('[data-c="ok"]').onclick=()=>{
       ov.style.display='none';
       const out=capCsvxBuild(name, header, rows);

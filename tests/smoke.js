@@ -19,6 +19,7 @@ let chromium; try { ({ chromium } = require('playwright')); }
 catch (e) { console.error('Playwright absent : npm install --save-dev playwright && npx playwright install chromium'); process.exit(2); }
 
 const ROOT = path.join(__dirname, '..');
+const CAP_DIAG_UN_N = 6;   // commandes ⬇ / 📋 d'un diagramme seul ajoutées au menu de la visionneuse (CAP_DIAG_UN, 54)
 const args = process.argv.slice(2), EN = args.includes('--en'), MULTI = args.includes('--multi');
 const fa = args.indexOf('--format'), FORMAT = fa >= 0 ? args[fa + 1] : '';   // version réduite à un format (node build.js --format capella)
 const page = path.join(ROOT, 'dist', `arcalyse-${FORMAT ? FORMAT + '-' : ''}${MULTI ? 'multi' : EN ? 'en' : 'fr'}.html`);
@@ -82,6 +83,17 @@ if (!model) { console.error('Aucun modèle : placez un .capella dans tests/model
     await p.evaluate(() => capOpenDetail(capAllElements.find(x => x.attrs.name === 'Root System Function').id));
     await p.click(`#vd-svg .vd-f[data-sem="${id}"]`); await p.waitForTimeout(300);
     if (!(await p.textContent('#cap-detail-content')).includes('Manage Video and Audio Diffusion')) throw new Error('clic dans le diagramme : détail de l\'élément non affiché');
+  });
+  // ⬇▾ Diagramme seul : menu de la visionneuse visible (non découpé par la barre), JPEG et 📋 copies ajoutés, copie du tableau des éléments
+  if (fs.existsSync(airdGz)) await step('diagramme seul : menu ⬇▾ visible, JPEG et 📋 copies', async () => {
+    await p.evaluate(() => { capNavOpen('diag'); const r = capDiagReps().find(x => x.genre !== 'tableau'); capDiagOpen(r.uid); }); await p.waitForTimeout(300);
+    await p.click('#vd-export-bt'); await p.waitForTimeout(150);
+    const r = await p.evaluate(() => { const m = document.getElementById('vd-export'), it = m.querySelector('[data-cdgexp="clip-png"]'), b = it && it.getBoundingClientRect();
+      const vu = b ? document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) : null;
+      return { n: m.querySelectorAll('[data-cdgexp]').length, visible: !!vu && vu.closest('#vd-export') === m }; });
+    if (r.n !== CAP_DIAG_UN_N || !r.visible) throw new Error('menu ⬇▾ de la visionneuse : ' + JSON.stringify(r));
+    await p.click('#vd-export [data-cdgexp="clip-txt"]'); await p.waitForTimeout(200);
+    if (!/élément\(s\) copié|element\(s\) copied/.test(await p.evaluate(() => (document.getElementById('cap-watch-flash') || {}).textContent || ''))) throw new Error('copie des éléments représentés sans confirmation');
   });
   // 💬 Revue : commentaire depuis le panneau de détail, note sur un diagramme, onglets du panneau, rapport
   await step('revue : commentaire, note de diagramme, vérification, rapport', async () => {
@@ -304,6 +316,16 @@ if (!model) { console.error('Aucun modèle : placez un .capella dans tests/model
     await p.click('#cmx-bar [data-mx="tri"]'); await p.selectOption('.cmx-pop [data-tri="triL"]', 'nombre'); await p.keyboard.press('Escape');
     if (!await p.evaluate(() => capMxLignes('liens').length > 1)) throw new Error('export : aucune ligne de lien');
     await p.evaluate(() => { capMxExport('mat'); capMxXlsx(); });
+    // ▦ page HTML et image de la matrice (110) : groupes, marques, Σ
+    const mxDoc = await p.evaluate(() => { const h = capMxDocHtml(), I = capMxImageSvg(); return { tr: (h.match(/<tr/g) || []).length, g: (h.match(/class="rh g"/g) || []).length, svg: I.svg.length, w: I.w, h: I.h }; });
+    if (mxDoc.tr < 3 || !mxDoc.g || mxDoc.svg < 500 || !mxDoc.w || !mxDoc.h) throw new Error('matrice : page HTML ou image incomplète ' + JSON.stringify(mxDoc));
+    // ▦ + des onglets : matrice vierge → cartes de préréglages → une carte appliquée à l'onglet (91)
+    await p.click('#cmx-tabs [data-mx="add"]'); await p.waitForSelector('.cmx-menu .ctx-i'); await p.locator('.cmx-menu .ctx-i').first().click();
+    await p.waitForSelector('#cmx-empty .cmx-carte');
+    const nTabs = await p.evaluate(() => _capMx.tabs.length);
+    await p.locator('#cmx-empty .cmx-carte:not(.cmx-carte-0)').first().click(); await p.waitForTimeout(200);
+    const mxCarte = await p.evaluate(() => ({ n: _capMx.tabs.length, vierge: capMxVierge(capMxTab()), cartes: document.querySelectorAll('#cmx-empty .cmx-carte').length, cellule: !!_capMxUi.act }));
+    if (mxCarte.n !== nTabs || mxCarte.vierge || mxCarte.cartes || mxCarte.cellule) throw new Error('matrice : carte de préréglage non appliquée ' + JSON.stringify(mxCarte));
     const nom = await p.evaluate(() => capMxTab().nom.split(' ')[0]);
     await p.keyboard.press('Control+K'); await p.keyboard.type(nom); await p.waitForTimeout(150);
     if (!(await p.$('#cap-nav-res [data-pal="mx"]'))) throw new Error('Ctrl+K : onglet de matrice introuvable');
@@ -345,7 +367,7 @@ if (!model) { console.error('Aucun modèle : placez un .capella dans tests/model
         q.value = 'boite'; q.dispatchEvent(new Event('input')); o.cherche = sv.querySelectorAll('.sy-hit').length > 0 && /\/ /.test(dv.querySelector('#sy-q-n').textContent); q.value = ''; q.dispatchEvent(new Event('input'));
         dv.querySelector('[data-syzoom="1"]').click(); o.zoom = dv.querySelector('#sy-zoom-pct').textContent === '100 %'; dv.querySelector('[data-syzoom="tout"]').click();
         const th = dv.querySelector('#sy-theme'); th.value = 'sombre'; th.dispatchEvent(new Event('change')); o.theme = sv.classList.contains('sombre'); th.value = 'auto'; th.dispatchEvent(new Event('change'));
-        dv.querySelector('#sy-export-bt').click(); o.menu = dv.querySelectorAll('#sy-export [data-syexp]').length === 5; dv.querySelector('#sy-export-bt').click();
+        dv.querySelector('#sy-export-bt').click(); o.menu = dv.querySelectorAll('#sy-export [data-syexp]').length === 5 + CAP_DIAG_UN.filter(c => c[0] !== '#').length && !!dv.querySelector('#sy-export [data-syexp="clip-png"]');   // SVG, PNG ×1 / ×2, imprimer, texte + JPEG et 📋 copies (54) dv.querySelector('#sy-export-bt').click();
         dv.querySelector('#sy-filtres-bt').click(); dv.querySelector('input[data-syf="comp"]').click(); await new Promise(r => setTimeout(r, 100)); o.filtre = dv.querySelector('#sy-filtres-bt').classList.contains('active'); dv.querySelector('button[data-syf="tout"]').click(); await new Promise(r => setTimeout(r, 200));
         await capDiagInfo(_capDiag.actif); await new Promise(r => setTimeout(r, 200)); o.infos = document.querySelector('#cap-detail-content').innerHTML.includes(_capSyVues.cle);   // ℹ Infos d'une vue (clé affichée)
         const cl = document.getElementById('cdg-classement'); cl.value = 'arbo'; cl.dispatchEvent(new Event('change', { bubbles: true })); await new Promise(r => setTimeout(r, 200)); o.arbo = dv.querySelectorAll('#cdg-liste .cdg-an').length > 0 && dv.querySelectorAll('.sy-vue-it').length === o.vues;   // classement 🌳 Arborescence

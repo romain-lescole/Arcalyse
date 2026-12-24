@@ -503,7 +503,7 @@ function capChainCardBody(chain){
         <button class="cap-lf-btn" data-chx-one="png" title="Image PNG encadrée (options de la barre d'export)">🖼 PNG</button>
         <button class="cap-lf-btn" data-chx-one="svg" title="Image SVG vectorielle encadrée">📐 SVG</button>
         <button class="cap-lf-btn" data-chx-one="clip" title="Copier l'image dans le presse-papiers (coller dans Word, PowerPoint…)">📋 Copier</button>
-        <button class="cap-lf-btn" data-chx-one="csv" title="Tables des fonctions et des échanges (CSV)">⬇ CSV</button>
+        <button class="cap-lf-btn" data-chx-one="csv" data-csv-seul title="Tables des fonctions et des échanges (CSV)">⬇ CSV</button>
         <button class="cap-lf-btn" data-chx-info="1" title="Informations de la chaîne dans le panneau de détail">ℹ Infos</button>
         <button class="cap-lf-btn" data-chx-rev="1" title="Commenter la chaîne (💬 Revue). Clic droit sur une fonction du diagramme : commentaire lié à la fonction et à la chaîne">💬 Commenter</button>
         <button class="cap-lf-btn" data-open-map="${capEsc(chain.id)}">🗺 Ouvrir en vue Relation Map</button>

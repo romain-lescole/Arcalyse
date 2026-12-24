@@ -97,6 +97,7 @@ function capTableTypesView(on){
     capTableTypesApply(_capTypesGlobal||capEnabledTypes); _capTypesGlobal=null;
   }
   capTableSidebar();
+  capTableSbOnglets(on);   // onglets 🏷 Types / 🎯 Portée du panneau de gauche
 }
 
 /** Active un onglet du tableau (l'état de l'onglet quitté est conservé).
@@ -334,20 +335,78 @@ function capTableColDnD(th, colKey, thead){
   };
 }
 
-/** Exporte en CSV les colonnes affichées, pour toutes les lignes filtrées (dans l'ordre du tri ; en 🌳 arbre :
- * ordre de l'arbre déplié, avec les colonnes Niveau et Chemin). */
-function capTableCsv(){
+/** Exporte les colonnes affichées, pour toutes les lignes filtrées (dans l'ordre du tri ; en 🌳 arbre : ordre de l'arbre déplié, avec
+ * les colonnes Niveau et Chemin), au format retenu (⚙ Préférences › Exports, ou dernier choix du menu ⬇ Exporter ▾). */
+function capTableCsv(){ capTableExporter(capExportFormat()); }
+
+/** ⬇ Page HTML du ▤ Tableau (page autonome : tri, largeurs réglables, recherche, impression). */
+function capTableHtml(){ capTableExporter('html'); }
+
+/** Commandes du menu ⬇ Exporter ▾ du ▤ Tableau : [format, libellé, infobulle]. */
+const CAP_TABLE_EXPORTS=[
+  ['csv', _L('📄 CSV'), _L('Point-virgule, UTF-8 : s\'ouvre dans Excel ou tout tableur')],
+  ['xlsx', _L('📗 Excel (.xlsx)'), _L('Classeur : en-tête figé, filtres, largeurs de colonnes')],
+  ['html', _L('🌐 Page HTML'), _L('Page autonome : tri par colonne, largeurs réglables, recherche, impression ; texte riche, vue empilée et icônes gardés')],
+  ['docx', _L('📝 Word (.docx)'), _L('Tableau Word : en-tête répété sur chaque page, largeurs reprises de l\'écran, paysage au-delà de 5 colonnes ; texte riche et vue empilée gardés')],
+  ['clip', _L('📋 Copier le tableau'), _L('Toutes les lignes filtrées, à coller dans Excel ou Word (texte tabulé et tableau)')]];
+
+/**
+ * Exporte l'onglet affiché du ▤ Tableau dans un format donné ; le format choisi devient celui des boutons ⬇ des autres tableaux.
+ * HTML et Word gardent le texte riche (🖼 Texte riche), la vue ☰ Empilé (une valeur par ligne) et les largeurs de l'écran ; la page HTML
+ * reprend aussi les icônes des éléments (🖼 Icônes).
+ * @param {'csv'|'xlsx'|'html'|'docx'|'clip'} fmt - Format, ou copie dans le presse-papiers
+ */
+function capTableExporter(fmt){
+  const riche=fmt==='html'||fmt==='docx', t=capTableExportLignes(riche, fmt==='html'), tab=capTableTabs&&capTableTabs[capTableTabIdx];
+  if(fmt==='clip'){ const txt=v=>v&&typeof v==='object'&&v.html!=null?capHtmlToText(v.html):v;
+    capClipCopy([t.entetes, ...t.lignes.map(r=>r.map(txt))], ()=>capToast(_L(`✔ ${t.lignes.length} ligne(s) copiée(s)`))); return; }
+  if(CAP_EXPORT_CLES.includes(fmt)&&fmt!==capExportFormat()) capExportPoser(fmt);   // dernier format choisi : retenu pour tous les tableaux
+  capTableauTelecharger(fmt, t.nom+'.'+fmt, t.entetes, t.lignes, {titre:(tab&&tab.name)||_L('Tableau'), largeurs:t.largeurs});
+}
+
+/**
+ * Menu ⬇ Exporter ▾ du ▤ Tableau, ouvert sous son bouton : CSV, Excel, page HTML, Word, copie du tableau.
+ * @param {HTMLElement} ancre - Bouton
+ */
+function capTableExportMenu(ancre){
+  const D=document; D.getElementById('cap-xfmt-menu')?.remove();
+  const m=D.createElement('div'), f=capExportFormat(); m.id='cap-xfmt-menu'; m.className='cap-xfmt-menu';
+  m.innerHTML=`<div class="cdg-vdx-t">${_L('⬇ Exporter les lignes filtrées en…')}</div>`+CAP_TABLE_EXPORTS.map(([k,l,t])=>(k==='clip'?'<div class="cdg-vdx-sep"></div>':'')+
+    `<button type="button" data-xt="${k}" title="${capEsc(t)}"${k===f?' class="cur"':''}>${capEsc(l)}</button>`).join('');
+  D.body.appendChild(m);
+  const r=ancre.getBoundingClientRect(), w=m.offsetWidth;
+  m.style.left=Math.max(4, Math.min(r.left, innerWidth-w-4))+'px'; m.style.top=(r.bottom+3)+'px';
+  const fermer=()=>{ m.remove(); D.removeEventListener('mousedown', dehors, true); };
+  const dehors=e=>{ if(!m.contains(e.target)&&e.target!==ancre) fermer(); };
+  D.addEventListener('mousedown', dehors, true);
+  m.addEventListener('click', e=>{ const o=e.target.closest('[data-xt]'); if(!o) return; fermer(); capTableExporter(o.dataset.xt); });
+}
+
+/**
+ * Lignes d'export du ▤ Tableau (onglet affiché) : colonnes visibles, lignes filtrées et triées ; en 🌳 arbre, colonnes Niveau et Chemin.
+ * @param {boolean} riche - Mise en forme gardée : Description en texte riche ({html}, capSafeHtml) quand 🖼 Texte riche est actif,
+ *   cellules à plusieurs valeurs une par ligne en ☰ Empilé
+ * @param {boolean} [icones] - Icône de l'élément devant son nom (colonne name, si 🖼 Icônes est actif ; page HTML)
+ * @returns {{nom:string, entetes:string[], lignes:Array<Array>, largeurs:number[]}} nom de fichier (sans extension), en-têtes, lignes,
+ *   largeurs des colonnes à l'écran (pixels)
+ */
+function capTableExportLignes(riche, icones){
   const cols=capTableVisibleCols||CAP_TABLE_BUILTIN_COLS;
   const tab=capTableTabs&&capTableTabs[capTableTabIdx];
   const nm=(tab?tab.name:'tableau').replace(/[^\w\-àâäéèêëîïôöùûüç ]+/gi,'').trim().replace(/\s+/g,'-')||'tableau';
+  const rt=riche&&capTableRicheOn(), empile=riche&&capTableMultiValDisplay==='stacked', ico=icones&&typeof capTableIconesOn==='function'&&capTableIconesOn();
+  const val=(el,c)=>{
+    if(rt&&c==='description'&&/<[a-z][^>]*>/i.test(el.attrs.description||'')) return {html:`<div class="cap-desc">${capSafeHtml(el.attrs.description,{export:true})}</div>`};
+    const v=empile?capTableGetValArray(el,c).filter(x=>x!=='').join('\n'):capTableGetVal(el,c);
+    if(ico&&c==='name'){ const i=capIco(el.id); if(i) return {html:`<span class="r-ico">${i}</span>${capEsc(v).replace(/\n/g,'<br>')}`}; }
+    return v; };
+  const larg=cols.map(c=>capTableColWidths[c]||160);
   if (capTableDisplay.mode==='tree') {
     // Arbre : lignes dans l'ordre de l'arbre entièrement déplié, avec niveau et chemin des conteneurs
     const it=capTableTreeItems(capTableRows(), true).filter(x=>x.row);
-    capCsvDownload('tableau-'+nm+'.csv', [_L('Niveau'),_L('Chemin'),...cols.map(capTableColLabel)],
-      it.map(x=>[x.depth, x.path.join(' › '), ...cols.map(c=>capTableGetVal(x.el,c))]));
-    return;
+    return {nom:'tableau-'+nm, entetes:[_L('Niveau'),_L('Chemin'),...cols.map(capTableColLabel)], lignes:it.map(x=>[x.depth, x.path.join(' › '), ...cols.map(c=>val(x.el,c))]), largeurs:[60, 220, ...larg]};
   }
-  capCsvDownload('tableau-'+nm+'.csv', cols.map(capTableColLabel), capTableRows().map(el=>cols.map(c=>capTableGetVal(el,c))));
+  return {nom:'tableau-'+nm, entetes:cols.map(capTableColLabel), lignes:capTableRows().map(el=>cols.map(c=>val(el,c))), largeurs:larg};
 }
 
 /* ── Réglages enregistrés (⚙, 💾 Page HTML, 💾 Sauver vue) ─────────────────────── */
@@ -358,7 +417,7 @@ function capTableCsv(){
  */
 function capTableCfgGet(){
   capTableTabsEnsure(); capTableSyncToTab();
-  return {tabs:capTableTabs, active:capTableTabIdx, customCols:capTableCustomCols, multiValDisplay:capTableMultiValDisplay, riche:capTableRiche,
+  return {tabs:capTableTabs, active:capTableTabIdx, customCols:capTableCustomCols, multiValDisplay:capTableMultiValDisplay, riche:capTableRiche, icones:capTableIcones,
     visibleCols:capTableVisibleCols, colFilters:capTableColFilters, colWidths:capTableColWidths};
 }
 
@@ -366,7 +425,7 @@ function capTableCfgGet(){
  * @param {object} v - État produit par capTableCfgGet (ou ancien format)
  */
 function capTableCfgSet(v){
-  capTableCustomCols=v.customCols||[]; capTableMultiValDisplay=v.multiValDisplay||'inline'; capTableRiche=v.riche==null?null:!!v.riche;
+  capTableCustomCols=v.customCols||[]; capTableMultiValDisplay=v.multiValDisplay||'inline'; capTableRiche=v.riche==null?null:!!v.riche; capTableIcones=v.icones==null?null:!!v.icones;
   if (Array.isArray(v.tabs)&&v.tabs.length) {
     capTableTabs=v.tabs.map(t=>Object.assign(capTableTabNew(t.name), t));
     capTableTabIdx=Math.min(v.active||0, capTableTabs.length-1);
@@ -440,7 +499,7 @@ function capTableApplyViewFile(data){
     capTableVisibleCols=data.visibleCols||null; capTableColFilters=data.colFilters||{};
     capTableColWidths=data.colWidths||{}; capTableMultiValDisplay=data.multiValDisplay||'inline';
     capTableSort=data.sort||{col:null, dir:1};
-    if (data.scope&&Array.isArray(data.scope.ids)) capTableScope={ids:[...data.scope.ids], direct:!!data.scope.direct};
+    if (data.scope&&Array.isArray(data.scope.ids)) capTableScope={ids:[...data.scope.ids], direct:!!data.scope.direct, diags:Array.isArray(data.scope.diags)?[...data.scope.diags]:[]};
     if (data.name && capTableTabs && capTableTabs[capTableTabIdx]) capTableTabs[capTableTabIdx].name=data.name;
     return true;
   }
@@ -494,29 +553,45 @@ var _capScopeMemo=null;   // ensemble des ids en portée, recalculé quand la po
 var _capScopeOpen={};     // nœuds dépliés dans l'arbre de la fenêtre 🎯 Portée
 var _capScopeQ='';        // recherche dans la fenêtre 🎯 Portée
 var _capScopeView='tree'; // affichage de la fenêtre 🎯 Portée : 'tree' (arbre) ou 'list' (liste à plat)
+var _capScopeChips=null;  // volet 🎯 de la barre latérale : pastilles des choix dépliées (null : selon leur nombre)
 
-/** Ensemble des identifiants des éléments en portée (contenu des éléments choisis).
+/** Ensemble des identifiants des éléments en portée : contenu des éléments choisis, et / ou éléments représentés dans les diagrammes
+ * choisis (`diags` ; les deux à la fois : éléments qui satisfont les deux).
  * @returns {Set<string>|null} Identifiants, ou null si la portée est vide (tout le modèle)
  */
 function capTableScopeSet(){
-  const sc=capTableScope; if (!sc||!sc.ids||!sc.ids.length) return null;
-  const key=sc.ids.join('|')+'#'+(sc.direct?1:0);
+  const sc=capTableScope, ids=(sc&&sc.ids)||[], dg=(sc&&sc.diags)||[]; if (!ids.length&&!dg.length) return null;
+  const key=ids.join('|')+'#'+(sc.direct?1:0)+'#'+dg.join('|')+'#'+(typeof capHomeReps==='function'?capHomeReps().length:0);
   if (_capScopeMemo && _capScopeMemo.key===key && _capScopeMemo.doc===cap_xmlDoc) return _capScopeMemo.set;
-  const {childrenOf}=capGetParentIndex(), set=new Set();
-  sc.ids.forEach(id=>{
-    if (sc.direct) { (childrenOf[id]||[]).forEach(c=>set.add(c)); return; }
-    const stack=[...(childrenOf[id]||[])];
-    while (stack.length) { const c=stack.pop(); if (set.has(c)) continue; set.add(c); (childrenOf[c]||[]).forEach(x=>stack.push(x)); }
-  });
+  const {childrenOf}=capGetParentIndex(); let set=null;
+  if (ids.length) { set=new Set();
+    ids.forEach(id=>{
+      if (sc.direct) { (childrenOf[id]||[]).forEach(c=>set.add(c)); return; }
+      const stack=[...(childrenOf[id]||[])];
+      while (stack.length) { const c=stack.pop(); if (set.has(c)) continue; set.add(c); (childrenOf[c]||[]).forEach(x=>stack.push(x)); }
+    }); }
+  if (dg.length) { const d=new Set(); dg.forEach(u=>capTableDiagIds(u).forEach(i=>d.add(i))); set=set?new Set([...set].filter(i=>d.has(i))):d; }
   _capScopeMemo={key, doc:cap_xmlDoc, set};
   return set;
+}
+
+/**
+ * Éléments représentés dans un diagramme (🎯 portée du ▤ Tableau) : éléments dessinés (formes, liens, ports, Parts) et éléments qu'ils
+ * désignent (composant d'une Part, élément impliqué), lus sur le dessin sans ouvrir le diagramme.
+ * @param {string} uid - Diagramme
+ * @returns {Set<string>} identifiants
+ */
+function capTableDiagIds(uid){
+  const svg=capDiagSvgVite(uid);
+  return svg?capDosDiagEls(uid, svg).vus:new Set(capDosDiagIdx().get(uid)||[]);
 }
 
 /** Libellé court de la portée pour le bouton de la barre du tableau.
  * @returns {string} « tout le modèle », nom de l'élément, ou nombre d'éléments
  */
 function capTableScopeLabel(){
-  const ids=(capTableScope&&capTableScope.ids)||[];
+  const ids=(capTableScope&&capTableScope.ids)||[], dg=(capTableScope&&capTableScope.diags)||[];
+  if (dg.length) { const r=dg.length===1&&capHomeReps().find(x=>x.uid===dg[0]); const l=r?'🔲 '+capDosNomDiag(r.nom):_L(`🔲 ${dg.length} diagramme(s)`); return ids.length?l+' + '+(ids.length===1?_L('1 élément'):ids.length+_L(' éléments')):l; }
   if (!ids.length) return _L('tout le modèle');
   if (ids.length===1) { const e=capGetElementById_(ids[0]); return e ? (e.attrs.name||e.typeName) : _L('1 élément'); }
   return ids.length+_L(' éléments');
@@ -526,52 +601,181 @@ function capTableScopeLabel(){
  * @returns {HTMLElement} Bouton
  */
 function capTableScopeButton(){
-  const ids=(capTableScope&&capTableScope.ids)||[];
-  const b=document.createElement('div'); b.className='tbtn'+(ids.length?' active':''); b.dataset.tc='scope';   // data-tc : repères stables (tests, toutes langues)
+  const ids=(capTableScope&&capTableScope.ids)||[], dg=(capTableScope&&capTableScope.diags)||[];
+  const b=document.createElement('div'); b.className='tbtn'+(ids.length||dg.length?' active':''); b.dataset.tc='scope';   // data-tc : repères stables (tests, toutes langues)
   b.textContent=_L('🎯 Portée : ')+capTableScopeLabel();
   b.title=ids.length
     ? _L('Lignes limitées au contenu (')+(capTableScope.direct?_L('directement contenu'):_L('à tous les niveaux'))+_L(') de :\n')
       + ids.map(id=>{ const e=capGetElementById_(id); return '• '+(e?(e.attrs.name||_L('(sans nom)'))+' ['+((CAP_HUMAN_NAMES[e.typeName]||{}).h||e.typeName)+']':id); }).join('\n')
-    : _L('Portée de l\'onglet : limiter les lignes aux éléments contenus dans des paquetages, composants… choisis (vide = tout le modèle)');
+      + (dg.length?_L('\nReprésentés dans :\n')+dg.map(u=>{ const r=capHomeReps().find(x=>x.uid===u); return '• 🔲 '+(r?r.nom:u); }).join('\n'):'')
+    : dg.length ? _L('Lignes limitées aux éléments représentés dans :\n')+dg.map(u=>{ const r=capHomeReps().find(x=>x.uid===u); return '• 🔲 '+(r?r.nom:u); }).join('\n')
+    : _L('Portée de l\'onglet : limiter les lignes aux éléments contenus dans des paquetages, composants… choisis, ou représentés dans des diagrammes choisis (vide = tout le modèle)');
   b.onclick=()=>capTableScopeDialog();
   return b;
+}
+
+/* ── Panneau de gauche du ▤ Tableau : onglets 🏷 Types / 🎯 Portée ; menu 🏷 ▾ de la barre ─────────────── */
+/** Volet affiché dans le panneau de gauche du ▤ Tableau : 'types' (types d'éléments) ou 'portee' (🎯 portée de l'onglet). */
+var _capTableSb='types';
+/** Signature de la portée dessinée dans le volet 🎯 Portée (onglet et portée) : le volet n'est redessiné que si elle change. */
+var _capScopePanelSig='';
+/** Signature de la portée de l'onglet affiché (onglet, éléments, mode, diagrammes). @returns {string} */
+function capTableScopeSig(){ const sc=capTableScope||{}; return capTableTabIdx+'#'+(sc.ids||[]).join('|')+'#'+(sc.direct?1:0)+'#'+(sc.diags||[]).join('|')+'#'+(sc.seul?1:0); }
+
+/**
+ * Onglets 🏷 Types d'éléments / 🎯 Portée en tête du panneau de gauche : montrés dans le ▤ Tableau seulement (ailleurs, le panneau
+ * ne montre que les types). Appelée à chaque changement de vue (`capTableTypesView`).
+ * @param {boolean} on - Vrai si la vue affichée est le tableau
+ */
+function capTableSbOnglets(on){
+  const o=document.getElementById('cap-sb-onglets'), l=document.getElementById('cap-sb-titre'); if(!o) return;
+  o.style.display=on?'flex':'none'; if(l) l.style.display=on?'none':'';
+  capTableSbMontrer(on?_capTableSb:'types', true);
+}
+
+/**
+ * Affiche un volet du panneau de gauche du ▤ Tableau.
+ * @param {string} k - 'types' ou 'portee'
+ * @param {boolean} [garder] - Ne pas retenir le choix (affichage forcé hors du tableau)
+ */
+function capTableSbMontrer(k, garder){
+  if(!garder) _capTableSb=k;
+  const portee=k==='portee', P=document.getElementById('cap-sb-portee');
+  ['cap-sidebar-hdr','cap-type-list'].forEach(id=>{ const e=document.getElementById(id); if(e) e.style.display=portee?'none':''; });
+  if(P) P.style.display=portee?'flex':'none';
+  document.querySelectorAll('#cap-sb-onglets [data-sbo]').forEach(b=>b.classList.toggle('active', b.dataset.sbo===k));
+  if(portee) capTableScopePanelMaj(true);
+}
+
+/**
+ * Redessine le volet 🎯 Portée du panneau de gauche s'il est affiché et que la portée a changé (autre onglet, fenêtre 🎯 Portée) ;
+ * appelée à chaque rendu de la barre du tableau (21).
+ * @param {boolean} [force] - Redessiner même si la portée n'a pas changé
+ */
+function capTableScopePanelMaj(force){
+  const P=document.getElementById('cap-sb-portee'); if(!P||P.style.display==='none'||!capLoaded) return;
+  const sig=capTableScopeSig(); if(!force&&sig===_capScopePanelSig) return;
+  _capScopePanelSig=sig; capTableScopeUi(P, null, true);
+}
+
+/**
+ * Bouton 🏷 ▾ de la barre du ▤ Tableau : types d'éléments de l'onglet dans un menu (comme le volet 🏷 du panneau de gauche).
+ * @returns {HTMLElement} Bouton
+ */
+function capTableTypesBouton(){
+  const R=Object.values(capTypeRegistry||{}), n=R.filter(i=>i.checked).length;
+  const b=document.createElement('div'); b.className='tbtn'+(n<R.length?' active':''); b.dataset.tc='types';
+  b.innerHTML=`🏷<span class="cap-tm-n">${n}</span> ▾`;
+  b.title=_L(`Types d'éléments de l'onglet : ${n} coché(s) sur ${R.length} — liste à cocher`);
+  b.onclick=e=>{ e.stopPropagation(); capTableTypesMenu(b); };
+  return b;
+}
+
+/**
+ * Menu 🏷 Types d'éléments sous le bouton de la barre : filtre, Tout cocher / Aucun / Défaut, types par couche ou famille (mêmes cases
+ * que le panneau de gauche, tenues à jour ensemble). Un second clic sur le bouton, Échap ou un clic ailleurs le ferme.
+ * @param {HTMLElement} ancre - Bouton
+ */
+function capTableTypesMenu(ancre){
+  const ex=document.getElementById('cap-types-menu');
+  if(ex){ ex._fermer(); return; }   // second clic sur le bouton : fermeture
+  const m=document.createElement('div'); m.id='cap-types-menu'; m.className='cap-types-menu';
+  m.innerHTML=`<div class="cap-tm-h"><b>${_L('🏷 Types d\'éléments')}</b><span class="ana-dim cap-tm-c"></span></div>`+
+    `<input class="inp cap-tm-q" placeholder="${_L('Filtrer les types…')}">`+
+    `<div class="cap-tm-b"><button class="cap-lf-btn" data-tm="cap-sb-all">${_L('Tout cocher')}</button><button class="cap-lf-btn" data-tm="cap-sb-none">${_L('Aucun')}</button><button class="cap-lf-btn" data-tm="cap-sb-def">${_L('Défaut')}</button></div>`+
+    `<div class="cap-tm-l"></div>`;
+  document.body.appendChild(m);
+  const r=ancre.getBoundingClientRect();
+  m.style.left=Math.max(4, Math.min(r.left, innerWidth-m.offsetWidth-8))+'px'; m.style.top=(r.bottom+3)+'px';
+  m.style.maxHeight=Math.max(200, innerHeight-r.bottom-16)+'px';
+  const q=m.querySelector('.cap-tm-q');
+  capTableTypesMenuMaj();
+  q.oninput=()=>capTableTypesMenuMaj();
+  m.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{ document.getElementById(b.dataset.tm)?.click(); capTableTypesMenuMaj(); });
+  setTimeout(()=>q.focus(), 0);
+  const fermer=e=>{ if(e&&e.type==='keydown'&&e.key!=='Escape') return; if(e&&e.type==='mousedown'&&(m.contains(e.target)||e.target.closest('[data-tc="types"]'))) return;
+    m.remove(); document.removeEventListener('mousedown', fermer, true); document.removeEventListener('keydown', fermer, true); };
+  m._fermer=fermer;
+  document.addEventListener('mousedown', fermer, true); document.addEventListener('keydown', fermer, true);
+}
+
+/** Redessine la liste du menu 🏷 Types s'il est ouvert (après un changement de cases ici ou dans le panneau de gauche). */
+function capTableTypesMenuMaj(){
+  const m=document.getElementById('cap-types-menu'); if(!m) return;
+  const l=m.querySelector('.cap-tm-l'), q=m.querySelector('.cap-tm-q'), sc=l.scrollTop;
+  capRenderSidebar(q?q.value:'', l); l.scrollTop=sc;
+  const R=Object.values(capTypeRegistry||{}); m.querySelector('.cap-tm-c').textContent=`${R.filter(i=>i.checked).length} / ${R.length}`;
+  const b=document.querySelector('[data-tc="types"] .cap-tm-n'); if(b) b.textContent=R.filter(i=>i.checked).length;
 }
 
 /** Ouvre la fenêtre 🎯 Portée de l'onglet : éléments choisis (✕ pour retirer), mode (à tous les niveaux /
  * directement contenus), arbre du modèle (▶ déplier, case = ajouter / retirer) et recherche par nom ou type.
  * Affichage 🌳 Arbre (avec une recherche : résultats et leurs conteneurs grisés) ou ☰ Liste (≤ 300 lignes).
  * Chaque changement s'applique immédiatement au tableau (ou, avec `opt`, à la vue qui a ouvert la fenêtre : ▦ Matrice, 90).
+ * Même contenu que le volet 🎯 Portée du panneau de gauche du ▤ Tableau (`capTableScopePanelMaj`).
  * @param {{scope:object, titre:string, sous:string, change:function}} [opt] - Portée à modifier {ids, direct}, titre, texte
  *   d'explication (HTML) et fonction appelée à chaque changement ; sans `opt` : portée de l'onglet du ▤ Tableau
  */
 function capTableScopeDialog(opt){
-  const S=opt&&opt.scope||capTableScope;
   let ov=document.getElementById('cap-scope-ov');
   if (!ov) { ov=document.createElement('div'); ov.id='cap-scope-ov'; document.body.appendChild(ov);
     ov.addEventListener('click',e=>{ if(e.target===ov) ov.style.display='none'; }); }
-  const tab=capTableTabs&&capTableTabs[capTableTabIdx];
-  ov.innerHTML=_L(`<div class="cw-d-box" style="max-width:640px">
+  capTableScopeUi(ov, opt, false);
+  ov.style.display='flex';
+}
+
+/**
+ * Contenu de la 🎯 Portée, dans la fenêtre (`capTableScopeDialog`) ou dans le volet 🎯 Portée du panneau de gauche du ▤ Tableau
+ * (présentation étroite : modes l'un sous l'autre, recherche puis affichages, arbre jusqu'en bas, sans bouton Fermer).
+ * @param {HTMLElement} ov - Conteneur (fond de la fenêtre, ou volet du panneau)
+ * @param {object} [opt] - Comme `capTableScopeDialog`
+ * @param {boolean} panneau - Vrai pour le volet du panneau de gauche
+ */
+function capTableScopeUi(ov, opt, panneau){
+  const S=opt&&opt.scope||capTableScope;
+  if(!Array.isArray(S.diags)) S.diags=[];
+  if(opt&&_capScopeView==='diag') _capScopeView='tree';   // ▦ Matrice : pas de portée par diagramme
+  const tab=capTableTabs&&capTableTabs[capTableTabIdx], nomRadio=panneau?'cap-sc-mp':'cap-sc-m';
+  const modes=panneau?`<label class="cap-sbp-dir" title="${_L('Décoché : contenu à tous les niveaux des éléments choisis')}"><input type="checkbox" class="cap-sc-dir"${S.direct?' checked':''}> ${_L('Directement contenu seulement')}</label>`
+    :`<div class="cap-sc-mode">
+        <label><input type="radio" name="${nomRadio}" value="rec"${S.direct?'':' checked'}> ${_L('Contenu à tous les niveaux')}</label>
+        <label><input type="radio" name="${nomRadio}" value="dir"${S.direct?' checked':''}> ${_L('Directement contenu seulement')}</label>
+      </div>`;
+  const vues=`<span class="tb-grp" title="${_L('Affichage')}"><button class="phl-toggle-btn" data-scm="tree" title="${_L('Arbre du modèle ; avec une recherche : résultats et leurs conteneurs (grisés)')}">${_L('🌳 Arbre')}</button><button class="phl-toggle-btn" data-scm="list" title="${_L('Liste à plat triée par nom, avec le chemin des conteneurs (300 lignes au plus)')}">${_L('☰ Liste')}</button>${opt?'':`<button class="phl-toggle-btn" data-scm="diag" title="${_L('Diagrammes du projet par couche et type : les lignes sont les éléments représentés dans les diagrammes cochés')}">${_L('🔲 Diagrammes')}</button>`}</span>`+
+    `<button class="phl-toggle-btn cap-sc-seul${S.seul?' active':''}" data-c="seul" title="${_L('N\'afficher que les éléments et diagrammes choisis (pour les revoir ou les décocher)')}">${_L('☑ Choisis seulement')}</button>`;
+  const q=`<input class="inp cap-sc-q" placeholder="${_L('🔍 Chercher un élément (nom ou type)…')}" value="${capEsc(_capScopeQ)}">`;
+  if (panneau) ov.innerHTML=`<div class="cap-sbp">
+      <div class="cap-sc-sel"></div>${modes}${q}<div class="cap-sbp-vues">${vues}</div>
+      <div class="cap-sc-tree"></div>
+      <button class="cap-lf-btn cap-sbp-clr" data-c="clr" title="${_L('Retirer tous les éléments et diagrammes choisis : tout le modèle')}">${_L('Vider la portée (tout le modèle)')}</button></div>`;
+  else ov.innerHTML=`<div class="cw-d-box" style="max-width:640px">
     <div class="cw-d-hdr"><b>${opt&&opt.titre?capEsc(opt.titre):_L(`🎯 Portée de l'onglet « ${capEsc(tab?tab.name:'')} »`)}</b><button class="cap-lf-btn" data-c="x">✕</button></div>
     <div class="cw-d-body">
-      <div class="cw-d-sub">${opt&&opt.sous?opt.sous:_L('Les lignes du tableau sont les éléments des <b>types cochés</b> (menu de gauche) <b>contenus</b> dans les éléments choisis ici. Sans élément choisi : tout le modèle. Les filtres de colonnes s\'appliquent ensuite.')}</div>
-      <div class="cap-sc-sel"></div>
-      <div class="cap-sc-mode">
-        <label><input type="radio" name="cap-sc-m" value="rec"${S.direct?'':' checked'}> Contenu à tous les niveaux</label>
-        <label><input type="radio" name="cap-sc-m" value="dir"${S.direct?' checked':''}> Directement contenu seulement</label>
-      </div>
-      <div class="cap-sc-bar"><input class="inp cap-sc-q" placeholder="🔍 Chercher un élément (nom ou type)…" value="${capEsc(_capScopeQ)}">
-        <span class="tb-grp" title="Affichage"><button class="phl-toggle-btn" data-scm="tree" title="Arbre du modèle ; avec une recherche : résultats et leurs conteneurs (grisés)">🌳 Arbre</button><button class="phl-toggle-btn" data-scm="list" title="Liste à plat triée par nom, avec le chemin des conteneurs (300 lignes au plus)">☰ Liste</button></span></div>
+      <div class="cw-d-sub">${opt&&opt.sous?opt.sous:_L('Les lignes du tableau sont les éléments des <b>types cochés</b> (menu de gauche) <b>contenus</b> dans les éléments choisis ici, et / ou <b>représentés</b> dans les diagrammes choisis (🔲 Diagrammes). Sans choix : tout le modèle. Les filtres de colonnes s\'appliquent ensuite.')}</div>
+      <div class="cap-sc-sel"></div>${modes}
+      <div class="cap-sc-bar">${q}${vues}</div>
       <div class="cap-sc-tree"></div>
     </div>
-    <div class="cw-d-ftr"><button class="cap-lf-btn" data-c="clr">Vider la portée (tout le modèle)</button><span style="flex:1"></span><button class="phl-export-btn" data-c="x">Fermer</button></div></div>`);
-  ov.style.display='flex';
-  const apply=()=>{ if(opt&&opt.change){ opt.change(); drawSel(); return; } _capScopeMemo=null; capPage=0; capTableSyncToTab(); capRenderTable(); drawSel(); };
+    <div class="cw-d-ftr"><button class="cap-lf-btn" data-c="clr">${_L('Vider la portée (tout le modèle)')}</button><span style="flex:1"></span><button class="phl-export-btn" data-c="x">${_L('Fermer')}</button></div></div>`;
+  const apply=()=>{ if(opt&&opt.change){ opt.change(); drawSel(); return; } _capScopeMemo=null; capPage=0; capTableSyncToTab();
+    if(panneau) _capScopePanelSig=capTableScopeSig();   // volet : pas redessiné par le rendu du tableau qui suit
+    capRenderTable(); drawSel(); };
   const drawSel=()=>{
-    const box=ov.querySelector('.cap-sc-sel'), ids=S.ids;
-    box.innerHTML=ids.length ? ids.map(id=>{ const e=capGetElementById_(id);
-      return `<span class="cap-sc-chip" title="${capEsc(e?((CAP_HUMAN_NAMES[e.typeName]||{}).h||e.typeName):id)}">${capEsc(e?(e.attrs.name||_L('(sans nom)')):id)}<b data-rm="${capEsc(id)}" title="Retirer">✕</b></span>`; }).join('')
-      : _L('<span class="ana-dim">Aucun élément choisi : tout le modèle.</span>');
+    const box=ov.querySelector('.cap-sc-sel'), ids=S.ids, reps=S.diags.length?capHomeReps():[], n=ids.length+S.diags.length;
+    const chips=ids.map(id=>{ const e=capGetElementById_(id);
+      return `<span class="cap-sc-chip" title="${capEsc(e?((CAP_HUMAN_NAMES[e.typeName]||{}).h||e.typeName):id)}">${capEsc(e?(e.attrs.name||_L('(sans nom)')):id)}<b data-rm="${capEsc(id)}" title="Retirer">✕</b></span>`; }).join('')+
+      S.diags.map(u=>{ const r=reps.find(x=>x.uid===u);
+        return `<span class="cap-sc-chip" title="${_L('Éléments représentés dans ce diagramme')}">${r?capHomeRefIco(capHomeRefDiag(r),14):'🔲'} ${capEsc(r?r.nom:u)}<b data-rmd="${capEsc(u)}" title="Retirer">✕</b></span>`; }).join('');
+    if (panneau) {   // volet étroit : une ligne de résumé ; pastilles repliables (dépliées d'office jusqu'à 3 choix)
+      const ouvert=_capScopeChips==null?n<=3:_capScopeChips, parts=[];
+      if (S.diags.length) parts.push(_L(`${S.diags.length} diagramme(s)`)); if (ids.length) parts.push(_L(`${ids.length} élément(s)`));
+      box.innerHTML=`<div class="cap-sbp-res" title="${_L('Lignes limitées au contenu des éléments choisis et / ou aux éléments représentés dans les diagrammes choisis (🔲). Sans choix : tout le modèle.')}">`+
+        (n?`<b>🎯 ${parts.join(' · ')}</b><button class="cap-lf-btn" data-c="chips" title="${ouvert?_L('Masquer la liste des choix'):_L('Afficher la liste des choix (✕ pour en retirer un)')}">${ouvert?'▴':'▾'}</button>`
+          :`<span class="ana-dim">${_L('Aucun choix : tout le modèle.')}</span>`)+`</div>`+(n&&ouvert?`<div class="cap-sbp-chips">${chips}</div>`:'');
+      const t=box.querySelector('[data-c="chips"]'); if (t) t.onclick=()=>{ _capScopeChips=!ouvert; drawSel(); };
+    } else box.innerHTML=n?chips:_L('<span class="ana-dim">Aucun élément choisi : tout le modèle.</span>');
     box.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{ S.ids=S.ids.filter(i=>i!==x.dataset.rm); apply(); drawTree(); });
+    box.querySelectorAll('[data-rmd]').forEach(x=>x.onclick=()=>{ S.diags=S.diags.filter(i=>i!==x.dataset.rmd); apply(); drawTree(); });
   };
   const toggle=(id,on)=>{ const s=new Set(S.ids); if(on) s.add(id); else s.delete(id); S.ids=[...s]; apply(); };
   const isOpen=(id,depth)=>_capScopeOpen[id]!==undefined ? _capScopeOpen[id] : depth===0;   // 1er niveau déplié au départ
@@ -594,8 +798,21 @@ function capTableScopeDialog(opt){
     ov.querySelectorAll('[data-scm]').forEach(b=>b.classList.toggle('active', b.dataset.scm===_capScopeView));
     // Seuls les éléments qui ont un contenu sont utiles comme portée
     const match=e=>((e.attrs.name||'')+' '+e.typeName+' '+((CAP_HUMAN_NAMES[e.typeName]||{}).h||'')).toLowerCase().includes(q);
-    const hits=q ? capAllElements.filter(e=>(childrenOf[e.id]||[]).length && match(e)) : null;
-    if (_capScopeView==='list') {
+    const seul=!!S.seul;   // ☑ Choisis seulement (propre à chaque portée : onglet du tableau, axe d'un onglet de la matrice) : les choix, et la recherche parmi eux
+    const hits=seul ? S.ids.map(capGetElementById_).filter(e=>e&&(!q||match(e))) : q ? capAllElements.filter(e=>(childrenOf[e.id]||[]).length && match(e)) : null;
+    if (_capScopeView==='diag') {
+      // 🔲 Diagrammes du projet, par couche (ou famille) puis type ; recherche sur le nom, le sigle et le type
+      const reps=capHomeReps().filter(r=>r.genre!=='tableau'&&(!seul||S.diags.includes(r.uid))&&(!q||(r.nom+' '+r.sigle+' '+r.type).toLowerCase().includes(q)));
+      if(!capDiagSy()) h+=`<div class="cap-sc-note">${_L('Seul ce que montre le dessin compte : un élément <b>masqué</b> (Hide), <b>filtré</b> par un filtre du diagramme ou <b>retiré</b> du diagramme dans Capella n\'est pas dans la portée.')}</div>`;
+      const parC=new Map(); reps.forEach(r=>{ const c=r.couche||''; if(!parC.has(c)) parC.set(c, new Map()); const m=parC.get(c), t=r.sigle+'|'+r.type; if(!m.has(t)) m.set(t, []); m.get(t).push(r); });
+      [...parC.entries()].sort((a,b)=>capDiagRang(a[0])-capDiagRang(b[0])).forEach(([c,m])=>{
+        const lv=capDiagCouche(c);
+        h+=`<div class="cap-sc-dgc" style="color:${lv.color}">${capEsc(lv.label||c||_L('Autres'))}</div>`;
+        [...m.values()].forEach(l=>{ h+=`<div class="cap-sc-dgt">${capEsc(l[0].sigle)} · ${capEsc(l[0].type)} <span class="ana-dim">${l.length}</span></div>`+
+          l.sort((a,b)=>a.nom.localeCompare(b.nom)).map(r=>`<label class="cap-sc-row" style="padding-left:20px"><input type="checkbox" data-dg="${capEsc(r.uid)}"${S.diags.includes(r.uid)?' checked':''}> ${capHomeRefIco(capHomeRefDiag(r),14)}<span class="cap-sc-n">${capEsc(capDosNomDiag(r.nom))}</span></label>`).join(''); });
+      });
+      if(!reps.length) h=seul?_L('<div class="ana-dim" style="padding:6px 10px">Aucun diagramme choisi.</div>'):capHomeReps().length?_L('<div class="ana-dim" style="padding:6px 10px">Aucun diagramme ne correspond.</div>'):_L('<div class="ana-dim" style="padding:6px 10px">Aucun diagramme : ouvrez le .aird du projet (🔲 Diagrammes).</div>');
+    } else if (_capScopeView==='list') {
       // Liste à plat, triée par nom, avec le chemin des conteneurs ; bornée à MAX lignes
       const all=(hits||capAllElements.filter(e=>(childrenOf[e.id]||[]).length)).slice().sort((a,b)=>(a.attrs.name||'').localeCompare(b.attrs.name||'','fr'));
       const path=e=>{ const out=[]; let p=parentOf[e.id], k=0;
@@ -604,15 +821,15 @@ function capTableScopeDialog(opt){
       h=all.slice(0,MAX).map(e=>row({id:e.id, name:e.attrs.name, typeName:e.typeName, layer:e.layer},0,false,{path:path(e)})).join('')
         +(all.length>MAX?more(all.length-MAX, q?_L('résultat'):_L('élément')):'')
         +(all.length?'':_L('<div class="ana-dim" style="padding:6px 10px">Aucun élément ne correspond.</div>'));
-    } else if (q) {
-      // Arbre filtré : résultats et leurs conteneurs (grisés s'ils ne correspondent pas), tout déplié
+    } else if (hits) {
+      // Arbre filtré : résultats (ou éléments choisis) et leurs conteneurs (grisés s'ils ne correspondent pas), tout déplié
       const shown=new Set(hits.slice(0,MAX).map(e=>e.id)), keep=new Set(shown);
       shown.forEach(id=>{ let p=parentOf[id]; while (p && !keep.has(p)) { keep.add(p); p=parentOf[p]; } });
       const walk=(n,d)=>{ const kids=(n.children||[]).filter(c=>c.children&&c.children.length&&keep.has(c.id));
         if (n.typeName!=='Project') h+=row(n,d,kids.length,{dim:!shown.has(n.id), fixed:true});
         kids.forEach(c=>walk(c, n.typeName==='Project'?d:d+1)); };
       if (capTreeData) walk(capTreeData,0);
-      h+=(hits.length>MAX?more(hits.length-MAX,_L('résultat')):'')+(hits.length?'':_L('<div class="ana-dim" style="padding:6px 10px">Aucun élément ne correspond.</div>'));
+      h+=(hits.length>MAX?more(hits.length-MAX,_L('résultat')):'')+(hits.length?'':seul&&!S.ids.length?_L('<div class="ana-dim" style="padding:6px 10px">Aucun élément choisi.</div>'):_L('<div class="ana-dim" style="padding:6px 10px">Aucun élément ne correspond.</div>'));
     } else {
       // Arbre du modèle (nœuds ayant un contenu), déplié à la demande
       const walk=(n,d)=>{ const kids=(n.children||[]).filter(c=>c.children&&c.children.length);
@@ -623,12 +840,17 @@ function capTableScopeDialog(opt){
     host.innerHTML=h;
     host.querySelectorAll('[data-tog]').forEach(t=>t.onclick=()=>{ const id=t.dataset.tog, d=+t.dataset.d; _capScopeOpen[id]=!isOpen(id,d); drawTree(); });
     host.querySelectorAll('input[data-id]').forEach(cb=>cb.onchange=()=>toggle(cb.dataset.id, cb.checked));
+    host.querySelectorAll('input[data-dg]').forEach(cb=>cb.onchange=()=>{ const s=new Set(S.diags); if(cb.checked) s.add(cb.dataset.dg); else s.delete(cb.dataset.dg); S.diags=[...s]; apply(); });
   };
   ov.querySelectorAll('[data-scm]').forEach(b=>b.onclick=()=>{ _capScopeView=b.dataset.scm; drawTree(); });
   ov.querySelector('.cap-sc-q').oninput=e=>{ _capScopeQ=e.target.value; drawTree(); };
-  ov.querySelectorAll('input[name="cap-sc-m"]').forEach(r=>r.onchange=()=>{ S.direct=r.value==='dir'; apply(); });
+  ov.querySelectorAll(`input[name="${nomRadio}"]`).forEach(r=>r.onchange=()=>{ S.direct=r.value==='dir'; apply(); });
+  const dir=ov.querySelector('.cap-sc-dir'); if(dir) dir.onchange=()=>{ S.direct=dir.checked; apply(); };
+  ov.querySelector('[data-c="seul"]').onclick=e=>{ if(S.seul) delete S.seul; else S.seul=true; e.currentTarget.classList.toggle('active', !!S.seul);
+    if(!opt) capTableSyncToTab(); else if(typeof capMxTabsChanged==='function') capMxTabsChanged();
+    if(panneau) _capScopePanelSig=capTableScopeSig(); else capTableScopePanelMaj(); drawTree(); };
   ov.querySelectorAll('[data-c="x"]').forEach(b=>b.onclick=()=>{ ov.style.display='none'; });
-  ov.querySelector('[data-c="clr"]').onclick=()=>{ S.ids=[]; apply(); drawTree(); };
+  ov.querySelector('[data-c="clr"]').onclick=()=>{ S.ids=[]; S.diags=[]; apply(); drawTree(); };
   drawSel(); drawTree();
 }
 

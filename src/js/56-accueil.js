@@ -18,7 +18,7 @@
 /** Données de l'accueil : fiche projet, check-lists et plans de revue (docs), dossiers ; tableaux blancs (boards) d'anciennes pages, gardés sans affichage. */
 var _capHome = capHomeNorm((()=>{ try{ const el=document.getElementById('cap-home'); return el?JSON.parse(el.textContent):null; }catch(e){ return null; } })());
 /** État de l'affichage (non enregistré) : onglet, document ouvert, recherche de la palette, constats dépliés, disposition des cartes en cours. */
-const _capHomeUi = { tab:'projet', doc:'', q:'', notes:new Set(), dispo:false };
+const _capHomeUi = { tab:'projet', doc:'', q:'', notes:new Set(), dispo:false, carte:null };   // carte : diagramme dont l'aperçu ▣ est en bas de la palette 📎
 /** Type de données glissées (référence vers un diagramme ou un élément). */
 const CAP_HOME_DND='application/x-arcalyse-ref';
 
@@ -631,14 +631,62 @@ function capHomePaletteHtml(){
   return capHomeSplit('pal')+`<aside class="hm-pal"${capHomeLargeur('pal')}><div class="hm-pal-h"><span>${_L('📎 Glisser-déposer')}</span><button class="cap-lf-btn" data-a="pal-pli" title="${_L('Replier la palette (plus de place pour le document)')}">▸</button></div>`+
     `<input class="phl-filter-input hm-pal-q" placeholder="${_L('🔍 Diagramme ou élément…')}" value="${capEsc(_capHomeUi.q)}">`+
     `<div class="hm-pal-l">${capHomePaletteList()}</div>`+
-    `<div class="hm-pal-e hm-pal-tip">${_L('Astuce : ouvrez une check-list ou un dossier dans une fenêtre séparée (⧉) pour y glisser aussi des diagrammes depuis 🔲 Diagrammes Capella et des éléments depuis 🧭 Explorateur ou ⚡ Chaînes.')}</div></aside>`;
+    `<div class="hm-pal-bas">${capHomeCarteHtml()}</div></aside>`;
+}
+/** Dessin intégré de l'aperçu ▣ de la palette, gardé pour le diagramme affiché ({id, vis, svg}). */
+let _capHomeCarteSvg = null;
+/**
+ * Bas de la palette 📎 : ▣ aperçu du diagramme choisi (`_capHomeUi.carte` : clic sur un diagramme de la palette, d'un dossier ou d'une
+ * check-list) — miniature du dessin (visionneuse sans ouvrir le diagramme, ou vue d'un lecteur), nom, ⧉ fenêtre de comparaison,
+ * 🔲 ouvrir, ✕ fermer — ; sinon l'astuce de la palette.
+ * @returns {string} HTML
+ */
+function capHomeCarteHtml(){
+  const ref=_capHomeUi.carte, esc=capEsc;
+  if(!ref||!capHomeRefOk(ref)) return `<div class="hm-pal-e hm-pal-tip">${_L('Clic sur un diagramme (ici, dans un dossier ou une check-list) : aperçu à cet endroit ; double-clic : ⧉ fenêtre de comparaison.')}<br>`+
+    _L('Astuce : ouvrez une check-list ou un dossier dans une fenêtre séparée (⧉) pour y glisser aussi des diagrammes depuis 🔲 Diagrammes Capella et des éléments depuis 🧭 Explorateur ou ⚡ Chaînes.')+`</div>`;
+  const vis=typeof _capDiag!=='undefined'?_capDiag.vis:null;
+  if(!_capHomeCarteSvg||_capHomeCarteSvg.id!==ref.id||_capHomeCarteSvg.vis!==vis){ const svg=capDiagSvgVite(ref.id); _capHomeCarteSvg={id:ref.id, vis, svg:svg?capSvgEnLigne(svg,'hmc'):''}; }
+  return `<div class="hm-pal-carte">`+
+    `<div class="hm-pal-carte-h">${capHomeRefIco(ref,14)}<span class="hm-pal-n" title="${esc(capHomeRefType(ref))} — ${esc(capHomeRefNom(ref))}">${esc(capHomeRefNom(ref))}</span>`+
+      `<button class="cap-lf-btn" data-a="carte-fen" title="${_L('Afficher dans la fenêtre de comparaison, séparée (zoom, déplacement)')}">⧉</button>`+
+      `<button class="cap-lf-btn" data-a="carte-ouvrir" title="${_L('Ouvrir dans 🔲 Diagrammes')}">🔲</button>`+
+      `<button class="cap-lf-btn" data-a="carte-x" title="${_L('Fermer l\'aperçu')}">✕</button></div>`+
+    `<div class="hm-pal-carte-v" data-a="carte-fen" title="${_L('Clic : afficher dans la fenêtre de comparaison (zoom, déplacement)')}">`+
+      (_capHomeCarteSvg.svg||`<div class="cdg-aide">${_L('Aperçu indisponible : ouvrez le .aird du projet.')}</div>`)+`</div></div>`;
+}
+/**
+ * Affiche l'aperçu ▣ d'un diagramme en bas de la palette 📎 (dépliée au besoin), dans la vue et les fenêtres séparées.
+ * @param {object|null} ref - Référence du diagramme (null : retire l'aperçu)
+ */
+function capHomeCarte(ref){
+  _capHomeUi.carte=ref||null;
+  if(ref&&_capHomeUi.palPli){ _capHomeUi.palPli=false; capHomeRender(); return; }
+  const docs=[document]; if(typeof _capHomePops!=='undefined') _capHomePops.forEach(w=>{ if(w&&!w.closed) docs.push(w.document); });
+  docs.forEach(D=>{ D.querySelectorAll('.hm-pal-bas').forEach(z=>{ z.innerHTML=capHomeCarteHtml(); });
+    D.querySelectorAll('[data-da="dg-apercu"]').forEach(b=>b.classList.toggle('active', !!ref&&b.dataset.dg===ref.id)); });
+}
+/**
+ * Clic sur un diagramme là où la palette 📎 est affichée (palette, pastille d'un dossier ou d'une check-list) : ▣ aperçu en bas de
+ * la palette au lieu d'ouvrir 🔲 Diagrammes ; double-clic : ⧉ fenêtre de comparaison.
+ * @param {MouseEvent} e - Clic ou double-clic
+ * @returns {boolean} vrai si l'événement a été traité
+ */
+function capHomeDiagClic(e){
+  const t=e.target; if(!t||!t.closest||t.closest('[data-rm],[data-da="liste-x"]')) return false;
+  const c=t.closest('.hm-pal-i, [data-go]'), corps=c&&c.closest('.hm-body'); if(!corps||!corps.querySelector('.hm-pal')) return false;
+  let ref=null; try{ ref=JSON.parse(c.dataset.ref||c.dataset.go); }catch(_){ return false; }
+  if(!ref||ref.k!=='diag'||!capHomeRefOk(ref)) return false;
+  e.stopPropagation(); e.preventDefault();
+  if(e.type==='dblclick') capDgwOuvrir(ref.id); else capHomeCarte(ref);
+  return true;
 }
 /** Résultats de la palette : diagrammes (filtrés), éléments dont le nom contient la recherche. @returns {string} HTML */
 function capHomePaletteList(){
   const esc=capEsc, norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   const q=norm(_capHomeUi.q).trim(), mots=q.split(/\s+/).filter(Boolean), ok=s=>mots.every(w=>norm(s).includes(w));
   const row=ref=>{ const lv=CAP_LAYERS[ref.couche]||{color:'#8b949e'};
-    return `<div class="hm-pal-i" draggable="true" data-ref="${esc(JSON.stringify(ref))}" title="${esc(capHomeRefType(ref))} — ${_L('glisser, ou clic pour ouvrir')}">${capHomeRefIco(ref,14)}<span style="color:${lv.color};font-size:9px;font-weight:700">${esc(ref.couche||'')}</span><span class="hm-pal-n">${esc(ref.nom)}</span></div>`; };
+    return `<div class="hm-pal-i" draggable="true" data-ref="${esc(JSON.stringify(ref))}" title="${esc(capHomeRefType(ref))} — ${ref.k==='diag'?_L('glisser ; clic : aperçu en bas de la palette ; double-clic : ⧉ fenêtre de comparaison'):_L('glisser, ou clic pour ouvrir')}">${capHomeRefIco(ref,14)}<span style="color:${lv.color};font-size:9px;font-weight:700">${esc(ref.couche||'')}</span><span class="hm-pal-n">${esc(ref.nom)}</span></div>`; };
   let h=`<div class="hm-pal-s">${_L('🔲 Diagrammes')}</div>`;
   const reps=capHomeReps();
   if(!reps.length) h+=`<div class="hm-pal-e">${_L('Aucun .aird chargé.')} <button class="cap-lf-btn" data-a="aird">${_L('📂 Ouvrir le .aird…')}</button></div>`;
@@ -688,6 +736,7 @@ function capHomeFind(sel){
 function capHomeWire(box){
   if(box._hm) return; box._hm=true;
   box.addEventListener('click',capHomeClick);
+  box.addEventListener('dblclick',e=>{ capHomeDiagClic(e); });   // double-clic sur un diagramme (palette, dossier, check-list) : ⧉
   box.addEventListener('input',capHomeInput);
   box.addEventListener('change',capHomeChange);
   box.addEventListener('contextmenu',e=>{ if(typeof capDosContext==='function') capDosContext(e); });   // 📑 clic droit de l'éditeur des dossiers (65)
@@ -779,6 +828,7 @@ function capHomeClick(e){
     capHomeSave(); capHomeRender(); return; }
   const a0=t.closest('[data-a]');
   if(a0&&a0.dataset.a==='pop'){ e.stopPropagation(); capHomePopOpen(a0.dataset.kind, a0.dataset.id); return; }
+  if(capHomeDiagClic(e)) return;     // diagramme (palette, dossier, check-list) : ▣ aperçu en bas de la palette
   const go=t.closest('[data-go]'); if(go){ try{ capHomeRefOpen(JSON.parse(go.dataset.go)); }catch(_){} return; }
   const pal=t.closest('.hm-pal-i'); if(pal){ try{ capHomeRefOpen(JSON.parse(pal.dataset.ref)); }catch(_){} return; }
   const dl=t.closest('[data-doc]'); if(dl){ Object.assign(u,{doc:dl.dataset.doc, tab:'docs'}); capHomeRender(); return; }
@@ -812,6 +862,9 @@ function capHomeClick(e){
     case 'go-docs': u.tab='docs'; break;
     case 'go-dos': u.tab='dos'; break;
     case 'pal-pli': u.palPli=!u.palPli; capHomeRender(); return;
+    case 'carte-fen': if(u.carte) capDgwOuvrir(u.carte.id); return;    // ▣ aperçu de la palette : ⧉, 🔲, ✕
+    case 'carte-ouvrir': if(u.carte) capHomeRefOpen(u.carte); return;
+    case 'carte-x': capHomeCarte(null); return;
     case 'doc-dos': if(d) capDosDepuisPlan(d); return;
     case 'doc-import': capHomeDocImport(); return;
     case 'doc-html': if(d) capHomeDocExport(d); return;

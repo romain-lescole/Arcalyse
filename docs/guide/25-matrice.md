@@ -1,10 +1,30 @@
 <sub>[📘 Sommaire du guide](../GUIDE-UTILISATION.md) · ◀ [24. 🧩 SysML v2, 🧬 UML / SysML v1 et 📑 ReqIF](24-sysml-uml.md) · [Annexe A — Index des vues et de leurs clés](annexe-a-vues.md) ▶</sub>
 
+> 🧵 **Dans le fil rouge** : [3.6 Allocation en matrice](fil-rouge-ife.md#36-allocation-en-matrice)
+
 # 25. ▦ Matrice
 
-Éléments en **lignes** et en **colonnes**, reliés par les relations choisies : allocations, échanges, réalisations, capacités, exigences, liaisons SysML v2 et UML / SysML v1, relations ReqIF, contenance, ✨ relations par chemin. Bouton direct **▦ Matrice** de la barre (à côté de ▤ Tableau), pour tous les formats ; inspirée de la Dependency Matrix de Catia Magic, en lecture seule. **❓ Aide ▾ › 🎯 Visite de cette vue** la présente pas à pas.
+Éléments en **lignes** et en **colonnes**, reliés par les relations choisies :
 
-> **Le plus rapide : partir d'un préréglage.** À la première ouverture, la matrice affiche déjà le premier **📚 préréglage** qui a des données dans le modèle (Capella : *Allocation des fonctions — SA*). Pour une autre question — « quel composant réalise quelle fonction ? », « quelle capacité implique quelles fonctions ? », « quelle exigence est satisfaite par quoi ? » — cliquez sur **📚 Préréglages ▾** en haut à droite et choisissez : la matrice s'ouvre toute réglée dans un nouvel onglet ([§ 25.2](#252--préréglages--des-matrices-toutes-prêtes)).
+- allocations, échanges, réalisations ;
+- capacités, exigences ;
+- liaisons SysML v2 et UML / SysML v1, relations ReqIF ;
+- contenance ;
+- ✨ relations par chemin.
+
+Bouton direct **▦ Matrice** de la barre (à côté de ▤ Tableau), pour tous les formats. La vue est inspirée de la Dependency Matrix de Catia Magic, en lecture seule. **❓ Aide ▾ › 🎯 Visite de cette vue** la présente pas à pas.
+
+> **Le plus rapide : partir d'un préréglage.**
+>
+> À la première ouverture, la matrice affiche déjà le premier **📚 préréglage** qui a des données dans le modèle (Capella : *Allocation des fonctions — SA*).
+>
+> Pour une autre question, cliquez sur **📚 Préréglages ▾** en haut à droite et choisissez. Par exemple :
+>
+> - « quel composant réalise quelle fonction ? » ;
+> - « quelle capacité implique quelles fonctions ? » ;
+> - « quelle exigence est satisfaite par quoi ? ».
+>
+> La matrice s'ouvre toute réglée dans un nouvel onglet ([§ 25.2](#252--préréglages--des-matrices-toutes-prêtes)).
 
 ## 25.1 Vue d'ensemble
 
@@ -14,26 +34,34 @@
 
 | N° | Zone | Rôle |
 |---|---|---|
-| 1 | **Onglets** | Une matrice par onglet (clic : afficher · double-clic : renommer · **+** : copie de l'onglet affiché · ✕ : fermer). |
-| 2 | **📚 Préréglages ▾ · 📂 Ouvrir · 💾 Enregistrer** | Matrices toutes prêtes pour le format du modèle ([§ 25.2](#252--préréglages--des-matrices-toutes-prêtes)) ; définition d'un onglet en `.json` ([§ 25.6](#256-onglets-enregistrement-exports)). |
-| 3 | **▾ Critères** | Ce que montre la matrice : types des lignes et des colonnes, couches ou familles, portée, relations, sens, éléments affichés ([§ 25.3](#253-critères-zone-repliable--critères)). Replié, il se résume en une ligne. |
-| 4 | **⇄ Changer d'axes** | Les lignes deviennent les colonnes ; le sens s'inverse, tris, filtres et éléments masqués suivent. |
-| 5 | **Barre d'affichage** | Grouper, ⇅ Tri, cellule en marques ou en nombre, taille des cellules, 🔍 filtres des lignes et des colonnes, 🎨 Marques, 🏷 Légende, exports ([§ 25.4](#254-grille)). |
-| 6 | **Coin** | Dimensions (lignes × colonnes) et nom de l'onglet, types des lignes et des colonnes ; ses bords se **glissent** pour élargir les noms des lignes ou la hauteur des en-têtes de colonnes. |
-| 7 | **En-têtes de colonnes** | Noms verticaux avec l'icône du type, nombre de liens (Σ) ; bandes ▾ des groupes (clic : replier / déplier). |
-| 8 | **Noms des lignes** | Icône, nom et Σ (liens de la ligne) ; lignes de groupe en gras (▾ / ▸). Clic : panneau de détail ; clic droit : menu ([§ 25.4](#254-grille)). |
-| 9 | **Grille** | Une marque par relation dans chaque cellule reliée (flèche de la source vers la cible). Survol : croix et info-bulle ; clic : liste des liens. |
-| 10 | **🏷 Légende** | Sens des flèches, formes, nombres, et la marque de chaque relation du critère (clic : la personnaliser). |
-| 11 | **Statut** | Dimensions, nombre de liens et de cellules, éléments masqués ; liens **tout afficher** et **voir les lignes sans relation**. |
+| 1 | **Onglets** | Une matrice par onglet.<br>Clic : afficher · double-clic : renommer · ✕ : fermer.<br>**+** : menu — **▦ Nouvelle matrice (vierge)**, **⧉ Copie** de l'onglet affiché (pour une variante), ou un **préréglage** du modèle (avec son nombre de liens). |
+| 2 | **📚 Préréglages ▾ · 📂 Ouvrir · 💾 Enregistrer** | Matrices toutes prêtes pour le format du modèle ([§ 25.2](#252--préréglages--des-matrices-toutes-prêtes)).<br>Définition d'un onglet en `.json` ([§ 25.6](#256-onglets-enregistrement-exports)). |
+| 3 | **▾ Critères** | Ce que montre la matrice : types des lignes et des colonnes, couches ou familles, portée, relations, sens, éléments affichés ([§ 25.3](#253-critères-zone-repliable--critères)).<br>Replié, il se résume en une ligne. |
+| 4 | **⇄ Changer d'axes** | Les lignes deviennent les colonnes.<br>Le sens s'inverse ; tris, filtres et éléments masqués suivent. |
+| 5 | **Barre d'affichage** | Grouper, ⇅ Tri, cellule en marques ou en nombre, taille des cellules.<br>🔍 filtres des lignes et des colonnes, 🎨 Marques, 🏷 Légende, exports ([§ 25.4](#254-grille)). |
+| 6 | **Coin** | Dimensions (lignes × colonnes) et nom de l'onglet, types des lignes et des colonnes.<br>Ses bords se **glissent** pour élargir les noms des lignes ou la hauteur des en-têtes de colonnes. |
+| 7 | **En-têtes de colonnes** | Noms verticaux avec l'icône du type, nombre de liens (Σ).<br>Bandes ▾ des groupes (clic : replier / déplier). |
+| 8 | **Noms des lignes** | Icône, nom et Σ (liens de la ligne) ; lignes de groupe en gras (▾ / ▸).<br>Clic : panneau de détail ; clic droit : menu ([§ 25.4](#254-grille)). |
+| 9 | **Grille** | Une marque par relation dans chaque cellule reliée (flèche de la source vers la cible).<br>Survol : croix et info-bulle ; clic : liste des liens. |
+| 10 | **🏷 Légende** | Sens des flèches, formes, nombres, et la marque de chaque relation du critère.<br>Clic : la personnaliser. |
+| 11 | **Statut** | Dimensions, nombre de liens et de cellules, éléments masqués.<br>Liens **tout afficher** et **voir les lignes sans relation**. |
 
 ## 25.2 📚 Préréglages : des matrices toutes prêtes
 
 <img src="img/25-matrice-menu-prereglages.png" alt="Menu 📚 Préréglages d'un modèle Capella" width="330" align="right">
 
-**📚 Préréglages ▾** (en haut à droite de la vue) propose les matrices les plus demandées pour le **format du modèle ouvert**. Un clic ouvre le préréglage dans un **nouvel onglet**, avec ses types, sa ou ses relations, son sens et son regroupement : il ne reste qu'à lire, filtrer ou exporter. Tout se modifie ensuite comme dans n'importe quel onglet (critères, marques, tri…), et l'onglet s'enregistre avec la 💾 page.
+**📚 Préréglages ▾** (en haut à droite de la vue) propose les matrices les plus demandées pour le **format du modèle ouvert**.
 
-- les préréglages **grisés** (« rien dans ce modèle ») n'ont aucune donnée dans le modèle ouvert — par exemple *Exigences × éléments liés* sur IFE, qui n'a pas d'exigence ;
-- ceux marqués **✨** suivent plusieurs relations d'affilée (relation par chemin, [§ 25.5](#255--relation-par-chemin)) : la relation est ajoutée d'elle-même à la bibliothèque de la page ;
+Un clic ouvre le préréglage dans un **nouvel onglet**, avec ses types, sa ou ses relations, son sens et son regroupement. Il ne reste qu'à lire, filtrer ou exporter.
+
+Les mêmes préréglages sont au bas du menu du bouton **+** des onglets, avec leur **nombre de liens** dans le modèle. Et une **matrice vierge** (+ › ▦ Nouvelle matrice) les présente en **cartes** dans la grille : nom, types des lignes et des colonnes, relation, nombre de liens trouvés (« ✨ calculé à l'ouverture » pour une relation par chemin ; les cartes sans lien sont estompées). Un clic sur une carte l'applique à l'onglet ; **🧩 Composer ma matrice** ouvre les critères (＋ Types des lignes) pour la construire soi-même ; les préréglages sans données dans ce modèle sont repliés en bas.
+
+Tout se modifie ensuite comme dans n'importe quel onglet (critères, marques, tri…). L'onglet s'enregistre avec la 💾 page.
+
+À savoir :
+
+- les préréglages **grisés** (« rien dans ce modèle ») n'ont aucune donnée dans le modèle ouvert. Par exemple *Exigences × éléments liés* sur IFE, qui n'a pas d'exigence ;
+- ceux marqués **✨** suivent plusieurs relations d'affilée (relation par chemin, [§ 25.5](#255--relation-par-chemin)). La relation est ajoutée d'elle-même à la bibliothèque de la page ;
 - le **premier préréglage applicable** sert de matrice de départ quand la vue est ouverte pour la première fois ;
 - un onglet ouvert depuis un préréglage alimente le 📐 Tableau de bord comme les autres (« lignes reliées », « lignes sans relation »).
 
@@ -43,7 +71,7 @@
 
 | Préréglage | Lignes × colonnes | Question à laquelle il répond |
 |---|---|---|
-| **Allocation des fonctions — SA · LA · PA** | Fonctions × composants (regroupées par propriétaire) | Quel composant réalise chaque fonction ? Avec *Afficher : Lignes sans relation* : quelles fonctions ne sont allouées à rien ? |
+| **Allocation des fonctions — SA · LA · PA** | Fonctions × composants (regroupées par propriétaire) | Quel composant réalise chaque fonction ?<br>Avec *Afficher : Lignes sans relation* : quelles fonctions ne sont allouées à rien ? |
 | **Allocation des activités — OA** | Activités opérationnelles × entités et acteurs | Quelle entité réalise chaque activité ? |
 | **Déploiement — nœuds × comportements (PA)** | Composants physiques nœuds × composants de comportement | Sur quel nœud est déployé chaque composant de comportement ? |
 | **Échanges fonctionnels — SA · LA · PA** | Fonctions × fonctions (N²) | Quelles fonctions échangent entre elles, et dans quel sens ? |
@@ -121,9 +149,14 @@ Quelques préréglages sur le modèle d'exemple IFE (zone des critères repliée
 
 <img src="img/25-preset-rq-rel.png" alt="Exigences × exigences (relations ReqIF)" width="420" align="right">
 
-**Exigences × exigences (relations ReqIF)** : une relation par type de relation du fichier (satisfait, raffine, dépend de…), regroupées par chapitre — ci-contre sur l'archive d'essai `ExigencesImages.reqifz`.
+**Exigences × exigences (relations ReqIF)** :
 
-Le menu annonce aussi, grisées, les **matrices des projets Cameo** (Dependency Matrix, Allocation Matrix… d'un `.mdzip`), à venir ; en attendant, elles s'ouvrent depuis 🔲 Diagrammes ([§ 10.5](10-diagrammes.md#105-modèles-sysml-v2-et-uml--sysml-v1)).
+- une relation par type de relation du fichier (satisfait, raffine, dépend de…) ;
+- regroupées par chapitre.
+
+Ci-contre sur l'archive d'essai `ExigencesImages.reqifz`.
+
+Le menu annonce aussi, grisées, les **matrices des projets Cameo** (Dependency Matrix, Allocation Matrix… d'un `.mdzip`), à venir. En attendant, elles s'ouvrent depuis 🔲 Diagrammes ([§ 10.5](10-diagrammes.md#105-modèles-sysml-v2-et-uml--sysml-v1)).
 
 <br clear="right">
 
@@ -133,11 +166,27 @@ Le menu annonce aussi, grisées, les **matrices des projets Cameo** (Dependency 
 
 | Réglage | Effet |
 |---|---|
-| **Lignes · Colonnes** | Types (＋ Types… : types présents, par couche ou par famille ; *Mêmes types que les lignes* pour une matrice N × N), couches ARCADIA ou familles (SysML / UML : STR, BEH, REQ, ORG ; ReqIF : SPEC, REL, TYPE — comme dans [§ 7.3](07-explorateur.md#73-modèles-sysml-uml-et-reqif--familles) ; aucune cochée : toutes), 🎯 Portée (contenu d'éléments choisis : à tous les niveaux ou directement). |
-| **⇄ Changer d'axes** | Les lignes deviennent les colonnes ; le sens s'inverse, tris, filtres et éléments masqués suivent. |
-| **Critère** | Une ou plusieurs relations (＋ Relations…) : en tête celles qui relient les lignes et les colonnes choisies, avec leur nombre de liens ; puis ✨ relations par chemin, autres relations, et *Avancé* : références par attribut. ✕ sur une relation la retire. |
+| **Lignes · Colonnes** | Types, couches ARCADIA ou familles, 🎯 Portée — voir ci-dessous. |
+| **⇄ Changer d'axes** | Les lignes deviennent les colonnes.<br>Le sens s'inverse ; tris, filtres et éléments masqués suivent. |
+| **Critère** | Une ou plusieurs relations (＋ Relations…) — voir ci-dessous.<br>✕ sur une relation la retire. |
 | **Sens** | → Ligne vers colonne, ← Colonne vers ligne, ⇄ Les deux. |
 | **Afficher** | Avec relations (par défaut), Tous les éléments, Lignes sans relation (ex. fonctions non allouées), Colonnes sans relation. |
+
+**Lignes · Colonnes** en détail :
+
+- **Types** : ＋ Types… propose les types présents, par couche ou par famille. *Mêmes types que les lignes* donne une matrice N × N.
+- **Couches ARCADIA ou familles** (comme dans [§ 7.3](07-explorateur.md#73-modèles-sysml-uml-et-reqif--familles)) :
+  - SysML / UML : STR, BEH, REQ, ORG ;
+  - ReqIF : SPEC, REL, TYPE ;
+  - aucune cochée : toutes.
+- **🎯 Portée** : contenu d'éléments choisis, à tous les niveaux ou directement.
+
+**Critère** en détail, dans l'ordre de ＋ Relations… :
+
+- en tête, celles qui relient les lignes et les colonnes choisies, avec leur nombre de liens ;
+- puis les ✨ relations par chemin ;
+- les autres relations ;
+- et *Avancé* : références par attribut.
 
 <table>
 <tr><td width="50%"><b>＋ Types…</b> : types présents, regroupés par couche ou par famille, avec leur nombre ; <i>Montrer les types techniques</i> ajoute allocations, ports, Parts…<br><img src="img/25-matrice-types.png" alt="Choix des types"></td>
@@ -148,9 +197,14 @@ Le menu annonce aussi, grisées, les **matrices des projets Cameo** (Dependency 
 
 ![Barre d'affichage](img/25-matrice-barre.png)
 
-- **Grouper** : aucun, par **propriétaire** ou par **couche / famille** ; les groupes se replient (▾ / ▸), un groupe replié montre le total de ses liens.
-- **⇅ Tri** des lignes et des colonnes : nom, nombre de liens, propriétaire, type (▲ croissant ou ▼ décroissant ; avec des groupes, dans chaque groupe).
-- **Cellule** : *↗ Marques* (diagonale fléchée de la source vers la cible, nombre de liens en petit ; une marque par relation) ou *＃ Nombre* (nombre de liens sur un fond coloré) ; **− 22px +** : taille des cellules.
+- **Grouper** : aucun, par **propriétaire** ou par **couche / famille**. Les groupes se replient (▾ / ▸) ; un groupe replié montre le total de ses liens.
+- **⇅ Tri** des lignes et des colonnes : nom, nombre de liens, propriétaire, type.
+  - ▲ croissant ou ▼ décroissant ;
+  - avec des groupes, le tri se fait dans chaque groupe.
+- **Cellule** :
+  - *↗ Marques* : diagonale fléchée de la source vers la cible, nombre de liens en petit ; une marque par relation ;
+  - *＃ Nombre* : nombre de liens sur un fond coloré.
+- **− 22px +** : taille des cellules.
 - **🔍 Filtrer les lignes… / les colonnes…** par nom ; **Σ** par ligne et par colonne.
 - Grandes matrices : seules les cellules visibles sont dessinées ; des milliers d'éléments restent fluides.
 
@@ -158,16 +212,31 @@ Le menu annonce aussi, grisées, les **matrices des projets Cameo** (Dependency 
 
 *Échanges fonctionnels — PA* en **＃ Nombre**, groupé par propriétaire : chaque bloc vert donne le nombre d'échanges entre deux fonctions.
 
-**Survol** d'une cellule : la ligne et la colonne sont surlignées (croix), une info-bulle nomme les deux éléments et les relations. **Clic** : fenêtre des liens (relation, source → cible, élément porteur, éléments intermédiaires d'une ✨ relation par chemin), chaque nom cliquable vers le panneau de détail ; **🔍 Ligne · 🔍 Colonne · 💬 Commenter**.
+**Survol** d'une cellule : la ligne et la colonne sont surlignées (croix). Une info-bulle nomme les deux éléments et les relations.
+
+**Clic** sur une cellule : la fenêtre des liens s'ouvre.
+
+- Elle montre la relation, source → cible, l'élément porteur et les éléments intermédiaires d'une ✨ relation par chemin.
+- Chaque nom est cliquable vers le panneau de détail.
+- Boutons **🔍 Ligne · 🔍 Colonne · 💬 Commenter**.
 
 <table>
 <tr><td width="62%"><b>Survol</b><br><img src="img/25-matrice-survol.png" alt="Survol d'une cellule"></td>
 <td><b>Clic sur une cellule</b><br><img src="img/25-matrice-liens.png" alt="Liens d'une cellule"><br><br><b>Clic droit sur un nom</b><br><img src="img/25-matrice-menu-entete.png" alt="Menu d'un nom de ligne"></td></tr>
 </table>
 
-**Clic droit** sur un nom de ligne ou de colonne : 🔍 détail, 💬 commenter, 🎯 portée « contenu du propriétaire », 🙈 masquer (le statut compte les éléments masqués, *tout afficher* les rend).
+**Clic droit** sur un nom de ligne ou de colonne :
 
-**Clavier** (la grille a le focus après un clic) : flèches, Page préc. / suiv., Entrée ou Espace (liens de la cellule), Échap (ferme la fenêtre).
+- 🔍 détail ;
+- 💬 commenter ;
+- 🎯 portée « contenu du propriétaire » ;
+- 🙈 masquer. Le statut compte les éléments masqués ; *tout afficher* les rend.
+
+**Clavier** (la grille a le focus après un clic) :
+
+- flèches, Page préc. / suiv. ;
+- Entrée ou Espace : liens de la cellule ;
+- Échap : ferme la fenêtre.
 
 <table>
 <tr><td width="50%"><b>🎨 Marques</b> : couleur, forme (flèche, tirets, épaisse, point, carré, losange, coche, croix, texte) et texte de chaque relation ; ↺ marque par défaut ; <i>Appliquer à tous les onglets</i><br><img src="img/25-matrice-marques.png" alt="Marques des relations"></td>
@@ -176,18 +245,38 @@ Le menu annonce aussi, grisées, les **matrices des projets Cameo** (Dependency 
 
 ## 25.5 ✨ Relation par chemin
 
-Une **✨ relation par chemin** suit plusieurs relations d'affilée : par exemple *composant physique → fonction physique → fonction logique réalisée → composant logique*. Chaque couple (départ, arrivée) compte un lien dans la cellule, avec les éléments intermédiaires dans la fenêtre des liens. Créez-la par **＋ Relations… › ＋ Nouvelle relation par chemin…** ; trois préréglages Capella, un SysML v2 et un UML en apportent une toute faite.
+Une **✨ relation par chemin** suit plusieurs relations d'affilée. Par exemple : *composant physique → fonction physique → fonction logique réalisée → composant logique*.
+
+Chaque couple (départ, arrivée) compte un lien dans la cellule. Les éléments intermédiaires apparaissent dans la fenêtre des liens.
+
+Créez-la par **＋ Relations… › ＋ Nouvelle relation par chemin…**. Trois préréglages Capella, un SysML v2 et un UML en apportent une toute faite.
 
 ![Éditeur d'une relation par chemin](img/25-matrice-chemin.png)
 
-Même éditeur que la ✨ colonne par chemin du ▤ Tableau ([§ 6.5](06-tableau.md#65--colonne-par-chemin-metachain)) : **Nom**, **Reprendre** une colonne par chemin du ▤ Tableau, **Étapes** (le type de chaque étape est imposé par la précédente), nombre de liens dans le modèle et contrôle du départ et de l'arrivée par rapport aux types de l'onglet, **👁 Aperçu en direct** sur un élément d'exemple. **💾 Enregistrer** l'ajoute à la bibliothèque de la page et la coche dans l'onglet.
+C'est le même éditeur que la ✨ colonne par chemin du ▤ Tableau ([§ 6.5](06-tableau.md#65--colonne-par-chemin-metachain)) :
+
+- **Nom** ;
+- **Reprendre** une colonne par chemin du ▤ Tableau ;
+- **Étapes** : le type de chaque étape est imposé par la précédente ;
+- nombre de liens dans le modèle, et contrôle du départ et de l'arrivée par rapport aux types de l'onglet ;
+- **👁 Aperçu en direct** sur un élément d'exemple.
+
+**💾 Enregistrer** l'ajoute à la bibliothèque de la page et la coche dans l'onglet.
 
 ## 25.6 Onglets, enregistrement, exports
 
-- **Onglets** comme le ▤ Tableau (double-clic : renommer, + : copie), enregistrés avec la 💾 page et dans ⚙ Interface et vues ; cherchables par Ctrl+K.
-- **💾 Enregistrer · 📂 Ouvrir** la définition d'un onglet en `.json` (types, relations, sens, affichage, ✨ relations par chemin utilisées) — pour partager une matrice avec l'équipe ou la rejouer sur une autre version du modèle.
-- **⬇ CSV ▾** : la matrice (noms × noms, marques) ou la liste des liens (une ligne par lien) ; **⬇ Excel** : feuilles « Matrice » et « Liens » ; **📋 Copier** : pour Excel ou Word.
-- **📐 Tableau de bord** : « lignes reliées » et « lignes sans relation » de chaque onglet ; **📜 Scripts** : `await analysis.matrix()`.
+- **Onglets** : comme le ▤ Tableau (double-clic : renommer, + : copie).
+  - Enregistrés avec la 💾 page et dans ⚙ Interface et vues.
+  - Cherchables par Ctrl+K.
+- **💾 Enregistrer · 📂 Ouvrir** la définition d'un onglet en `.json`.
+  - Contenu : types, relations, sens, affichage, ✨ relations par chemin utilisées.
+  - Usage : partager une matrice avec l'équipe, ou la rejouer sur une autre version du modèle.
+- **⬇ Exporter ▾** : la matrice (noms × noms, marques) ou la liste des liens (une ligne par lien), chacune en **CSV**, **Excel**, **page HTML** ou **Word** — le format est celui de la ligne choisie dans le menu ; **📗 Classeur Excel** : les deux, en feuilles « Matrice » et « Liens ». Word refuse une matrice de plus de 63 colonnes (limite de Word) : exportez-la alors en HTML ou en Excel.
+  - la **page HTML** de la matrice la présente comme la vue : lignes de groupe (▾ / ▸ et total d'un groupe replié), bandes des groupes de colonnes aux couleurs de la couche ou de la famille, noms de colonnes verticaux avec leurs icônes, marques de chaque relation, Σ et légende ; en-têtes collants, croix de survol, infobulle des liens d'une cellule, champs « Filtrer les lignes » / « Filtrer les colonnes », 🖨 Imprimer ; tous les groupes y sont : un clic sur ▾ / ▸ replie ou déplie les lignes d'un groupe ou les colonnes d'une bande (remplacées par leur total), dans l'état de la vue au départ ; **Cases − / +** règle la taille des cases, les poignées du coin (bord droit, bord bas) la largeur des noms et la hauteur des en-têtes ;
+  - **🖼 Image de la matrice** : la matrice entière (pas seulement la partie visible) au même dessin, sur fond blanc, avec titre, critères et légende — **PNG**, **SVG** (vectoriel, texte cherchable) ou **📋 Copier l'image** (à coller dans Word, PowerPoint…). Très grande matrice : le PNG est réduit, le SVG garde tout.
+- **📋 Copier** : pour Excel ou Word.
+- **📐 Tableau de bord** : « lignes reliées » et « lignes sans relation » de chaque onglet.
+- **📜 Scripts** : `await analysis.matrix()`.
 
 ---
 

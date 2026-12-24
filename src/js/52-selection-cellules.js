@@ -33,6 +33,37 @@ function capClipCopy(grid, done){
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(()=>done&&done(),()=>{});
 }
 
+/**
+ * Le presse-papiers du navigateur accepte-t-il ce type de contenu en écriture (image/png, text/html, image/svg+xml…) ?
+ * @param {string} type - Type MIME
+ * @returns {boolean} vrai si accepté (ou si le navigateur ne sait pas le dire : type courant supposé accepté)
+ */
+function capClipAccepte(type){
+  if(typeof ClipboardItem==='undefined'||!navigator.clipboard||!navigator.clipboard.write) return false;
+  if(typeof ClipboardItem.supports==='function') return ClipboardItem.supports(type);
+  return ['image/png','text/plain','text/html'].includes(type);
+}
+
+/**
+ * 📋 Écrit dans le presse-papiers des contenus produits plus tard (image en cours de dessin…) : l'écriture est demandée tout de suite,
+ * pendant le clic (le navigateur l'exige ; une image dessinée avant l'appel pouvait arriver trop tard et la copie être refusée),
+ * avec des promesses résolues ensuite. Navigateur qui n'accepte pas les promesses : contenus attendus puis écrits.
+ * Types refusés par le navigateur écartés (au moins un doit rester).
+ * @param {Object<string, Promise<Blob>|Blob>} types - Type MIME → contenu (ou promesse)
+ * @returns {Promise<void>} résolue une fois la copie faite
+ */
+function capClipEcrire(types){
+  const k=Object.keys(types).filter(capClipAccepte);
+  if(!k.length) return Promise.reject(new Error(_L('presse-papiers indisponible dans ce navigateur (ou contenu refusé)')));
+  const val={}; k.forEach(t=>{ val[t]=Promise.resolve(types[t]); });
+  let p;
+  try{ p=navigator.clipboard.write([new ClipboardItem(val)]); }catch(e){ p=Promise.reject(e); }
+  return p.catch(e=>{
+    if(e&&e.name==='NotAllowedError') throw e;   // refus (fenêtre sans le focus, permission) : pas de second essai
+    return Promise.all(k.map(t=>val[t])).then(bs=>navigator.clipboard.write([new ClipboardItem(Object.fromEntries(k.map((t,i)=>[t,bs[i]])))]));
+  });
+}
+
 /** Tableau éligible à la sélection pour un élément cliqué (ou null).
  * @param {EventTarget} el - Cible de l'événement
  * @returns {HTMLTableElement|null}

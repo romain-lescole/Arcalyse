@@ -1300,6 +1300,7 @@
    "den": 44
   },
   "mdl.diag": null,
+  "mdl.diagvis": null,
   "mdl.horsdiag": null,
   "mdl.layer": {
    "OA": 8,
@@ -1308,6 +1309,7 @@
    "PA": 18,
    "Transverse": 89
   },
+  "mdl.masques": null,
   "mdl.n": 167,
   "mdl.rels": {
    "Sous-fonction système": 10,

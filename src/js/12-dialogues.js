@@ -91,12 +91,18 @@ function capPrompt(text, value, o) { return capDlg(Object.assign({ kind: 'prompt
  * @param {'ok'|'warn'|'err'} [o.kind] - Couleur (liseré)
  * @param {number} [o.ms=3500] - Durée d'affichage
  * @param {Window} [o.win] - Fenêtre (fenêtres séparées)
+ * @param {{label:string, fn:function():void}} [o.action] - Bouton dans la notification (ex. ↶ Annuler) : un clic l'exécute et la ferme
  */
 function capToast(msg, o) {
   o = o || {}; const W = o.win || window, D = W.document;
   let n = D.getElementById('cap-watch-flash');   // élément historique de la page principale (🔄 suivi)
   if (!n) { n = D.createElement('div'); n.id = 'cap-watch-flash'; D.body.appendChild(n); }
-  n.textContent = msg; n.className = o.kind ? 'tk-' + o.kind : ''; n.style.display = 'block';
+  n.textContent = msg; n.className = (o.kind ? 'tk-' + o.kind : '') + (o.action ? ' tk-act' : ''); n.style.display = o.action ? 'flex' : 'block';
+  if (o.action) {
+    const b = D.createElement('button'); b.type = 'button'; b.className = 'cap-lf-btn tk-btn'; b.textContent = o.action.label;
+    b.onclick = () => { clearTimeout(n._t); n.style.display = 'none'; o.action.fn(); };
+    n.appendChild(b);
+  }
   clearTimeout(n._t); n._t = setTimeout(() => { n.style.display = 'none'; }, o.ms || 3500);
 }
 

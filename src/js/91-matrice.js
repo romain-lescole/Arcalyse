@@ -437,7 +437,7 @@ function capMxTabsRender(){
   const bar=document.getElementById('cmx-tabs'); if(!bar) return;
   const esc=capEsc, T=_capMx.tabs;
   bar.innerHTML=T.map((t,i)=>`<div class="cap-ttab${i===_capMx.idx?' active':''}" data-mxt="${i}" title="${_L('Clic : afficher · double-clic : renommer')}"><span class="cmx-tn">${esc(t.nom)}</span>${T.length>1?`<span class="cap-ttab-close" data-mxx="${i}" title="${_L('Fermer cet onglet')}">✕</span>`:''}</div>`).join('')
-    +`<span class="cap-ttab-add" data-mx="add" title="${_L('Nouvel onglet (copie de la matrice affichée)')}">+</span>
+    +`<span class="cap-ttab-add" data-mx="add" title="${_L('Nouvel onglet : matrice vierge, copie de la matrice affichée ou préréglage')}">+</span>
     <span class="cmx-tabs-acts"><button class="cap-lf-btn" data-mx="presets" title="${_L('Matrices toutes prêtes pour le format du modèle ouvert')}">${_L('📚 Préréglages ▾')}</button><button class="cap-lf-btn" data-mx="ouvrir" title="${_L('Ouvrir une définition de matrice (.json) dans un nouvel onglet')}">${_L('📂 Ouvrir')}</button><button class="cap-lf-btn" data-mx="enregistrer" title="${_L('Enregistrer la définition de l\'onglet (.json)')}">${_L('💾 Enregistrer')}</button></span>`;
   bar.querySelectorAll('[data-mxt]').forEach(d=>{
     d.onclick=e=>{ if(e.target.closest('[data-mxx]')) return; const i=+d.dataset.mxt; if(i!==_capMx.idx){ _capMx.idx=i; _capMxUi.sel=null; _capMxUi.act=null; capRenderMatrix(); } };
@@ -517,7 +517,7 @@ function capMxBarRender(){
     <button class="cap-lf-btn" data-mx="styles" title="${_L('Couleur, forme et texte de la marque de chaque relation')}">${_L('🎨 Marques')}</button>
     <button class="cap-lf-btn${_capMx.legende?' active':''}" data-mx="leg" title="${_L('Afficher ou masquer la légende')}">${_L('🏷 Légende')}</button>
     <span style="flex:1"></span>
-    <button class="cap-lf-btn" data-mx="csv" title="${_L('Exporter en CSV : la matrice ou la liste des liens')}">${_L('⬇ CSV ▾')}</button><button class="cap-lf-btn" data-mx="xlsx" title="${_L('Exporter en Excel : feuilles « Matrice » et « Liens »')}">${_L('⬇ Excel')}</button><button class="cap-lf-btn" data-mx="copier" title="${_L('Copier la matrice affichée (à coller dans Excel ou Word)')}">${_L('📋 Copier')}</button>`;
+    <button class="cap-lf-btn" data-mx="exporter" data-fmt-fixe title="${_L('Exporter la matrice ou la liste des liens : CSV, Excel, page HTML ou Word (format choisi dans le menu)')}">${_L('⬇ Exporter ▾')}</button><button class="cap-lf-btn" data-mx="copier" title="${_L('Copier la matrice affichée (à coller dans Excel ou Word)')}">${_L('📋 Copier')}</button>`;
   b.querySelectorAll('[data-mxgrp]').forEach(x=>x.onclick=()=>{ v.grouper=x.dataset.mxgrp; capMxBarRender(); capMxGrille(); });
   b.querySelectorAll('[data-mxcel]').forEach(x=>x.onclick=()=>{ v.cellule=x.dataset.mxcel; capMxBarRender(); capMxGrille(); });
   b.querySelector('[data-mx="fL"]').oninput=e=>{ v.fL=e.target.value; capMxGrille(); };
@@ -539,7 +539,15 @@ function capMxGrille(){
     :!t.colonnes.types.length?[_L('Aucun type de colonnes'),_L('Choisissez les types des colonnes dans les critères (＋ Types…).')]
     :!t.relations.length?[_L('Aucun critère'),_L('Choisissez une ou plusieurs relations (＋ Relations…).')]
     :(!X.rows.length||!X.cols.length)?[_L('Rien à afficher'),t.afficher==='avec'?_L(`Aucune relation entre ces lignes et ces colonnes. « Afficher : tous les éléments » montre les ${X.R.length} ligne(s) et ${X.K.length} colonne(s).`):_L('Aucun élément ne correspond aux critères et aux filtres.')]:null;
-  const em=document.getElementById('cmx-empty'); em.style.display=vide?'grid':'none'; em.innerHTML=vide?`<div><b>${esc(vide[0])}</b>${esc(vide[1])}</div>`:'';
+  const em=document.getElementById('cmx-empty'), cartes=capMxVierge(t)&&capLoaded;   // matrice vierge : cartes de préréglages
+  em.classList.toggle('cmx-cartes', cartes); em.style.display=cartes||vide?'grid':'none'; g.classList.toggle('cmx-vierge', cartes);   // grille entière aux cartes
+  em.innerHTML=cartes?capMxCartesHtml():vide?`<div><b>${esc(vide[0])}</b>${esc(vide[1])}</div>`:'';
+  if(cartes){
+    em.querySelectorAll('[data-mxpre]').forEach(c=>c.onclick=e=>{ e.stopPropagation(); const p=capMxPresets().find(x=>x.id===c.dataset.mxpre); if(!p) return;
+      const nt=capMxTabDePreset(p); _capMx.tabs[_capMx.idx]=nt; _capMxUi.sel=null; _capMxUi.act=null; capMxTabsChanged(); capRenderMatrix(); capToast(_L(`✔ ${p.nom}`)); });
+    const cp=em.querySelector('[data-mxcomp]'); if(cp) cp.onclick=e=>{ e.stopPropagation(); _capMx.critOuvert=true; capMxCritRender(); capMxPaintLater();
+      const b=document.querySelector('#cmx-crit [data-mxtypes="lignes"]'); if(b){ b.scrollIntoView({block:'nearest'}); capMxPopTypes(b, 'lignes'); } };
+  }
   if(_capMxUi.act&&(_capMxUi.act.r>=X.rows.length||_capMxUi.act.c>=X.cols.length)) _capMxUi.act=null;
   capMxPaint(); capMxStatus(); capMxLegende();
 }
@@ -641,7 +649,8 @@ function capMxWire(box){
     const k=r+'|'+c; if(k===tipK){ capMxTipPlace(e); return; } tipK=k; clearTimeout(tipT); capMxTip(null);
     tipT=setTimeout(()=>capMxTip(r,c,e),260); });
   body.addEventListener('mouseleave',()=>{ capMxHover(-1,-1); clearTimeout(tipT); tipK=''; capMxTip(null); });
-  body.addEventListener('click',e=>{ if(!_capMxX) return; const {r,c}=pos(e); if(r<0||c<0||r>=_capMxX.rows.length||c>=_capMxX.cols.length) return;
+  // clic sur une carte de préréglage (retirée de la page par son propre clic) : pas une cellule
+  body.addEventListener('click',e=>{ if(!_capMxX||!e.target.isConnected||e.target.closest('#cmx-empty')) return; const {r,c}=pos(e); if(r<0||c<0||r>=_capMxX.rows.length||c>=_capMxX.cols.length) return;
     _capMxUi.act={r,c}; capMxPaint(); capMxCellule(r,c); });
   body.addEventListener('keydown',e=>{
     const X=_capMxX; if(!X||!X.rows.length||!X.cols.length) return;
@@ -669,7 +678,7 @@ function capMxWire(box){
 /** Commandes des barres (attribut data-mx). @param {string} k - Commande @param {HTMLElement} b - Bouton */
 function capMxCmd(k, b){
   const t=capMxTab(), v=t.vue;
-  if(k==='add'){ _capMx.tabs.push(capMxTabNew(t.nom+_L(' (copie)'), t, t.vue)); _capMx.idx=_capMx.tabs.length-1; capMxTabsChanged(); capRenderMatrix(); }
+  if(k==='add') capMxMenuAjout(b);   // ▦ vierge, ⧉ copie, 📚 préréglages
   else if(k==='presets') capMxMenuPresets(b);
   else if(k==='ouvrir') capMxOuvrir();
   else if(k==='enregistrer') capMxEnregistrer();
@@ -680,8 +689,7 @@ function capMxCmd(k, b){
   else if(k==='sz-'||k==='sz+'){ const i=CAP_MX_TAILLES.indexOf(v.taille); v.taille=CAP_MX_TAILLES[Math.max(0,Math.min(CAP_MX_TAILLES.length-1,(i<0?4:i)+(k==='sz+'?1:-1)))]; capMxBarRender(); capMxGrille(); }
   else if(k==='styles') capMxPopStyles(b);
   else if(k==='leg'){ _capMx.legende=!_capMx.legende; capMxBarRender(); capMxLegende(); capMxPaintLater(); }
-  else if(k==='csv') capMxMenu(b,[{s:_L('Export CSV')},{l:_L('▦ Matrice (noms × noms, marques)'),f:()=>capMxExport('mat')},{l:_L('≡ Liste des liens (une ligne par lien)'),f:()=>capMxExport('liens')}]);
-  else if(k==='xlsx') capMxXlsx();
+  else if(k==='exporter') capMxMenuExport(b);
   else if(k==='copier') capClipCopy(capMxLignes('mat').map(r=>r.map(String)), ()=>capToast(_L('✔ Matrice copiée')));
 }
 
@@ -895,11 +903,73 @@ function capMxPopStyles(btn){
 /** Menu 📚 Préréglages : ceux du format du modèle ouvert (les autres formats grisés), puis les matrices Cameo à venir.
  * @param {HTMLElement} btn - Bouton */
 function capMxMenuPresets(btn){
-  const fmt=capMxFormat(), P=capMxPresets().filter(p=>p.fmt===fmt), items=[{s:{capella:'Capella', sysml2:'SysML v2', uml:'UML / SysML v1', reqif:'ReqIF'}[fmt]}];
-  [...P.filter(p=>p.ok), ...P.filter(p=>!p.ok)].forEach(p=>items.push({l:'▦ '+capEsc(p.nom), off:!p.ok, h:p.ok?'':_L('rien dans ce modèle'), f:()=>{
-    _capMx.tabs.push(capMxTabDePreset(p)); _capMx.idx=_capMx.tabs.length-1; _capMxUi.sel=null; _capMxUi.act=null; capMxTabsChanged(); capRenderMatrix(); capToast(_L('✔ Préréglage ouvert dans un nouvel onglet')); }}));
+  const items=capMxPresetsItems(_L('📚 Préréglages'));
   items.push({s:_L('Matrices des projets Cameo (.mdzip)')},{l:_L('▦ Dependency Matrix, Allocation Matrix…'), off:true, h:_L('à venir')});
   capMxMenu(btn, items);
+}
+
+/**
+ * Lignes de menu des préréglages du format du modèle ouvert : applicables d'abord (avec leur nombre de liens), puis les autres
+ * grisés (« rien dans ce modèle ») ; un clic ouvre le préréglage dans un nouvel onglet.
+ * @param {string} [titre] - Titre de la section (par défaut : le format)
+ * @returns {object[]} lignes de `capMxMenu`
+ */
+function capMxPresetsItems(titre){
+  const fmt=capMxFormat(), P=capMxPresets().filter(p=>p.fmt===fmt), C=capMxRelations();
+  const items=[{s:titre||{capella:'Capella', sysml2:'SysML v2', uml:'UML / SysML v1', reqif:'ReqIF'}[fmt]}];
+  [...P.filter(p=>p.ok), ...P.filter(p=>!p.ok)].forEach(p=>{ const n=p.ok?capMxPresetLiens(p, C):null;
+    items.push({l:'▦ '+capEsc(p.nom), off:!p.ok, h:p.ok?(n==null?_L('✨ via un chemin'):_L(`${n} lien(s)`)):_L('rien dans ce modèle'), f:()=>{
+      _capMx.tabs.push(capMxTabDePreset(p)); _capMx.idx=_capMx.tabs.length-1; _capMxUi.sel=null; _capMxUi.act=null; capMxTabsChanged(); capRenderMatrix(); capToast(_L('✔ Préréglage ouvert dans un nouvel onglet')); }}); });
+  return items;
+}
+
+/**
+ * Menu du bouton + des onglets : ▦ nouvelle matrice vierge (ses cartes de préréglages s'affichent dans la grille), ⧉ copie de
+ * l'onglet affiché (pour une variante), puis les préréglages du modèle ouvert.
+ * @param {HTMLElement} btn - Bouton +
+ */
+function capMxMenuAjout(btn){
+  const t=capMxTab(), num=_capMx.tabs.length+1;
+  capMxMenu(btn, [
+    {l:_L('▦ Nouvelle matrice (vierge)'), h:_L('préréglages ou critères à choisir'), f:()=>{ _capMx.tabs.push(capMxTabNew(_L(`Matrice ${num}`))); _capMx.idx=_capMx.tabs.length-1; _capMxUi.sel=null; _capMxUi.act=null; capMxTabsChanged(); capRenderMatrix(); }},
+    {l:_L(`⧉ Copie de « ${capEsc(t.nom)} »`), h:_L('pour une variante'), f:()=>{ _capMx.tabs.push(capMxTabNew(t.nom+_L(' (copie)'), t, t.vue)); _capMx.idx=_capMx.tabs.length-1; capMxTabsChanged(); capRenderMatrix(); }},
+    ...capMxPresetsItems(_L('📚 Préréglages du modèle'))]);
+}
+
+/**
+ * Nombre de liens qu'un préréglage trouverait dans le modèle ouvert (relations directes ; null pour une relation ✨ par chemin,
+ * calculée seulement à l'ouverture).
+ * @param {object} p - Préréglage évalué (capMxPresets)
+ * @param {object} C - Catalogue des relations (capMxRelations)
+ * @returns {?number} nombre de liens
+ */
+function capMxPresetLiens(p, C){
+  if(p.rel.some(k=>k.startsWith('ch:'))) return null;
+  const lt=new Set(p.lt), ct=new Set(p.ct); let n=0;
+  p.rel.forEach(k=>((C.by[k]||{}).liens||[]).forEach(l=>{ const a=capGetElementById_(l.s), b=capGetElementById_(l.t); if(!a||!b) return;
+    if((p.sens!=='in'&&lt.has(a.typeName)&&ct.has(b.typeName))||(p.sens!=='out'&&lt.has(b.typeName)&&ct.has(a.typeName))) n++; }));
+  return n;
+}
+
+/** Vrai si un onglet est une matrice vierge (ni types de lignes, ni types de colonnes, ni relation). @param {object} t @returns {boolean} */
+function capMxVierge(t){ return !t.lignes.types.length&&!t.colonnes.types.length&&!t.relations.length; }
+
+/**
+ * Cartes de préréglages affichées dans la grille d'une matrice vierge : une carte par préréglage applicable au modèle ouvert (nom,
+ * lignes × colonnes, relations, nombre de liens trouvés) — un clic l'applique à l'onglet —, les autres repliés ; lien vers les
+ * critères pour composer sa propre matrice.
+ * @returns {string} HTML
+ */
+function capMxCartesHtml(){
+  const esc=capEsc, fmt=capMxFormat(), P=capMxPresets().filter(p=>p.fmt===fmt), C=capMxRelations(), ok=P.filter(p=>p.ok), non=P.filter(p=>!p.ok);
+  const carte=p=>{ const n=capMxPresetLiens(p, C), rels=p.rel.map(k=>(C.by[k]||{l:k.startsWith('ch:')?'✨ '+((capMxCheminsPresets().find(c=>'ch:'+c.id===k)||{}).nom||k.slice(3)):k}).l);
+    return `<button type="button" class="cmx-carte${n===0?' cmx-carte-0':''}" data-mxpre="${esc(p.id)}" title="${_L('Clic : afficher cette matrice dans l\'onglet')}">`+
+      `<b>▦ ${esc(p.nom)}</b><span class="cmx-ca-ax"><i>${_L('Lignes')}</i> ${esc(capMxTypesLib(p.lt))}</span><span class="cmx-ca-ax"><i>${_L('Colonnes')}</i> ${esc(capMxTypesLib(p.ct))}</span>`+
+      `<span class="cmx-ca-rel">${esc(rels.join(' · '))}</span><span class="cmx-ca-n">${n==null?_L('✨ calculé à l\'ouverture'):n?_L(`${n} lien(s)`):_L('aucun lien entre ces types')}</span></button>`; };
+  return `<div class="cmx-cartes-in"><div class="cmx-cartes-t"><b>${_L('Nouvelle matrice')}</b><span>${_L('Choisissez une matrice toute prête pour ce modèle, ou composez la vôtre.')}</span>`+
+    `<button type="button" class="cap-lf-btn" data-mxcomp="1" title="${_L('Ouvrir les critères : types des lignes et des colonnes, relations')}">${_L('🧩 Composer ma matrice (＋ Types, ＋ Relations)')}</button></div>`+
+    (ok.length?`<div class="cmx-cartes-g">${ok.map(carte).join('')}</div>`:`<div class="cmx-cartes-v">${_L('Aucun préréglage ne trouve de données dans ce modèle : composez votre matrice.')}</div>`)+
+    (non.length?`<details class="cmx-cartes-non"><summary>${_L(`${non.length} autre(s) préréglage(s) sans données dans ce modèle`)}</summary><div>${non.map(p=>`<span>▦ ${esc(p.nom)}</span>`).join('')}</div></details>`:'')+`</div>`;
 }
 
 /* ── ✨ Relation par chemin : éditeur ──────────────────────────────────────────────────────────────────────── */
@@ -992,10 +1062,32 @@ function capMxLignes(forme){
 /** Nom de fichier d'export de l'onglet. @param {string} [suffixe] @returns {string} */
 function capMxFichier(suffixe){ return _L('matrice-')+(capMxTab().nom.replace(/[^\w\-àâäéèêëîïôöùûüç ]+/gi,'').trim().replace(/\s+/g,'-')||'matrice')+(suffixe||''); }
 
-/** ⬇ CSV (ou Excel selon ⚙ Préférences › Exports) de la matrice ou de la liste des liens. @param {'mat'|'liens'} forme */
-function capMxExport(forme){
-  const L=capMxLignes(forme);
-  capCsvDownload(capMxFichier(forme==='liens'?_L('-liens'):'')+'.csv', L[0].map(String), L.slice(1));
+/**
+ * Menu ⬇ Exporter ▾ de la matrice : la matrice (noms × noms, marques) ou la liste des liens, chacune en CSV, Excel, page HTML ou Word,
+ * l'image de la matrice (PNG, SVG, copie ; 110) et le classeur Excel à deux feuilles. Le format est celui de la ligne cliquée (pas celui de ⚙ Préférences › Exports).
+ * @param {HTMLElement} b - Bouton
+ */
+function capMxMenuExport(b){
+  const F=[['csv','📄 CSV'],['xlsx','📗 Excel'],['html',_L('🌐 Page HTML')],['docx',_L('📝 Word')]];
+  capMxMenu(b,[{s:_L('▦ Matrice (noms × noms, marques)')}, ...F.map(([f,l])=>({l:f==='html'?_L('🌐 Page HTML (comme la vue : groupes, marques, Σ)'):l, f:()=>capMxExport('mat', f)})),
+    {s:_L('🖼 Image de la matrice')}, {l:_L('🖼 PNG'), f:()=>capMxImage('png')}, {l:_L('📐 SVG (vectoriel)'), f:()=>capMxImage('svg')}, {l:_L('📋 Copier l\'image'), f:()=>capMxImage('clip')},
+    {s:_L('≡ Liste des liens (une ligne par lien)')}, ...F.map(([f,l])=>({l, f:()=>capMxExport('liens', f)})),
+    {s:_L('Les deux')}, {l:_L('📗 Classeur Excel : feuilles « Matrice » et « Liens »'), f:()=>capMxXlsx()}]);
+}
+
+/**
+ * ⬇ Matrice ou liste des liens dans le format demandé (CSV, Excel, page HTML, Word). Word n'accepte pas plus de 63 colonnes : au-delà,
+ * la matrice est refusée avec une explication (la liste des liens, elle, passe toujours).
+ * @param {'mat'|'liens'} forme - Matrice ou liste des liens
+ * @param {'csv'|'xlsx'|'html'|'docx'} [fmt] - Format (par défaut : celui de ⚙ Préférences › Exports)
+ */
+function capMxExport(forme, fmt){
+  fmt=fmt||capExportFormat();
+  if(forme==='mat'&&fmt==='html'){ capMxHtmlTelecharger(); return; }   // page présentée comme la vue (110)
+  const L=capMxLignes(forme), t=capMxTab();
+  if(fmt==='docx'&&L[0].length>63){ capAlert(_L(`Word n'accepte pas de tableau de plus de 63 colonnes : cette matrice en a ${L[0].length}. Exportez-la en page HTML ou en Excel, ou exportez la liste des liens en Word.`),{level:'warn'}); return; }
+  capTableauTelecharger(fmt, capMxFichier(forme==='liens'?_L('-liens'):'')+'.csv', L[0].map(String), L.slice(1),
+    {titre:'▦ '+(t&&t.nom||_L('Matrice'))+(forme==='liens'?_L(' — liens'):''), sous:capCurrentFileName||''});
 }
 
 /** ⬇ Excel : feuilles « Matrice » (omise au-delà de 16 384 colonnes ou d'un million de cellules, avec un avertissement) et « Liens ». */

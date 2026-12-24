@@ -32,13 +32,19 @@ function capPrefNamesOpen(){
     setTimeout(()=>{ const d=document.querySelector('#cap-view-functions details.cap-chain-xdet'); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } },60); },60);
 }
 
-/** Change le style de la barre : icônes et textes, ou icônes seules (nom complet en infobulle).
- * @param {boolean} on - true : icônes seules
+/** Change le style de la barre : icônes et textes (raccourcis, puis icônes seules si la barre déborde), textes raccourcis « … »,
+ * ou icônes seules (nom complet en infobulle).
+ * @param {boolean|string} on - true ou '1' : icônes seules · 'court' : textes raccourcis · false ou '0' : icônes et textes
  */
 function capPrefSetIcons(on){
-  _capNav.icons=!!on; capNavSave(); capNavRender();
-  if(typeof capWatchFlash==='function') capWatchFlash(on?_L('⚙ Barre : icônes seules (nom au survol)'):_L('⚙ Barre : icônes et textes'));
+  const v=on===true||on==='1'?true:on==='court'?'court':false;
+  _capNav.icons=v; capNavSave(); capNavRender(); capNavFit(true);   // choix explicite : appliqué sans délai
+  if(typeof capWatchFlash==='function') capWatchFlash(v===true?_L('⚙ Barre : icônes seules (nom au survol)'):v?_L('⚙ Barre : icônes et textes raccourcis (nom au survol)'):_L('⚙ Barre : icônes et textes'));
 }
+
+/** Valeur du style de la barre pour les boutons de ⚙ : '1' (icônes seules), 'court' (textes raccourcis) ou '0' (icônes et textes).
+ * @returns {string} valeur */
+function capPrefIconsVal(){ return _capNav.icons===true?'1':_capNav.icons==='court'?'court':'0'; }
 
 /** Contenu du menu ⚙ de la barre : niveau des menus, style de la barre, thème, enregistrement automatique, préférences.
  * @returns {string} HTML
@@ -49,12 +55,13 @@ function capPrefMenuHtml(){
     CAP_PREF_MODES.map(([k,l,t])=>`<div class="ctx-i cap-nav-it${k===m?' cur':''}" data-lvl="${k}" title="${t}"><span>${l}</span></div>`).join('')+
     _L(`
     <div class="cap-nav-h">Style de la barre</div>
-    <div class="ctx-i cap-nav-it${_capNav.icons?'':' cur'}" data-picons="0" title="Icônes seules automatiquement tant que la barre ne tient pas sur une ligne"><span>Icônes et textes${document.documentElement.hasAttribute('data-tbauto')?_L(' <span class="cap-nav-g">(icônes seules : la barre déborde)</span>'):''}</span></div>
-    <div class="ctx-i cap-nav-it${_capNav.icons?' cur':''}" data-picons="1" title="Boutons réduits à leur icône ; le nom s'affiche au survol"><span>Icônes seules</span></div>
+    <div class="ctx-i cap-nav-it${capPrefIconsVal()==='0'?' cur':''}" data-picons="0" title="Textes raccourcis « … », puis icônes seules, automatiquement tant que la barre ne tient pas sur une ligne"><span>Icônes et textes${document.documentElement.hasAttribute('data-tbauto')&&capPrefIconsVal()==='0'?(document.documentElement.hasAttribute('data-tbicons')?_L(' <span class="cap-nav-g">(icônes seules : la barre déborde)</span>'):_L(' <span class="cap-nav-g">(textes raccourcis : la barre déborde)</span>')):''}</span></div>
+    <div class="ctx-i cap-nav-it${capPrefIconsVal()==='court'?' cur':''}" data-picons="court" title="Textes longs raccourcis par « … » (nom complet au survol) ; icônes seules si la barre déborde encore"><span>Icônes et textes raccourcis${document.documentElement.hasAttribute('data-tbauto')&&capPrefIconsVal()==='court'?_L(' <span class="cap-nav-g">(icônes seules : la barre déborde)</span>'):''}</span></div>
+    <div class="ctx-i cap-nav-it${capPrefIconsVal()==='1'?' cur':''}" data-picons="1" title="Boutons réduits à leur icône ; le nom s'affiche au survol"><span>Icônes seules</span></div>
     <div class="cw-m-sep"></div>
     <div class="ctx-i" data-act="theme">🎨 Thème…</div>
     <div class="ctx-i" data-act="autosave" title="Enregistrer la page à intervalle régulier dans son fichier (Edge, Chrome)">💾 Enregistrement automatique <span class="cap-nav-g">${A.on?_L(`toutes les ${A.min} min`):_L('désactivé')}</span></div>
-    <div class="ctx-i" data-act="xport" title="Format des exports ⬇ de tous les tableaux : fichier CSV (point-virgule, UTF-8) ou classeur Excel .xlsx (en-tête figé, filtres)">⬇ Exports des tableaux : <b>${capExportFormat()==='xlsx'?_L('Excel (.xlsx)'):'CSV'}</b> <span class="cap-nav-g">${_L('cliquer pour changer')}</span></div>
+    <div class="ctx-i" data-act="xport" title="Format des exports ⬇ de tous les tableaux : fichier CSV (point-virgule, UTF-8), classeur Excel .xlsx (en-tête figé, filtres) ou page HTML (tri, recherche)">⬇ Exports des tableaux : <b>${capExportFormatNom()}</b> <span class="cap-nav-g">${_L('cliquer pour changer')}</span></div>
     <div class="ctx-i" data-act="checks" title="Activer ou désactiver chaque contrôle 🩺, gravité, seuils ; profil partageable en .json">🩺 Profil de contrôles…</div>
     <div class="cw-m-sep"></div>
     <div class="ctx-i" data-act="prefs">⚙ Préférences…</div>`);
@@ -85,8 +92,9 @@ function capPrefDialogFill(ov){
       CAP_PREF_MODES.map(([k,l,d])=>`<label class="cap-pref-row"><input type="radio" name="cap-pref-m" data-pm="${k}"${k===m?' checked':''}> <span><b>${l}</b><br><span class="ana-dim">${d}</span></span></label>`).join('')+
       _L(`<label class="cap-pref-row" style="margin-top:6px"><input type="checkbox" data-pv="1"${_capNav.vides===false?'':' checked'}> <span><b>Masquer les vues sans données</b> dans le modèle ouvert (pas de scénario, d'exigence, de bibliothèque…)<br><span class="ana-dim">En mode Essentiel elles quittent les menus ; en mode Complet elles restent, grisées, avec la mention « absent de ce modèle ».</span></span></label>
       <div class="cap-pref-sec" style="margin-top:14px">Style de la barre</div>
-      <label class="cap-pref-row"><input type="radio" name="cap-pref-i" data-pi="0"${_capNav.icons?'':' checked'}> <span><b>Icônes et textes</b><br><span class="ana-dim">Quand la barre ne tient pas sur une ligne (fenêtre étroite), elle passe automatiquement en icônes seules.</span></span></label>
-      <label class="cap-pref-row"><input type="radio" name="cap-pref-i" data-pi="1"${_capNav.icons?' checked':''}> <span><b>Icônes seules</b><br><span class="ana-dim">Barre plus compacte : chaque bouton garde son icône, le nom s'affiche au survol ; les menus déroulants et ☰ gardent leurs textes.</span></span></label>`);
+      <label class="cap-pref-row"><input type="radio" name="cap-pref-i" data-pi="0"${capPrefIconsVal()==='0'?' checked':''}> <span><b>Icônes et textes</b><br><span class="ana-dim">Quand la barre ne tient pas sur une ligne (fenêtre étroite), ses textes sont d'abord raccourcis par « … », puis elle passe en icônes seules ; elle retrouve ses textes dès que la place le permet.</span></span></label>
+      <label class="cap-pref-row"><input type="radio" name="cap-pref-i" data-pi="court"${capPrefIconsVal()==='court'?' checked':''}> <span><b>Icônes et textes raccourcis</b><br><span class="ana-dim">Textes longs coupés par « … » (nom complet au survol) ; icônes seules si la barre déborde encore.</span></span></label>
+      <label class="cap-pref-row"><input type="radio" name="cap-pref-i" data-pi="1"${capPrefIconsVal()==='1'?' checked':''}> <span><b>Icônes seules</b><br><span class="ana-dim">Barre plus compacte : chaque bouton garde son icône, le nom s'affiche au survol ; les menus déroulants et ☰ gardent leurs textes.</span></span></label>`);
   } else if(t==='save'){
     const st=_capAuto.last?_L(`Dernier enregistrement automatique : ${_capAuto.last.toLocaleTimeString('fr-FR')}`):_L('Aucun enregistrement automatique pour l\'instant.');
     body=_L(`<div class="cw-d-sub">La page est enregistrée dans son fichier (celui de 💾 / Ctrl+S), <b>seulement si quelque chose a changé</b>.</div>`)+
@@ -129,8 +137,7 @@ function capPrefDialogFill(ov){
   } else if(t==='exp'){
     const x=capExportFormat();
     body=_L(`<div class="cw-d-sub">Format des boutons ⬇ CSV de toutes les vues.</div>
-      <label class="cap-pref-row"><input type="radio" name="cap-pref-x" data-px="xlsx"${x==='xlsx'?' checked':''}> <span><b>Excel (.xlsx)</b><br><span class="ana-dim">Classeur d'une feuille : en-tête en gras figé, filtres automatiques, largeurs de colonnes, nombres typés.</span></span></label>
-      <label class="cap-pref-row"><input type="radio" name="cap-pref-x" data-px="csv"${x==='csv'?' checked':''}> <span><b>CSV</b><br><span class="ana-dim">Point-virgule, UTF-8 : s'ouvre dans Excel ou tout tableur.</span></span></label>
+      ${CAP_EXPORT_FORMATS.map(([k,l,d])=>`<label class="cap-pref-row"><input type="radio" name="cap-pref-x" data-px="${k}"${x===k?' checked':''}> <span><b>${l}</b><br><span class="ana-dim">${d}</span></span></label>`).join('')}
       <div class="cw-d-sub" style="margin-top:10px">Dans les vues d'interfaces et les analyses, l'export ouvre d'abord la fenêtre <b>Colonnes de l'export</b> : retirez ou ajoutez des colonnes (ID, owner, chemin, description, attributs…) ; vos choix sont retenus pour chaque export.</div>
       <div><button class="phl-export-btn" data-pa="xlsx"${capLoaded?'':' disabled'}>📗 Classeur Excel des analyses…</button></div>`);
   } else {
@@ -163,13 +170,13 @@ function capPrefDialogFill(ov){
   };
   ov.onchange=e=>{
     const pm=e.target.closest('[data-pm]'); if(pm){ capNavSetMode(pm.dataset.pm); return; }
-    const pi=e.target.closest('[data-pi]'); if(pi){ capPrefSetIcons(pi.dataset.pi==='1'); return; }
+    const pi=e.target.closest('[data-pi]'); if(pi){ capPrefSetIcons(pi.dataset.pi); return; }
     const pt=e.target.closest('[data-pt]');
     if(pt){ const sel=document.getElementById('theme-sel'); sel.value=pt.dataset.pt; sel.dispatchEvent(new Event('change')); capPrefDialogFill(ov); return; }
     const pv=e.target.closest('[data-pv]'); if(pv){ _capNav.vides=pv.checked; capNavSave(); capNavRender(); return; }
     const pw=e.target.closest('[data-pw]');
     if(pw){ const k=pw.dataset.pw; capWatchCfgSet({[k]:k==='period'?+pw.value:pw.checked}); return; }
-    const px=e.target.closest('[data-px]'); if(px){ _capNav.xport=px.dataset.px; capNavSave(); return; }
+    const px=e.target.closest('[data-px]'); if(px){ capExportPoser(px.dataset.px); return; }
     const pc=e.target.closest('[data-pc]'); if(!pc) return;
     if(pc.dataset.pc==='min') A.min=+pc.value||5;
     else A[pc.dataset.pc]=pc.checked;

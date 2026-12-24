@@ -136,6 +136,99 @@ async function esc() { await p.keyboard.press('Escape'); await wait(150); }
 /** Fait défiler en haut toutes les zones défilantes. */
 const top = () => p.evaluate(() => { document.querySelectorAll('*').forEach(e => { if (e.scrollTop) e.scrollTop = 0; }); window.scrollTo(0, 0); });
 
+/* ——— 🧵 Fil rouge : pointeur visible et GIF animés (parties fil1 à fil6, modules tools/guide-fil/) ——— */
+
+/** Dessine dans la page un pointeur de souris qui suit la souris de Playwright (qui n'en montre aucun), avec un halo à chaque clic. */
+async function curseur() {
+  await p.evaluate(() => {
+    if (document.getElementById('guide-curseur')) return;
+    const c = document.createElement('div'); c.id = 'guide-curseur';
+    c.innerHTML = '<svg width="22" height="28" viewBox="0 0 22 28"><path d="M2 2 L2 22 L7.5 17 L11 26 L14.5 24.5 L11 16 L18.5 16 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    Object.assign(c.style, { position: 'fixed', left: '-40px', top: '-40px', zIndex: 2147483647, pointerEvents: 'none', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.45))' });
+    document.body.appendChild(c);
+    const st = document.createElement('style'); st.textContent = '@keyframes guide-halo{from{transform:scale(.3);opacity:.9}to{transform:scale(1.6);opacity:0}}';
+    document.head.appendChild(st);
+    const suivre = e => { c.style.left = (e.clientX - 2) + 'px'; c.style.top = (e.clientY - 2) + 'px'; };
+    document.addEventListener('mousemove', suivre, true);
+    document.addEventListener('mousedown', e => {
+      suivre(e); const h = document.createElement('div');
+      Object.assign(h.style, { position: 'fixed', left: (e.clientX - 18) + 'px', top: (e.clientY - 18) + 'px', width: '36px', height: '36px', borderRadius: '50%',
+        border: '3px solid ' + (e.button === 2 ? '#1f6feb' : '#d62828'), zIndex: 2147483646, pointerEvents: 'none', animation: 'guide-halo .6s ease-out forwards' });
+      document.body.appendChild(h); setTimeout(() => h.remove(), 700);
+    }, true);
+  });
+}
+/** Retire le pointeur dessiné (avant une capture fixe). */
+const sansCurseur = () => p.evaluate(() => document.getElementById('guide-curseur')?.remove());
+
+/** Position de la souris de Playwright (suivie ici, Playwright ne la donne pas). */
+let SOURIS = { x: W / 2, y: H / 2 };
+/** Déplace la souris en douceur jusqu'au centre d'un élément (ou à un point).
+ * @param {string|{x:number,y:number}} cible - Sélecteur CSS (ou locator Playwright) ou point de la fenêtre
+ * @param {object} [o] - {dx, dy : décalage depuis le centre ; pas : nombre d'étapes du trajet}
+ * @returns {Promise<{x:number,y:number}>} Point atteint
+ */
+async function vers(cible, o = {}) {
+  let pt = cible;
+  if (typeof cible === 'string' || (cible && typeof cible.boundingBox === 'function')) {
+    const loc = typeof cible === 'string' ? p.locator(cible).first() : cible;
+    await loc.scrollIntoViewIfNeeded().catch(() => {});
+    const b = await loc.boundingBox(); if (!b) throw new Error('vers : rien de visible pour ' + cible);
+    pt = { x: b.x + b.width / 2 + (o.dx || 0), y: b.y + b.height / 2 + (o.dy || 0) };
+  }
+  const d = Math.hypot(pt.x - SOURIS.x, pt.y - SOURIS.y);
+  await p.mouse.move(pt.x, pt.y, { steps: o.pas || Math.max(8, Math.min(30, Math.round(d / 25))) });
+  SOURIS = pt; return pt;
+}
+/** Amène la souris sur un élément puis clique (clic visible dans les GIF).
+ * @param {string|object} cible - Comme pour vers
+ * @param {object} [o] - {button: 'right', double: true, pause: ms avant le clic} et options de vers
+ */
+async function clic(cible, o = {}) {
+  const pt = await vers(cible, o); await wait(o.pause ?? 250);
+  if (o.double) await p.mouse.dblclick(pt.x, pt.y);
+  else { await p.mouse.down({ button: o.button || 'left' }); await wait(80); await p.mouse.up({ button: o.button || 'left' }); }
+  await wait(350);
+}
+/** Tape un texte à vitesse lisible.
+ * @param {string} t - Texte
+ */
+const tape = t => p.keyboard.type(t, { delay: 90 });
+
+/** Dossier des GIF : écrits directement dans docs/guide/img/ (voir film). */
+let GIF_FORCER = false;
+/** Filme une suite d'actions et l'enregistre en GIF animé (docs/guide/img/<nom>.gif) : captures de la zone toutes les 100 ms environ,
+ * assemblées par ffmpeg (palette réduite, 800 px de large par défaut). Un GIF n'est réécrit que s'il est absent, si sa partie est demandée
+ * par son nom sur la ligne de commande, ou avec --forcer : sans cela, chaque régénération du guide changerait les GIF octet par octet.
+ * @param {string} nom - Nom du fichier (sans .gif)
+ * @param {object} o - {sel: sélecteur(s) de la zone filmée, pad, clip: rectangle, largeur: px du GIF (800), partie: nom de la partie}
+ * @param {Function} fn - Actions asynchrones à filmer (vers, clic, tape…)
+ */
+async function film(nom, o, fn) {
+  const dst = path.join(OUT, nom + '.gif');
+  const ecrire = GIF_FORCER || !fs.existsSync(dst) || (o.partie && FILM_PARTIES.includes(o.partie));
+  await curseur();
+  let clip = o.clip || null;
+  if (o.sel) { const r = await bbox(o.sel); if (r) { const pad = o.pad ?? 8; clip = { x: Math.max(0, r.x - pad), y: Math.max(0, r.y - pad) }; clip.width = Math.min(W, r.x + r.width + pad) - clip.x; clip.height = Math.min(HH, r.y + r.height + pad) - clip.y; } }
+  if (!clip) clip = { x: 0, y: 0, width: W, height: HH };
+  clip = { x: Math.round(clip.x), y: Math.round(clip.y), width: Math.round(clip.width) & ~1, height: Math.round(clip.height) & ~1 };
+  if (!ecrire) { console.log('  · ' + nom + '.gif déjà là (non refilmé)'); await fn(); return; }
+  const dir = fs.mkdtempSync(path.join(NEUF, 'film-')); let n = 0, enCours = true; const t0 = Date.now();
+  const boucle = (async () => { while (enCours) { const t = Date.now(); await p.screenshot({ path: path.join(dir, 'f' + String(n++).padStart(4, '0') + '.png'), clip }); const dt = Date.now() - t; if (dt < 100) await wait(100 - dt); } })();
+  await wait(700);
+  try { await fn(); } finally { await wait(1200); enCours = false; await boucle; }
+  const ips = Math.max(4, Math.min(15, n / ((Date.now() - t0) / 1000)));
+  const larg = Math.min(o.largeur || 800, clip.width);
+  const r = require('child_process').spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', ips.toFixed(2), '-i', path.join(dir, 'f%04d.png'),
+    '-vf', `scale=${larg}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[q];[b][q]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`,
+    '-loop', '0', dst], { encoding: 'utf8' });
+  fs.rmSync(dir, { recursive: true, force: true });
+  if (r.error || r.status) { errs.push(nom + '.gif : ffmpeg — ' + (r.error ? r.error.message : r.stderr)); return; }
+  console.log('✔ ' + nom + '.gif (' + n + ' images, ' + Math.round(fs.statSync(dst).size / 1024) + ' Ko)');
+}
+/** Parties demandées par leur nom sur la ligne de commande (leurs GIF sont refilmés). */
+let FILM_PARTIES = [];
+
 /** Ouvre l'application, applique le thème Clair, charge le modèle IFE et ses diagrammes. */
 async function setup(browser) {
   const ctx = await browser.newContext({ offline: true, viewport: { width: W, height: H }, locale: 'fr-FR' });
@@ -150,7 +243,7 @@ async function setup(browser) {
 async function load() {
   await p.setInputFiles('#capella-file-input', MODEL);
   await p.waitForFunction(() => typeof capLoaded !== 'undefined' && capLoaded, null, { timeout: 180000 });
-  const aird = path.join(os.tmpdir(), 'In-Flight_Entertainment_System.aird');
+  const aird = path.join(NEUF, 'In-Flight_Entertainment_System.aird');
   fs.writeFileSync(aird, zlib.gunzipSync(fs.readFileSync(AIRD_GZ)));
   await view('diag');
   await p.setInputFiles('#cdg-fichier', aird);
@@ -898,7 +991,17 @@ PARTS.familles = async () => {
   await matricesFormat('sysml2', ['sy-typ', 'sy-req', 'ch-def-port']);
 };
 
-{ for (const k of ['aida', 'variantes', 'reqif', 'familles', 'sysml']) { const f = PARTS[k]; delete PARTS[k]; PARTS[k] = f; } }   // modèles autres que l'exemple en dernier (ils le remplacent)
+/** Boîte à outils des actes du 🧵 fil rouge (tools/guide-fil/acteN.js : module.exports = async G => { … }). */
+const G = {
+  get p() { return p; }, ROOT, OUT, MODEL, AIRD_GZ, errs, get W() { return W; }, get H() { return HH; },
+  wait, bbox, shot, marks, unmark, dlg, each, wide, tall, view, esc, top, idOf, autreModele: f => autreModele(f), load: () => load(),
+  modelV2: () => modelV2(), airdAvant: a => airdAvant(a),
+  curseur, sansCurseur, vers, clic, tape, film,
+};
+/** 🧵 Fil rouge « Revue d'IFE de A à Z » (docs/guide/fil-rouge-ife.md) : un acte par partie ; fil5 (nouvelle version du modèle) et fil6 (autre modèle) passent en dernier. */
+for (let n = 1; n <= 6; n++) PARTS['fil' + n] = async () => { await sansCurseur(); await require(path.join(__dirname, 'guide-fil', 'acte' + n + '.js'))(G); await sansCurseur(); };
+
+{ for (const k of ['fil5', 'aida', 'variantes', 'reqif', 'familles', 'sysml', 'fil6']) { const f = PARTS[k]; delete PARTS[k]; PARTS[k] = f; } }   // modèles autres que l'exemple en dernier (ils le remplacent)
 
 /** Écart toléré entre deux versions d'une capture, en pixels (au-delà de 15 % d'écart de couleur, pour ignorer le tramage de la palette de 256 couleurs) : lissage, curseur… */
 const CAPT_SEUIL = 40;
@@ -934,6 +1037,7 @@ function capturesRanger(forcer) {
 
 if (require.main === module) (async () => {
   const want = process.argv.slice(2);   // parties demandées ; --forcer : recopier toutes les captures, même inchangées
+  GIF_FORCER = want.includes('--forcer'); FILM_PARTIES = want.filter(w => !w.startsWith('--'));
   const exe = process.env.CHROMIUM_PATH;   // Chromium déjà installé (sinon : npx playwright install chromium), comme tests/smoke.js
   const browser = await chromium.launch(exe ? { executablePath: exe } : {});
   await setup(browser);

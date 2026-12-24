@@ -1148,6 +1148,7 @@ tr[role="button"]:focus-visible{outline-offset:-2px;}
 .cap-dlg-f .cap-lf-btn.pri{background:var(--c-accent);color:var(--c-bg);border-color:var(--c-accent);}
 .cap-dlg-f .cap-lf-btn.danger{background:var(--c-err,#f85149);color:#fff;border-color:var(--c-err,#f85149);}
 .cap-dlg-f .cap-lf-btn:focus-visible{outline:2px solid var(--c-accent,var(--c-text));outline-offset:2px;}
+#cap-watch-flash.tk-act{align-items:center;gap:10px;} #cap-watch-flash .tk-btn{margin:0;white-space:nowrap;}
 #cap-watch-flash.tk-ok{border-color:var(--c-ok,#3fb950);} #cap-watch-flash.tk-warn{border-color:var(--c-warn,#e3b341);} #cap-watch-flash.tk-err{border-color:var(--c-err,#f85149);}
 .cw-d-box{background:var(--c-bg);border:1px solid var(--c-border);border-radius:9px;width:min(1100px,calc(100vw - 32px));max-height:calc(100vh - 60px);
   display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.5);color:var(--c-text);}
@@ -1172,8 +1173,8 @@ tr[role="button"]:focus-visible{outline-offset:-2px;}
 .cap-nav-search:focus-within{border-color:var(--c-accent,var(--c-border));}
 .cap-nav-search kbd{font:inherit;font-size:10px;border:1px solid var(--c-border);border-radius:3px;padding:0 4px;background:var(--c-bg2);white-space:nowrap;}
 #cap-nav-q{flex:1;min-width:0;border:0;background:transparent;color:var(--c-text);font-size:12px;outline:none;padding:0;}
-html[data-tbicons] .cap-nav-search{flex-basis:170px;}
-html[data-tbicons] .cap-nav-search kbd{display:none;}
+#toolbar[data-niv="icones"] .cap-nav-search{flex-basis:170px;}
+#toolbar[data-niv="icones"] .cap-nav-search kbd,#toolbar[data-niv="court"] .cap-nav-search kbd{display:none;}
 #cap-tb-views{flex:1 1 auto;min-width:0;}
 #cap-tb-views .tsep{margin:0 3px;}
 /* Niveau d'affichage des menus : Essentiel / Complet */
@@ -1633,7 +1634,8 @@ html[data-tone="light"] .crv-late{color:#cf222e;}
 .crv-linkbar{position:absolute;left:50%;top:8px;transform:translateX(-50%);pointer-events:auto;background:var(--c-bg2);color:var(--c-text);border:1px solid var(--c-accent);border-radius:6px;padding:5px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;}
 
 /* ── 🔲 Diagrammes : barre de la visionneuse sur deux lignes stables (capDiagBarreVd) ── */
-#vue-diagramme .cdg-vd-l1{flex-wrap:nowrap;min-width:0;overflow:hidden;}
+/* overflow-x seulement : le menu ⬇ Exporter de la visionneuse, posé sous son bouton, doit déborder vers le bas (overflow:hidden le masquait) */
+#vue-diagramme .cdg-vd-l1{flex-wrap:nowrap;min-width:0;overflow-x:clip;overflow-y:visible;}
 #vue-diagramme .cdg-vd-l1 #vd-nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto;}
 #vue-diagramme .cdg-vd-l1 #vd-cible{flex:0 1 auto;min-width:0;max-width:35%;overflow:hidden;white-space:nowrap;}
 #vue-diagramme .cdg-vd-l1 > .ressort{flex:1 1 0;min-width:8px;}
@@ -1970,6 +1972,31 @@ html:not([data-tone="light"]) svg.ico{filter:drop-shadow(0 0 .6px rgba(255,255,2
 .dos-eo-cols{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;}
 .dos-eo-vues{display:flex;flex-direction:column;gap:3px;margin:4px 0 6px;}
 .dos-eo-btns{display:flex;gap:6px;margin-top:5px;}
+/* 🎯 Portée du ▤ Tableau : liste des diagrammes (51) */
+.cap-sc-dgc{font-weight:700;font-size:12px;padding:6px 8px 2px;}
+.cap-tico svg{vertical-align:-3px;margin-right:4px;}
+.cap-sc-dgt{font-size:11px;color:var(--c-dim);padding:2px 12px;}
+/* ▣ Aperçu d'un diagramme dans un dossier (61) */
+.dos-dg-bts .cap-lf-btn{padding:1px 6px;}
+/* ▣ Aperçu d'un diagramme en bas de la palette 📎 (capHomeCarteHtml, 56) */
+.hm-pal-bas{flex-shrink:0;}
+.hm-pal-carte{border-top:1px solid var(--c-border);margin-top:4px;padding:5px 8px 8px;}
+.hm-pal-carte-h{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;margin-bottom:4px;}
+.hm-pal-carte-h .hm-pal-n{flex:1;min-width:0;}
+.hm-pal-carte-h .cap-lf-btn{padding:0 5px;flex-shrink:0;}
+.hm-pal-carte-v{height:min(230px,34vh);background:#fff;border:1px solid var(--c-border);border-radius:5px;padding:3px;cursor:zoom-in;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hm-pal-carte-v svg{width:100%!important;height:100%!important;max-width:none!important;}
+.hm-pal-carte-v .cdg-aide{color:#555;font-size:11.5px;padding:6px;}
+/* Informations catégorie par catégorie (102) : grille catégories × informations */
+.dos-eo-grille{overflow:auto;margin:4px 0;border:1px solid var(--c-border);border-radius:5px;}
+.dos-eo-grille table{border-collapse:collapse;font-size:11.5px;}
+.dos-eo-grille th,.dos-eo-grille td{padding:3px 7px;border-bottom:1px solid var(--c-border);text-align:center;white-space:nowrap;}
+.dos-eo-grille tr>th:first-child{text-align:left;font-weight:600;}
+.dos-eo-grille td input{width:auto;margin:0;}
+/* Recopie des réglages sur d'autres diagrammes du dossier (102) : liste à cocher, groupée par chapitre */
+.dos-eo-cibles{display:flex;flex-direction:column;gap:2px;margin-top:6px;max-height:42vh;overflow:auto;border:1px solid var(--c-border);border-radius:5px;padding:4px 8px;}
+.dos-eo-chap{font-size:11px;font-weight:600;color:var(--c-dim);margin:5px 0 1px;}
+.dos-eo-cible{display:flex;align-items:center;gap:5px;padding-left:8px;}
 .dos-eo-add{display:inline-flex;gap:4px;align-items:center;}
 .dos-eo-add input{background:var(--c-bg3);color:var(--c-text);border:1px solid var(--c-border);border-radius:5px;font-size:12px;padding:2px 5px;}
 .dos-boucle{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 8px 6px 22px;padding:5px 8px;border:1px dashed var(--c-accent);border-radius:6px;font-size:12px;background:color-mix(in srgb,var(--c-accent) 8%,transparent);}
@@ -2035,8 +2062,12 @@ html:not([data-tone="light"]) svg.ico{filter:drop-shadow(0 0 .6px rgba(255,255,2
 .dos-suivi{font-style:italic;}
 .dos-tsuivi.active{background:color-mix(in srgb,var(--c-accent) 22%,transparent);}
 /* ⚙ Barre « icônes seules » : libellés masqués (nom en infobulle), marque de couche sous l'icône (🧱 SA / LA) */
-html[data-tbicons] #toolbar .tb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}   /* masqué à l'écran, lu par les lecteurs d'écran (♿ 13) */
-html[data-tbicons] #toolbar .tbtn{padding-left:7px;padding-right:7px;}
+/* Niveaux de la barre (capNavFit, 41) : icônes et textes · textes raccourcis « … » · icônes seules ; mesure sans transition */
+#toolbar[data-niv="icones"] .tb-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}   /* masqué à l'écran, lu par les lecteurs d'écran (♿ 13) */
+#toolbar[data-niv="icones"] .tbtn{padding-left:7px;padding-right:7px;}
+#toolbar[data-niv="court"] .tb-lbl{max-width:5.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#toolbar[data-niv="court"] .tbtn{padding-left:6px;padding-right:6px;}
+#toolbar[data-mesure],#toolbar[data-mesure] *{transition:none!important;}
 .tb-ico-l{font-size:8.5px;font-weight:700;color:var(--c-dim);margin-left:1px;}
 
 /* ◀ ▶ Historique de navigation (76) */
@@ -2264,6 +2295,17 @@ html[data-tone="light"] .sy-tk-fleche{color:#1a7f37}
 .sy-menu[hidden]{display:none}
 .sy-menu>button{text-align:left;padding:4px 8px;border:none;border-radius:4px;background:transparent;color:var(--c-text);font:inherit;cursor:pointer}
 .sy-menu>button:hover{background:var(--c-bg3)}
+/* ⬇ / 📋 export d'un diagramme seul (CAP_DIAG_UN, 54) dans les menus de la visionneuse et des vues des lecteurs */
+.cdg-vdx-sep{height:1px;margin:4px 2px;background:var(--c-border);flex:none}
+.cdg-vdx-t{padding:2px 8px 0;font-size:11px;font-weight:600;color:var(--c-dim)}
+#vd-export-bt.cdg-vdx-bt,#sy-export-bt{white-space:nowrap;width:auto;padding-left:8px;padding-right:6px}
+/* ⬇ Choix du format d'un export de tableau (75 : ▾ à côté des boutons ⬇ CSV ; 51 : ⬇ Exporter ▾ du ▤ Tableau) */
+.cap-xfmt{padding-left:4px!important;padding-right:4px!important;margin-left:-3px;min-width:0;}
+.cap-xfmt-menu{position:fixed;z-index:2700;min-width:220px;padding:6px;border:1px solid var(--c-border);border-radius:6px;background:var(--c-bg2);box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px;font-size:12px;}
+.cap-xfmt-menu>button{text-align:left;padding:4px 8px;border:none;border-radius:4px;background:transparent;color:var(--c-text);font:inherit;cursor:pointer;}
+.cap-xfmt-menu>button:hover{background:var(--c-bg3);}
+.cap-xfmt-menu>button.cur{font-weight:600;}
+.cap-xfmt-n{padding:4px 8px 0;font-size:10.5px;color:var(--c-dim);max-width:260px;}
 .sy-menu label{display:flex;align-items:center;gap:6px;padding:2px 4px;cursor:pointer}
 .sy-menu-t{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c-dim);margin-top:4px;padding:0 4px}
 .sy-vue-svg .sy-hit>*:first-child{stroke:var(--c-warn,#e3b341)!important;stroke-width:2.5px!important}
@@ -2607,7 +2649,14 @@ details.sy-diag .uml-fiche{margin:4px 0 6px}
 .rq-piece-v img{max-width:100%;max-height:100%;background:#fff}
 .rq-piece-n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cap-rich-td{vertical-align:top}
-.cap-rich-cell{max-height:9em;overflow:auto;white-space:normal;min-width:200px}
+.cap-rich-cell{max-height:9em;overflow:hidden;white-space:normal;min-width:200px;position:relative}
+/* Cellule en texte riche du ▤ Tableau : sans cadre ni barres de défilement ; au-delà de 9 lignes, fondu (masque, quel que soit le fond) et ▾ Tout voir sous la cellule (capTableRicheReplis, 21) */
+.cap-rich-cell.cap-desc{background:none;border:0;border-radius:0;padding:0;margin:0}
+.cap-rich-cell.cap-rich-plus{-webkit-mask-image:linear-gradient(#000 calc(100% - 2.2em),transparent);mask-image:linear-gradient(#000 calc(100% - 2.2em),transparent)}
+.cap-rich-cell.cap-rich-ouvert{max-height:none;-webkit-mask-image:none;mask-image:none}
+.cap-rich-tog{display:block;margin-top:2px;padding:0 6px;font-size:11px;line-height:16px;border:0;border-radius:3px;background:var(--c-bg3);color:var(--c-accent);cursor:pointer}
+.cap-rich-tog:hover{text-decoration:underline}
+.cap-rich-cell table{width:100%;max-width:100%;table-layout:auto}.cap-rich-cell td,.cap-rich-cell th{overflow-wrap:anywhere;word-break:break-word}
 .cap-rich-cell img{max-height:7em;max-width:100%;height:auto;background:#fff}
 .cap-rich-cell p{margin:0 0 4px}
 .cap-rich-n{color:var(--c-dim);font-size:11px}
@@ -2715,3 +2764,71 @@ html[data-tone="light"] .var-g-aucune{background:repeating-linear-gradient(45deg
 .var-gr-leg{margin-top:2px}
 .var-gr-dessin{overflow:auto;border:1px solid var(--c-border);border-radius:8px;min-height:240px;max-height:calc(100vh - 290px)}
 .var-gr-dessin svg{display:block}
+/* ▤ Tableau : onglets 🏷 Types / 🎯 Portée du panneau de gauche, volet Portée, menu 🏷 ▾ (51) */
+.cap-sb-onglets{display:flex;gap:0;border-bottom:1px solid var(--c-border);background:var(--c-bg);flex-shrink:0;}
+.cap-sb-o{flex:1;padding:7px 6px 6px;border:0;border-bottom:2px solid transparent;background:none;color:var(--c-dim);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.cap-sb-o:hover{color:var(--c-text);background:var(--c-bg3);}
+.cap-sb-o.active{color:var(--c-accent);border-bottom-color:var(--c-accent);}
+.cap-sbp{display:flex;flex-direction:column;gap:6px;padding:8px 10px;flex:1;min-height:0;}
+.cap-sbp-aide{font-size:11px;color:var(--c-dim);line-height:1.4;}
+.cap-sbp .cap-sc-sel{margin-bottom:0;}
+.cap-sbp .cap-sc-chip{max-width:100%;}
+.cap-sbp .cap-sc-mode{flex-direction:column;gap:3px;margin-bottom:0;font-size:11.5px;}
+.cap-sbp .cap-sc-q{width:100%;flex:0 0 auto;}
+.cap-sbp-vues .tb-grp{display:flex;flex-wrap:wrap;}
+.cap-sbp-vues .phl-toggle-btn{padding:2px 7px;font-size:11px;}
+.cap-sbp .cap-sc-tree{flex:1;min-height:120px;max-height:none;}
+.cap-sbp .cap-sc-row{padding:2px 6px;}
+.cap-sbp-clr{align-self:flex-start;}
+.cap-tm-n{font-size:10px;font-weight:700;margin-left:3px;padding:0 4px;border-radius:7px;background:var(--c-bg3);color:var(--c-dim);}
+.cap-types-menu{position:fixed;z-index:3000;width:300px;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--c-bg2);border:1px solid var(--c-border);border-radius:8px;box-shadow:0 8px 26px rgba(0,0,0,.35);}
+.cap-tm-h{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;}
+.cap-tm-b{display:flex;gap:5px;}.cap-tm-b .cap-lf-btn{flex:1;}
+.cap-tm-l{flex:1;min-height:0;overflow:auto;border:1px solid var(--c-border);border-radius:6px;background:var(--c-bg);padding:4px 0;}
+/* ⬇ Exporter des diagrammes : liste à cocher dans la fenêtre (capDiagExportListeHtml, 54) */
+.cdg-x-liste{width:320px;flex:none;display:flex;flex-direction:column;gap:5px;min-height:0}
+.cdg-x-l{height:min(460px,58vh);overflow:auto;border:1px solid var(--c-border);border-radius:6px;background:var(--c-bg2);padding:3px 0}
+.cdg-x-l label{display:flex;align-items:center;gap:5px;padding:2px 8px;font-size:12px;cursor:pointer;white-space:nowrap;min-width:0}
+.cdg-x-l label:hover{background:var(--c-bg3)}
+.cdg-xl-c{font-weight:700;margin-top:4px}
+.cdg-xl-t{padding-left:18px!important;color:var(--c-dim);font-size:11.5px!important}
+.cdg-xl-r{padding-left:34px!important}
+.cdg-xl-r.actif .cdg-nom{font-weight:700;color:var(--c-accent)}
+.cdg-x-l .cdg-nom,.cdg-x-l .cdg-gt{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cdg-x-l .cdg-cnt{margin-left:auto;padding-left:6px}
+.cdg-x-l input{margin:0;accent-color:var(--c-accent);flex-shrink:0}
+.cdg-x-liste .cdg-ligne .cap-lf-btn{flex:1}
+.cap-sc-note{font-size:11px;color:var(--c-dim);padding:4px 10px 6px;line-height:1.4;border-bottom:1px dashed var(--c-border);margin-bottom:2px;}
+/* 🎯 Volet Portée compact (51) : résumé des choix, pastilles repliables, mode en une case, ☑ Choisis seulement */
+.cap-sbp-res{display:flex;align-items:center;gap:6px;font-size:12px;min-height:22px;}
+.cap-sbp-res b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cap-sbp-res .cap-lf-btn{padding:0 7px;}
+.cap-sbp-i{color:var(--c-dim);cursor:help;margin-left:auto;font-size:12px;}
+.cap-sbp-chips{display:flex;flex-wrap:wrap;gap:4px;max-height:132px;overflow:auto;margin-top:4px;padding:2px 0;}
+.cap-sbp-chips .cap-sc-chip{font-size:11.5px;max-width:100%;}
+.cap-sbp-dir{display:flex;align-items:center;gap:5px;font-size:11.5px;cursor:pointer;color:var(--c-text);}
+.cap-sbp-dir input{margin:0;accent-color:var(--c-accent);}
+.cap-sc-seul{margin-left:6px;}
+.cap-sbp-vues .cap-sc-seul{margin:3px 0 0;}
+/* 🔲 Fiche d'un élément : diagramme où il est masqué (Hide, filtre ; capDiagMasques, 54) */
+.cdg-lien-mq{opacity:.75;}
+.cdg-mq{margin-left:auto;padding:0 6px;border-radius:8px;font-size:10px;font-weight:600;border:1px dashed var(--c-dim);color:var(--c-dim);white-space:nowrap;}
+/* ▦ Matrice vierge : cartes de préréglages dans la grille (capMxCartesHtml, 91) */
+.cmx-empty.cmx-cartes{pointer-events:auto;place-items:start center;overflow:auto;text-align:left;}
+.cmx-cartes-in{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:12px;}
+.cmx-cartes-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;}
+.cmx-cartes-t b{display:inline;font-size:15px;margin:0;color:var(--c-text);}
+.cmx-cartes-t span{color:var(--c-dim);font-size:12.5px;flex:1;min-width:200px;}
+.cmx-cartes-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.cmx-carte{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1px solid var(--c-border);border-radius:8px;background:var(--c-bg2);color:var(--c-text);cursor:pointer;font:inherit;font-size:12px;}
+.cmx-carte:hover,.cmx-carte:focus-visible{border-color:var(--c-accent);background:var(--c-bg3);}
+.cmx-carte b{font-size:13px;color:var(--c-text);margin-bottom:2px;}
+.cmx-ca-ax{color:var(--c-text);}.cmx-ca-ax i{font-style:normal;color:var(--c-dim);margin-right:4px;}
+.cmx-ca-rel{color:var(--c-dim);font-size:11.5px;}
+.cmx-ca-n{margin-top:3px;font-weight:600;color:var(--c-accent);font-size:11.5px;}
+.cmx-cartes-v{color:var(--c-dim);font-size:12.5px;}
+.cmx-cartes-non{color:var(--c-dim);font-size:12px;}.cmx-cartes-non summary{cursor:pointer;}
+.cmx-cartes-non div{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;opacity:.75;}
+.cmx-grid.cmx-vierge{display:block;}.cmx-grid.cmx-vierge .cmx-corner,.cmx-grid.cmx-vierge .cmx-ch,.cmx-grid.cmx-vierge .cmx-rh{display:none;}
+.cmx-grid.cmx-vierge .cmx-body{height:100%;}
+.cmx-carte-0{opacity:.7;}.cmx-carte-0 .cmx-ca-n{color:var(--c-dim);font-weight:400;}
